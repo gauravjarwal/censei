@@ -1,5 +1,6 @@
 """Shared fixtures. Database tests use a real, throwaway Postgres with pgvector."""
 
+import subprocess
 from collections.abc import AsyncIterator, Iterator
 from pathlib import Path
 
@@ -7,6 +8,7 @@ import pytest
 import yaml
 from alembic import command
 from alembic.config import Config
+from evals.compose_sandbox import ComposeSandbox
 from sqlalchemy import URL, make_url
 from sqlalchemy.ext.asyncio import AsyncSession
 from testcontainers.community.postgres import PostgresContainer
@@ -45,3 +47,17 @@ async def session(migrated: URL) -> AsyncIterator[AsyncSession]:
         yield db
         await db.rollback()
     await engine.dispose()
+
+
+@pytest.fixture(scope="session")
+def sandbox() -> Iterator[ComposeSandbox]:
+    """The real sandbox container, with the settings from docker-compose.yml."""
+    project = "censei-test"
+
+    def compose(*args: str) -> None:
+        command = ["docker", "compose", "-p", project, *args]
+        subprocess.run(command, cwd=ROOT, check=True, capture_output=True)
+
+    compose("up", "--build", "--wait", "sandbox")
+    yield ComposeSandbox(project)
+    compose("down", "--volumes")

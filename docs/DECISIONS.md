@@ -171,3 +171,34 @@ Python packages were all the newest release on 24 December 2026, pinned exactly.
 - **Not a clean test:** the first run printed the test misses too. They weren't used for tuning, and the runner now hides them.
 - **Change it when:** wrong passages show up as a cause of wrong answers in the full evals. Then try a reranker.
 - **Where:** `src/censei/retrieval/search.py`, `evals/fast.py`.
+
+## 20. Every code run gets its own throwaway user
+
+- **What:** the sandbox is one container with no network. A small supervisor starts each run as a new process under a user id that no recent run has used, then kills everything that user owns and deletes its files.
+- **Why:** a process of its own isn't enough. Two runs under the same user could read each other's files, or leave a process behind to watch the next one.
+- **Why not a container per run:** the API would need control of Docker, which amounts to root on the host. That is a bigger risk than the one it removes.
+- **Cost:** the supervisor is root inside its container, with only the two powers needed to switch users. The generated code has none, and can't gain any.
+- **What testing found:** our first version waited for processes that the code had left behind, and couldn't delete folders the code had locked. Both came from tests written to attack it.
+- **Limit:** it shares the host's kernel. `SANDBOX_RUNTIME=runsc` is there to switch to gVisor, but we **haven't tested it**.
+- **Where:** `src/censei/sandbox/supervisor.py`, `docker-compose.yml`, `tests/integration/test_sandbox.py`.
+
+## 21. The sandbox is reached through a socket file
+
+- **What:** the API and the sandbox share a folder holding one socket. Only the API's group can open it.
+- **Why:** a container that answers over a network has a network. With a socket file it can have none at all, so there is no firewall rule to get wrong.
+- **Cost:** the two must run on the same machine. Splitting them means a network connection with strict rules. On a Mac, tests go in through `docker compose exec`, because the host can't open a socket inside Docker's virtual machine.
+- **Where:** `src/censei/sandbox/client.py`, `evals/compose_sandbox.py`.
+
+## 22. A computed number must name its sources
+
+- **What:** each looked-up row carries its reference. `run_python` collects the references from the datasets it was given. If there are none, and the model names none, the output can't be cited and its charts aren't saved.
+- **Why:** otherwise the model could print a number from memory and cite its own code as proof.
+- **Limit:** code can still load a dataset and print an unrelated number. This goes in the failure analysis.
+- **Where:** `src/censei/tools/python.py`, `src/censei/tools/evidence.py`.
+
+## 23. Names are matched exactly, and near matches are only suggested
+
+- **What:** a lookup accepts a name or a listed alias. Anything else returns the closest names, and the model decides or asks.
+- **Why:** Bangalore and Bangalore Rural are different districts. A silent guess gives a real number for the wrong place, which nobody would notice.
+- **Changed:** "agricultural workers" is no longer an alias for agricultural labourers, because it could equally include cultivators.
+- **Where:** `src/censei/ontology/names.py`.

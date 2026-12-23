@@ -173,7 +173,7 @@ measures:
     formula: {numerator: cultivators, denominator: total_workers, scale: 100}
   - id: agricultural_labourers
     name: "Agricultural labourers"
-    aliases: ["farm labourers", "agricultural workers"]
+    aliases: ["farm labourers"]
     definition: "Workers who work on another person's land for wages."
     unit: "people"
     can_be_summed: true

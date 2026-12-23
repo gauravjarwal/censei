@@ -3,7 +3,7 @@
 A chat agent that answers questions about Indian census reports, with a page citation for every claim.
 Python 3.12, FastAPI, Pydantic AI, Postgres with pgvector, Streamlit.
 
-**Current phase: 0 to 2 (setup, framework trial, data) done, 3 (sandbox and tools) next.** What is built and proven: `docs/REQUIREMENTS.md`.
+**Current phase: 0 to 3 (setup, framework trial, data, sandbox and tools) done, 4 (agent and API) next.** What is built and proven: `docs/REQUIREMENTS.md`.
 
 ## Commands
 
@@ -28,6 +28,9 @@ Python 3.12, FastAPI, Pydantic AI, Postgres with pgvector, Streamlit.
 | `src/censei/ontology/`, `data/ontology.yaml` | Measures, places and relationships |
 | `src/censei/ingest/` | Markdown to pages, facts, checks and passages |
 | `src/censei/retrieval/` | Keyword and meaning search |
+| `src/censei/sandbox/` | Runs generated code. `client.py` is the API's side, the rest runs in the container |
+| `src/censei/tools/` | The agent's seven tools, and `evidence.py`, which numbers sources |
+| `src/censei/workspace.py` | Files the agent keeps for one conversation |
 | `src/censei/agent/models.py` | Picks the model from the keys that are set |
 | `evals/golden/`, `evals/fast.py` | Expected answers read by eye from the PDFs, and the checks that need no LLM |
 | `evals/trials/` | One-off experiments behind a decision, with their results |
@@ -56,6 +59,8 @@ Python 3.12, FastAPI, Pydantic AI, Postgres with pgvector, Streamlit.
 - **Postgres 18 keeps its data in `/var/lib/postgresql`**, not `.../data`.
 - **Library docs can lag behind releases.** For Pydantic AI, check the installed source when they disagree.
 - **`alembic check` doesn't notice changed CHECK constraints.** When adding an enum value, write that migration by hand.
+- **Sandbox packages go in the `sandbox` group** (`uv add --group sandbox`), so the API image doesn't get them.
+- **`process.wait()` in asyncio also waits for leftover child processes** that hold its pipes open.
 - **Never change earlier parts of a Claude conversation**, including the instructions and tool list. Claude can reject the request.
 - **Provider fallback doesn't cover refusals while streaming**, only API errors.
 

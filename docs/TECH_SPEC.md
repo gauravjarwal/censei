@@ -92,9 +92,9 @@ Other states' versions of this report should load into `facts`. Unfamiliar table
 
 | Tool | Input | Returns |
 |---|---|---|
-| `query_facts` | measures, places, states, sex, residence, year | Preview rows with `S#` refs, a dataset handle `D#`, and ontology notes (definition, "can't be summed"). Unknown place or year: says so, with close matches |
-| `search_docs` | query, document, top_k | Passages with `S#` refs |
-| `run_python` | code, datasets (`D#`) | stdout, stderr, exit status, artifacts, ref `R#` |
+| `query_facts` | measures, places, all districts of a state, sex, residence, year, sort order | Preview rows with `S#` refs, a dataset handle `D#`, and ontology notes (definition, "can't be summed"). Unknown place or year: says so, with close matches |
+| `search_docs` | query, report, top_k, include_charts | Passages with `S#` refs |
+| `run_python` | code, datasets (`D#`), sources (`S#`) for typed-in numbers | stdout, stderr, status, artifacts, ref `R#`. No ref without sources |
 | `explore_ontology` | a measure, place or group | Definition, formula, parts, parent or new districts, with `S#` refs. For questions that start from a relationship |
 | `read_skill` | name | Skill instructions |
 | `read_workspace` | path | Earlier notes, code, results from this session |
@@ -128,8 +128,8 @@ Each turn gets recent Q&A, notes, and an index of artifacts and refs. Older deta
 
 ## 7. Sandbox
 
-New process per run: non-root, read-only filesystem except temp, all Linux capabilities dropped, limits on CPU, memory, processes, output (64 KB) and time (20 s).
-Inputs and outputs travel in the request, so it keeps no state and can be replicated. It shares the host kernel; the container runtime is configurable, so gVisor can be turned on where installed.
+New process per run, as a user id of its own: read-only filesystem except temp, no Linux capabilities, limits on CPU, memory, processes, output (64 KB) and time (20 s).
+Inputs and outputs travel in the request, so it keeps no state and can be replicated. It shares the host kernel; the container runtime is configurable for gVisor, which is untested.
 
 ## 8. API
 

@@ -19,7 +19,7 @@ Everything the assignment asks for, where it is met, and what proves it.
 | R7 | Cite every factual claim with page and snippet | `verify/` | test + eval:citation | open |
 | R8 | Python, FastAPI, and Streamlit or Chainlit | `api/`, `ui/` | test | open |
 | R9 | Real LLM calls, with a model that supports tool use | `agent/` | eval:lookup | open |
-| R10 | Execute code, capture stdout and stderr, handle errors cleanly | `sandbox/` | test | open |
+| R10 | Execute code, capture stdout and stderr, handle errors cleanly | `sandbox/`, `tools/python.py` | test | done |
 | R11 | Handle queries, summaries and artifacts differently | `skills/` | test | open |
 | R12 | Declarative markdown instructions the agent discovers at runtime | `skills/` | test | open |
 | R13 | Local filesystem as working memory: notes, artifacts, history, intermediate state | `agent/` | test | open |
