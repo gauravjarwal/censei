@@ -1,0 +1,37 @@
+name: censei
+
+services:
+  db:
+    image: pgvector/pgvector:1.0.0-pg18@sha256:63e9cea029fb69c2afb405eadc3e39e40d0619028d7745d203c04fd3352d3f2d
+    environment:
+      POSTGRES_DB: censei
+      POSTGRES_USER: censei
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-censei}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      # Over TCP: the first-start setup server only listens on a socket, so this can't pass early.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "censei", "-d", "censei"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  migrate:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    image: censei-api
+    command: ["alembic", "upgrade", "head"]
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-censei}
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:

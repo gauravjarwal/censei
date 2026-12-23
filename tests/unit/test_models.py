@@ -1,0 +1,85 @@
+"""Choosing a provider, and keeping conversations with Claude append-only."""
+
+import json
+from typing import Any
+
+import httpx2
+import pytest
+from pydantic import BaseModel
+from pydantic_ai import Agent, ModelRetry
+from pydantic_ai.models.fallback import FallbackModel
+
+from censei.agent.models import NoProviderKeyError, build_model, claude
+from censei.config import Settings
+
+
+def settings(**keys: str) -> Settings:
+    blank = dict.fromkeys(("anthropic_api_key", "nvidia_api_key"), "")
+    return Settings(_env_file=None, **(blank | keys))
+
+
+def test_claude_is_preferred_and_nvidia_is_the_backup():
+    model = build_model(settings(anthropic_api_key="a", nvidia_api_key="b"))
+    assert isinstance(model, FallbackModel)
+    assert [m.system for m in model.models] == ["anthropic", "nvidia"]
+
+
+def test_one_key_of_either_kind_is_enough():
+    assert build_model(settings(anthropic_api_key="a")).system == "anthropic"
+    assert build_model(settings(nvidia_api_key="b")).system == "nvidia"
+
+
+def test_no_key_gives_a_clear_error():
+    with pytest.raises(NoProviderKeyError, match="ANTHROPIC_API_KEY"):
+        build_model(settings())
+
+
+class Reply(BaseModel):
+    text: str
+
+
+def without_cache_markers(value: Any) -> Any:
+    if isinstance(value, dict):
+        return {k: without_cache_markers(v) for k, v in value.items() if k != "cache_control"}
+    if isinstance(value, list):
+        return [without_cache_markers(v) for v in value]
+    return value
+
+
+@pytest.mark.parametrize("name", ["claude-haiku-5-5", "claude-sonnet-5-6"])
+async def test_sending_an_answer_back_only_adds_to_the_conversation(name):
+    """Claude ties its reasoning to the exact conversation, so earlier parts must never change."""
+    requests: list[dict[str, Any]] = []
+
+    def respond(request: httpx2.Request) -> httpx2.Response:
+        requests.append(without_cache_markers(json.loads(request.content)))
+        text = json.dumps({"text": "bad" if len(requests) == 1 else "good"})
+        return httpx2.Response(
+            200,
+            json={
+                "id": f"msg_{len(requests)}",
+                "type": "message",
+                "role": "assistant",
+                "model": name,
+                "content": [{"type": "text", "text": text}],
+                "stop_reason": "end_turn",
+                "stop_sequence": None,
+                "usage": {"input_tokens": 10, "output_tokens": 5},
+            },
+        )
+
+    client = httpx2.AsyncClient(transport=httpx2.MockTransport(respond))
+    agent = Agent(claude(name, "test-key", client), output_type=Reply, instructions="Be brief.")
+
+    @agent.output_validator
+    def reject_the_first(reply: Reply) -> Reply:
+        if reply.text == "bad":
+            raise ModelRetry("Try again.")
+        return reply
+
+    result = await agent.run("Hello")
+
+    assert result.output.text == "good"
+    first, second = requests
+    assert second["system"] == first["system"]
+    assert second["messages"][: len(first["messages"])] == first["messages"]

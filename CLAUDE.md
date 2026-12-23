@@ -1,0 +1,59 @@
+# Censei
+
+A chat agent that answers questions about Indian census reports, with a page citation for every claim.
+Python 3.12, FastAPI, Pydantic AI, Postgres with pgvector, Streamlit.
+
+**Current phase: 0 (setup) and 1 (framework trial) done, 2 (data) next.** What is built and proven: `docs/REQUIREMENTS.md`.
+
+## Commands
+
+| Command | Does |
+|---|---|
+| `make setup` | Install locked dependencies |
+| `make check` | Lint, types, all tests, requirements audit. Run before saying anything is finished |
+| `make migrate` | Start the database and apply migrations |
+| `make format` | Format and auto-fix |
+| `uv run alembic revision --autogenerate -m "..."` | New migration after changing `db/models.py` |
+| `uv add --bounds exact <package>` | Add a dependency, always pinned |
+
+## Code map
+
+| Path | Holds |
+|---|---|
+| `src/censei/contracts.py` | Shared types. Imports no framework |
+| `src/censei/config.py` | Settings and keys |
+| `src/censei/db/` | Tables and connections |
+| `src/censei/agent/models.py` | Picks the model from the keys that are set |
+| `evals/trials/` | One-off experiments behind a decision, with their results |
+| `migrations/` | Database changes |
+| `scripts/audit.py` | Checks requirements against their proof |
+| `docs/TECH_SPEC.md`, `docs/DECISIONS.md` | The design, and why |
+
+## Rules that must hold
+
+1. **Never print, read or commit keys.** They live in `.env`. Use `.env.example` to see the names.
+2. **Every factual claim has a citation**, checked by code. Never weaken the checker to make an eval pass.
+3. **District figures come from `facts`, never from similarity search.**
+4. **Only `agent/` imports `pydantic_ai`.** A test enforces this.
+5. **Every query for a session, evidence or artifact filters by user.**
+6. **No claim of improvement without an eval run** compared with the baseline.
+7. **Nothing is done without proof**: a passing test, a saved eval, or a file named in `docs/REQUIREMENTS.md`.
+8. **A new choice, or a changed mind, goes in `docs/DECISIONS.md`** in the same change.
+
+## Known traps
+
+- **Page markers in the supplied markdown are wrong.** MP and Odisha are one behind the PDF. Karnataka drifts.
+- **Statement numbers mean different things in each report** (4 and 5 are swapped in Karnataka). Identify tables by title.
+- **Tables read from chart or map images contain mistakes.** They are marked `chart_derived`.
+- **Numbers use two comma styles**: 6,10,95,297 and 72,626,809.
+- **The database is on host port 5433**, not 5432.
+- **Postgres 18 keeps its data in `/var/lib/postgresql`**, not `.../data`.
+- **Library docs can lag behind releases.** For Pydantic AI, check the installed source when they disagree.
+- **`alembic check` doesn't notice changed CHECK constraints.** When adding an enum value, write that migration by hand.
+- **Never change earlier parts of a Claude conversation**, including the instructions and tool list. Claude can reject the request.
+- **Provider fallback doesn't cover refusals while streaming**, only API errors.
+
+## Style
+
+- Plain names, short functions, comments only for reasons the code can't show.
+- Tests describe behaviour in their names and use real Postgres, not mocks of it.
