@@ -1,0 +1,28 @@
+# Search questions v1. A result counts only if it is from the right page AND contains the phrase,
+# both read by eye from the PDF. Any one listed passage is enough.
+# Answers that appear only in district statements or charts are not listed: search leaves those out,
+# and district figures come from the facts table instead.
+- {id: r01, split: dev, query: "how is effective literacy rate defined", evidence: [{document: karnataka, page: 10, phrase: "percentage of total number of literates"}, {document: madhya_pradesh, page: 15, phrase: "percentage of literate persons aged 7 and above"}, {document: odisha, page: 10, phrase: "Number of Literate persons aged 7 and above"}]}
+- {id: r02, split: dev, query: "which new districts were formed after the 2001 census", evidence: [{document: karnataka, page: 7, phrase: "Three new Districts viz"}]}
+- {id: r03, split: dev, query: "how many towns and villages does Madhya Pradesh have", evidence: [{document: madhya_pradesh, page: 8, phrase: "476 Towns"}, {document: madhya_pradesh, page: 17, phrase: "No. of Towns 394 476"}]}
+- {id: r04, split: dev, query: "minimum time worked to be a main worker", evidence: [{document: madhya_pradesh, page: 16, phrase: "worked for 6 months or more"}, {document: madhya_pradesh, page: 120, phrase: "If worked for 6 months or more"}, {document: odisha, page: 138, phrase: "if worked for 6 months or more"}]}
+- {id: r05, split: dev, query: "which Odisha district has the biggest share of tribal people", evidence: [{document: odisha, page: 9, phrase: "highest proportion of Scheduled Tribes has been recorded in Mayurbhanj"}]}
+- {id: r06, split: dev, query: "is plantation work counted as agriculture", evidence: [{document: odisha, page: 11, phrase: "except those engaged in plantation activities"}, {document: madhya_pradesh, page: 13, phrase: "except those engaged in plantation activities"}]}
+- {id: r07, split: dev, query: "gap between male and female literacy in Madhya Pradesh", evidence: [{document: madhya_pradesh, page: 12, phrase: "gap in literacy rate among males and females has reduced from 25.8"}]}
+- {id: r08, split: dev, query: "growth in the number of households in Karnataka", evidence: [{document: karnataka, page: 7, phrase: "1,33,57,027 Households"}]}
+- {id: r09, split: dev, query: "does unpaid help on a family farm count as work", evidence: [{document: madhya_pradesh, page: 16, phrase: "unpaid work on farm"}]}
+- {id: r10, split: dev, query: "most urbanised district in Karnataka", evidence: [{document: karnataka, page: 8, phrase: "Bangalore is the most urbanized District"}]}
+- {id: r11, split: dev, query: "Kerala sex ratio", evidence: [{document: madhya_pradesh, page: 9, phrase: "Kerala has recorded the highest sex ratio"}]}
+- {id: r12, split: dev, query: "why did the number of cultivators fall in Odisha", evidence: [{document: odisha, page: 11, phrase: "fall among the female Cultivators"}]}
+- {id: r13, split: test, query: "can someone who only reads but can't write be literate", evidence: [{document: madhya_pradesh, page: 15, phrase: "only read but cannot write"}]}
+- {id: r14, split: test, query: "towns merged into the Bangalore city corporation", evidence: [{document: karnataka, page: 7, phrase: "merged with Bangalore (M.Corp)"}]}
+- {id: r15, split: test, query: "increase in sub-districts in Odisha", evidence: [{document: odisha, page: 8, phrase: "increase of 39 Sub"}]}
+- {id: r16, split: test, query: "population density of India", evidence: [{document: madhya_pradesh, page: 8, phrase: "Census 2011 is 382"}]}
+- {id: r17, split: test, query: "the only Karnataka district whose population shrank", evidence: [{document: karnataka, page: 8, phrase: "negative growth rate of -0.26"}]}
+- {id: r18, split: test, query: "lowest share of Scheduled Castes in Karnataka", evidence: [{document: karnataka, page: 9, phrase: "coastal district of Udupi"}]}
+- {id: r19, split: test, query: "female work participation in Madhya Pradesh", evidence: [{document: madhya_pradesh, page: 12, phrase: "female WPR has reduced marginally from 33.2%"}, {document: madhya_pradesh, page: 18, phrase: "Females 11,427,163 9,973,221 1,453,942 32.6"}]}
+- {id: r20, split: test, query: "people in Odisha who worked less than three months", evidence: [{document: odisha, page: 11, phrase: "1,236,903 worked for less than 3 months"}]}
+- {id: r21, split: test, query: "girls per thousand boys in Odisha", evidence: [{document: odisha, page: 8, phrase: "fall in child sex ratio"}]}
+- {id: r22, split: test, query: "change in the number of children in Madhya Pradesh", evidence: [{document: madhya_pradesh, page: 9, phrase: "child population has increased marginally by 27,181"}]}
+- {id: r23, split: test, query: "four categories of workers", evidence: [{document: karnataka, page: 11, phrase: "four broad categories"}, {document: odisha, page: 11, phrase: "four-fold classification"}, {document: madhya_pradesh, page: 13, phrase: "four-fold classification"}, {document: karnataka, page: 5, phrase: "Household Industry Workers and Other Workers"}, {document: madhya_pradesh, page: 6, phrase: "household industry workers and other workers"}, {document: odisha, page: 6, phrase: "Household Industry Workers and Other Workers"}, {document: madhya_pradesh, page: 120, phrase: "Agricultural Labourer"}, {document: odisha, page: 138, phrase: "Agricultural Labourer"}]}
+- {id: r24, split: test, query: "highest female literacy in rural Odisha", evidence: [{document: odisha, page: 10, phrase: "highest female literacy rate in rural areas is returned in Jagatsinghapur"}]}

@@ -3,7 +3,7 @@
 A chat agent that answers questions about Indian census reports, with a page citation for every claim.
 Python 3.12, FastAPI, Pydantic AI, Postgres with pgvector, Streamlit.
 
-**Current phase: 0 (setup) and 1 (framework trial) done, 2 (data) next.** What is built and proven: `docs/REQUIREMENTS.md`.
+**Current phase: 0 to 2 (setup, framework trial, data) done, 3 (sandbox and tools) next.** What is built and proven: `docs/REQUIREMENTS.md`.
 
 ## Commands
 
@@ -13,6 +13,7 @@ Python 3.12, FastAPI, Pydantic AI, Postgres with pgvector, Streamlit.
 | `make check` | Lint, types, all tests, requirements audit. Run before saying anything is finished |
 | `make migrate` | Start the database and apply migrations |
 | `make ingest` | Load the reports and refresh saved vectors. Run after changing `data/` or how text is split |
+| `make eval-fast` | Check ingestion and search against the golden set. Free, no LLM |
 | `make format` | Format and auto-fix |
 | `uv run alembic revision --autogenerate -m "..."` | New migration after changing `db/models.py` |
 | `uv add --bounds exact <package>` | Add a dependency, always pinned |
@@ -28,6 +29,7 @@ Python 3.12, FastAPI, Pydantic AI, Postgres with pgvector, Streamlit.
 | `src/censei/ingest/` | Markdown to pages, facts, checks and passages |
 | `src/censei/retrieval/` | Keyword and meaning search |
 | `src/censei/agent/models.py` | Picks the model from the keys that are set |
+| `evals/golden/`, `evals/fast.py` | Expected answers read by eye from the PDFs, and the checks that need no LLM |
 | `evals/trials/` | One-off experiments behind a decision, with their results |
 | `migrations/` | Database changes |
 | `scripts/audit.py` | Checks requirements against their proof |

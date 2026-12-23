@@ -36,6 +36,7 @@ jobs:
         with:
           version: "0.13.1"
       - run: make audit
+      - run: make eval-fast
 
   scans:
     runs-on: ubuntu-24.04

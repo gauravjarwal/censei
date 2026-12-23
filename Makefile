@@ -1,4 +1,4 @@
-.PHONY: help setup up down db migrate ingest format lint types test audit audit-final secrets deps-audit check
+.PHONY: help setup up down db migrate ingest format lint types test eval-fast audit audit-final secrets deps-audit check
 
 help:            ## Show this help
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | sed -E 's/:[^#]*## /\t/' | expand -t 16
@@ -34,6 +34,10 @@ types:           ## Type checks
 
 test:            ## All tests (database tests need Docker)
 	uv run pytest
+
+eval-fast: migrate  ## Check ingestion and search against the golden set (free, no LLM)
+	uv run python -m censei.ingest.load
+	uv run python -m evals.fast
 
 audit:           ## Run all tests, then check docs/REQUIREMENTS.md against its proof
 	uv run python -m scripts.audit

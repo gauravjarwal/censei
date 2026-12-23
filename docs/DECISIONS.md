@@ -25,6 +25,7 @@ where it lives, and what would make us change it. Reversed and rejected ideas st
 | 16 | [Conversations with Claude are append-only](#16-conversations-with-claude-are-append-only) | Accepted |
 | 17 | [Reports are loaded at first start, with saved vectors](#17-reports-are-loaded-at-first-start-with-saved-vectors) | Accepted |
 | 18 | [Printed values are checked against each other](#18-printed-values-are-checked-against-each-other) | Accepted |
+| 19 | [Search merges keywords and meaning by rank](#19-search-merges-keywords-and-meaning-by-rank) | Accepted, to be watched |
 
 ## 1. Pydantic AI runs the agent
 
@@ -151,3 +152,22 @@ Python packages were all the newest release on 24 December 2026, pinned exactly.
 - **Why:** it catches reading mistakes that look plausible, such as a table loaded under the wrong title. It also gives a sound basis for answering "does anything look inconsistent?".
 - **Measured:** 41,143 values loaded and none fail. About a third can't be checked, mainly 2001 rates and growth, because the reports don't print the counts behind them. Tests plant mistakes to prove the checks notice.
 - **It has already paid off:** it exposed a mistake of ours, where each state's share of India was read as its share of the state.
+
+## 19. Search merges keywords and meaning by rank
+
+- **What:** the top 20 passages by keyword and the top 20 by meaning are merged with Reciprocal Rank Fusion. Text read from chart images is left out unless asked for.
+- **Why:** the two fail differently. Keywords find exact names and numbers. Meaning finds "minimum time worked" when the report says "worked for 6 months or more".
+- **Measured** (recall@5: a result counts only if it is on the right page and contains the right sentence; `evals/runs/`, 24 December 2026):
+
+| | Dev, 12 questions | Test, 12 questions |
+|---|---|---|
+| Keyword only | 0.833 | 0.667 |
+| Meaning only | 0.917 | 0.750 |
+| Merged | **0.917** | **0.833** |
+
+- **How sure are we:** not very. One question is worth 8 points, so merged and meaning-only can't be told apart on dev. The target of 0.90 is met on dev and **missed on test**.
+- **Corrected:** the first version ranked keywords with `ts_rank_cd`, which rewards words standing close together. Changing to `ts_rank` seemed to lift merged recall on dev from 0.833 to 0.917. An independent check then found correct passages missing from the golden set. With those added, both score the same when merged (0.917 dev, 0.833 test). `ts_rank` stays because it suits any-word queries and does better on keywords alone (0.833 against 0.750 on dev), but it is **not a proven gain** for the search we use.
+- **Tried and dropped:** adding the state's name to every passage. It didn't help.
+- **Not a clean test:** the first run printed the test misses too. They weren't used for tuning, and the runner now hides them.
+- **Change it when:** wrong passages show up as a cause of wrong answers in the full evals. Then try a reranker.
+- **Where:** `src/censei/retrieval/search.py`, `evals/fast.py`.

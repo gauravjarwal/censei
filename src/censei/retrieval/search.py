@@ -36,8 +36,9 @@ def by_keyword(query: str) -> Select[int]:
     # Any word may match, and more matches rank higher. Requiring every word finds too little.
     words = func.replace(cast(func.plainto_tsquery("english", query), Text), "&", "|")
     parsed = func.to_tsquery("english", words)
+    # Not ts_rank_cd: that rewards words standing close together, which suits phrases, not this.
     # 1: divide by the log of the length, so long tables don't win just by being long.
-    rank = func.ts_rank_cd(Chunk.tsv, parsed, 1)
+    rank = func.ts_rank(Chunk.tsv, parsed, 1)
     return select(Chunk.id).where(Chunk.tsv.bool_op("@@")(parsed)).order_by(rank.desc(), Chunk.id)
 
 

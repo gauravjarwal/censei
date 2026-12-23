@@ -7,7 +7,7 @@ This describes the target design; `docs/REQUIREMENTS.md` shows what is built and
 
 | Service | Built with | Job |
 |---|---|---|
-| `db` | `pgvector/pgvector`, Postgres 18 | All permanent data. Loads a prebuilt seed on first start. Host port 5433 to avoid clashes |
+| `db` | `pgvector/pgvector`, Postgres 18 | All permanent data. Filled from the markdown on first start, with saved vectors. Host port 5433 to avoid clashes |
 | `migrate` | Alembic, runs once | Schema changes before `api` starts |
 | `api` | FastAPI, Uvicorn, Pydantic AI | Agent, tools, login, history, streaming |
 | `sandbox` | Small FastAPI app on a **unix socket**, `network_mode: none` | Runs the agent's Python. No network, keys or database |
@@ -74,7 +74,7 @@ Every session, evidence and artifact query filters by user, with tests that a se
 3. **Build facts:** read measure, sex, residence and year from title and headers; fix number formats (6,10,95,297 and 72,626,809); link to the ontology.
 4. **Check:** total = rural + urban, persons = males + females, parts = total, districts add up to the state. This also catches a table given the wrong title. Failing rows are flagged, and the agent must say so.
 5. **Chunk** prose by section, never across pages, ~300 tokens. Tables that don't fit the facts model become table chunks.
-6. **Embed and publish** in one transaction. The result ships as a seed; `make ingest` rebuilds it.
+6. **Embed and publish** in one transaction. The vectors are saved in `data/embeddings.npz` and shipped, so a new database loads in seconds. `make ingest` rebuilds them (decision 17).
 
 **Extra: new PDFs.** `make ingest FILE=...` runs Docling, using OCR only on pages without text, then joins at step 3. Its output is compared with the provided markdown to **measure OCR accuracy**.
 Other states' versions of this report should load into `facts`. Unfamiliar tables get search and page citations, not typed lookups.
@@ -141,7 +141,7 @@ Inputs and outputs travel in the request, so it keeps no state and can be replic
 | `POST /sessions/{id}/turns/{n}/cancel`, `GET .../trace` | Stop a run; trace viewer |
 | `GET /artifacts/{id}`, `/evidence/{id}`, `/documents/{id}/pages/{n}.png` | Charts, tables, page viewer |
 | `GET /documents` | List and status |
-| `GET /health/live`, `/health/ready` | Running; DB, sandbox, key and seed ready |
+| `GET /health/live`, `/health/ready` | Running; DB, sandbox and key ready, reports loaded |
 
 The answer appears after verification, not word by word; live steps show progress. Trade-off: slower first word, no unverified numbers on screen.
 
@@ -170,7 +170,7 @@ The answer appears after verification, not word by word; live steps show progres
 
 ```
 src/censei/  contracts.py  config.py  auth/  db/  ontology/  ingest/  retrieval/  agent/  tools/  verify/  sandbox/  telemetry/  api/
-ui/  skills/  evals/  tests/  migrations/  data/ (markdown, ontology.yaml, seed)  .github/workflows/
+ui/  skills/  evals/  tests/  migrations/  data/ (markdown, ontology.yaml, embeddings.npz)  .github/workflows/
 README.md  DESIGN.md  FAILURE_ANALYSIS.md  docs/ (TECH_SPEC.md, DECISIONS.md, RUNBOOK.md)
 CLAUDE.md  .claude/  docker/  scripts/  docker-compose.yml  Makefile  .env.example
 ```

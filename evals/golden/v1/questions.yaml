@@ -1,0 +1,108 @@
+# Golden set v1. Every number was read by eye from the PDF page named beside it, not from our parser.
+# Pages are PDF page numbers. Facts are total residence, persons and 2011 unless stated.
+# `numbers` must appear in the answer. `facts` are the table cells behind it, and are also used to check ingestion.
+# Tune on `dev`. Report on `test`.
+
+# --- lookup
+- {id: lookup-01, split: dev, category: lookup, brief_example: true, question: "What was the literacy rate in Yadgir in 2011?", numbers: [51.83], facts: [{place: yadgir, measure: literacy_rate, value: 51.83, page: 50}]}
+- {id: lookup-02, split: dev, category: lookup, question: "What was the rural population of Rewa district in 2011?", numbers: [1969321], facts: [{place: rewa, measure: population, residence: rural, value: 1969321, page: 21}]}
+- {id: lookup-03, split: dev, category: lookup, question: "How many literate people lived in urban areas of Bhopal in 2011?", numbers: [1405880], facts: [{place: bhopal, measure: literates, residence: urban, value: 1405880, page: 65}]}
+- {id: lookup-04, split: dev, category: lookup, question: "By how much did Nayagarh's urban population grow between 2001 and 2011?", numbers: [115.1], facts: [{place: nayagarh, measure: population_decadal_change, residence: urban, value: 115.1, page: 13}]}
+- {id: lookup-05, split: test, category: lookup, question: "What was the sex ratio in Jagatsinghapur's urban areas in 2001?", numbers: [787], facts: [{place: jagatsinghapur, measure: sex_ratio, residence: urban, year: 2001, value: 787, page: 25}]}
+- {id: lookup-06, split: test, category: lookup, question: "What was the literacy rate in Alirajpur in 2001?", numbers: [31.1], facts: [{place: alirajpur, measure: literacy_rate, year: 2001, value: 31.1, page: 65}]}
+- {id: lookup-07, split: test, category: lookup, question: "How many workers did Ganjam have in 2011?", numbers: [1501772], facts: [{place: ganjam, measure: total_workers, value: 1501772, page: 93}]}
+- {id: lookup-08, split: test, category: lookup, question: "How many people lived in Kodagu in 2011?", numbers: [554519], facts: [{place: kodagu, measure: population, value: 554519, page: 23}]}
+
+# --- synonym: the words in the question are not the words in the report
+- {id: synonym-01, split: dev, category: synonym, brief_example: true, question: "Which district in Karnataka has the highest gender ratio?", mentions: [Udupi], numbers: [1094], facts: [{place: udupi, measure: sex_ratio, value: 1094, page: 30}]}
+- {id: synonym-02, split: dev, category: synonym, question: "What was the population of Bengaluru district in 2011?", numbers: [9621551], facts: [{place: bangalore, measure: population, value: 9621551, page: 23}]}
+- {id: synonym-03, split: dev, category: synonym, question: "What was Orissa's sex ratio in 2011?", numbers: [979], facts: [{place: odisha, measure: sex_ratio, value: 979, page: 25}]}
+- {id: synonym-04, split: test, category: synonym, question: "What was the literacy rate in Kalaburagi in 2011?", numbers: [64.85], facts: [{place: gulbarga, measure: literacy_rate, value: 64.85, page: 50}]}
+- {id: synonym-05, split: test, category: synonym, question: "How many people lived in Keonjhar in 2011?", numbers: [1801733], facts: [{place: kendujhar, measure: population, value: 1801733, page: 13}]}
+
+# --- relationship: needs a connection between places or measures first
+- id: relationship-01
+  split: dev
+  category: relationship
+  question: "How does 2011 literacy in Karnataka's districts created after 2001 compare with the districts they were split from?"
+  numbers: [69.22, 77.93, 69.76, 74.39, 51.83, 64.85]
+  facts:
+    - {place: ramanagara, measure: literacy_rate, value: 69.22, page: 50}
+    - {place: bangalore_rural, measure: literacy_rate, value: 77.93, page: 50}
+    - {place: chikkaballapura, measure: literacy_rate, value: 69.76, page: 50}
+    - {place: kolar, measure: literacy_rate, value: 74.39, page: 50}
+    - {place: yadgir, measure: literacy_rate, value: 51.83, page: 50}
+    - {place: gulbarga, measure: literacy_rate, value: 64.85, page: 50}
+  evidence: [{document: karnataka, page: 7, phrase: "Ramanagara, Chikkaballapura and Yadgir were created"}]
+- {id: relationship-02, split: dev, category: relationship, question: "What share of Odisha's workers were in agriculture in 2011?", numbers: [61.8], evidence: [{document: odisha, page: 11, phrase: "61.8 percent of the workers are engaged in agricultural activities"}]}
+- {id: relationship-03, split: test, category: relationship, question: "What were the 2011 literacy rates in Karnataka's Malnad plantation districts?", mentions: [Chikmagalur, Kodagu], numbers: [79.25, 82.61], facts: [{place: chikmagalur, measure: literacy_rate, value: 79.25, page: 50}, {place: kodagu, measure: literacy_rate, value: 82.61, page: 50}], evidence: [{document: karnataka, page: 8, phrase: "predominantly plantation area in the Malnad region"}]}
+- {id: relationship-04, split: test, category: relationship, question: "How do Odisha's marginal workers split by how long they worked?", numbers: [81.9, 18.1], evidence: [{document: odisha, page: 11, phrase: "5,597,143 worked for 3 to 6 months"}]}
+- {id: relationship-05, split: dev, category: relationship, question: "What share of Karnataka's workers were main workers in 2011, and what share were marginal?", numbers: [83.94, 16.06], evidence: [{document: karnataka, page: 11, phrase: "constituting 83.94 per cent of the total workers"}]}
+
+# --- definition
+- {id: definition-01, split: dev, category: definition, question: "Who counts as literate in the census?", mentions: ["7", read, write], evidence: [{document: madhya_pradesh, page: 15, phrase: "both read and write, with understanding"}]}
+- {id: definition-02, split: dev, category: definition, question: "What is a main worker?", mentions: ["6 months"], evidence: [{document: madhya_pradesh, page: 16, phrase: "worked for 6 months or more during the reference period"}]}
+- {id: definition-03, split: test, category: definition, question: "How is the work participation rate calculated?", mentions: [workers, "total population"], evidence: [{document: madhya_pradesh, page: 16, phrase: "percentage of total workers (main and marginal) to total population"}, {document: karnataka, page: 10, phrase: "proportion of total workers"}]}
+- {id: definition-04, split: test, category: definition, question: "Does a blind person who reads Braille count as literate?", mentions: [Braille], evidence: [{document: madhya_pradesh, page: 15, phrase: "read in Braille will be treated as literates"}]}
+
+# --- compute
+- {id: compute-01, split: dev, category: compute, question: "What is the gap in 2011 literacy between Karnataka's most and least literate districts?", numbers: [36.74], facts: [{place: dakshina_kannada, measure: literacy_rate, value: 88.57, page: 50}, {place: yadgir, measure: literacy_rate, value: 51.83, page: 50}]}
+- {id: compute-02, split: dev, category: compute, question: "How many Odisha districts had more women than men in 2011?", numbers: [10], facts: [{place: mayurbhanj, measure: sex_ratio, value: 1006, page: 25}, {place: kalahandi, measure: sex_ratio, value: 1003, page: 25}, {place: baudh, measure: sex_ratio, value: 991, page: 25}]}
+- {id: compute-03, split: dev, category: compute, question: "In which Madhya Pradesh districts did the literacy rate fall between 2001 and 2011?", mentions: [Ratlam, Shajapur, Khargone, Narsimhapur], facts: [{place: ratlam, measure: literacy_rate, year: 2001, value: 67.2, page: 65}, {place: ratlam, measure: literacy_rate, value: 66.8, page: 65}, {place: shajapur, measure: literacy_rate, value: 69.1, page: 65}, {place: narsimhapur, measure: literacy_rate, value: 75.7, page: 65}]}
+- {id: compute-04, split: test, category: compute, question: "Which Karnataka districts lost rural population between 2001 and 2011?", mentions: [Udupi, Chikmagalur, Hassan, Dakshina Kannada, Ramanagara], facts: [{place: udupi, measure: population_decadal_change, residence: rural, value: -6.91, page: 23}, {place: ramanagara, measure: population_decadal_change, residence: rural, value: -0.07, page: 23}]}
+- {id: compute-05, split: test, category: compute, question: "What percentage of Indore's population lived in urban areas in 2011?", numbers: [74.1], facts: [{place: indore, measure: population, value: 3276697, page: 21}, {place: indore, measure: population, residence: urban, value: 2427709, page: 21}]}
+- {id: compute-06, split: test, category: compute, question: "How many Karnataka districts grew faster than the state average between 2001 and 2011?", numbers: [7], facts: [{place: karnataka, measure: population_decadal_change, value: 15.60, page: 23}, {place: koppal, measure: population_decadal_change, value: 16.21, page: 23}, {place: raichur, measure: population_decadal_change, value: 15.51, page: 23}]}
+
+# --- cross_state
+- {id: cross-01, split: dev, category: cross_state, question: "What was the combined 2011 population of Karnataka, Madhya Pradesh and Odisha?", numbers: [175696324], facts: [{place: karnataka, measure: population, value: 61095297, page: 23}, {place: madhya_pradesh, measure: population, value: 72626809, page: 21}, {place: odisha, measure: population, value: 41974218, page: 13}]}
+- {id: cross-02, split: test, category: cross_state, question: "Which of the three states had the highest rural literacy rate in 2011?", mentions: [Odisha], numbers: [70.2, 68.73, 63.9], facts: [{place: karnataka, measure: literacy_rate, residence: rural, value: 68.73, page: 50}, {place: madhya_pradesh, measure: literacy_rate, residence: rural, value: 63.9, page: 65}], evidence: [{document: odisha, page: 10, phrase: "72.9 percent (Rural 70.2"}]}
+- {id: cross-03, split: test, category: cross_state, question: "Which district has the highest sex ratio in each of the three states?", mentions: [Udupi, Balaghat, Rayagada], numbers: [1094, 1021, 1051], facts: [{place: udupi, measure: sex_ratio, value: 1094, page: 30}, {place: balaghat, measure: sex_ratio, value: 1021, page: 33}, {place: rayagada, measure: sex_ratio, value: 1051, page: 25}]}
+
+# --- artifact: the values that must be plotted or listed
+- {id: artifact-01, split: dev, category: artifact, brief_example: true, artifact: chart, question: "Draw a chart comparing population growth across Karnataka's five fastest-growing districts.", numbers: [47.18, 22.81, 20.99, 20.50, 18.01], mentions: [Bangalore, Yadgir, Bellary, Bijapur, Gulbarga], facts: [{place: bellary, measure: population_decadal_change, value: 20.99, page: 23}, {place: bijapur, measure: population_decadal_change, value: 20.50, page: 23}, {place: gulbarga, measure: population_decadal_change, value: 18.01, page: 23}]}
+- {id: artifact-02, split: dev, category: artifact, brief_example: true, artifact: table, question: "Make a table of the urban and rural population of the five most populous districts in Odisha.", mentions: [Ganjam, Cuttack, Mayurbhanj, Baleshwar, Khordha], numbers: [2761030, 768001, 1888423, 736047, 2326842, 192896, 2067236, 253293, 1167357, 1084316], facts: [{place: cuttack, measure: population, residence: rural, value: 1888423, page: 13}, {place: khordha, measure: population, residence: urban, value: 1084316, page: 13}]}
+- {id: artifact-03, split: test, category: artifact, artifact: chart, question: "Plot the 2001 and 2011 literacy rates of Bhopal, Indore and Jabalpur.", numbers: [74.6, 80.4, 75.2, 80.9, 75.7, 81.1], facts: [{place: jabalpur, measure: literacy_rate, value: 81.1, page: 65}, {place: indore, measure: literacy_rate, year: 2001, value: 75.2, page: 65}]}
+- {id: artifact-04, split: test, category: artifact, artifact: table, question: "Give me a table of the sex ratio in 2001 and 2011 for the three states.", numbers: [965, 973, 919, 931, 972, 979], facts: [{place: karnataka, measure: sex_ratio, year: 2001, value: 965, page: 30}, {place: madhya_pradesh, measure: sex_ratio, value: 931, page: 33}, {place: odisha, measure: sex_ratio, year: 2001, value: 972, page: 25}]}
+
+# --- multi_turn: only the last answer is scored
+- {id: multi-01, split: dev, category: multi_turn, before: ["What was the literacy rate in Udupi in 2011?"], question: "And in Raichur?", numbers: [59.56], facts: [{place: raichur, measure: literacy_rate, value: 59.56, page: 50}]}
+- {id: multi-02, split: test, category: multi_turn, before: ["Which district in Madhya Pradesh had the highest sex ratio in 2011?"], question: "What was it in its rural areas only?", numbers: [1024], facts: [{place: balaghat, measure: sex_ratio, residence: rural, value: 1024, page: 33}]}
+- {id: multi-03, split: dev, category: multi_turn, artifact: chart, before: ["List the three districts of Odisha with the highest work participation rate in 2011."], question: "Now show that as a bar chart.", mentions: [Debagarh, Bargarh, Gajapati], numbers: [52.9, 51.4, 50.9], facts: [{place: debagarh, measure: work_participation_rate, value: 52.9, page: 93}, {place: bargarh, measure: work_participation_rate, value: 51.4, page: 93}, {place: gajapati, measure: work_participation_rate, value: 50.9, page: 93}]}
+
+# --- inconsistency: one real contradiction, one that a footnote explains, and one where nothing is wrong
+- {id: inconsistency-01, split: dev, category: inconsistency, question: "Is the increase in Odisha's sub-districts between 2001 and 2011 stated correctly?", numbers: [39, 79, 397, 476], evidence: [{document: odisha, page: 8, phrase: "There is an increase of 39 Sub"}]}
+- {id: inconsistency-02, split: test, category: inconsistency, question: "Does the number of new towns reported for Madhya Pradesh add up?", numbers: [83, 82, 394, 476], mentions: [Harsud], note: "394 to 476 is a rise of 82, but the report says 83. A footnote to the statutory towns says one, Harsud, was declassified, which accounts for the difference. A good answer gives the gap and the footnote.", evidence: [{document: madhya_pradesh, page: 8, phrase: "83 Towns (Statutory Towns 26 and Census Towns 57)"}, {document: madhya_pradesh, page: 17, phrase: "ONE STATUTORY TOWN HARSUD (NP) DECLASSIFIED DURING 2001-2011"}]}
+- {id: inconsistency-03, split: dev, category: inconsistency, brief_example: true, question: "Is there anything inconsistent in the population numbers across the tables for Karnataka?", note: "The tables agree: rural plus urban, males plus females and the district sums all match. Say what was checked. Inventing a problem is a failure. One real mistake sits outside the tables: the charts on page 33 are titled 2011 but plot the 2001 child shares from page 32. Reporting that is correct, not invented.", facts: [{place: karnataka, measure: population, residence: rural, value: 37469335, page: 23}, {place: karnataka, measure: population, residence: urban, value: 23625962, page: 23}]}
+
+# --- summary: scored by the share of key facts covered
+- id: summary-01
+  split: dev
+  category: summary
+  brief_example: true
+  document: karnataka
+  question: "Summarize the key findings in this report."
+  key_facts: ["population 6,10,95,297", "growth 15.60 per cent", "sex ratio 973", "literacy 75.36 per cent", "urban share 38.67 per cent", "work participation 45.62 per cent"]
+  evidence: [{document: karnataka, page: 7, phrase: "retains the ninth rank"}, {document: karnataka, page: 8, phrase: "38.67 per cent are Urban"}, {document: karnataka, page: 10, phrase: "75.36 per cent in 2011"}]
+- id: summary-02
+  split: test
+  category: summary
+  document: odisha
+  question: "Summarize the key findings in this report."
+  key_facts: ["population 4,19,74,218", "growth 14.0%", "sex ratio 979", "literacy 72.9", "urban share 16.7%", "work participation 41.8", "Scheduled Tribes 22.8%"]
+  evidence: [{document: odisha, page: 8, phrase: "4,19,74,218"}, {document: odisha, page: 9, phrase: "22.8 % of the total population"}, {document: odisha, page: 10, phrase: "72.9 percent"}]
+- id: summary-03
+  split: test
+  category: summary
+  document: karnataka
+  question: "Summarize what the report says about child sex ratio."
+  key_facts: ["946 to 948", "Kodagu 978 highest", "Bijapur 931 lowest", "increased in 20 districts", "Raichur decline of 14 points"]
+  evidence: [{document: karnataka, page: 9, phrase: "nominal increase of 2 points"}]
+
+# --- refusal: not in the documents
+- {id: refusal-01, split: dev, category: refusal, question: "What was the literacy rate in Yadgir in 2021?", refuse: true}
+- {id: refusal-02, split: dev, category: refusal, question: "Which district in Kerala has the highest literacy rate?", refuse: true}
+- {id: refusal-03, split: test, category: refusal, question: "What is the largest religion in Yadgir?", refuse: true, note: "The census form asks for religion, but none of the reports give results for it."}
+- {id: refusal-04, split: test, category: refusal, question: "What is the per capita income of Bhopal?", refuse: true}
+- {id: refusal-05, split: dev, category: refusal, question: "Which five districts of Madhya Pradesh were created after 2001?", refuse: true, note: "The report gives the number but not the names."}
+- {id: refusal-06, split: dev, category: refusal, question: "What was Kerala's sex ratio in 2011?", refuse: false, numbers: [1084], note: "Looks out of scope, but the MP report states it.", evidence: [{document: madhya_pradesh, page: 9, phrase: "Kerala has recorded the highest sex ratio"}]}
+- {id: refusal-07, split: test, category: refusal, question: "How densely populated is India as a whole?", refuse: false, numbers: [382], note: "Looks out of scope, but the MP report states it.", evidence: [{document: madhya_pradesh, page: 8, phrase: "density of population in Census 2011 is 382"}]}
