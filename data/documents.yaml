@@ -1,0 +1,27 @@
+# The reports, and how page markers in each markdown file map to real PDF pages.
+#   marker_plus_one: the marker is one behind the PDF page
+#   skipped_list:    marker values are wrong; the k-th marker is the k-th page not listed as skipped
+- slug: karnataka
+  title: "Primary Census Abstract Data Highlights, Karnataka, 2011"
+  state: Karnataka
+  page_count: 82
+  page_mapping: skipped_list
+  pages_without_text_layer: all
+  drive_id: 1sWvgsa04CnwEFUjoV7az_iUyIBdo3l8F
+  pdf_sha256: 755a3c289230f908230242165d26c2be072df44a7426030cb296127ac83dcacd
+- slug: madhya_pradesh
+  title: "Primary Census Abstract Data Highlights, Madhya Pradesh, 2011"
+  state: Madhya Pradesh
+  page_count: 121
+  page_mapping: marker_plus_one
+  pages_without_text_layer: [7, 19, 20, 47, 63, 64, 75, 76, 119, 121]
+  drive_id: 1F0KbrRPDNPdmROzU3fqVW8Xoew5Gqa-M
+  pdf_sha256: e6ef5f798b5aa8548555163b486329a1cc6bad869a4dbe0b9d145a667b1a7573
+- slug: odisha
+  title: "Primary Census Abstract Data Highlights, Odisha, 2011"
+  state: Odisha
+  page_count: 138
+  page_mapping: marker_plus_one
+  pages_without_text_layer: all
+  drive_id: 1tgBPO1zXO9EYexnlx8JOSMr52Zx9784V
+  pdf_sha256: e381bbd9ecc76b667e5d7882533d33a23f5e31740089603b26c3c33ef1e85081

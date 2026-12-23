@@ -12,6 +12,7 @@ CLAUDE.local.md
 # Runtime data
 workspace/
 data/pdf/
+data/models/
 
 # Python
 __pycache__/

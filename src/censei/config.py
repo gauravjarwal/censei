@@ -1,6 +1,7 @@
 """Settings, read from environment variables or a local .env file."""
 
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic import SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -11,6 +12,10 @@ class Settings(BaseSettings):
     # extra="ignore" and hide_input_in_errors are for safety: a malformed line in .env must
     # never be quoted in a validation error, because that line may be an API key.
     model_config = SettingsConfigDict(env_file=".env", extra="ignore", hide_input_in_errors=True)
+
+    data_dir: Path = Path("data")
+    model_dir: Path = Path("data/models")
+    """Where the embedding model is kept after its first download."""
 
     postgres_host: str = "localhost"
     postgres_port: int = 5433

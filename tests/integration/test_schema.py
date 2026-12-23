@@ -114,11 +114,16 @@ async def test_chunks_can_be_searched_by_meaning_and_by_keyword(session):
     query = [0.0] * 384
     query[1] = 1.0
     nearest = await session.scalar(
-        select(Chunk.text).order_by(Chunk.embedding.cosine_distance(query)).limit(1)
+        select(Chunk.text)
+        .where(Chunk.document_id == document.id)
+        .order_by(Chunk.embedding.cosine_distance(query))
+        .limit(1)
     )
     assert nearest == "density of population"
 
     by_word = await session.scalars(
-        select(Chunk.text).where(Chunk.tsv.bool_op("@@")(text("to_tsquery('english', 'improve')")))
+        select(Chunk.text)
+        .where(Chunk.document_id == document.id)
+        .where(Chunk.tsv.bool_op("@@")(text("to_tsquery('english', 'improve')")))
     )
     assert by_word.all() == ["literacy rates improved"]

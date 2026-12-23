@@ -316,7 +316,8 @@ class Evidence(Base):
     __tablename__ = "evidence"
     __table_args__ = (
         UniqueConstraint("session_id", "ref"),
-        on_page(),
+        # No cascade: reloading a report must never delete what users were shown.
+        ForeignKeyConstraint(["document_id", "pdf_page"], ["pages.document_id", "pages.pdf_page"]),
         CheckConstraint("kind <> 'source' OR pdf_page IS NOT NULL", name="source_has_page"),
     )
 

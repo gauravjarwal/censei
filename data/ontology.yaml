@@ -1,0 +1,371 @@
+# What the reports measure, the places they cover, and how these relate.
+# Checked by hand. Relations quote the report, and loading fails if a quote isn't on its page.
+
+measures:
+  - id: population
+    name: "Population"
+    aliases: ["total population", "number of people", "inhabitants"]
+    definition: "All people counted."
+    unit: "people"
+    can_be_summed: true
+  - id: population_decadal_change
+    name: "Decadal population change"
+    aliases: ["population growth", "growth rate", "decadal growth rate", "decadal growth"]
+    definition: "Percentage change in population between the 2001 and 2011 censuses."
+    unit: "percent"
+    can_be_summed: false
+  - id: population_share
+    name: "Share of state population"
+    aliases: ["percentage share of population"]
+    definition: "A district's population as a percentage of the state's."
+    unit: "percent"
+    can_be_summed: true
+  - id: residence_share
+    name: "Rural and urban share of population"
+    aliases: ["urbanisation", "urbanization", "percent urban", "percent rural", "rural urban proportion"]
+    definition: "Percentage of the population living in rural or in urban areas. Read it with residence rural or urban."
+    unit: "percent"
+    can_be_summed: false
+  - id: population_density
+    name: "Population density"
+    aliases: ["density", "people per square kilometre"]
+    definition: "People living per square kilometre."
+    unit: "people per sq km"
+    can_be_summed: false
+  - id: sex_ratio
+    name: "Sex ratio"
+    aliases: ["gender ratio", "females per 1000 males"]
+    definition: "Number of females per 1000 males."
+    unit: "females per 1000 males"
+    can_be_summed: false
+  - id: child_population
+    name: "Child population (0-6 years)"
+    aliases: ["children", "population aged 0-6"]
+    definition: "Children aged 0 to 6 years."
+    unit: "people"
+    can_be_summed: true
+  - id: child_population_share
+    name: "Proportion of child population (0-6 years)"
+    aliases: ["share of children", "percentage of children"]
+    definition: "Children aged 0 to 6 as a percentage of the population."
+    unit: "percent"
+    can_be_summed: false
+    formula: {numerator: child_population, denominator: population, scale: 100}
+  - id: child_sex_ratio
+    name: "Child sex ratio (0-6 years)"
+    aliases: ["child gender ratio", "girls per 1000 boys"]
+    definition: "Number of girls per 1000 boys aged 0 to 6 years."
+    unit: "girls per 1000 boys"
+    can_be_summed: false
+  - id: sc_population
+    name: "Scheduled Caste population"
+    aliases: ["SC population", "Scheduled Castes"]
+    definition: "People belonging to a Scheduled Caste."
+    unit: "people"
+    can_be_summed: true
+  - id: sc_decadal_change
+    name: "Decadal change of Scheduled Caste population"
+    aliases: ["SC growth rate", "Scheduled Caste population growth"]
+    definition: "Percentage change in Scheduled Caste population between 2001 and 2011."
+    unit: "percent"
+    can_be_summed: false
+  - id: sc_share
+    name: "Percentage of Scheduled Castes to total population"
+    aliases: ["SC share", "proportion of Scheduled Castes"]
+    definition: "Scheduled Caste population as a percentage of the total population."
+    unit: "percent"
+    can_be_summed: false
+    formula: {numerator: sc_population, denominator: population, scale: 100}
+  - id: sc_sex_ratio
+    name: "Sex ratio among Scheduled Castes"
+    aliases: ["SC sex ratio", "Scheduled Caste gender ratio"]
+    definition: "Scheduled Caste females per 1000 Scheduled Caste males."
+    unit: "females per 1000 males"
+    can_be_summed: false
+  - id: st_population
+    name: "Scheduled Tribe population"
+    aliases: ["ST population", "Scheduled Tribes"]
+    definition: "People belonging to a Scheduled Tribe."
+    unit: "people"
+    can_be_summed: true
+  - id: st_decadal_change
+    name: "Decadal change of Scheduled Tribe population"
+    aliases: ["ST growth rate", "Scheduled Tribe population growth"]
+    definition: "Percentage change in Scheduled Tribe population between 2001 and 2011."
+    unit: "percent"
+    can_be_summed: false
+  - id: st_share
+    name: "Percentage of Scheduled Tribes to total population"
+    aliases: ["ST share", "proportion of Scheduled Tribes"]
+    definition: "Scheduled Tribe population as a percentage of the total population."
+    unit: "percent"
+    can_be_summed: false
+    formula: {numerator: st_population, denominator: population, scale: 100}
+  - id: st_sex_ratio
+    name: "Sex ratio among Scheduled Tribes"
+    aliases: ["ST sex ratio", "Scheduled Tribe gender ratio"]
+    definition: "Scheduled Tribe females per 1000 Scheduled Tribe males."
+    unit: "females per 1000 males"
+    can_be_summed: false
+  - id: literates
+    name: "Literates"
+    aliases: ["number of literates", "literate population"]
+    definition: "People aged 7 and above who can read and write with understanding."
+    unit: "people"
+    can_be_summed: true
+  - id: literacy_rate
+    name: "Literacy rate"
+    aliases: ["literacy", "effective literacy rate", "percent literate"]
+    definition: "Literates as a percentage of the population aged 7 and above."
+    unit: "percent"
+    can_be_summed: false
+  - id: total_workers
+    name: "Total workers"
+    aliases: ["workers", "workforce", "working population"]
+    definition: "People who worked at any time in the year before the census: main plus marginal workers."
+    unit: "people"
+    can_be_summed: true
+  - id: work_participation_rate
+    name: "Work participation rate"
+    aliases: ["WPR", "employment rate", "share of workers"]
+    definition: "Total workers as a percentage of the population."
+    unit: "percent"
+    can_be_summed: false
+    formula: {numerator: total_workers, denominator: population, scale: 100}
+  - id: main_workers
+    name: "Main workers"
+    aliases: []
+    definition: "Workers who worked for 6 months or more in the year before the census."
+    unit: "people"
+    can_be_summed: true
+  - id: main_workers_share
+    name: "Percentage of main workers to total workers"
+    aliases: ["share of main workers"]
+    definition: "Main workers as a percentage of total workers."
+    unit: "percent"
+    can_be_summed: false
+    formula: {numerator: main_workers, denominator: total_workers, scale: 100}
+  - id: marginal_workers
+    name: "Marginal workers"
+    aliases: []
+    definition: "Workers who worked for less than 6 months in the year before the census."
+    unit: "people"
+    can_be_summed: true
+  - id: marginal_workers_share
+    name: "Percentage of marginal workers to total workers"
+    aliases: ["share of marginal workers"]
+    definition: "Marginal workers as a percentage of total workers."
+    unit: "percent"
+    can_be_summed: false
+    formula: {numerator: marginal_workers, denominator: total_workers, scale: 100}
+  - id: cultivators
+    name: "Cultivators"
+    aliases: ["farmers"]
+    definition: "Workers who cultivate land they own or hold."
+    unit: "people"
+    can_be_summed: true
+  - id: cultivators_share
+    name: "Percentage of cultivators to total workers"
+    aliases: ["share of cultivators"]
+    definition: "Cultivators as a percentage of total workers."
+    unit: "percent"
+    can_be_summed: false
+    formula: {numerator: cultivators, denominator: total_workers, scale: 100}
+  - id: agricultural_labourers
+    name: "Agricultural labourers"
+    aliases: ["farm labourers", "agricultural workers"]
+    definition: "Workers who work on another person's land for wages."
+    unit: "people"
+    can_be_summed: true
+  - id: agricultural_labourers_share
+    name: "Percentage of agricultural labourers to total workers"
+    aliases: ["share of agricultural labourers"]
+    definition: "Agricultural labourers as a percentage of total workers."
+    unit: "percent"
+    can_be_summed: false
+    formula: {numerator: agricultural_labourers, denominator: total_workers, scale: 100}
+  - id: household_industry_workers
+    name: "Household industry workers"
+    aliases: ["HHI workers"]
+    definition: "Workers in an industry run by members of a household."
+    unit: "people"
+    can_be_summed: true
+  - id: household_industry_workers_share
+    name: "Percentage of household industry workers to total workers"
+    aliases: ["share of household industry workers"]
+    definition: "Household industry workers as a percentage of total workers."
+    unit: "percent"
+    can_be_summed: false
+    formula: {numerator: household_industry_workers, denominator: total_workers, scale: 100}
+  - id: other_workers
+    name: "Other workers"
+    aliases: []
+    definition: "Workers who are not cultivators, agricultural labourers or household industry workers."
+    unit: "people"
+    can_be_summed: true
+  - id: other_workers_share
+    name: "Percentage of other workers to total workers"
+    aliases: ["share of other workers"]
+    definition: "Other workers as a percentage of total workers."
+    unit: "percent"
+    can_be_summed: false
+    formula: {numerator: other_workers, denominator: total_workers, scale: 100}
+  - id: marginal_3_6_months
+    name: "Marginal workers (3-6 months)"
+    aliases: []
+    definition: "Marginal workers who worked for 3 to 6 months in the year before the census."
+    unit: "people"
+    can_be_summed: true
+  - id: marginal_3_6_months_share
+    name: "Percentage of marginal workers (3-6 months) to total marginal workers"
+    aliases: []
+    definition: "Marginal workers (3-6 months) as a percentage of all marginal workers."
+    unit: "percent"
+    can_be_summed: false
+    formula: {numerator: marginal_3_6_months, denominator: marginal_workers, scale: 100}
+  - id: marginal_under_3_months
+    name: "Marginal workers (less than 3 months)"
+    aliases: []
+    definition: "Marginal workers who worked for less than 3 months in the year before the census."
+    unit: "people"
+    can_be_summed: true
+  - id: marginal_under_3_months_share
+    name: "Percentage of marginal workers (less than 3 months) to total marginal workers"
+    aliases: []
+    definition: "Marginal workers (less than 3 months) as a percentage of all marginal workers."
+    unit: "percent"
+    can_be_summed: false
+    formula: {numerator: marginal_under_3_months, denominator: marginal_workers, scale: 100}
+
+places:
+  - {id: karnataka, name: Karnataka, kind: state, census_code: "29", aliases: []}
+  - {id: belgaum, name: "Belgaum", kind: district, census_code: "555", state: karnataka, aliases: [Belagavi]}
+  - {id: bagalkot, name: "Bagalkot", kind: district, census_code: "556", state: karnataka, aliases: []}
+  - {id: bijapur, name: "Bijapur", kind: district, census_code: "557", state: karnataka, aliases: [Vijayapura]}
+  - {id: bidar, name: "Bidar", kind: district, census_code: "558", state: karnataka, aliases: []}
+  - {id: raichur, name: "Raichur", kind: district, census_code: "559", state: karnataka, aliases: []}
+  - {id: koppal, name: "Koppal", kind: district, census_code: "560", state: karnataka, aliases: []}
+  - {id: gadag, name: "Gadag", kind: district, census_code: "561", state: karnataka, aliases: []}
+  - {id: dharwad, name: "Dharwad", kind: district, census_code: "562", state: karnataka, aliases: []}
+  - {id: uttara_kannada, name: "Uttara Kannada", kind: district, census_code: "563", state: karnataka, aliases: [North Kanara]}
+  - {id: haveri, name: "Haveri", kind: district, census_code: "564", state: karnataka, aliases: []}
+  - {id: bellary, name: "Bellary", kind: district, census_code: "565", state: karnataka, aliases: [Ballari]}
+  - {id: chitradurga, name: "Chitradurga", kind: district, census_code: "566", state: karnataka, aliases: []}
+  - {id: davanagere, name: "Davanagere", kind: district, census_code: "567", state: karnataka, aliases: []}
+  - {id: shimoga, name: "Shimoga", kind: district, census_code: "568", state: karnataka, aliases: [Shivamogga]}
+  - {id: udupi, name: "Udupi", kind: district, census_code: "569", state: karnataka, aliases: []}
+  - {id: chikmagalur, name: "Chikmagalur", kind: district, census_code: "570", state: karnataka, aliases: [Chikkamagaluru]}
+  - {id: tumkur, name: "Tumkur", kind: district, census_code: "571", state: karnataka, aliases: [Tumakuru]}
+  - {id: bangalore, name: "Bangalore", kind: district, census_code: "572", state: karnataka, aliases: [Bengaluru, Bangalore Urban, Bengaluru Urban]}
+  - {id: mandya, name: "Mandya", kind: district, census_code: "573", state: karnataka, aliases: []}
+  - {id: hassan, name: "Hassan", kind: district, census_code: "574", state: karnataka, aliases: []}
+  - {id: dakshina_kannada, name: "Dakshina Kannada", kind: district, census_code: "575", state: karnataka, aliases: [South Kanara]}
+  - {id: kodagu, name: "Kodagu", kind: district, census_code: "576", state: karnataka, aliases: [Coorg]}
+  - {id: mysore, name: "Mysore", kind: district, census_code: "577", state: karnataka, aliases: [Mysuru]}
+  - {id: chamarajanagar, name: "Chamarajanagar", kind: district, census_code: "578", state: karnataka, aliases: []}
+  - {id: gulbarga, name: "Gulbarga", kind: district, census_code: "579", state: karnataka, aliases: [Kalaburagi]}
+  - {id: yadgir, name: "Yadgir", kind: district, census_code: "580", state: karnataka, aliases: []}
+  - {id: kolar, name: "Kolar", kind: district, census_code: "581", state: karnataka, aliases: []}
+  - {id: chikkaballapura, name: "Chikkaballapura", kind: district, census_code: "582", state: karnataka, aliases: []}
+  - {id: bangalore_rural, name: "Bangalore Rural", kind: district, census_code: "583", state: karnataka, aliases: [Bengaluru Rural]}
+  - {id: ramanagara, name: "Ramanagara", kind: district, census_code: "584", state: karnataka, aliases: []}
+  - {id: madhya_pradesh, name: Madhya Pradesh, kind: state, census_code: "23", aliases: [MP]}
+  - {id: sheopur, name: "Sheopur", kind: district, census_code: "418", state: madhya_pradesh, aliases: []}
+  - {id: morena, name: "Morena", kind: district, census_code: "419", state: madhya_pradesh, aliases: []}
+  - {id: bhind, name: "Bhind", kind: district, census_code: "420", state: madhya_pradesh, aliases: []}
+  - {id: gwalior, name: "Gwalior", kind: district, census_code: "421", state: madhya_pradesh, aliases: []}
+  - {id: datia, name: "Datia", kind: district, census_code: "422", state: madhya_pradesh, aliases: []}
+  - {id: shivpuri, name: "Shivpuri", kind: district, census_code: "423", state: madhya_pradesh, aliases: []}
+  - {id: tikamgarh, name: "Tikamgarh", kind: district, census_code: "424", state: madhya_pradesh, aliases: []}
+  - {id: chhatarpur, name: "Chhatarpur", kind: district, census_code: "425", state: madhya_pradesh, aliases: []}
+  - {id: panna, name: "Panna", kind: district, census_code: "426", state: madhya_pradesh, aliases: []}
+  - {id: sagar, name: "Sagar", kind: district, census_code: "427", state: madhya_pradesh, aliases: []}
+  - {id: damoh, name: "Damoh", kind: district, census_code: "428", state: madhya_pradesh, aliases: []}
+  - {id: satna, name: "Satna", kind: district, census_code: "429", state: madhya_pradesh, aliases: []}
+  - {id: rewa, name: "Rewa", kind: district, census_code: "430", state: madhya_pradesh, aliases: []}
+  - {id: umaria, name: "Umaria", kind: district, census_code: "431", state: madhya_pradesh, aliases: []}
+  - {id: neemuch, name: "Neemuch", kind: district, census_code: "432", state: madhya_pradesh, aliases: []}
+  - {id: mandsaur, name: "Mandsaur", kind: district, census_code: "433", state: madhya_pradesh, aliases: []}
+  - {id: ratlam, name: "Ratlam", kind: district, census_code: "434", state: madhya_pradesh, aliases: []}
+  - {id: ujjain, name: "Ujjain", kind: district, census_code: "435", state: madhya_pradesh, aliases: []}
+  - {id: shajapur, name: "Shajapur", kind: district, census_code: "436", state: madhya_pradesh, aliases: []}
+  - {id: dewas, name: "Dewas", kind: district, census_code: "437", state: madhya_pradesh, aliases: []}
+  - {id: dhar, name: "Dhar", kind: district, census_code: "438", state: madhya_pradesh, aliases: []}
+  - {id: indore, name: "Indore", kind: district, census_code: "439", state: madhya_pradesh, aliases: []}
+  - {id: khargone_west_nimar, name: "Khargone (West Nimar)", kind: district, census_code: "440", state: madhya_pradesh, aliases: [Khargone, West Nimar]}
+  - {id: barwani, name: "Barwani", kind: district, census_code: "441", state: madhya_pradesh, aliases: []}
+  - {id: rajgarh, name: "Rajgarh", kind: district, census_code: "442", state: madhya_pradesh, aliases: []}
+  - {id: vidisha, name: "Vidisha", kind: district, census_code: "443", state: madhya_pradesh, aliases: []}
+  - {id: bhopal, name: "Bhopal", kind: district, census_code: "444", state: madhya_pradesh, aliases: []}
+  - {id: sehore, name: "Sehore", kind: district, census_code: "445", state: madhya_pradesh, aliases: []}
+  - {id: raisen, name: "Raisen", kind: district, census_code: "446", state: madhya_pradesh, aliases: []}
+  - {id: betul, name: "Betul", kind: district, census_code: "447", state: madhya_pradesh, aliases: []}
+  - {id: harda, name: "Harda", kind: district, census_code: "448", state: madhya_pradesh, aliases: []}
+  - {id: hoshangabad, name: "Hoshangabad", kind: district, census_code: "449", state: madhya_pradesh, aliases: [Narmadapuram]}
+  - {id: katni, name: "Katni", kind: district, census_code: "450", state: madhya_pradesh, aliases: []}
+  - {id: jabalpur, name: "Jabalpur", kind: district, census_code: "451", state: madhya_pradesh, aliases: []}
+  - {id: narsimhapur, name: "Narsimhapur", kind: district, census_code: "452", state: madhya_pradesh, aliases: []}
+  - {id: dindori, name: "Dindori", kind: district, census_code: "453", state: madhya_pradesh, aliases: []}
+  - {id: mandla, name: "Mandla", kind: district, census_code: "454", state: madhya_pradesh, aliases: []}
+  - {id: chhindwara, name: "Chhindwara", kind: district, census_code: "455", state: madhya_pradesh, aliases: []}
+  - {id: seoni, name: "Seoni", kind: district, census_code: "456", state: madhya_pradesh, aliases: []}
+  - {id: balaghat, name: "Balaghat", kind: district, census_code: "457", state: madhya_pradesh, aliases: []}
+  - {id: guna, name: "Guna", kind: district, census_code: "458", state: madhya_pradesh, aliases: []}
+  - {id: ashoknagar, name: "Ashoknagar", kind: district, census_code: "459", state: madhya_pradesh, aliases: []}
+  - {id: shahdol, name: "Shahdol", kind: district, census_code: "460", state: madhya_pradesh, aliases: []}
+  - {id: anuppur, name: "Anuppur", kind: district, census_code: "461", state: madhya_pradesh, aliases: []}
+  - {id: sidhi, name: "Sidhi", kind: district, census_code: "462", state: madhya_pradesh, aliases: []}
+  - {id: singrauli, name: "Singrauli", kind: district, census_code: "463", state: madhya_pradesh, aliases: []}
+  - {id: jhabua, name: "Jhabua", kind: district, census_code: "464", state: madhya_pradesh, aliases: []}
+  - {id: alirajpur, name: "Alirajpur", kind: district, census_code: "465", state: madhya_pradesh, aliases: []}
+  - {id: khandwa_east_nimar, name: "Khandwa (East Nimar)", kind: district, census_code: "466", state: madhya_pradesh, aliases: [Khandwa, East Nimar]}
+  - {id: burhanpur, name: "Burhanpur", kind: district, census_code: "467", state: madhya_pradesh, aliases: []}
+  - {id: odisha, name: Odisha, kind: state, census_code: "21", aliases: [Orissa]}
+  - {id: bargarh, name: "Bargarh", kind: district, census_code: "370", state: odisha, aliases: []}
+  - {id: jharsuguda, name: "Jharsuguda", kind: district, census_code: "371", state: odisha, aliases: []}
+  - {id: sambalpur, name: "Sambalpur", kind: district, census_code: "372", state: odisha, aliases: []}
+  - {id: debagarh, name: "Debagarh", kind: district, census_code: "373", state: odisha, aliases: [Deogarh]}
+  - {id: sundargarh, name: "Sundargarh", kind: district, census_code: "374", state: odisha, aliases: []}
+  - {id: kendujhar, name: "Kendujhar", kind: district, census_code: "375", state: odisha, aliases: [Keonjhar]}
+  - {id: mayurbhanj, name: "Mayurbhanj", kind: district, census_code: "376", state: odisha, aliases: []}
+  - {id: baleshwar, name: "Baleshwar", kind: district, census_code: "377", state: odisha, aliases: [Balasore]}
+  - {id: bhadrak, name: "Bhadrak", kind: district, census_code: "378", state: odisha, aliases: []}
+  - {id: kendrapara, name: "Kendrapara", kind: district, census_code: "379", state: odisha, aliases: []}
+  - {id: jagatsinghapur, name: "Jagatsinghapur", kind: district, census_code: "380", state: odisha, aliases: [Jagatsinghpur]}
+  - {id: cuttack, name: "Cuttack", kind: district, census_code: "381", state: odisha, aliases: []}
+  - {id: jajapur, name: "Jajapur", kind: district, census_code: "382", state: odisha, aliases: [Jajpur]}
+  - {id: dhenkanal, name: "Dhenkanal", kind: district, census_code: "383", state: odisha, aliases: []}
+  - {id: anugul, name: "Anugul", kind: district, census_code: "384", state: odisha, aliases: [Angul]}
+  - {id: nayagarh, name: "Nayagarh", kind: district, census_code: "385", state: odisha, aliases: []}
+  - {id: khordha, name: "Khordha", kind: district, census_code: "386", state: odisha, aliases: []}
+  - {id: puri, name: "Puri", kind: district, census_code: "387", state: odisha, aliases: []}
+  - {id: ganjam, name: "Ganjam", kind: district, census_code: "388", state: odisha, aliases: []}
+  - {id: gajapati, name: "Gajapati", kind: district, census_code: "389", state: odisha, aliases: []}
+  - {id: kandhamal, name: "Kandhamal", kind: district, census_code: "390", state: odisha, aliases: []}
+  - {id: baudh, name: "Baudh", kind: district, census_code: "391", state: odisha, aliases: [Boudh]}
+  - {id: subarnapur, name: "Subarnapur", kind: district, census_code: "392", state: odisha, aliases: [Sonepur, Sonpur]}
+  - {id: balangir, name: "Balangir", kind: district, census_code: "393", state: odisha, aliases: [Bolangir]}
+  - {id: nuapada, name: "Nuapada", kind: district, census_code: "394", state: odisha, aliases: []}
+  - {id: kalahandi, name: "Kalahandi", kind: district, census_code: "395", state: odisha, aliases: []}
+  - {id: rayagada, name: "Rayagada", kind: district, census_code: "396", state: odisha, aliases: []}
+  - {id: nabarangapur, name: "Nabarangapur", kind: district, census_code: "397", state: odisha, aliases: [Nabarangpur]}
+  - {id: koraput, name: "Koraput", kind: district, census_code: "398", state: odisha, aliases: []}
+  - {id: malkangiri, name: "Malkangiri", kind: district, census_code: "399", state: odisha, aliases: []}
+
+relations:
+  - {kind: created_from, subject: ramanagara, object: bangalore_rural, document: karnataka, quote: "Three new Districts viz., Ramanagara, Chikkaballapura and Yadgir were created in the State after 2001 Census by bifurcating the erstwhile Bangalore Rural, Kolar and Gulbarga Districts."}
+  - {kind: created_from, subject: chikkaballapura, object: kolar, document: karnataka, quote: "Three new Districts viz., Ramanagara, Chikkaballapura and Yadgir were created in the State after 2001 Census by bifurcating the erstwhile Bangalore Rural, Kolar and Gulbarga Districts."}
+  - {kind: created_from, subject: yadgir, object: gulbarga, document: karnataka, quote: "Three new Districts viz., Ramanagara, Chikkaballapura and Yadgir were created in the State after 2001 Census by bifurcating the erstwhile Bangalore Rural, Kolar and Gulbarga Districts."}
+  - {kind: described_as, subject: udupi, object: coastal, document: karnataka, quote: "the coastal district of Udupi"}
+  - {kind: described_as, subject: chikmagalur, object: Malnad plantation area, document: karnataka, quote: "Chikmagalur District, a predominantly plantation area in the Malnad region"}
+  - {kind: described_as, subject: kodagu, object: Malnad plantation area, document: karnataka, quote: "Kodagu District another plantation area in the Malnad region"}
+  - {kind: part_of, subject: main_workers, object: total_workers, document: karnataka, quote: "total workers (ie., main and marginal workers)"}
+  - {kind: part_of, subject: marginal_workers, object: total_workers, document: karnataka, quote: "total workers (ie., main and marginal workers)"}
+  - {kind: part_of, subject: cultivators, object: total_workers, document: odisha, quote: "a four-fold classification of the workers, are, Cultivators (C), Agricultural Labourers (AL), working in Household Industries (HHI) and Other Workers (OW)"}
+  - {kind: part_of, subject: agricultural_labourers, object: total_workers, document: odisha, quote: "a four-fold classification of the workers, are, Cultivators (C), Agricultural Labourers (AL), working in Household Industries (HHI) and Other Workers (OW)"}
+  - {kind: part_of, subject: household_industry_workers, object: total_workers, document: odisha, quote: "a four-fold classification of the workers, are, Cultivators (C), Agricultural Labourers (AL), working in Household Industries (HHI) and Other Workers (OW)"}
+  - {kind: part_of, subject: other_workers, object: total_workers, document: odisha, quote: "a four-fold classification of the workers, are, Cultivators (C), Agricultural Labourers (AL), working in Household Industries (HHI) and Other Workers (OW)"}
+  - {kind: part_of, subject: marginal_3_6_months, object: marginal_workers, document: odisha, quote: "have been sub-divided in two categories, namely, those working for less than 3 months and those who worked for 3 months or more but less than six months"}
+  - {kind: part_of, subject: marginal_under_3_months, object: marginal_workers, document: odisha, quote: "have been sub-divided in two categories, namely, those working for less than 3 months and those who worked for 3 months or more but less than six months"}
+  - {kind: described_as, subject: cultivators, object: agricultural sector, document: odisha, quote: "The cultivators and agricultural labourers broadly show the workers engaged in the agricultural sector"}
+  - {kind: described_as, subject: agricultural_labourers, object: agricultural sector, document: odisha, quote: "The cultivators and agricultural labourers broadly show the workers engaged in the agricultural sector"}

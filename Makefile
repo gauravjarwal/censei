@@ -1,4 +1,4 @@
-.PHONY: help setup up down db migrate format lint types test audit audit-final secrets deps-audit check
+.PHONY: help setup up down db migrate ingest format lint types test audit audit-final secrets deps-audit check
 
 help:            ## Show this help
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | sed -E 's/:[^#]*## /\t/' | expand -t 16
@@ -17,6 +17,9 @@ db:              ## Start only the database
 
 migrate: db      ## Bring the local database up to date
 	uv run alembic upgrade head
+
+ingest: migrate  ## Load the reports into the database, and refresh the cached vectors
+	uv run python -m censei.ingest.load --rebuild
 
 format:          ## Format and auto-fix
 	uv run ruff format .

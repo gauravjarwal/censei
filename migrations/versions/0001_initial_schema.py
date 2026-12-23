@@ -380,7 +380,6 @@ def upgrade() -> None:
             ["document_id", "pdf_page"],
             ["pages.document_id", "pages.pdf_page"],
             name=op.f("fk_evidence_document_id_pdf_page"),
-            ondelete="CASCADE",
         ),
         sa.ForeignKeyConstraint(
             ["session_id"], ["sessions.id"], name=op.f("fk_evidence_session_id"), ondelete="CASCADE"

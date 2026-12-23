@@ -12,6 +12,7 @@ Python 3.12, FastAPI, Pydantic AI, Postgres with pgvector, Streamlit.
 | `make setup` | Install locked dependencies |
 | `make check` | Lint, types, all tests, requirements audit. Run before saying anything is finished |
 | `make migrate` | Start the database and apply migrations |
+| `make ingest` | Load the reports and refresh saved vectors. Run after changing `data/` or how text is split |
 | `make format` | Format and auto-fix |
 | `uv run alembic revision --autogenerate -m "..."` | New migration after changing `db/models.py` |
 | `uv add --bounds exact <package>` | Add a dependency, always pinned |
@@ -23,6 +24,9 @@ Python 3.12, FastAPI, Pydantic AI, Postgres with pgvector, Streamlit.
 | `src/censei/contracts.py` | Shared types. Imports no framework |
 | `src/censei/config.py` | Settings and keys |
 | `src/censei/db/` | Tables and connections |
+| `src/censei/ontology/`, `data/ontology.yaml` | Measures, places and relationships |
+| `src/censei/ingest/` | Markdown to pages, facts, checks and passages |
+| `src/censei/retrieval/` | Keyword and meaning search |
 | `src/censei/agent/models.py` | Picks the model from the keys that are set |
 | `evals/trials/` | One-off experiments behind a decision, with their results |
 | `migrations/` | Database changes |
@@ -55,5 +59,6 @@ Python 3.12, FastAPI, Pydantic AI, Postgres with pgvector, Streamlit.
 
 ## Style
 
+- **Prefer the simplest solution that meets the brief.** No extra abstractions, features or dependencies beyond the approved plan without asking first.
 - Plain names, short functions, comments only for reasons the code can't show.
 - Tests describe behaviour in their names and use real Postgres, not mocks of it.

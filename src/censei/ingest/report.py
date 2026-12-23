@@ -1,0 +1,225 @@
+"""Reads one report: which tables hold facts, and which text should be searchable."""
+
+import re
+from dataclasses import dataclass, field
+
+from censei.contracts import ChunkKind, PlaceKind
+from censei.ingest.checks import Value
+from censei.ingest.markdown import Block, DocumentSource, split_blocks, split_pages
+from censei.ingest.statements import Column, columns_for, parse_number, statement_number
+from censei.ontology.model import Ontology
+
+MAX_CHUNK_WORDS = 220
+MAX_CHUNK_ROWS = 15
+MIN_CHUNK_WORDS = 5
+TITLE_LOOKBACK = 4
+MAX_CAPTION_CHARS = 150
+
+FROM_IMAGE = re.compile(
+    r"^(this (map|chart|graph|bar)|(a |the )?(\w+ )?(map|legend|photograph|bar chart|line graph|"
+    r"pie chart|graph|chart) (of|for|show|titled|depict|display))",
+    re.IGNORECASE,
+)
+CHART_TITLE = re.compile(r"^\W*(graph|map|chart)\W*\d*", re.IGNORECASE)
+
+
+@dataclass
+class ParsedTable:
+    page: int
+    number: str | None
+    title: str
+    columns: list[str]
+    rows: list[list[str]]
+    is_chart_derived: bool
+
+
+@dataclass
+class ParsedChunk:
+    page: int
+    section: str
+    kind: ChunkKind
+    text: str
+
+
+@dataclass
+class Report:
+    source: DocumentSource
+    pages: dict[int, str]
+    tables: list[ParsedTable] = field(default_factory=list)
+    values: list[Value] = field(default_factory=list)
+    chunks: list[ParsedChunk] = field(default_factory=list)
+    repeated: list[str] = field(default_factory=list)
+    """Titles of statement tables that the report prints a second time."""
+
+
+def district_rows(table: Block, ontology: Ontology) -> list[tuple[int, str]]:
+    """(row index, place id) for each row whose code and name both match a known place.
+
+    Karnataka prints "-" instead of a code for the state itself.
+    """
+    states = {p.name.lower(): p for p in ontology.places if p.kind == PlaceKind.STATE}
+    found = []
+    for index, row in enumerate(table.rows):
+        code, name = row[0], row[1].lower() if len(row) > 1 else ""
+        place = states.get(name) if code == "-" else ontology.place_by_code.get(code)
+        if place and place.name.lower() == name:
+            found.append((index, place.id))
+    return found
+
+
+def find_number(blocks: list[Block], position: int, title: str) -> str | None:
+    """The statement number, printed either in the title or on a line of its own above it."""
+    if number := statement_number(title):
+        return number
+    for block in reversed(blocks[max(0, position - TITLE_LOOKBACK) : position]):
+        if block.kind == "table":
+            return None
+        if number := statement_number(block.text):
+            return number
+    return None
+
+
+def find_title(blocks: list[Block], position: int) -> str | None:
+    """The nearest text above a table that names a district statement."""
+    for block in reversed(blocks[max(0, position - TITLE_LOOKBACK) : position]):
+        if block.kind == "table":
+            return None
+        if block.kind != "image" and columns_for(block.text):
+            return block.text
+    return None
+
+
+def read_values(
+    table: Block, places: list[tuple[int, str]], columns: list[Column], table_index: int, title: str
+) -> list[Value]:
+    values = []
+    for row_index, place in places:
+        cells = table.rows[row_index]
+        if len(cells) != len(columns) + 2:
+            raise ValueError(f"{title}: row {cells[:2]} has {len(cells)} cells")
+        for offset, column in enumerate(columns, start=2):
+            number = parse_number(cells[offset])
+            if number is not None:
+                values.append(Value(place, column, number, table_index, row_index, offset))
+    return values
+
+
+def is_contents(table: Block) -> bool:
+    """A table of contents, which would match every search and answer nothing."""
+    first = " ".join(cell for row in table.rows[:2] for cell in row).lower()
+    listed = sum(
+        bool(re.match(r"^\W*(statement|map|graph)\W*\d+$", r[0], re.I)) for r in table.rows
+    )
+    return "preface" in first or listed > len(table.rows) / 2
+
+
+def table_chunks(rows: list[list[str]], caption: str) -> list[str]:
+    """A table as text, in pieces that each repeat the caption and the header row."""
+    lines = [" | ".join(row) for row in rows]
+    if len(lines) <= MAX_CHUNK_ROWS:
+        return ["\n".join([caption, *lines])]
+    header, body = lines[0], lines[1:]
+    return [
+        "\n".join([caption, header, *body[start : start + MAX_CHUNK_ROWS]])
+        for start in range(0, len(body), MAX_CHUNK_ROWS)
+    ]
+
+
+def prose_chunks(paragraphs: list[str]) -> list[str]:
+    """Pack paragraphs together up to the size limit, without splitting any of them."""
+    chunks: list[list[str]] = []
+    size = 0
+    for paragraph in paragraphs:
+        words = len(paragraph.split())
+        if not chunks or size + words > MAX_CHUNK_WORDS:
+            chunks.append([])
+            size = 0
+        chunks[-1].append(paragraph)
+        size += words
+    return ["\n".join(chunk) for chunk in chunks]
+
+
+class ReportReader:
+    """Walks through a report page by page, sorting its content into facts and searchable text."""
+
+    def __init__(self, source: DocumentSource, ontology: Ontology, pages: dict[int, str]) -> None:
+        self.ontology = ontology
+        self.report = Report(source, pages)
+        self.section = source.title
+        self.seen_statements: set[str] = set()
+        self.seen_text: set[str] = set()
+
+    def read(self) -> Report:
+        for page, text in self.report.pages.items():
+            self.read_page(page, split_blocks(text))
+        return self.report
+
+    def read_page(self, page: int, blocks: list[Block]) -> None:
+        image_text = {b.text for b in blocks if b.kind == "image"}
+        paragraphs: list[str] = []
+        caption, after_image = self.section, False
+
+        for position, block in enumerate(blocks):
+            if block.kind == "table":
+                if not self.add_statement(page, blocks, position) and not is_contents(block):
+                    self.add_other_table(page, block, caption, after_image)
+            elif block.kind == "image":
+                after_image = True
+                self.add_chunks(page, ChunkKind.CHART_DERIVED, [block.text])
+            elif block.kind == "heading":
+                self.add_chunks(page, ChunkKind.PROSE, prose_chunks(paragraphs))
+                paragraphs, after_image = [], False
+                self.section = caption = block.text or self.section
+            elif block.text in image_text or FROM_IMAGE.match(block.text) or after_image:
+                self.add_chunks(page, ChunkKind.CHART_DERIVED, [block.text])
+            else:
+                caption = block.text if len(block.text) < MAX_CAPTION_CHARS else caption
+                if not columns_for(block.text) and not CHART_TITLE.match(block.text):
+                    paragraphs.append(block.text)
+        self.add_chunks(page, ChunkKind.PROSE, prose_chunks(paragraphs))
+
+    def add_statement(self, page: int, blocks: list[Block], position: int) -> bool:
+        """Load a district table as facts. False if this table isn't one."""
+        table = blocks[position]
+        places = district_rows(table, self.ontology)
+        title = find_title(blocks, position)
+        # The table of all Indian states has a similar title, but its shares are shares of India.
+        if not title or len(places) < len(table.rows) / 2:
+            return False
+        columns = columns_for(title) or []
+        key = re.sub(r"\W+", "", title).lower()
+        if key in self.seen_statements:
+            self.report.repeated.append(title)
+            return True
+        self.seen_statements.add(key)
+        index = len(self.report.tables)
+        self.report.values.extend(read_values(table, places, columns, index, title))
+        self.report.tables.append(
+            ParsedTable(
+                page=page,
+                number=find_number(blocks, position, title),
+                title=title,
+                columns=["Code", "Place", *(c.label for c in columns)],
+                rows=table.rows,
+                is_chart_derived=False,
+            )
+        )
+        return True
+
+    def add_other_table(self, page: int, table: Block, caption: str, after_image: bool) -> None:
+        drawn = after_image or bool(CHART_TITLE.match(caption))
+        header = table.rows[0] if table.rows else []
+        self.report.tables.append(ParsedTable(page, None, caption, header, table.rows, drawn))
+        kind = ChunkKind.CHART_DERIVED if drawn else ChunkKind.TABLE
+        self.add_chunks(page, kind, table_chunks(table.rows, caption))
+
+    def add_chunks(self, page: int, kind: ChunkKind, texts: list[str]) -> None:
+        for text in texts:
+            fingerprint = re.sub(r"\W+", "", text).lower()
+            if len(text.split()) >= MIN_CHUNK_WORDS and fingerprint not in self.seen_text:
+                self.seen_text.add(fingerprint)
+                self.report.chunks.append(ParsedChunk(page, self.section, kind, text))
+
+
+def read_report(markdown: str, source: DocumentSource, ontology: Ontology) -> Report:
+    return ReportReader(source, ontology, split_pages(markdown, source)).read()

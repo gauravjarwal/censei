@@ -23,6 +23,8 @@ where it lives, and what would make us change it. Reversed and rejected ideas st
 | 14 | [Exact versions, with three deliberate exceptions to "latest"](#14-exact-versions-with-three-deliberate-exceptions-to-latest) | Accepted |
 | 15 | [The database enforces the important rules](#15-the-database-enforces-the-important-rules) | Accepted |
 | 16 | [Conversations with Claude are append-only](#16-conversations-with-claude-are-append-only) | Accepted |
+| 17 | [Reports are loaded at first start, with saved vectors](#17-reports-are-loaded-at-first-start-with-saved-vectors) | Accepted |
+| 18 | [Printed values are checked against each other](#18-printed-values-are-checked-against-each-other) | Accepted |
 
 ## 1. Pydantic AI runs the agent
 
@@ -135,3 +137,17 @@ Python packages were all the newest release on 24 December 2026, pinned exactly.
 - **Why:** Claude ties its reasoning to the exact conversation that produced it. By default the framework rewrote the instructions for Haiku at the repair step. That changed the conversation in 4 of 4 runs, and Claude rejected one of those requests before an automatic retry. With the setting: 0 of 4, and no rejections.
 - **Cost:** the framework's authors chose their default because Haiku followed instructions added mid-conversation as well or better that way. We add very few, so stability matters more here.
 - **Where:** `APPEND_ONLY` in `src/censei/agent/models.py`. `tests/unit/test_models.py` fails if an upgrade brings the problem back.
+
+## 17. Reports are loaded at first start, with saved vectors
+
+- **What:** a new database reads the markdown itself. The vectors, which are slow to compute, are saved in `data/embeddings.npz` and shipped with the code.
+- **Why:** loading takes about 2 seconds and needs no model download. The plan was to ship a database dump, but a dump can drift away from the code that made it, and nobody can review it.
+- **Safety:** each vector is stored under a hash of its text and model, so edited text can't get an old vector. Reloading a report keeps its pages, because users' saved citations point to them.
+- **Where:** `src/censei/ingest/load.py`, `src/censei/retrieval/embeddings.py`. `make ingest` refreshes the vectors.
+
+## 18. Printed values are checked against each other
+
+- **What:** when a report is loaded, code checks that rural plus urban gives the total, males plus females gives persons, parts add up, districts add up to the state, and printed rates match the counts they come from. A value that fails is kept and marked.
+- **Why:** it catches reading mistakes that look plausible, such as a table loaded under the wrong title. It also gives a sound basis for answering "does anything look inconsistent?".
+- **Measured:** 41,143 values loaded and none fail. About a third can't be checked, mainly 2001 rates and growth, because the reports don't print the counts behind them. Tests plant mistakes to prove the checks notice.
+- **It has already paid off:** it exposed a mistake of ours, where each state's share of India was read as its share of the state.
