@@ -24,13 +24,13 @@ def test_every_category_is_in_both_splits():
 
 def test_every_answer_can_be_scored():
     for q in questions():
-        assert q.refuse or q.numbers or q.mentions or q.key_facts or q.note, q.id
-        assert q.refuse or q.facts or q.evidence, f"{q.id} has no source"
+        assert q.refuse or q.numbers or q.either or q.mentions or q.key_facts or q.note, q.id
+        assert q.refuse or q.no_claim or q.facts or q.evidence, f"{q.id} has no source"
 
 
 def test_the_six_kinds_of_example_question_are_covered():
     examples = [q for q in questions() if q.brief_example]
-    assert len(examples) == 6
+    assert len(examples) >= 6
     assert {q.artifact for q in examples} == {None, "chart", "table"}
 
 

@@ -3,7 +3,7 @@
 A chat agent that answers questions about Indian census reports, with a page citation for every claim.
 Python 3.12, FastAPI, Pydantic AI, Postgres with pgvector, Streamlit.
 
-**Current phase: 0 to 3 (setup, framework trial, data, sandbox and tools) done, 4 (agent and API) next.** What is built and proven: `docs/REQUIREMENTS.md`.
+**Current phase: 0 to 4 (setup, framework trial, data, sandbox and tools, agent and API) done, 5 (UI) next.** What is built and proven: `docs/REQUIREMENTS.md`.
 
 ## Commands
 
@@ -14,6 +14,9 @@ Python 3.12, FastAPI, Pydantic AI, Postgres with pgvector, Streamlit.
 | `make migrate` | Start the database and apply migrations |
 | `make ingest` | Load the reports and refresh saved vectors. Run after changing `data/` or how text is split |
 | `make eval-fast` | Check ingestion and search against the golden set. Free, no LLM |
+| `make eval-smoke` | Ask 8 golden questions for real. About a cent on Haiku |
+| `make eval` | Ask every golden question 3 times. Stops at `MAX_USD` |
+| `make up` | Start the full system. The API is on port 8000 |
 | `make format` | Format and auto-fix |
 | `uv run alembic revision --autogenerate -m "..."` | New migration after changing `db/models.py` |
 | `uv add --bounds exact <package>` | Add a dependency, always pinned |
@@ -31,8 +34,12 @@ Python 3.12, FastAPI, Pydantic AI, Postgres with pgvector, Streamlit.
 | `src/censei/sandbox/` | Runs generated code. `client.py` is the API's side, the rest runs in the container |
 | `src/censei/tools/` | The agent's seven tools, and `evidence.py`, which numbers sources |
 | `src/censei/workspace.py` | Files the agent keeps for one conversation |
-| `src/censei/agent/models.py` | Picks the model from the keys that are set |
-| `evals/golden/`, `evals/fast.py` | Expected answers read by eye from the PDFs, and the checks that need no LLM |
+| `src/censei/agent/` | `models.py` picks the model, `agent.py` has the tools and the answer check, `run.py` reports steps, `instructions.md` is the prompt |
+| `src/censei/verify/` | The citation check |
+| `src/censei/chat.py` | One question from start to saved answer |
+| `src/censei/api/`, `auth.py` | Endpoints, live runs, accounts |
+| `skills/` | How to do each kind of task, read by the agent when needed |
+| `evals/golden/`, `evals/fast.py`, `evals/live.py` | Expected answers read by eye from the PDFs, the checks that need no LLM, and the ones that do |
 | `evals/trials/` | One-off experiments behind a decision, with their results |
 | `migrations/` | Database changes |
 | `scripts/audit.py` | Checks requirements against their proof |
@@ -60,6 +67,9 @@ Python 3.12, FastAPI, Pydantic AI, Postgres with pgvector, Streamlit.
 - **Library docs can lag behind releases.** For Pydantic AI, check the installed source when they disagree.
 - **`alembic check` doesn't notice changed CHECK constraints.** When adding an enum value, write that migration by hand.
 - **Sandbox packages go in the `sandbox` group** (`uv add --group sandbox`), so the API image doesn't get them.
+- **Chart text is searched only with `include_charts`.** Years before 2001 exist nowhere else.
+- **A high score doesn't mean the answers are true.** The scorer can't see a wrong year or a wrong description. After changing prompts or data, read some passing answers too.
+- **Don't run Compose during a live eval.** It can restart the sandbox under it.
 - **`process.wait()` in asyncio also waits for leftover child processes** that hold its pipes open.
 - **Never change earlier parts of a Claude conversation**, including the instructions and tool list. Claude can reject the request.
 - **Provider fallback doesn't cover refusals while streaming**, only API errors.

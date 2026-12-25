@@ -21,7 +21,7 @@ class Unknown:
 
     def __str__(self) -> str:
         hint = f" Did you mean: {', '.join(self.similar)}?" if self.similar else ""
-        return f"'{self.name}' isn't in the reports.{hint}"
+        return f"'{self.name}' isn't in the tables.{hint}"
 
 
 class Names[T: MeasureDef | PlaceDef]:

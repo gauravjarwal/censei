@@ -14,6 +14,10 @@ SKIPPED = re.compile(r"Skipped:\s*\[([\d,\s]*)\]")
 IMAGE = re.compile(r"^!\[(.*)\]\([^)]*\)\s*$", re.DOTALL)
 
 
+IMAGE_START_TO_END = re.compile(r"!\[.*?\]\([^)\s]*\)", re.DOTALL)
+EMBEDDED_TABLE = re.compile(r"<table.*?</table>", re.DOTALL)
+
+
 class PageMapping(StrEnum):
     MARKER_PLUS_ONE = "marker_plus_one"
     SKIPPED_LIST = "skipped_list"
@@ -79,7 +83,13 @@ def split_pages(markdown: str, source: DocumentSource) -> dict[int, str]:
     return {n: "\n".join(lines).strip() for n, (_, lines) in zip(numbers, parts, strict=True)}
 
 
+def on_one_line(image: re.Match[str]) -> str:
+    """Some descriptions run over many lines and repeat the table that follows them."""
+    return " ".join(EMBEDDED_TABLE.sub(" ", image[0]).split())
+
+
 def split_blocks(page: str) -> list[Block]:
+    page = IMAGE_START_TO_END.sub(on_one_line, page)
     blocks: list[Block] = []
     paragraph: list[str] = []
 

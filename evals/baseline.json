@@ -43,5 +43,307 @@
         "r22 (test): change in the number of children in Madhya Pradesh"
       ]
     }
+  },
+  "live": {
+    "golden": "v2",
+    "model": "claude-haiku-5-5",
+    "repeats": 3,
+    "summary": {
+      "asked": 231,
+      "errors": 0,
+      "by_split": {
+        "dev": {
+          "mean": 1.0,
+          "range": [
+            1.0,
+            1.0
+          ],
+          "n": 120
+        },
+        "test": {
+          "mean": 0.973,
+          "range": [
+            0.973,
+            0.973
+          ],
+          "n": 111
+        }
+      },
+      "by_golden_set": {
+        "v1 dev": {
+          "mean": 1.0,
+          "range": [
+            1.0,
+            1.0
+          ],
+          "n": 81
+        },
+        "v1 test": {
+          "mean": 1.0,
+          "range": [
+            1.0,
+            1.0
+          ],
+          "n": 72
+        },
+        "v2 dev": {
+          "mean": 1.0,
+          "range": [
+            1.0,
+            1.0
+          ],
+          "n": 39
+        },
+        "v2 test": {
+          "mean": 0.923,
+          "range": [
+            0.923,
+            0.923
+          ],
+          "n": 39
+        }
+      },
+      "by_category": {
+        "lookup": {
+          "mean": 1.0,
+          "range": [
+            1.0,
+            1.0
+          ],
+          "n": 24
+        },
+        "synonym": {
+          "mean": 1.0,
+          "range": [
+            1.0,
+            1.0
+          ],
+          "n": 15
+        },
+        "relationship": {
+          "mean": 1.0,
+          "range": [
+            1.0,
+            1.0
+          ],
+          "n": 15
+        },
+        "definition": {
+          "mean": 1.0,
+          "range": [
+            1.0,
+            1.0
+          ],
+          "n": 12
+        },
+        "compute": {
+          "mean": 1.0,
+          "range": [
+            1.0,
+            1.0
+          ],
+          "n": 24
+        },
+        "cross_state": {
+          "mean": 1.0,
+          "range": [
+            1.0,
+            1.0
+          ],
+          "n": 9
+        },
+        "artifact": {
+          "mean": 0.958,
+          "range": [
+            0.875,
+            1.0
+          ],
+          "n": 24
+        },
+        "multi_turn": {
+          "mean": 1.0,
+          "range": [
+            1.0,
+            1.0
+          ],
+          "n": 18
+        },
+        "inconsistency": {
+          "mean": 0.933,
+          "range": [
+            0.8,
+            1.0
+          ],
+          "n": 15
+        },
+        "summary": {
+          "mean": 1.0,
+          "range": [
+            1.0,
+            1.0
+          ],
+          "n": 9
+        },
+        "refusal": {
+          "mean": 1.0,
+          "range": [
+            1.0,
+            1.0
+          ],
+          "n": 21
+        },
+        "conversation": {
+          "mean": 1.0,
+          "range": [
+            1.0,
+            1.0
+          ],
+          "n": 24
+        },
+        "history": {
+          "mean": 0.933,
+          "range": [
+            0.8,
+            1.0
+          ],
+          "n": 15
+        },
+        "premise": {
+          "mean": 1.0,
+          "range": [
+            1.0,
+            1.0
+          ],
+          "n": 6
+        }
+      },
+      "brief_examples": {
+        "mean": 0.967,
+        "range": [
+          0.9,
+          1.0
+        ],
+        "n": 30
+      },
+      "metrics": {
+        "value": {
+          "mean": 0.985,
+          "range": [
+            0.985,
+            0.985
+          ],
+          "n": 204
+        },
+        "citation": {
+          "mean": 0.99,
+          "range": [
+            0.984,
+            1.0
+          ],
+          "n": 192
+        },
+        "supported": {
+          "mean": 1.0,
+          "range": [
+            1.0,
+            1.0
+          ],
+          "n": 207
+        },
+        "artifact": {
+          "mean": 1.0,
+          "range": [
+            1.0,
+            1.0
+          ],
+          "n": 39
+        },
+        "key_facts": {
+          "mean": 0.902,
+          "range": [
+            0.886,
+            0.933
+          ],
+          "n": 9
+        }
+      },
+      "refusal": {
+        "precision": 0.938,
+        "recall": 1.0
+      },
+      "sent_back": 40,
+      "cost_usd": 0.2743,
+      "seconds": {
+        "p50": 6.0,
+        "p95": 17.3
+      }
+    },
+    "run": "20261225-145638-baseline-v2.json"
+  },
+  "categories": {
+    "lookup": {
+      "passed": 24,
+      "total": 24
+    },
+    "brief_examples": {
+      "passed": 29,
+      "total": 30
+    },
+    "citation": {
+      "passed": 190,
+      "total": 192
+    },
+    "synonym": {
+      "passed": 15,
+      "total": 15
+    },
+    "relationship": {
+      "passed": 15,
+      "total": 15
+    },
+    "definition": {
+      "passed": 12,
+      "total": 12
+    },
+    "compute": {
+      "passed": 24,
+      "total": 24
+    },
+    "cross_state": {
+      "passed": 9,
+      "total": 9
+    },
+    "artifact": {
+      "passed": 23,
+      "total": 24
+    },
+    "multi_turn": {
+      "passed": 18,
+      "total": 18
+    },
+    "inconsistency": {
+      "passed": 14,
+      "total": 15
+    },
+    "summary": {
+      "passed": 9,
+      "total": 9
+    },
+    "refusal": {
+      "passed": 21,
+      "total": 21
+    },
+    "conversation": {
+      "passed": 24,
+      "total": 24
+    },
+    "history": {
+      "passed": 14,
+      "total": 15
+    },
+    "premise": {
+      "passed": 6,
+      "total": 6
+    }
   }
 }

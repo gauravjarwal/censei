@@ -4,4 +4,8 @@
 !README.md
 !src
 !migrations
+!skills
+!data
+data/pdf
+data/models
 **/__pycache__

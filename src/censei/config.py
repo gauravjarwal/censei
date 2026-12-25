@@ -17,6 +17,16 @@ class Settings(BaseSettings):
     model_dir: Path = Path("data/models")
     """Where the embedding model is kept after its first download."""
 
+    skills_dir: Path = Path("skills")
+    workspace_dir: Path = Path("workspace")
+    """The agent's files, one folder for each conversation."""
+    sandbox_socket: Path = Path("/run/sandbox/sandbox.sock")
+
+    demo_user: bool = True
+    """A shared account, so that anyone can try the system without registering."""
+    demo_email: str = "demo@example.com"
+    demo_password: SecretStr = SecretStr("census-demo")
+
     postgres_host: str = "localhost"
     postgres_port: int = 5433
     postgres_db: str = "censei"
@@ -25,13 +35,11 @@ class Settings(BaseSettings):
 
     anthropic_api_key: SecretStr | None = None
     nvidia_api_key: SecretStr | None = None
-    groq_api_key: SecretStr | None = None
-    gemini_api_key: SecretStr | None = None
 
     claude_model: str = "claude-haiku-5-5"
     nvidia_model: str = "nvidia/nemotron-3.5-lightning-30b-a3b"
 
-    @field_validator("anthropic_api_key", "nvidia_api_key", "groq_api_key", "gemini_api_key")
+    @field_validator("anthropic_api_key", "nvidia_api_key")
     @classmethod
     def blank_means_missing(cls, key: SecretStr | None) -> SecretStr | None:
         """`.env.example` has empty entries, and an empty key is not a key."""

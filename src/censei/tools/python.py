@@ -82,7 +82,8 @@ async def run_python(ctx: ToolContext, request: RunPython) -> PythonResult:
         if not refs:
             result.problems.append(
                 "This code used no dataset and named no sources, so its output can't be cited and "
-                "its charts and tables were not saved."
+                "its charts and tables were not saved. If it has nothing to do with the census, "
+                "answer with status no_claim."
             )
             return result
         if run.stdout.strip():

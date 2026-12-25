@@ -4,6 +4,8 @@
     data/D1.csv          results of lookups
     runs/01.py, 01.out   code it ran, and what came out
     artifacts/A1/        a chart or table, the code behind it, and where its numbers came from
+    history.md           the conversation so far, rewritten after each turn
+    traces/turn_01.jsonl every step taken to answer a question
 
 Postgres stays the permanent record of messages, evidence and ownership.
 """
@@ -56,6 +58,11 @@ class Workspace:
             raise WorkspaceError(f"There is no dataset '{handle}'. Datasets: {known}.")
         return (self.folder / "data" / f"{handle}.csv").read_text()
 
+    def transcript(self) -> str:
+        """What was said, noted, run and printed. Not lookups: those have to be cited."""
+        kept = [n for n in self.files() if n in {"history.md", "notes.md"} or n.startswith("runs/")]
+        return "\n".join(self.read(name) for name in kept)
+
     # --- Writing
 
     def add_dataset(self, rows: list[dict[str, Any]]) -> str:
@@ -79,6 +86,12 @@ class Workspace:
         (folder / "code.py").write_text(code)
         (folder / "meta.json").write_text(json.dumps(about, indent=2))
         return str((folder / file_name).relative_to(self.folder))
+
+    def write(self, name: str, text: str) -> None:
+        """For files the system keeps for the agent: the history and the traces."""
+        path = self.path(name)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
 
     def add_note(self, text: str) -> None:
         notes = self.folder / "notes.md"

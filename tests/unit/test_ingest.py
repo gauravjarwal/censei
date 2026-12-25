@@ -9,7 +9,7 @@ import pytest
 from censei.contracts import CheckStatus, Residence, Sex
 from censei.ingest.checks import check
 from censei.ingest.markdown import load_sources, split_pages
-from censei.ingest.report import Report, read_report
+from censei.ingest.report import Report, read_report, table_chunks
 from censei.ingest.statements import Column, columns_for, parse_number
 from censei.ontology.model import load_ontology
 
@@ -139,3 +139,44 @@ def test_wrong_page_counts_are_refused():
     source = load_sources(DATA / "documents.yaml")[0].model_copy(update={"page_count": 80})
     with pytest.raises(ValueError, match="markers don't fit"):
         split_pages((DATA / "markdown" / "karnataka.md").read_text(), source)
+
+
+def test_a_split_table_keeps_each_value_under_its_own_header():
+    """The state tables switch from years to total, rural and urban partway down."""
+    rows = [["", "2001", "2011"], *[[f"Towns {n}", "1", "2"] for n in range(14)]]
+    rows += [["Decadal change 2001-2011", "Absolute", ""], ["", "Total", "Rural"]]
+    rows += [["Persons", "50", "60"], *[[f"Group {n}", "3", "4"] for n in range(20)]]
+    first, second, third = table_chunks(rows, "KARNATAKA")
+    assert "2001 | 2011" in first
+    for later in (second, third):
+        assert later.startswith(
+            "KARNATAKA\nDecadal change 2001-2011 | Absolute | \n | Total | Rural\n"
+        )
+        assert "2001 | 2011" not in later
+    values = [line for piece in (first, second, third) for line in piece.splitlines()]
+    assert all(" | ".join(row) in values for row in rows)
+
+
+def test_a_chart_is_stored_with_its_title_and_its_numbers_together(reports):
+    """Kept apart, a search found the title and the agent said the numbers weren't there."""
+    [chunk] = [
+        c
+        for c in reports["odisha"].chunks
+        if c.page == 14 and "Population (in lakhs) by residence: 1961-2011" in c.text
+    ]
+    assert "1961 | 175.5 | 164.4 | 11.1" in chunk.text
+    assert "2011 | 419.7 | 349.7 | 70.0" in chunk.text
+
+
+def test_numbers_read_from_charts_are_marked_even_after_a_long_description(reports):
+    """Odisha p59 describes its charts over many lines. One misreads a district as Ajmer."""
+    for report in reports.values():
+        for chunk in report.chunks:
+            if "Ajmer" in chunk.text or "Census year | " in chunk.text:
+                assert chunk.kind == "chart_derived", (chunk.page, chunk.text[:80])
+    rural, urban = (
+        next(c.text for c in reports["odisha"].chunks if c.page == 59 and f"2011 ({r})" in c.text)
+        for r in ("RURAL", "URBAN")
+    )
+    assert "ODISHA | 13.2" in rural
+    assert "ODISHA | 10.8" in urban

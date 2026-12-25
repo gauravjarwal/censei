@@ -26,11 +26,13 @@ def test_python_dependencies_have_exact_versions():
 
 @pytest.mark.req("R20")
 def test_container_images_are_pinned_by_digest():
-    images = re.findall(
-        r"^FROM (\S+)", "\n".join(p.read_text() for p in ROOT.glob("docker/*Dockerfile")), re.M
-    )
     services = yaml.safe_load((ROOT / "docker-compose.yml").read_text())["services"].values()
-    images += [s["image"] for s in services if "build" not in s]
+    ours = {s["image"] for s in services if "build" in s}
+    images = [s["image"] for s in services if s["image"] not in ours]
+    for file in ROOT.glob("docker/*Dockerfile"):
+        stages = re.findall(r"^FROM (\S+)(?: AS (\S+))?", file.read_text(), re.M)
+        names = {name for _, name in stages}
+        images += [image for image, _ in stages if image not in names]
     assert images
     assert [image for image in images if "@sha256:" not in image] == []
 

@@ -70,7 +70,7 @@ where it lives, and what would make us change it. Reversed and rejected ideas st
 
 ## 6. Plain code checks every citation
 
-- **What:** before an answer is shown, code checks that each reference exists and each number appears in the evidence it cites. If not, the model gets the reason and one more try. After that the claim is dropped.
+- **What:** before an answer is shown, code checks that each reference exists and each number appears in the evidence it cites. If not, the model gets the reason and another try. After that the claim is dropped. Details in 24.
 - **Why:** a model asked to check itself can repeat its own mistake. Code gives the same result every time and costs nothing.
 - **Cost:** the answer appears all at once, after checking, so the first word arrives later. Live steps show progress.
 - **Known gap:** generated code could print a number that isn't in its data.
@@ -90,10 +90,10 @@ where it lives, and what would make us change it. Reversed and rejected ideas st
 
 ## 9. Claude Haiku by default, other providers as backup
 
-- **What:** Claude Haiku 5.5, with NVIDIA, Groq and Gemini selectable.
+- **What:** Claude Haiku 5.5, with NVIDIA as the backup. Either key works alone. Groq and Gemini were planned and then dropped: we had no key to test them with, and the setup file offered keys that did nothing.
 - **Why:** Haiku costs $0.10 / $0.50 per million tokens in / out, against $2 / $10 for Sonnet 5.6. NVIDIA's free models were tried first: two small ones answered in about 2 seconds, larger ones took about 30 seconds or timed out.
 - **Early signal:** in the framework trial (decision 1), a question needing a lookup and a calculation took Haiku and Sonnet about 5 seconds each. Sonnet cost roughly 15 to 20 times as much.
-- **Not measured yet:** accuracy on our own questions, and how Sonnet compares. Haiku stays unless Sonnet is clearly more accurate.
+- **Measured since:** see 29.
 
 ## 10. Read the supplied markdown, keep OCR optional
 
@@ -113,7 +113,7 @@ where it lives, and what would make us change it. Reversed and rejected ideas st
 
 ## 13. OpenTelemetry for traces
 
-- **What:** every model and tool call is recorded, stored locally and shown in the app. It can also be exported.
+- **What:** every model and tool call is recorded as a JSON line in the conversation's folder, and served by the API. The OpenTelemetry export is **not built yet** (phase 6).
 - **Why not only a hosted tool such as Langfuse:** traces must work on a fresh machine with no extra account. OpenTelemetry is an open standard, so Langfuse can still receive them.
 
 ## 14. Exact versions, with three deliberate exceptions to "latest"
@@ -202,3 +202,74 @@ Python packages were all the newest release on 24 December 2026, pinned exactly.
 - **Why:** Bangalore and Bangalore Rural are different districts. A silent guess gives a real number for the wrong place, which nobody would notice.
 - **Changed:** "agricultural workers" is no longer an alias for agricultural labourers, because it could equally include cultivators.
 - **Where:** `src/censei/ontology/names.py`.
+
+## 24. Answers are checked by code, line by line
+
+- **What:** each reference must exist, and each number on a line must appear in the evidence that line cites, allowing for rounding and for "crore" or "million". A failed answer goes back to the model with the reason, up to twice. After that, the failed lines are removed, or the answer becomes a refusal.
+- **Why code and not a second model:** it costs nothing, gives the same result every time, and can say exactly what is wrong.
+- **Cost:** about one answer in six is sent back (40 of 231 in the baseline), which adds a model call. The answer appears only after the check, not word by word.
+- **What it can't see:** whether a number is attached to the right place, year or meaning (see 27), and claims without numbers in a partial answer or a refusal. A wrong claim that something is missing is only caught in one way: a refusal is sent back if the agent never searched the text.
+- **Where:** `src/censei/verify/citations.py`, `check_answer` in `src/censei/agent/agent.py`.
+
+## 25. Each turn is a fresh conversation with a summary of what exists
+
+- **What:** a new question goes to the model with the last six questions and answers, the notes, and a list of earlier files and references. Old tool results stay on disk, and the agent reads them when it needs them.
+- **Why:** the prompt stays small however long the chat is, references such as `[S3]` stay valid for the whole conversation, and switching provider halfway is safe because nothing provider-specific is stored.
+- **Cost:** the agent sometimes repeats a lookup it did earlier. A lookup takes milliseconds.
+- **Where:** `prompt_for` in `src/censei/chat.py`.
+
+## 26. A question is answered by the server, not by the connection
+
+- **What:** each run is a task of its own. Closing the browser doesn't stop it, asking again with the same key joins it, and a shutdown saves it as cancelled.
+- **Limit:** "stop" and "join" only work on the copy of the API that is running the question. With several copies, send a user's requests to the same one, or pass these messages through Postgres.
+- **Where:** `src/censei/api/runs.py`.
+
+## 27. Reading the answers found what the scores missed
+
+- **What happened:** with dev scores near 100%, we read passing answers and found two false claims: that 2011 Scheduled Caste figures were from 2001, and that a table was mislabelled. Both came from our own code. When a long table was split, every piece got the table's first header, even after the table had switched to different columns.
+- **Fix:** each piece now carries the header that applies to it. Both claims disappeared.
+- **Lesson:** our scorer checks numbers, sources and refusals. It doesn't check that a year or a description is right. That needs a person reading a sample, or a second model as a judge.
+- **Where:** `table_chunks` in `src/censei/ingest/report.py`.
+
+## 28. Scoring a citation
+
+- **What:** a citation is right if its quote is really on the cited page and the cited evidence shows the expected answer.
+- **Changed:** the first scorer accepted only the page listed in the golden set. Many figures are printed on several pages, so it failed correct answers. The change moved dev from 0.80 to 0.93 **with no change to the agent**, so that gain is not an improvement in quality.
+- **Where:** `score_citation` in `evals/live.py`.
+
+## 29. Haiku 5.5 answers the questions
+
+- **What:** Claude Haiku 5.5 is the default. `CLAUDE_MODEL=claude-sonnet-5-6` switches.
+- **Measured** on the dev questions, 24 December 2026:
+
+| | Passed | Cost per question | Median time |
+|---|---|---|---|
+| Haiku 5.5, 3 repeats | 1.00 | $0.0012 | 6.5 s |
+| Sonnet 5.6, 2 repeats | 1.00 | $0.019 | 4.7 s |
+
+- **Why:** the questions can't tell them apart, and Haiku costs about a sixteenth as much.
+- **What the score doesn't show:** Sonnet's summaries and consistency checks go deeper. For open-ended questions it is the better writer.
+- **Measured on golden set v1.** Sonnet has not been run on v2. The current baseline is in 30.
+- **Where:** `evals/baseline.json`, `evals/runs/`, `src/censei/config.py`.
+- **The backup:** the free NVIDIA model alone passed 7 of the 8 smoke questions, at about 20 seconds each. Good enough to keep answering during an outage, not as the default. It has no price data, so the cost cap doesn't apply to it. The limits on calls and time do.
+
+## 30. A fresh reviewer broke what the evals had passed
+
+- **What happened:** after a baseline of 1.00 on dev and 0.99 on held-out questions, a reviewer who had seen only the assignment and the repo asked 29 questions of their own. It found that we refused "What was the first question I asked you?", greetings and saved preferences, and that we said figures were missing when the report prints them.
+- **Why the evals missed it:** golden set v1 asked about the census only, and its artifact questions were easier than the assignment's own wording. We had written the questions and the system with the same assumptions.
+- **What we did first:** golden set v2. Its dev questions are the ones that failed. Its test questions are the same kinds about other places, written before any fix.
+- **Fixes and their causes:**
+  - A reply that makes no claim about the census has its own status, `no_claim`. It needs no source, but its numbers must have been said or printed in the conversation, so it isn't a way around the check.
+  - A chart's title and its numbers were stored as separate passages, so a search found the title only. They are now one passage. Image descriptions that ran over several lines weren't recognised, which let misread chart values pass as printed ones.
+  - A refusal is sent back if the agent never searched the text.
+  - The check now rejects "Yes, it was 62% [S1]" when 62 comes only from the user, and reads "ninety percent". It accepts an openly rounded "about 373,700", which it used to push into a falsely exact 373,714.
+  - The sources behind a chart or table are cited even if the text names only some of them.
+- **Measured** (Haiku, 3 repeats, range over repeats in brackets):
+
+| | v1 dev | v1 test | v2 dev | v2 test |
+|---|---|---|---|---|
+| Before the fixes | 1.00 | 0.986 | 0.41 (0.385 to 0.46) | 0.385 |
+| After, `evals/baseline.json` | 1.00 | 1.00 | 1.00 | 0.92 |
+
+- **How much to trust it:** three full runs during the last fixes gave v2 test 0.95, 0.90 and 0.92, so read it as about 0.9. Dev was tuned on, so its 1.00 says little. Set v2 was read from the PDFs by the author of the fixes, and nobody else has checked it yet.
+- **Where:** `evals/golden/v2/`, `src/censei/verify/citations.py`, `src/censei/ingest/report.py`.

@@ -1,0 +1,381 @@
+"""One conversation turn, from question to saved answer.
+
+Gathers what the agent should know, runs it, and saves the answer, its citations and its trace.
+"""
+
+import asyncio
+import shutil
+import time
+import uuid
+from collections.abc import AsyncIterator
+from dataclasses import dataclass
+from datetime import UTC, datetime, timedelta
+from decimal import Decimal
+from pathlib import Path
+from textwrap import shorten
+
+import structlog
+from sqlalchemy import func, select, update
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
+
+from censei.agent.agent import Deps, Draft, artifact_id
+from censei.agent.run import AgentFailedError, CensusAgent, Outcome, PastTurn
+from censei.contracts import (
+    Answer,
+    ArtifactLink,
+    Citation,
+    Role,
+    Step,
+    StepKind,
+    TurnStatus,
+    Usage,
+)
+from censei.db.models import Artifact, ChatSession, Document, Evidence, Message, Turn
+from censei.ontology.model import Ontology
+from censei.retrieval.embeddings import Embedder
+from censei.sandbox.client import Sandbox
+from censei.tools.context import ToolContext
+from censei.verify.citations import refs_in
+from censei.workspace import Workspace
+
+NEW_TITLE = "New chat"
+TITLE_LENGTH = 60
+TURNS_SHOWN = 6
+SNIPPET_SHOWN = 160
+
+log = structlog.get_logger()
+
+
+class SessionNotFoundError(Exception):
+    """There is no such conversation, or it belongs to someone else. Never say which."""
+
+
+class SessionBusyError(Exception):
+    """The conversation is still answering an earlier question."""
+
+
+@dataclass
+class Asked:
+    """A question that has been accepted and saved."""
+
+    turn_id: uuid.UUID
+    number: int
+    user_id: uuid.UUID
+    session_id: uuid.UUID
+    question: str
+    is_new: bool = True
+
+
+@dataclass
+class Chat:
+    sessions: async_sessionmaker[AsyncSession]
+    agent: CensusAgent
+    ontology: Ontology
+    embedder: Embedder
+    sandbox: Sandbox
+    skills: Path
+    workspaces: Path
+    check_citations: bool = True
+
+    async def ask(
+        self, user_id: uuid.UUID, session_id: uuid.UUID, question: str, idempotency_key: str
+    ) -> Asked:
+        """Save the question. Asking again with the same key returns the first one."""
+        try:
+            async with self.sessions.begin() as db:
+                chat = await owned_session(db, user_id, session_id)
+                same_key = select(Turn, Message.content).join(Message).where(
+                    Turn.session_id == session_id,
+                    Turn.idempotency_key == idempotency_key,
+                    Message.role == Role.USER,
+                )  # fmt: skip
+                if found := (await db.execute(same_key)).first():
+                    turn, text = found
+                    return Asked(turn.id, turn.number, user_id, session_id, text, is_new=False)
+                await self._release_if_stuck(db, session_id)
+                last = await db.scalar(
+                    select(func.max(Turn.number)).where(Turn.session_id == session_id)
+                )
+                turn = Turn(
+                    session_id=session_id,
+                    number=(last or 0) + 1,
+                    idempotency_key=idempotency_key,
+                    status=TurnStatus.RUNNING,
+                )
+                db.add(turn)
+                await db.flush()
+                db.add(Message(turn_id=turn.id, role=Role.USER, content=question))
+                chat.updated_at = datetime.now(UTC)
+                if chat.title == NEW_TITLE:
+                    chat.title = shorten(question, TITLE_LENGTH, placeholder="…") or NEW_TITLE
+                return Asked(turn.id, turn.number, user_id, session_id, question)
+        except IntegrityError as error:  # the database allows one running turn per conversation
+            raise SessionBusyError from error
+
+    async def _release_if_stuck(self, db: AsyncSession, session_id: uuid.UUID) -> None:
+        """A server that was killed can't close its turn. Past the time limit, nobody is on it."""
+        longest = timedelta(seconds=self.agent.limits.seconds + 30)
+        await db.execute(
+            update(Turn)
+            .where(
+                Turn.session_id == session_id,
+                Turn.status == TurnStatus.RUNNING,
+                Turn.created_at < datetime.now(UTC) - longest,
+            )
+            .values(status=TurnStatus.FAILED, error="The server stopped before it could answer.")
+        )
+
+    async def answer(self, asked: Asked) -> AsyncIterator[Step]:
+        """Yields every step. The last one is the answer, or an error that is safe to show."""
+        started = time.monotonic()
+        steps: list[Step] = []
+        usage = Usage()
+        answer: Answer | None = None
+        # What it stays if we are stopped from outside. Every other ending sets its own.
+        status, problem = TurnStatus.CANCELLED, "Stopped."
+        workspace = Workspace(self.workspaces, asked.session_id)
+
+        def note(step: Step) -> Step:
+            step.at_ms = round((time.monotonic() - started) * 1000)
+            steps.append(step)
+            return step
+
+        try:
+            async with asyncio.timeout(self.agent.limits.seconds):
+                deps, prompt, history = await self._prepare(asked, workspace)
+                async for event in self.agent.run(deps, prompt, history):
+                    if isinstance(event, Outcome):
+                        usage = event.usage
+                        answer = await self._finish(deps, event.draft)
+                        status = TurnStatus.COMPLETED
+                    else:
+                        yield note(event)
+        except TimeoutError:
+            status = TurnStatus.FAILED
+            problem = "This question took too long, so I stopped. Try a narrower question."
+        except AgentFailedError as error:
+            log.warning("agent_failed", turn_id=str(asked.turn_id), cause=repr(error.__cause__))
+            status, problem = TurnStatus.FAILED, str(error)
+        except Exception:
+            log.exception("turn_failed", turn_id=str(asked.turn_id))
+            status = TurnStatus.FAILED
+            problem = "Something went wrong on our side. Please try again."
+        finally:
+            if answer:
+                detail = {
+                    "answer": answer.model_dump(mode="json"),
+                    "usage": usage.model_dump(mode="json"),
+                }
+                last = note(Step(kind=StepKind.ANSWER, detail=detail))
+            else:
+                last = note(Step(kind=StepKind.ERROR, detail={"message": problem}))
+                usage = usage_so_far(steps)
+            # Saved even if the request is being cancelled, or the turn would look stuck forever.
+            await asyncio.shield(self._save(asked, workspace, status, answer, usage, steps))
+        yield last
+
+    async def _prepare(
+        self, asked: Asked, workspace: Workspace
+    ) -> tuple[Deps, str, list[PastTurn]]:
+        async with self.sessions() as db:
+            chat = await owned_session(db, asked.user_id, asked.session_id)
+            document = await db.get(Document, chat.document_id) if chat.document_id else None
+            answers = [answer for _, answer in await _turns(db, asked.session_id)]
+            questions = [question for question, _ in await _turns(db, asked.session_id)]
+            unanswered = await _unanswered(db, asked)
+        history = [
+            PastTurn(q, Draft(status=a.status, text=a.text, artifacts=[x.id for x in a.artifacts]))
+            for q, a in zip(questions, answers, strict=True)
+        ][-TURNS_SHOWN:]
+        tools = ToolContext(
+            sessions=self.sessions,
+            user_id=asked.user_id,
+            session_id=asked.session_id,
+            turn_id=asked.turn_id,
+            workspace=workspace,
+            ontology=self.ontology,
+            embedder=self.embedder,
+            sandbox=self.sandbox,
+            skills=self.skills,
+            document=document.slug if document else None,
+        )
+        deps = Deps(tools, asked.question, check_citations=self.check_citations)
+        prompt = prompt_for(
+            asked.question, document.title if document else None, workspace, answers, unanswered
+        )
+        return deps, prompt, history
+
+    async def _finish(self, deps: Deps, draft: Draft) -> Answer:
+        """Attach what each reference points to, and the charts and tables to show."""
+        tools = deps.tools
+        async with self.sessions() as db:
+            rows = await db.execute(
+                select(Evidence, Document.slug)
+                .outerjoin(Document, Document.id == Evidence.document_id)
+                .where(Evidence.session_id == tools.session_id)
+            )
+            known = {
+                e.ref: Citation(
+                    ref=e.ref, kind=e.kind, document=slug, page=e.pdf_page,
+                    snippet=e.snippet, source_refs=e.source_refs,
+                )
+                for e, slug in rows
+            }  # fmt: skip
+            made = {
+                artifact_id(a.path): a
+                for a in await db.scalars(
+                    select(Artifact)
+                    .where(Artifact.session_id == tools.session_id)
+                    .order_by(Artifact.created_at)
+                )
+            }
+        new = [name for name, a in made.items() if a.turn_id == tools.turn_id]
+        shown = [a for a in draft.artifacts if a in made] or new[-1:]
+        cited = [known[ref] for ref in refs_in(draft.text) if ref in known]
+        # What a cited calculation, or a chart or table, was made from. Those are claims as well.
+        made_from = [c.source_refs for c in cited] + [made[a].source_refs for a in shown]
+        behind = [known[ref] for refs in made_from for ref in refs if ref in known]
+        return Answer(
+            status=draft.status,
+            text=draft.text,
+            citations=list({c.ref: c for c in [*cited, *behind]}.values()),
+            artifacts=[ArtifactLink(id=a, kind=made[a].kind, title=made[a].title) for a in shown],
+            warnings=deps.warnings,
+        )
+
+    async def _save(  # noqa: PLR0917
+        self,
+        asked: Asked,
+        workspace: Workspace,
+        status: TurnStatus,
+        answer: Answer | None,
+        usage: Usage,
+        steps: list[Step],
+    ) -> None:
+        trace = f"traces/turn_{asked.number:02d}.jsonl"
+        workspace.write(trace, "".join(step.model_dump_json() + "\n" for step in steps))
+        async with self.sessions.begin() as db:
+            turn = await db.get_one(Turn, asked.turn_id)
+            turn.status = status
+            turn.model = usage.model
+            turn.model_calls = usage.model_calls
+            turn.tool_calls = usage.tool_calls
+            turn.input_tokens = usage.input_tokens
+            turn.output_tokens = usage.output_tokens
+            turn.cost_usd = Decimal(str(usage.cost_usd)) if usage.cost_usd is not None else None
+            turn.latency_ms = steps[-1].at_ms
+            turn.trace_path = trace
+            turn.finished_at = datetime.now(UTC)
+            if answer:
+                db.add(
+                    Message(
+                        turn_id=turn.id, role=Role.ASSISTANT, content=answer.text,
+                        answer=answer.model_dump(mode="json"),
+                    )
+                )  # fmt: skip
+            else:
+                turn.error = steps[-1].detail["message"]
+            await db.flush()
+            workspace.write("history.md", history_of(await _turns(db, asked.session_id)))
+        log.info(
+            "turn_finished", turn_id=str(asked.turn_id), status=status.value,
+            latency_ms=steps[-1].at_ms, **usage.model_dump(),
+        )  # fmt: skip
+
+
+async def owned_session(db: AsyncSession, user_id: uuid.UUID, session_id: uuid.UUID) -> ChatSession:
+    chat = await db.scalar(
+        select(ChatSession).where(ChatSession.id == session_id, ChatSession.user_id == user_id)
+    )
+    if chat is None:
+        raise SessionNotFoundError
+    return chat
+
+
+async def delete_session(db: AsyncSession, chat: ChatSession, workspaces: Path) -> None:
+    """The conversation, everything said in it, and its files."""
+    folder = workspaces / str(chat.id)
+    await db.delete(chat)
+    await db.flush()
+    await asyncio.to_thread(shutil.rmtree, folder, ignore_errors=True)
+
+
+async def _turns(db: AsyncSession, session_id: uuid.UUID) -> list[tuple[str, Answer]]:
+    """Answered questions, oldest first. The caller has already checked who owns the session."""
+    rows = await db.execute(
+        select(Turn.number, Message.role, Message.content, Message.answer)
+        .join(Message)
+        .where(Turn.session_id == session_id, Turn.status == TurnStatus.COMPLETED)
+        .order_by(Turn.number)
+    )
+    questions: dict[int, str] = {}
+    answers: dict[int, Answer] = {}
+    for number, role, content, answer in rows:
+        if role == Role.USER:
+            questions[number] = content
+        else:
+            answers[number] = Answer.model_validate(answer)
+    return [(questions[number], answer) for number, answer in sorted(answers.items())]
+
+
+async def _unanswered(db: AsyncSession, asked: Asked) -> str | None:
+    """The question just before this one, if it failed or was stopped. "Try again" means that."""
+    return await db.scalar(
+        select(Message.content)
+        .join(Turn)
+        .where(
+            Turn.session_id == asked.session_id,
+            Turn.number == asked.number - 1,
+            Turn.status != TurnStatus.COMPLETED,
+            Message.role == Role.USER,
+        )
+    )
+
+
+def prompt_for(
+    question: str,
+    document: str | None,
+    workspace: Workspace,
+    answers: list[Answer],
+    unanswered: str | None = None,
+) -> str:
+    """The question, with what the agent should know about the conversation around it."""
+    known = [f"Report picked by the user: {document or 'none, so all three are in scope'}"]
+    if "notes.md" in workspace.files():
+        known.append(f"Your notes:\n{workspace.read('notes.md').strip()}")
+    if answers:
+        files = [name for name in workspace.files() if name.startswith(("data/", "artifacts/"))]
+        known.append(f"Files from earlier turns: {', '.join(files) or 'none'}")
+        cited = {c.ref: c for a in answers[-TURNS_SHOWN:] for c in a.citations}
+        sources = "\n".join(
+            f"- {c.ref}: {' '.join(c.snippet.split())[:SNIPPET_SHOWN]}" for c in cited.values()
+        )
+        known.append(f"References from earlier turns, still valid:\n{sources or 'none'}")
+    if len(answers) > TURNS_SHOWN:
+        known.append("Older questions and answers are in history.md.")
+    if unanswered:
+        known.append(f"The user's last question got no answer, because it failed: {unanswered}")
+    context = "\n\n".join(known)
+    return f"<context>\n{context}\n</context>\n\n{question}"
+
+
+def history_of(turns: list[tuple[str, Answer]]) -> str:
+    parts = [
+        f"## {number}. {question}\n\n{answer.text}\n"
+        for number, (question, answer) in enumerate(turns, start=1)
+    ]
+    return "# Conversation\n\n" + "\n".join(parts)
+
+
+def usage_so_far(steps: list[Step]) -> Usage:
+    """For a turn that failed: what it had used by then. The cost isn't known."""
+    calls = [s for s in steps if s.kind == StepKind.MODEL_CALL]
+    return Usage(
+        model=" + ".join(dict.fromkeys(s.name for s in calls)) or None,
+        model_calls=len(calls),
+        tool_calls=sum(s.kind == StepKind.TOOL_CALL for s in steps),
+        input_tokens=sum(s.detail["input_tokens"] for s in calls),
+        cached_tokens=sum(s.detail["cached_tokens"] for s in calls),
+        output_tokens=sum(s.detail["output_tokens"] for s in calls),
+    )

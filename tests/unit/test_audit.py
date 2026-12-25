@@ -35,7 +35,10 @@ def test_an_eval_only_counts_when_it_has_results():
     requirement = Requirement("R1", "", ("eval:lookup",), True)
     assert missing_proof(requirement, results(), {}) != []
     assert missing_proof(requirement, results(), {"categories": {"lookup": {"total": 0}}}) != []
-    assert missing_proof(requirement, results(), {"categories": {"lookup": {"total": 9}}}) == []
+    for passed, proven in ((9, True), (5, False)):
+        lookup = {"passed": passed, "total": 9}
+        problems = missing_proof(requirement, results(), {"categories": {"lookup": lookup}})
+        assert (problems == []) == proven
 
 
 def test_an_unfinished_file_does_not_count(tmp_path):

@@ -1,0 +1,407 @@
+"""Asks the golden questions for real and scores the answers with plain code. Costs money.
+
+    make eval-smoke                                 8 dev questions, once
+    make eval                                       every question, 3 times
+    python -m evals.live --split dev --repeats 1    while tuning
+    python -m evals.live --no-check --split dev     experiment: without the citation check
+
+The run stops asking new questions once MAX_USD (default 3) is spent. Results go to evals/runs/.
+"""
+
+import argparse
+import asyncio
+import csv
+import io
+import json
+import logging
+import os
+import re
+import statistics
+import sys
+import tempfile
+import uuid
+from collections import defaultdict
+from datetime import UTC, datetime
+from decimal import Decimal
+from pathlib import Path
+from typing import Any
+
+import structlog
+from sqlalchemy import delete, select
+
+from censei.agent.models import build_model
+from censei.agent.run import CensusAgent
+from censei.chat import Chat
+from censei.config import get_settings
+from censei.contracts import Answer, AnswerStatus, ArtifactKind, Citation, EvidenceKind, StepKind
+from censei.db.engine import create_engine, create_session_factory
+from censei.db.models import ChatSession, Document, Page, User
+from censei.ontology.model import load_ontology
+from censei.retrieval.embeddings import Embedder
+from censei.verify.citations import check, numbers_in
+from evals.compose_sandbox import ComposeSandbox
+from evals.golden import VERSION, Question, plain, questions
+
+HERE = Path(__file__).parent
+SMOKE = {
+    "lookup-01", "synonym-01", "relationship-01", "compute-01",
+    "artifact-01", "multi-01", "refusal-01", "inconsistency-01",
+}  # fmt: skip
+AT_ONCE = 6
+WORDS = "zero one two three four five six seven eight nine ten eleven twelve".split()  # noqa: SIM905
+
+type Pages = dict[tuple[str, int], str]
+
+
+# --- Scoring. Each function returns None when the check doesn't apply to the question.
+
+
+def numbers_of(texts: list[str]) -> list[Decimal]:
+    found = [n.value for text in texts for n in numbers_in(text)]
+    words = {word for text in texts for word in re.findall(r"[a-z]+", text.lower())}
+    return found + [Decimal(i) for i, word in enumerate(WORDS) if word in words]
+
+
+def has_number(wanted: Decimal, found: list[Decimal]) -> bool:
+    """Rounding to one decimal place is fine. A whole number must match exactly."""
+    near = Decimal("0.051") if int(wanted.as_tuple().exponent) < 0 else Decimal(0)
+    return any(abs(abs(wanted) - n) <= near for n in found)
+
+
+def artifact_text(content: str, kind: ArtifactKind) -> str:
+    """The values in a table, or the ones plotted in a chart."""
+    if kind == ArtifactKind.TABLE:
+        return " ; ".join(cell for row in csv.reader(io.StringIO(content)) for cell in row)
+    shown: list[str] = []
+    for trace in json.loads(content)["data"]:
+        for axis in ("x", "y", "labels", "values", "name", "text"):
+            value = trace.get(axis)
+            shown += [str(v) for v in (value if isinstance(value, list) else [value]) if v]
+    return " ; ".join(shown)
+
+
+def score_value(question: Question, text: str) -> bool | None:
+    """Every expected number and name is there."""
+    q = question
+    if q.refuse or not (q.numbers or q.either or q.mentions or q.forbid):
+        return None
+    found = numbers_of([text])
+    words = plain(text)
+    return (
+        all(has_number(n, found) for n in q.numbers)
+        and (not q.either or any(has_number(n, found) for n in q.either))
+        and all(plain(m) in words for m in q.mentions)
+        and not any(plain(f) in words for f in q.forbid)
+    )
+
+
+def on_page(citation: Citation, page: str) -> bool:
+    """Every number quoted is printed on the cited page. Rows are quoted in our words, not whole."""
+    quoted = [n.value for n in numbers_in(citation.snippet.partition(". ")[2] or citation.snippet)]
+    printed = {n.value for n in numbers_in(page)} | {Decimal(y) for y in (2001, 2011)}
+    return all(n in printed for n in quoted)
+
+
+def score_citation(question: Question, answer: Answer, pages: Pages) -> bool | None:
+    """Every quote is really on its page, and together they show the expected answer.
+
+    Figures are often printed on several pages, so any page that shows them will do. If a value
+    was worked out by code, that code's output has to show it.
+    """
+    expected = [*question.numbers, *question.mentions, *question.facts, *question.evidence]
+    if question.refuse or question.no_claim or not expected:
+        return None
+    sources = [c for c in answer.citations if c.kind == EvidenceKind.SOURCE]
+    if not sources or not all(on_page(c, pages[c.document or "", c.page or 0]) for c in sources):
+        return False
+    golden = {(e.document, e.page) for e in question.evidence}
+    if golden & {(c.document, c.page) for c in sources}:
+        return True
+    shown = " ; ".join(c.snippet for c in answer.citations)
+    values = question.numbers or [f.value for f in question.facts]
+    return all(has_number(n, numbers_of([shown])) for n in values) and all(
+        plain(m) in plain(shown) for m in question.mentions
+    )
+
+
+def score_key_facts(question: Question, text: str) -> float | None:
+    """Share of the listed facts whose number is in the summary, near a word that names it."""
+    if not question.key_facts:
+        return None
+    found = numbers_of([text])
+    covered = 0
+    for fact in question.key_facts:
+        wanted = numbers_of([fact])
+        names = [w for w in re.findall(r"[A-Z][a-z]+", fact) if w not in {"Scheduled", "Tribes"}]
+        covered += all(has_number(n, found) for n in wanted) and all(n in text for n in names)
+    return covered / len(question.key_facts)
+
+
+def score(
+    question: Question, answer: Answer, artifacts: list[tuple[ArtifactKind, str]], pages: Pages
+) -> dict[str, Any]:
+    refused = answer.status == AnswerStatus.REFUSED
+    evidence = {c.ref: c.snippet for c in answer.citations}
+    text = answer.text
+    shown = " ; ".join(artifact_text(content, kind) for kind, content in artifacts)
+    result: dict[str, Any] = {
+        "value": score_value(question, f"{text} ; {shown}" if question.artifact else text),
+        "citation": score_citation(question, answer, pages),
+        # A reply without claims leans on the conversation, which this scorer doesn't have.
+        "supported": None
+        if answer.status == AnswerStatus.NO_CLAIM
+        else not check(text, answer.status, evidence, question.question),
+        "refusal": refused == question.refuse,
+        "key_facts": score_key_facts(question, text),
+        "artifact": None,
+    }
+    if question.artifact:
+        right_kind = [c for k, c in artifacts if k.value == question.artifact]
+        drawn = numbers_of([artifact_text(c, ArtifactKind(question.artifact)) for c in right_kind])
+        result["artifact"] = bool(right_kind) and all(
+            has_number(n, drawn) for n in question.numbers
+        )
+    parts = [
+        result[k] for k in ("value", "citation", "refusal", "artifact") if result[k] is not None
+    ]
+    if result["key_facts"] is not None:
+        parts.append(result["key_facts"] >= 0.8)
+    result["passed"] = all(parts)
+    return result
+
+
+# --- Running
+
+
+class Budget:
+    def __init__(self, limit: float) -> None:
+        self.limit, self.spent = limit, 0.0
+
+    @property
+    def is_gone(self) -> bool:
+        return self.spent >= self.limit
+
+
+async def ask(
+    chat: Chat, user: uuid.UUID, documents: dict[str, int], pages: Pages, question: Question
+) -> dict[str, Any]:
+    async with chat.sessions.begin() as db:
+        session = ChatSession(
+            user_id=user, title=question.id, document_id=documents.get(question.document or "")
+        )
+        db.add(session)
+        await db.flush()
+        session_id = session.id
+    record: dict[str, Any] = {
+        "id": question.id,
+        "split": question.split,
+        "category": question.category,
+        "added_in": question.added_in,
+    }
+    record |= {"brief_example": question.brief_example, "cost_usd": 0.0}
+    for text in [*question.before, question.question]:
+        asked = await chat.ask(user, session_id, text, str(uuid.uuid4()))
+        steps = [step async for step in chat.answer(asked)]
+        if steps[-1].kind == StepKind.ERROR:
+            return record | {"error": steps[-1].detail["message"], "scores": {"passed": False}}
+        record["cost_usd"] += steps[-1].detail["usage"]["cost_usd"] or 0.0
+    answer = Answer.model_validate(steps[-1].detail["answer"])
+    folder = chat.workspaces / str(session_id) / "artifacts"
+    artifacts = [
+        (
+            a.kind,
+            next(p for p in (folder / a.id).glob("*") if p.stem in {"chart", "table"}).read_text(),
+        )
+        for a in answer.artifacts
+    ]
+    calls = [s for s in steps if s.kind == StepKind.TOOL_CALL]
+    return record | {
+        "scores": score(question, answer, artifacts, pages),
+        "status": answer.status.value,
+        "text": answer.text,
+        "warnings": answer.warnings,
+        "cited": [f"{c.ref} {c.document or ''} p{c.page}" for c in answer.citations],
+        "tools": [s.name for s in calls],
+        "skills": [s.detail["input"].get("name") for s in calls if s.name == "read_skill"],
+        "rejected": [s.detail["message"] for s in steps if s.kind == StepKind.REJECTED],
+        "seconds": round(steps[-1].at_ms / 1000, 1),
+        "usage": steps[-1].detail["usage"],
+    }
+
+
+def summarize(records: list[dict[str, Any]]) -> dict[str, Any]:
+    done = [r for r in records if "skipped" not in r]
+
+    def rate(chosen: list[dict[str, Any]], key: str) -> dict[str, Any] | None:
+        """The mean, and the lowest and highest of the repeats, which shows the noise."""
+        by_repeat = defaultdict(list)
+        for r in chosen:
+            if (value := r["scores"].get(key)) is not None:
+                by_repeat[r["repeat"]].append(float(value))
+        if not by_repeat:
+            return None
+        means = [statistics.mean(v) for v in by_repeat.values()]
+        return {
+            "mean": round(statistics.mean(means), 3),
+            "range": [round(min(means), 3), round(max(means), 3)],
+            "n": sum(len(v) for v in by_repeat.values()),
+        }
+
+    def where(key: str, value: object) -> list[dict[str, Any]]:
+        return [r for r in done if r.get(key) == value]
+
+    def share(part: int, whole: int) -> float | None:
+        return round(part / whole, 3) if whole else None
+
+    seconds = sorted(r["seconds"] for r in done if "seconds" in r)
+    refused, should_refuse = where("status", "refused"), where("should_refuse", True)
+    right = sum(r["should_refuse"] for r in refused)
+    categories = dict.fromkeys(r["category"] for r in done)
+    metrics = ("value", "citation", "supported", "artifact", "key_facts")
+    return {
+        "asked": len(done),
+        "errors": sum("error" in r for r in done),
+        "by_split": {s: rate(where("split", s), "passed") for s in ("dev", "test")},
+        "by_golden_set": {
+            f"{v} {s}": rate([r for r in where("split", s) if r["added_in"] == v], "passed")
+            for v in ("v1", "v2")
+            for s in ("dev", "test")
+        },
+        "by_category": {c: rate(where("category", c), "passed") for c in categories},
+        "brief_examples": rate(where("brief_example", True), "passed"),
+        "metrics": {k: rate(done, k) for k in metrics},
+        "refusal": {
+            "precision": share(right, len(refused)),
+            "recall": share(right, len(should_refuse)),
+        },
+        "sent_back": sum(bool(r.get("rejected")) for r in done),
+        "cost_usd": round(sum(r["cost_usd"] for r in done), 4),
+        "seconds": {
+            "p50": statistics.median(seconds),
+            "p95": seconds[int(0.95 * (len(seconds) - 1))],
+        }
+        if seconds
+        else None,
+    }
+
+
+def counts(records: list[dict[str, Any]]) -> dict[str, dict[str, int]]:
+    """Passed and total for each category, which `make audit` reads as proof."""
+    found: dict[str, list[bool]] = defaultdict(list)
+    for r in records:
+        if "skipped" in r:
+            continue
+        passed = r["scores"]["passed"]
+        found[r["category"]].append(passed)
+        if r["brief_example"]:
+            found["brief_examples"].append(passed)
+        if (cited := r["scores"].get("citation")) is not None:
+            found["citation"].append(cited)
+    return {k: {"passed": sum(v), "total": len(v)} for k, v in found.items()}
+
+
+async def run(args: argparse.Namespace) -> dict[str, Any]:
+    structlog.configure(wrapper_class=structlog.make_filtering_bound_logger(logging.WARNING))
+    settings = get_settings()
+    # One provider only, so that a backup can't quietly answer for the model being measured.
+    model = args.model or settings.claude_model
+    only = {"nvidia_model": model, "anthropic_api_key": None} if "/" in model else {}
+    only = only or {"claude_model": model, "nvidia_api_key": None}
+    language_model = build_model(settings.model_copy(update=only))
+    chosen = [
+        q
+        for q in questions()
+        if (not args.smoke or q.id in SMOKE)
+        and args.split in {"all", q.split}
+        and args.added_in in {None, q.added_in}
+        and (not args.only or any(q.id.startswith(p) for p in args.only.split(",")))
+    ]
+    engine = create_engine(settings.database_url)
+    sessions = create_session_factory(engine)
+    budget, slots = Budget(float(os.environ.get("MAX_USD", "3"))), asyncio.Semaphore(AT_ONCE)
+    embedder = Embedder(settings.model_dir)
+    embedder.query("warm up")
+    user = User(email=f"eval-{uuid.uuid4()}@example.com", password_hash="none")  # noqa: S106
+    async with sessions.begin() as db:
+        db.add(user)
+        documents = {d.slug: d.id for d in await db.scalars(select(Document))}
+        found = await db.execute(select(Document.slug, Page).join(Page))
+        pages = {(slug, page.pdf_page): page.text for slug, page in found}
+
+    async def one(chat: Chat, question: Question, repeat: int) -> dict[str, Any]:
+        async with slots:
+            base: dict[str, Any] = {"repeat": repeat, "should_refuse": question.refuse}
+            if budget.is_gone:
+                return base | {"id": question.id, "skipped": "budget"}
+            record = base | await ask(chat, user.id, documents, pages, question)
+            budget.spent += record["cost_usd"]
+            print("." if record["scores"]["passed"] else "x", end="", flush=True, file=sys.stderr)
+            return record
+
+    try:
+        with tempfile.TemporaryDirectory() as folder:
+            chat = Chat(
+                sessions=sessions,
+                agent=CensusAgent(language_model, settings.skills_dir),
+                ontology=load_ontology(settings.data_dir / "ontology.yaml"),
+                embedder=embedder,
+                sandbox=ComposeSandbox(),
+                skills=settings.skills_dir,
+                workspaces=Path(folder),
+                check_citations=not args.no_check,
+            )
+            jobs = [one(chat, q, n) for n in range(args.repeats) for q in chosen]
+            records = await asyncio.gather(*jobs)
+    finally:
+        async with sessions.begin() as db:
+            await db.execute(delete(User).where(User.id == user.id))
+        await engine.dispose()
+    return {
+        "kind": "live",
+        "golden": VERSION,
+        "model": model,
+        "citation_check": not args.no_check,
+        "repeats": args.repeats,
+        "split": args.split,
+        "skipped_for_budget": sum("skipped" in r for r in records),
+        "summary": summarize(records),
+        "records": records,
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--split", choices=["dev", "test", "all"], default="all")
+    parser.add_argument("--only", help="question ids or their beginnings, separated by commas")
+    parser.add_argument("--added-in", choices=["v1", "v2"], help="only what this version added")
+    parser.add_argument("--repeats", type=int, default=1)
+    parser.add_argument("--model")
+    parser.add_argument("--no-check", action="store_true", help="turn the citation check off")
+    parser.add_argument("--save-baseline", action="store_true")
+    parser.add_argument("--name", default="live", help="for the result's file name")
+    args = parser.parse_args()
+    result = asyncio.run(run(args))
+    stamp = datetime.now(UTC).strftime("%Y%m%d-%H%M%S")
+    path = HERE / "runs" / f"{stamp}-{args.name}.json"
+    path.write_text(json.dumps(result, indent=1, default=str) + "\n")
+    print()
+    for key, value in result["summary"].items():
+        print(f"{key}: {json.dumps(value)}")
+    for r in result["records"]:
+        if "skipped" in r or r["split"] == "test" or r["scores"]["passed"]:
+            continue
+        failed = [k for k, v in r["scores"].items() if v is False]
+        print(f"\nFAILED {r['id']} {failed} key_facts={r['scores'].get('key_facts')}")
+        print(f"  {r.get('error', '')}{r.get('text', '')[:500]}")
+    if args.save_baseline:
+        file = HERE / "baseline.json"
+        baseline = json.loads(file.read_text())
+        live = {k: result[k] for k in ("golden", "model", "repeats", "summary")}
+        baseline |= {"live": live | {"run": path.name}, "categories": counts(result["records"])}
+        file.write_text(json.dumps(baseline, indent=2) + "\n")
+    print(f"\nSaved {path.relative_to(HERE.parent)}. Test questions that failed aren't listed.")
+
+
+if __name__ == "__main__":
+    main()

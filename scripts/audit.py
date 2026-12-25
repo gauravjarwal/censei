@@ -17,6 +17,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 MIN_FILE_CHARS = 200
+MIN_PASS_RATE = 0.8
 
 
 @dataclass(frozen=True)
@@ -76,8 +77,11 @@ def missing_proof(
             elif not tests.passed.get(requirement.id):
                 problems.append("no test")
         elif kind == "eval":
-            if not baseline.get("categories", {}).get(target, {}).get("total"):
+            result = baseline.get("categories", {}).get(target, {})
+            if not result.get("total"):
                 problems.append(f"no eval result for {target}")
+            elif result["passed"] / result["total"] < MIN_PASS_RATE:
+                problems.append(f"{target}: only {result['passed']} of {result['total']} passed")
         elif kind == "file":
             path = root / target
             content = path.read_text() if path.exists() else ""

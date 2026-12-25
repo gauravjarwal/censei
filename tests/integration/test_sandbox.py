@@ -56,6 +56,11 @@ save_table(df.sort_values("value"), "Sorted")
     assert (table.kind, table.content) == ("table", "place,value\nKolar,1.0\nUdupi,1.5\n")
 
 
+async def test_code_that_stops_itself_early_keeps_what_it_saved(sandbox):
+    result = await run(sandbox, "import sys\nsave_table(pd.DataFrame({'a': [1]}), 'T')\nsys.exit()")
+    assert (result.status, [a.title for a in result.artifacts]) == ("ok", ["T"])
+
+
 async def test_a_run_that_fails_leaves_no_half_finished_artifacts(sandbox):
     result = await run(sandbox, "save_table(pd.DataFrame({'a': [1]}), 'T')\n1 / 0")
     assert result.status == RunStatus.ERROR

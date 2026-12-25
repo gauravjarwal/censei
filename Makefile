@@ -1,4 +1,4 @@
-.PHONY: help setup up down db migrate ingest format lint types test eval-fast audit audit-final secrets deps-audit check
+.PHONY: help setup up down db migrate ingest format lint types test eval-fast eval-smoke eval audit audit-final secrets deps-audit check
 
 help:            ## Show this help
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | sed -E 's/:[^#]*## /\t/' | expand -t 16
@@ -38,6 +38,16 @@ test:            ## All tests (database tests need Docker)
 eval-fast: migrate  ## Check ingestion and search against the golden set (free, no LLM)
 	uv run python -m censei.ingest.load
 	uv run python -m evals.fast
+
+eval-smoke: migrate  ## Ask 8 golden questions for real (about a cent on Haiku)
+	docker compose up --build --wait sandbox
+	uv run python -m censei.ingest.load
+	uv run python -m evals.live --smoke --name smoke
+
+eval: migrate    ## Ask every golden question 3 times for real. Stops at MAX_USD
+	docker compose up --build --wait sandbox
+	uv run python -m censei.ingest.load
+	uv run python -m evals.live --repeats 3 --name full
 
 audit:           ## Run all tests, then check docs/REQUIREMENTS.md against its proof
 	uv run python -m scripts.audit

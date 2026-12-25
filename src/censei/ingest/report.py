@@ -14,6 +14,7 @@ MAX_CHUNK_ROWS = 15
 MIN_CHUNK_WORDS = 5
 TITLE_LOOKBACK = 4
 MAX_CAPTION_CHARS = 150
+MAX_CHART_CAPTION_CHARS = 300
 
 FROM_IMAGE = re.compile(
     r"^(this (map|chart|graph|bar)|(a |the )?(\w+ )?(map|legend|photograph|bar chart|line graph|"
@@ -113,16 +114,43 @@ def is_contents(table: Block) -> bool:
     return "preface" in first or listed > len(table.rows) / 2
 
 
+def has_data(blocks: list[Block], position: int) -> bool:
+    """True for an image whose values follow in a table, before any other image or heading."""
+    if blocks[position].kind != "image":
+        return False
+    following = (b.kind for b in blocks[position + 1 :] if b.kind != "text")
+    return next(following, None) == "table"
+
+
+def is_header(row: list[str]) -> bool:
+    """Names its columns instead of giving values. A year can be part of a column's name."""
+    return not any(re.search(r"\d", re.sub(r"\b(19|20)\d\d\b", "", cell)) for cell in row[1:])
+
+
 def table_chunks(rows: list[list[str]], caption: str) -> list[str]:
-    """A table as text, in pieces that each repeat the caption and the header row."""
-    lines = [" | ".join(row) for row in rows]
-    if len(lines) <= MAX_CHUNK_ROWS:
-        return ["\n".join([caption, *lines])]
-    header, body = lines[0], lines[1:]
-    return [
-        "\n".join([caption, header, *body[start : start + MAX_CHUNK_ROWS]])
-        for start in range(0, len(body), MAX_CHUNK_ROWS)
-    ]
+    """A table as text, in pieces that each start with the caption and the headers that apply.
+
+    Some tables change their headers partway down. Repeating the first one on every piece would
+    put values under the wrong column, such as a rural figure under "2011".
+    """
+    pieces: list[list[str]] = [[]]
+    header: list[str] = []
+    after_values = True
+    for row in rows:
+        line = " | ".join(row)
+        if is_header(row):
+            header = [line] if after_values else [*header, line]
+            after_values = False
+            continue
+        starts_section = not after_values
+        after_values = True
+        if len(pieces[-1]) + (len(header) if starts_section else 0) >= MAX_CHUNK_ROWS:
+            pieces.append([])
+            starts_section = True
+        pieces[-1] += [*header, line] if starts_section else [line]
+    if not after_values:
+        pieces[-1] += header
+    return ["\n".join([caption, *piece]) for piece in pieces if piece]
 
 
 def prose_chunks(paragraphs: list[str]) -> list[str]:
@@ -156,19 +184,24 @@ class ReportReader:
 
     def read_page(self, page: int, blocks: list[Block]) -> None:
         image_text = {b.text for b in blocks if b.kind == "image"}
+        with_data = {b.text for i, b in enumerate(blocks) if has_data(blocks, i)}
         paragraphs: list[str] = []
-        caption, after_image = self.section, False
+        caption, after_image, chart = self.section, False, ""
 
         for position, block in enumerate(blocks):
             if block.kind == "table":
                 if not self.add_statement(page, blocks, position) and not is_contents(block):
-                    self.add_other_table(page, block, caption, after_image)
+                    title = f"{caption}. {chart}" if chart else caption
+                    self.add_other_table(page, block, title, after_image)
+            elif block.text in with_data:
+                # Kept with its values below, or a search would find the title and not the numbers.
+                after_image, chart = True, block.text[:MAX_CHART_CAPTION_CHARS]
             elif block.kind == "image":
-                after_image = True
+                after_image, chart = True, ""
                 self.add_chunks(page, ChunkKind.CHART_DERIVED, [block.text])
             elif block.kind == "heading":
                 self.add_chunks(page, ChunkKind.PROSE, prose_chunks(paragraphs))
-                paragraphs, after_image = [], False
+                paragraphs, after_image, chart = [], False, ""
                 self.section = caption = block.text or self.section
             elif block.text in image_text or FROM_IMAGE.match(block.text) or after_image:
                 self.add_chunks(page, ChunkKind.CHART_DERIVED, [block.text])
@@ -207,8 +240,9 @@ class ReportReader:
         return True
 
     def add_other_table(self, page: int, table: Block, caption: str, after_image: bool) -> None:
-        drawn = after_image or bool(CHART_TITLE.match(caption))
-        header = table.rows[0] if table.rows else []
+        header = table.rows[0] if table.rows else [""]
+        by_census = header[0].lower() == "census year"  # only charts go back over many censuses
+        drawn = after_image or by_census or bool(CHART_TITLE.match(caption))
         self.report.tables.append(ParsedTable(page, None, caption, header, table.rows, drawn))
         kind = ChunkKind.CHART_DERIVED if drawn else ChunkKind.TABLE
         self.add_chunks(page, kind, table_chunks(table.rows, caption))

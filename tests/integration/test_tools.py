@@ -5,25 +5,20 @@ import csv
 import io
 import json
 import uuid
-from pathlib import Path
 
 import pytest
-from alembic import command
-from sqlalchemy import select, text
+from sqlalchemy import select
 
 from censei.contracts import CheckStatus, EvidenceKind, TurnStatus
 from censei.db.engine import create_engine, create_session_factory
 from censei.db.models import Artifact, ChatSession, Evidence, Fact, Page, Turn, User
-from censei.ingest.load import load_all
 from censei.ingest.markdown import clean
 from censei.ontology.model import load_ontology
-from censei.retrieval.embeddings import Embedder
-from censei.sandbox.client import SandboxUnavailableError
-from censei.sandbox.contract import RunArtifact, RunRequest, RunResult, RunStatus
+from censei.sandbox.contract import RunArtifact, RunResult, RunStatus
 from censei.tools.context import ToolContext
 from censei.tools.evidence import NotYourSessionError
 from censei.tools.explore import ExploreQuery, explore_ontology
-from censei.tools.facts import FactQuery, query_facts
+from censei.tools.facts import ASK_THE_TEXT, FactQuery, query_facts
 from censei.tools.memory import (
     ReadSkill,
     ReadWorkspace,
@@ -35,63 +30,14 @@ from censei.tools.memory import (
 from censei.tools.python import RunPython, run_python
 from censei.tools.search import SearchQuery, search_docs
 from censei.workspace import Workspace
-from tests.conftest import alembic_config
+from tests.fakes import DATA, FakeSandbox, NoModel
 
 pytestmark = pytest.mark.docker
 
-DATA = Path(__file__).resolve().parents[2] / "data"
-
-
-class NoModel(Embedder):
-    """Meaning search returns the same direction for every query. Keywords do the work here."""
-
-    def query(self, text: str) -> list[float]:
-        return [1.0] + [0.0] * 383
-
-    def passages(self, texts: list[str]) -> list[list[float]]:
-        raise AssertionError(f"{len(texts)} vectors are missing. Run `make ingest`.")
-
-
-class FakeSandbox:
-    """Answers with a prepared result and remembers what it was asked."""
-
-    def __init__(self) -> None:
-        self.result: RunResult | None = RunResult(status=RunStatus.OK, stdout="42\n")
-        self.request: RunRequest | None = None
-
-    async def run(self, request: RunRequest) -> RunResult:
-        self.request = request
-        if self.result is None:
-            raise SandboxUnavailableError
-        return self.result
-
-
-@pytest.fixture(scope="module")
-def loaded(postgres):
-    """A database of its own, because these tests save things that others would trip over."""
-
-    async def prepare(statement: str) -> None:
-        engine = create_engine(postgres).execution_options(isolation_level="AUTOCOMMIT")
-        async with engine.connect() as db:
-            await db.execute(text(statement))
-        await engine.dispose()
-
-    async def load(url) -> None:
-        engine = create_engine(url)
-        async with create_session_factory(engine)() as db:
-            await load_all(db, DATA, NoModel(DATA))
-        await engine.dispose()
-
-    asyncio.run(prepare("CREATE DATABASE tools"))
-    url = postgres.set(database="tools")
-    command.upgrade(alembic_config(url), "head")
-    asyncio.run(load(url))
-    return url
-
 
 @pytest.fixture
-async def factory(loaded):
-    engine = create_engine(loaded)
+async def factory(reports_db):
+    engine = create_engine(reports_db)
     yield create_session_factory(engine)
     await engine.dispose()
 
@@ -184,12 +130,21 @@ async def test_what_is_missing_is_named_along_with_what_exists(ctx):
     assert result.problems == ["No Literacy rate for year 2021. The reports have: 2001, 2011."]
 
 
+async def test_a_missing_2001_count_leads_to_the_printed_change(ctx):
+    query = FactQuery(measures=["population"], places=["Nayagarh"], years=[2001, 2011])
+    result = await query_facts(ctx, query)
+    assert result.row_count == 1
+    assert result.problems[-1] == "For the change since 2001, look up population_decadal_change."
+
+
 async def test_an_unknown_name_gets_suggestions_and_no_guess(ctx):
     result = await query_facts(ctx, FactQuery(measures=["literacy rate"], places=["Yadgeer"]))
     assert result.dataset is None
-    assert result.problems == ["Place 'Yadgeer' isn't in the reports. Did you mean: Yadgir?"]
+    assert result.problems == [
+        "Place 'Yadgeer' isn't in the tables. Did you mean: Yadgir? " + ASK_THE_TEXT
+    ]
     result = await query_facts(ctx, FactQuery(measures=["income"], places=["Yadgir"]))
-    assert "Measure 'income' isn't in the reports." in result.problems[0]
+    assert "Measure 'income' isn't in the tables." in result.problems[0]
 
 
 async def test_a_partly_answerable_question_gets_both_the_figures_and_the_gap(ctx):
@@ -310,7 +265,7 @@ async def test_a_description_finds_places_and_admits_it_may_be_incomplete(ctx):
 async def test_exploring_something_unknown_says_so(ctx):
     result = await explore_ontology(ctx, ExploreQuery(name="100%"))
     assert result.relations == []
-    assert "isn't in the reports" in result.problems[0]
+    assert "isn't in the tables" in result.problems[0]
 
 
 # --- run_python

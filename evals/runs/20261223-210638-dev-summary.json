@@ -1,0 +1,411 @@
+{
+ "kind": "live",
+ "golden": "v1",
+ "model": "claude-haiku-5-5",
+ "citation_check": true,
+ "repeats": 6,
+ "split": "dev",
+ "skipped_for_budget": 0,
+ "summary": {
+  "asked": 6,
+  "errors": 0,
+  "by_split": {
+   "dev": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 6
+   },
+   "test": null
+  },
+  "by_category": {
+   "summary": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 6
+   }
+  },
+  "brief_examples": {
+   "mean": 1.0,
+   "range": [
+    1.0,
+    1.0
+   ],
+   "n": 6
+  },
+  "metrics": {
+   "value": null,
+   "citation": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 6
+   },
+   "supported": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 6
+   },
+   "artifact": null,
+   "key_facts": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 6
+   }
+  },
+  "refusal": {
+   "precision": null,
+   "recall": null
+  },
+  "sent_back": 2,
+  "cost_usd": 0.0126,
+  "seconds": {
+   "p50": 10.25,
+   "p95": 12.1
+  }
+ },
+ "records": [
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "summary-01",
+   "split": "dev",
+   "category": "summary",
+   "brief_example": true,
+   "cost_usd": 0.002569865,
+   "scores": {
+    "value": null,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "key_facts": 1.0,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "**Karnataka, Census 2011: key findings**\n\n- **Population:** 6,10,95,297 people [S5, S7]. This is up 15.6% from 5,28,50,562 in 2001 [S12]. Urban growth was 31.5% and rural growth 7.4% [S1].\n- **Urban share:** 38.7% of people live in urban areas, against 61.3% rural [S5].\n- **Sex ratio:** 973 females per 1,000 males, up from 2001 in rural (977 to 979) and urban (942 to 963) areas [S1, S4]. Udupi has the highest district ratio at 1,094, and Bangalore the lowest at 916 [S3].\n- **Child sex ratio (0-6):** 948 [S1]. Kodagu is highest at 978 and Bijapur lowest at 931 [S6].\n- **Literacy:** 75.4% overall, 82.5% for males and 68.1% for females [S1, S2]. Dakshina Kannada is highest at 88.57%, and the newly created Yadgir is lowest at 51.83% [S11].\n- **Work participation:** 45.6% of people are workers, 59.0% of males and 31.9% of females [S13]. Chitradurga is highest at 51.62%, and Bidar lowest at 41.25% [S15, S14].\n- **Social groups:** Scheduled Castes are 17.1% of the population and Scheduled Tribes 7.0% [S2].\n- **Districts:** The number of districts rose from 27 to 30 [S5]. Bangalore District had the highest decadal growth rate, 47.18% [S12].",
+   "warnings": [],
+   "cited": [
+    "S5 karnataka p16",
+    "S7 karnataka p7",
+    "S12 karnataka p8",
+    "S1 karnataka p16",
+    "S4 karnataka p8",
+    "S3 karnataka p9",
+    "S6 karnataka p9",
+    "S2 karnataka p16",
+    "S11 karnataka p10",
+    "S13 karnataka p17",
+    "S15 karnataka p10",
+    "S14 karnataka p11"
+   ],
+   "tools": [
+    "read_skill",
+    "search_docs",
+    "search_docs"
+   ],
+   "skills": [
+    "summarize"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"- **Population:** 6,10,95,297 people, up 15.6% from 5,28,50,562 in 2001 [S1, S12]. Urban growth was 31.5% and rural growth 7.4% [S1].\": 6,10,95,297 is not in S1, S12.\n- \"The report gives no 2001 literacy rate in the passages I found, so I have not compared literacy over time.\": This claim has no reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Delete what you can't support."
+   ],
+   "seconds": 12.1,
+   "usage": {
+    "model": "claude-haiku-5-5",
+    "model_calls": 4,
+    "tool_calls": 3,
+    "input_tokens": 36007,
+    "cached_tokens": 26624,
+    "output_tokens": 2262,
+    "cost_usd": 0.002569865
+   }
+  },
+  {
+   "repeat": 1,
+   "should_refuse": false,
+   "id": "summary-01",
+   "split": "dev",
+   "category": "summary",
+   "brief_example": true,
+   "cost_usd": 0.00186343,
+   "scores": {
+    "value": null,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "key_facts": 1.0,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Karnataka's 2011 Census highlights, most important first:\n\n- **Population:** 6,10,95,297 people, up 15.6% from 2001 (82,44,735 more) [S1, S7]. Karnataka keeps ninth rank among states and union territories [S7].\n- **Urban share:** 38.7% of people live in urban areas and 61.3% in rural areas [S6].\n- **Sex ratio:** 973 females per 1,000 males overall, 979 in rural areas and 963 in urban areas [S1]. The urban ratio rose from 942 to 963 [S4]. The child (0-6) sex ratio is 948 [S1].\n- **Literacy:** 75.4% overall, 82.5% for males and 68.1% for females [S1, S3].\n- **Work participation:** 45.6% of people are workers, up from 44.53% in 2001 [S11, S12]. Male participation is 59.0% and female participation is 31.9% [S11].\n- **Scheduled Castes and Tribes:** Scheduled Castes are 17.1% of the population and Scheduled Tribes are 7.0% [S3].\n- **Districts:** The number of districts rose from 27 to 30 [S6]. Census towns rose from 44 to 127 [S6].\n- **District extremes:** Udupi has the highest sex ratio, 1,094, down from 1,130 in 2001. Bangalore District has the lowest, 916 [S2]. Dakshina Kannada has the highest literacy, 88.57%. Yadgir has the lowest, 51.83% [S9]. Chitradurga has the highest work participation, 51.62%. Bidar has the lowest, 41.25% [S12, S13].",
+   "warnings": [],
+   "cited": [
+    "S1 karnataka p16",
+    "S7 karnataka p7",
+    "S6 karnataka p16",
+    "S4 karnataka p8",
+    "S3 karnataka p16",
+    "S11 karnataka p17",
+    "S12 karnataka p10",
+    "S2 karnataka p9",
+    "S9 karnataka p10",
+    "S13 karnataka p11"
+   ],
+   "tools": [
+    "read_skill",
+    "search_docs",
+    "search_docs"
+   ],
+   "skills": [
+    "summarize"
+   ],
+   "rejected": [],
+   "seconds": 9.3,
+   "usage": {
+    "model": "claude-haiku-5-5",
+    "model_calls": 3,
+    "tool_calls": 3,
+    "input_tokens": 22139,
+    "cached_tokens": 14663,
+    "output_tokens": 1565,
+    "cost_usd": 0.00186343
+   }
+  },
+  {
+   "repeat": 2,
+   "should_refuse": false,
+   "id": "summary-01",
+   "split": "dev",
+   "category": "summary",
+   "brief_example": true,
+   "cost_usd": 0.002350605,
+   "scores": {
+    "value": null,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "key_facts": 1.0,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "- **Population:** Karnataka had 6,10,95,297 people in 2011, up from 5,28,50,562 in 2001. That is a growth rate of 15.60%, down from 17.51% in 2001 [S1, S10].\n- **Urban share:** 38.7% of people live in urban areas, and 61.3% in rural areas [S1].\n- **Sex ratio:** 973 females per 1,000 males in 2011, up from 965 in 2001 [S13]. The child sex ratio (ages 0-6) rose slightly from 946 to 948 [S14].\n- **Literacy:** The literacy rate rose from 66.64% in 2001 to 75.36% in 2011 [S17]. Dakshina Kannada has the highest district rate, 88.57%. Yadgir has the lowest, 51.83% [S2].\n- **Work participation:** The work participation rate rose from 44.53% to 45.62% [S18]. Bidar has the lowest district rate, 41.25% [S9].\n- **Scheduled Castes and Scheduled Tribes:** Scheduled Castes number 1,04,74,992, which is 17.15% of the population [S15, R1]. Scheduled Tribes number 42,48,987, which is 6.95% [S16, R1].\n- **Districts:** The state had 27 districts in 2001 and 30 in 2011. Ramanagara, Chikkaballapura and Yadgir were created by splitting Bangalore Rural, Kolar and Gulbarga [S1, S8]. Bangalore District grew fastest, by 47.18%, and is the most populous district with 96,21,551 people [S10, S4].",
+   "warnings": [],
+   "cited": [
+    "S1 karnataka p16",
+    "S10 karnataka p8",
+    "S13 karnataka p30",
+    "S14 karnataka p36",
+    "S17 karnataka p50",
+    "S2 karnataka p10",
+    "S18 karnataka p55",
+    "S9 karnataka p11",
+    "S15 karnataka p39",
+    "R1  pNone",
+    "S16 karnataka p44",
+    "S8 karnataka p7",
+    "S4 karnataka p7"
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "search_docs",
+    "search_docs",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [
+    "summarize"
+   ],
+   "rejected": [
+    "There is no artifact R1. Known: ."
+   ],
+   "seconds": 15.2,
+   "usage": {
+    "model": "claude-haiku-5-5",
+    "model_calls": 6,
+    "tool_calls": 5,
+    "input_tokens": 44561,
+    "cached_tokens": 37858,
+    "output_tokens": 2269,
+    "cost_usd": 0.002350605
+   }
+  },
+  {
+   "repeat": 3,
+   "should_refuse": false,
+   "id": "summary-01",
+   "split": "dev",
+   "category": "summary",
+   "brief_example": true,
+   "cost_usd": 0.00207567,
+   "scores": {
+    "value": null,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "key_facts": 1.0,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Key findings from the Karnataka Primary Census Abstract Highlights, 2011:\n\n- **Population:** 6,10,95,297 persons in 2011 [S2]. This is up 82,44,735 (15.60%) from 2001 [S11]. The growth rate fell from 17.51% in 2001 [S11].\n- **Urban share:** 38.7% of people live in urban areas, and 61.3% in rural areas [S2].\n- **Sex ratio:** 973 females per 1,000 males overall, and 948 for children aged 0-6 [S4]. Udupi has the highest overall sex ratio at 1,094, and Bangalore District the lowest at 916 [S12].\n- **Literacy:** The literacy rate is 75.4%, with 82.5% for males and 68.1% for females [S3, S4]. Dakshina Kannada leads at 88.57%, and Yadgir is lowest at 51.83% [S9].\n- **Work participation:** 45.6% of people are workers, up from 44.53% in 2001 [S13, S14]. Bidar has the lowest district rate at 41.25% [S10].\n- **Social groups:** Scheduled Castes are 17.1% of the population and Scheduled Tribes 7.0% [S3].\n- **Districts:** The state now has 30 districts, up from 27. The new ones are Ramanagara, Chikkaballapura and Yadgir [S2, S7]. Bangalore District had the highest growth rate, 47.18% [S11].",
+   "warnings": [],
+   "cited": [
+    "S2 karnataka p16",
+    "S11 karnataka p8",
+    "S4 karnataka p16",
+    "S12 karnataka p9",
+    "S3 karnataka p16",
+    "S9 karnataka p10",
+    "S13 karnataka p17",
+    "S14 karnataka p10",
+    "S10 karnataka p11",
+    "S7 karnataka p7"
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "search_docs",
+    "search_docs",
+    "search_docs"
+   ],
+   "skills": [
+    "summarize"
+   ],
+   "rejected": [],
+   "seconds": 10.4,
+   "usage": {
+    "model": "claude-haiku-5-5",
+    "model_calls": 4,
+    "tool_calls": 4,
+    "input_tokens": 28501,
+    "cached_tokens": 19967,
+    "output_tokens": 1619,
+    "cost_usd": 0.00207567
+   }
+  },
+  {
+   "repeat": 4,
+   "should_refuse": false,
+   "id": "summary-01",
+   "split": "dev",
+   "category": "summary",
+   "brief_example": true,
+   "cost_usd": 0.001752495,
+   "scores": {
+    "value": null,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "key_facts": 1.0,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "**Karnataka, 2011: key findings**\n\n- **Population:** 6,10,95,297 people, up 82,44,735 (15.6%) from 2001 [S2, S4]. Growth slowed from 17.51% in 2001 to 15.60% in 2011 [S12].\n- **Urban share:** 38.7% of people live in urban areas, and urban population grew 31.5% against 7.4% for rural [S2, S4].\n- **Sex ratio:** rose from 973 to 979 females per 1,000 males. The child sex ratio (0-6) moved from 948 to 950 [S4].\n- **Literacy:** 75.4% overall in 2011, with 85.8% urban and 68.7% rural [S4]. Dakshina Kannada was highest at 88.57%. Yadgir was lowest at 51.83% [S10].\n- **Work participation:** rose from 44.53% to 45.62% [S13]. Bidar had the lowest district rate at 41.25% [S9].\n- **Social groups:** Scheduled Castes are 17.1% of the population and Scheduled Tribes are 7.0% [S3].\n- **Districts:** the number of districts went from 27 to 30. Ramanagara, Chikkaballapura and Yadgir were carved out of Bangalore Rural, Kolar and Gulbarga [S2, S8]. Bangalore District had the highest decadal growth at 47.18% [S12].\n- **Sex ratio extremes:** Udupi was highest at 1,094 and Bangalore District lowest at 916 [S11].",
+   "warnings": [],
+   "cited": [
+    "S2 karnataka p16",
+    "S4 karnataka p16",
+    "S12 karnataka p8",
+    "S10 karnataka p10",
+    "S13 karnataka p55",
+    "S9 karnataka p11",
+    "S3 karnataka p16",
+    "S8 karnataka p7",
+    "S11 karnataka p9"
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "search_docs",
+    "search_docs",
+    "query_facts"
+   ],
+   "skills": [
+    "summarize"
+   ],
+   "rejected": [],
+   "seconds": 10.1,
+   "usage": {
+    "model": "claude-haiku-5-5",
+    "model_calls": 4,
+    "tool_calls": 4,
+    "input_tokens": 25951,
+    "cached_tokens": 20062,
+    "output_tokens": 1632,
+    "cost_usd": 0.001752495
+   }
+  },
+  {
+   "repeat": 5,
+   "should_refuse": false,
+   "id": "summary-01",
+   "split": "dev",
+   "category": "summary",
+   "brief_example": true,
+   "cost_usd": 0.001953525,
+   "scores": {
+    "value": null,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "key_facts": 1.0,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "**Karnataka, Census 2011: key findings**\n\n- **Population:** 6,10,95,297 people, up by 82,44,735 (15.6%) since 2001 [S1, S11]. Karnataka is the ninth largest state or union territory and has 5.05% of India's population [S7].\n- **Growth gap:** Urban population grew 31.5% and rural population grew 7.4% [S1]. Bangalore district had the fastest growth, 47.18% [S11].\n- **Urban share:** 38.7% of the population lives in urban areas [S6].\n- **Sex ratio:** 973 females per 1,000 males. Rural is 979 and urban is 963 [S1]. Udupi has the highest district ratio, 1,094, and Bangalore the lowest, 916 [S2].\n- **Child sex ratio (0-6):** 948 overall [S1]. Kodagu is highest at 978 and Bijapur lowest at 931 [S5].\n- **Literacy:** 75.4% overall. Males are at 82.5% and females at 68.1% [S1, S3]. Dakshina Kannada is highest at 88.57% and Yadgir lowest at 51.83% [S9].\n- **Work participation:** 45.6% overall. Males are at 59.0% and females at 31.9% [S13]. Chitradurga is highest at 51.62% and Bidar lowest at 41.25% [S14, S15].\n- **Scheduled Castes:** 1,04,74,992 people, 17.1% of the population [S3]. Kolar has the highest share, 30.32% [S12].\n- **Scheduled Tribes:** 42,48,987 people, 7.0% of the population [S3].\n- **Districts:** The number of districts rose from 27 to 30 [S6].",
+   "warnings": [],
+   "cited": [
+    "S1 karnataka p16",
+    "S11 karnataka p8",
+    "S7 karnataka p7",
+    "S6 karnataka p16",
+    "S2 karnataka p9",
+    "S5 karnataka p9",
+    "S3 karnataka p16",
+    "S9 karnataka p10",
+    "S13 karnataka p17",
+    "S14 karnataka p11",
+    "S15 karnataka p10",
+    "S12 karnataka p9"
+   ],
+   "tools": [
+    "read_skill",
+    "search_docs",
+    "search_docs"
+   ],
+   "skills": [
+    "summarize"
+   ],
+   "rejected": [],
+   "seconds": 10.1,
+   "usage": {
+    "model": "claude-haiku-5-5",
+    "model_calls": 3,
+    "tool_calls": 3,
+    "input_tokens": 22907,
+    "cached_tokens": 15410,
+    "output_tokens": 1725,
+    "cost_usd": 0.001953525
+   }
+  }
+ ]
+}

@@ -15,7 +15,7 @@ This describes the target design; `docs/REQUIREMENTS.md` shows what is built and
 | `worker` *(extra)* | Docling + RapidOCR, Procrastinate | New PDFs → pages, tables, chunks, facts. Starts only with `--profile ingest` |
 
 ```
-Streamlit ──HTTP/SSE──> FastAPI ── Pydantic AI agent ──> Claude (fallback: NVIDIA / Groq / Gemini)
+Streamlit ──HTTP/SSE──> FastAPI ── Pydantic AI agent ──> Claude (fallback: NVIDIA)           
                           │   │              │
           query_facts, search_docs     run_python ──unix socket──> Sandbox (no network)
               │ ontology  │                  │
@@ -110,7 +110,7 @@ needed. That's also how it decides what kind of question it has, so a separate r
 **Answer type:** `answered | partial | refused | needs_clarification`, text with refs, artifacts, warnings.
 
 **Citation verifier** (plain code). Each ref must exist, and each number must appear in the evidence it cites, allowing rounding. If not, Pydantic AI sends the reason back and the
-model gets one more try; after that we drop the claim or refuse. Known gap: code could print a hard-coded number; goes in the failure analysis.
+model gets two more tries; after that we drop the claim or refuse. Known gap: code could print a hard-coded number; goes in the failure analysis.
 
 **Limits per question:** 12 model calls, a cost cap, a total time limit. Code errors return to the model as text so it can fix them.
 
@@ -137,9 +137,10 @@ Inputs and outputs travel in the request, so it keeps no state and can be replic
 |---|---|
 | `POST /auth/register`, `/auth/login`, `/auth/logout` | Accounts |
 | `GET/POST /sessions`, `GET/DELETE /sessions/{id}` | History |
-| `POST /sessions/{id}/turns` | Ask; streams `step`, `tool_call`, `tool_result`, `artifact`, `answer`, `error` |
+| `POST /sessions/{id}/turns` | Ask; streams `model_call`, `tool_call`, `tool_result`, `artifact`, `rejected`, then `answer` or `error` |
 | `POST /sessions/{id}/turns/{n}/cancel`, `GET .../trace` | Stop a run; trace viewer |
-| `GET /artifacts/{id}`, `/evidence/{id}`, `/documents/{id}/pages/{n}.png` | Charts, tables, page viewer |
+| `GET /sessions/{id}/artifacts/{A1}` | A chart or table, with its code and sources. Citations come inside the answer |
+| `GET /documents/{slug}/pages/{n}.png` *(phase 5)* | Page viewer |
 | `GET /documents` | List and status |
 | `GET /health/live`, `/health/ready` | Running; DB, sandbox and key ready, reports loaded |
 
@@ -169,7 +170,7 @@ The answer appears after verification, not word by word; live steps show progres
 ## 11. Repo layout
 
 ```
-src/censei/  contracts.py  config.py  auth/  db/  ontology/  ingest/  retrieval/  agent/  tools/  verify/  sandbox/  telemetry/  api/
+src/censei/  contracts.py  config.py  chat.py  auth.py  workspace.py  db/  ontology/  ingest/  retrieval/  agent/  tools/  verify/  sandbox/  telemetry/  api/
 ui/  skills/  evals/  tests/  migrations/  data/ (markdown, ontology.yaml, embeddings.npz)  .github/workflows/
 README.md  DESIGN.md  FAILURE_ANALYSIS.md  docs/ (TECH_SPEC.md, DECISIONS.md, RUNBOOK.md)
 CLAUDE.md  .claude/  docker/  scripts/  docker-compose.yml  Makefile  .env.example
@@ -178,7 +179,7 @@ PDFs (118 MB) stay out of git; a setup step downloads them with checksums. Chat 
 
 ## 12. Evals (designed before the agent)
 
-Golden set v1: ~48 questions, dev/test split, expected values read **from the PDF pages by eye**, not from our parser.
+Golden set: v1 has 51 questions, v2 adds 26 harder ones. Dev/test split, expected values read **from the PDF pages by eye**, not from our parser.
 
 | Stage | Metric | Target |
 |---|---|---|

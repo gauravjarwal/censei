@@ -1,0 +1,1170 @@
+{
+ "kind": "live",
+ "golden": "v1",
+ "model": "claude-haiku-5-5",
+ "citation_check": true,
+ "repeats": 5,
+ "split": "dev",
+ "skipped_for_budget": 0,
+ "summary": {
+  "asked": 20,
+  "errors": 0,
+  "by_split": {
+   "dev": {
+    "mean": 0.95,
+    "range": [
+     0.75,
+     1.0
+    ],
+    "n": 20
+   },
+   "test": null
+  },
+  "by_category": {
+   "lookup": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 10
+   },
+   "artifact": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 5
+   },
+   "summary": {
+    "mean": 0.8,
+    "range": [
+     0.0,
+     1.0
+    ],
+    "n": 5
+   }
+  },
+  "brief_examples": {
+   "mean": 0.933,
+   "range": [
+    0.667,
+    1.0
+   ],
+   "n": 15
+  },
+  "metrics": {
+   "value": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 15
+   },
+   "citation": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 20
+   },
+   "supported": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 20
+   },
+   "artifact": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 5
+   },
+   "key_facts": {
+    "mean": 0.867,
+    "range": [
+     0.5,
+     1.0
+    ],
+    "n": 5
+   }
+  },
+  "refusal": {
+   "precision": null,
+   "recall": null
+  },
+  "sent_back": 2,
+  "cost_usd": 0.0237,
+  "seconds": {
+   "p50": 7.8,
+   "p95": 15.1
+  }
+ },
+ "records": [
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "lookup-01",
+   "split": "dev",
+   "category": "lookup",
+   "brief_example": true,
+   "cost_usd": 0.000328385,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Yadgir's literacy rate was 51.83% in 2011 (persons, total) [S1].",
+   "warnings": [],
+   "cited": [
+    "S1 karnataka p50"
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "rejected": [],
+   "seconds": 3.4,
+   "usage": {
+    "model": "claude-haiku-5-5",
+    "model_calls": 2,
+    "tool_calls": 2,
+    "input_tokens": 7865,
+    "cached_tokens": 6966,
+    "output_tokens": 293,
+    "cost_usd": 0.000328385
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "lookup-04",
+   "split": "dev",
+   "category": "lookup",
+   "brief_example": false,
+   "cost_usd": 0.001607555,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "partial",
+   "text": "The reports don't print Nayagarh's 2001 urban population, so I can't give the exact increase in people. Nayagarh's urban population was 79,738 in 2011 [S1]. Its urban population grew by 115.1% between 2001 and 2011 [S2], the highest urban decadal growth rate in Odisha [S4]. Working back from those two printed figures gives a 2001 urban population of about 37,070 and an increase of about 42,668 people [R1]. This is my calculation, not a printed figure, and it may be slightly off because the percentage is rounded.",
+   "warnings": [],
+   "cited": [
+    "S1 odisha p13",
+    "S2 odisha p13",
+    "S4 odisha p8",
+    "R1  pNone"
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "query_facts",
+    "search_docs",
+    "run_python"
+   ],
+   "skills": [
+    "compute"
+   ],
+   "rejected": [],
+   "seconds": 12.7,
+   "usage": {
+    "model": "claude-haiku-5-5",
+    "model_calls": 5,
+    "tool_calls": 5,
+    "input_tokens": 29367,
+    "cached_tokens": 24348,
+    "output_tokens": 1474,
+    "cost_usd": 0.001607555
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "artifact-01",
+   "split": "dev",
+   "category": "artifact",
+   "brief_example": true,
+   "cost_usd": 0.00098231,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "key_facts": null,
+    "artifact": true,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Bangalore grew fastest, by 47.18% between 2001 and 2011 [S18]. Yadgir (22.81%) [S26], Bellary (20.99%) [S11], Bijapur (20.50%) [S3] and Gulbarga (18.01%) [S25] follow. The chart shows the five districts of Karnataka with the largest percentage change in population over the decade [R1].",
+   "warnings": [],
+   "cited": [
+    "S18 karnataka p23",
+    "S26 karnataka p23",
+    "S11 karnataka p23",
+    "S3 karnataka p23",
+    "S25 karnataka p23",
+    "R1  pNone",
+    "S29 karnataka p23",
+    "S6 karnataka p23",
+    "S5 karnataka p23",
+    "S8 karnataka p23",
+    "S2 karnataka p23",
+    "S23 karnataka p23",
+    "S1 karnataka p23",
+    "S4 karnataka p23",
+    "S10 karnataka p23",
+    "S27 karnataka p23",
+    "S21 karnataka p23",
+    "S7 karnataka p23",
+    "S12 karnataka p23",
+    "S28 karnataka p23",
+    "S13 karnataka p23",
+    "S14 karnataka p23",
+    "S9 karnataka p23",
+    "S15 karnataka p23",
+    "S24 karnataka p23",
+    "S30 karnataka p23",
+    "S17 karnataka p23",
+    "S20 karnataka p23",
+    "S19 karnataka p23",
+    "S22 karnataka p23",
+    "S16 karnataka p23"
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [
+    "chart"
+   ],
+   "rejected": [],
+   "seconds": 7.9,
+   "usage": {
+    "model": "claude-haiku-5-5",
+    "model_calls": 4,
+    "tool_calls": 4,
+    "input_tokens": 20318,
+    "cached_tokens": 17406,
+    "output_tokens": 889,
+    "cost_usd": 0.00098231
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "summary-01",
+   "split": "dev",
+   "category": "summary",
+   "brief_example": true,
+   "cost_usd": 0.001534315,
+   "scores": {
+    "value": null,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "key_facts": 0.8333333333333334,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Key findings from the Karnataka Primary Census Abstract highlights, 2011:\n\n- **Population and growth:** Karnataka had 6,10,95,297 people in 2011, up from 5,28,50,562 in 2001. The growth rate was 15.60%, lower than the 17.51% of 2001 [S6, S11].\n- **Urban growth:** 38.7% of people live in urban areas [S6]. Urban population grew 31.54% in the decade, while rural grew 7.40% [S11]. Census towns rose from 44 to 127 [S6].\n- **Sex ratio:** The overall sex ratio is 973 females per 1,000 males. It is 979 in rural areas and 963 in urban areas [S1]. The urban ratio rose from 942 to 963 [S4]. Udupi has the highest district ratio, 1,094, down from 1,130 in 2001. Bangalore has the lowest, 916 [S2].\n- **Child sex ratio (0-6 years):** The state figure is 948 [S1]. Kodagu is highest at 978 and Bijapur lowest at 931 [S5].\n- **Literacy:** The literacy rate is 75.4% overall [S1]. It is 82.5% for males and 68.1% for females [S3]. Rural literacy is 68.7% and urban 85.8% [S1]. Dakshina Kannada is the top district at 88.57%. Yadgir is the lowest at 51.83% [S9].\n- **Scheduled Castes and Tribes:** Scheduled Castes number 1,04,74,992, or 17.1% of the population [S3]. Scheduled Tribes number 42,48,987, or 7.0% [S3]. Kolar has the highest Scheduled Caste share, 30.32% [S12].\n- **Districts:** The state now has 30 districts, up from 27 [S6]. Bangalore District is the most populous, with 96,21,551 people [S7]. It also had the fastest growth, 47.18% [S11].\n- **Not covered:** I did not find work participation figures in the text of this report, so they are not included.",
+   "warnings": [],
+   "cited": [
+    "S6 karnataka p16",
+    "S11 karnataka p8",
+    "S1 karnataka p16",
+    "S4 karnataka p8",
+    "S2 karnataka p9",
+    "S5 karnataka p9",
+    "S3 karnataka p16",
+    "S9 karnataka p10",
+    "S12 karnataka p9",
+    "S7 karnataka p7"
+   ],
+   "tools": [
+    "read_skill",
+    "search_docs"
+   ],
+   "skills": [
+    "summarize"
+   ],
+   "rejected": [],
+   "seconds": 8.2,
+   "usage": {
+    "model": "claude-haiku-5-5",
+    "model_calls": 2,
+    "tool_calls": 2,
+    "input_tokens": 11853,
+    "cached_tokens": 6984,
+    "output_tokens": 1712,
+    "cost_usd": 0.001534315
+   }
+  },
+  {
+   "repeat": 1,
+   "should_refuse": false,
+   "id": "lookup-01",
+   "split": "dev",
+   "category": "lookup",
+   "brief_example": true,
+   "cost_usd": 0.000351385,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Yadgir's literacy rate was 51.83% in 2011, for persons, total residence [S1].",
+   "warnings": [],
+   "cited": [
+    "S1 karnataka p50"
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "rejected": [],
+   "seconds": 3.3,
+   "usage": {
+    "model": "claude-haiku-5-5",
+    "model_calls": 2,
+    "tool_calls": 2,
+    "input_tokens": 7901,
+    "cached_tokens": 6966,
+    "output_tokens": 330,
+    "cost_usd": 0.000351385
+   }
+  },
+  {
+   "repeat": 1,
+   "should_refuse": false,
+   "id": "lookup-04",
+   "split": "dev",
+   "category": "lookup",
+   "brief_example": false,
+   "cost_usd": 0.00138076,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "partial",
+   "text": "Nayagarh's urban population grew by about 42,668 between 2001 and 2011, a rise of 115.1% [S2]. The 2011 urban population was 79,738 [S1]. The reports do not print the 2001 urban count, so the increase is worked out from the 2011 count and the printed growth rate. The 2001 figure is about 37,070 and the increase about 42,668 [R1]. The Odisha report also names Nayagarh as having the highest decadal growth rate in urban population [S4].",
+   "warnings": [],
+   "cited": [
+    "S2 odisha p13",
+    "S1 odisha p13",
+    "R1  pNone",
+    "S4 odisha p8"
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "query_facts",
+    "search_docs",
+    "run_python"
+   ],
+   "skills": [
+    "compute"
+   ],
+   "rejected": [],
+   "seconds": 12.1,
+   "usage": {
+    "model": "claude-haiku-5-5",
+    "model_calls": 5,
+    "tool_calls": 5,
+    "input_tokens": 28129,
+    "cached_tokens": 23831,
+    "output_tokens": 1211,
+    "cost_usd": 0.00138076
+   }
+  },
+  {
+   "repeat": 1,
+   "should_refuse": false,
+   "id": "artifact-01",
+   "split": "dev",
+   "category": "artifact",
+   "brief_example": true,
+   "cost_usd": 0.001058175,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "key_facts": null,
+    "artifact": true,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Bangalore grew fastest, by 47.18%, between 2001 and 2011, far ahead of the next four. Yadgir (22.81%) [S26], Bellary (20.99%) [S11], Bijapur (20.50%) [S3] and Gulbarga (18.01%) [S25] follow. The chart shows the five districts' decadal population change [R1].",
+   "warnings": [],
+   "cited": [
+    "S26 karnataka p23",
+    "S11 karnataka p23",
+    "S3 karnataka p23",
+    "S25 karnataka p23",
+    "R1  pNone",
+    "S18 karnataka p23",
+    "S29 karnataka p23",
+    "S6 karnataka p23",
+    "S5 karnataka p23",
+    "S8 karnataka p23",
+    "S2 karnataka p23",
+    "S23 karnataka p23",
+    "S1 karnataka p23",
+    "S4 karnataka p23",
+    "S10 karnataka p23",
+    "S27 karnataka p23",
+    "S21 karnataka p23",
+    "S7 karnataka p23",
+    "S12 karnataka p23",
+    "S28 karnataka p23",
+    "S13 karnataka p23",
+    "S14 karnataka p23",
+    "S9 karnataka p23",
+    "S15 karnataka p23",
+    "S24 karnataka p23",
+    "S30 karnataka p23",
+    "S17 karnataka p23",
+    "S20 karnataka p23",
+    "S19 karnataka p23",
+    "S22 karnataka p23",
+    "S16 karnataka p23"
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [
+    "chart"
+   ],
+   "rejected": [],
+   "seconds": 7.5,
+   "usage": {
+    "model": "claude-haiku-5-5",
+    "model_calls": 4,
+    "tool_calls": 4,
+    "input_tokens": 20617,
+    "cached_tokens": 17580,
+    "output_tokens": 1006,
+    "cost_usd": 0.001058175
+   }
+  },
+  {
+   "repeat": 1,
+   "should_refuse": false,
+   "id": "summary-01",
+   "split": "dev",
+   "category": "summary",
+   "brief_example": true,
+   "cost_usd": 0.00258301,
+   "scores": {
+    "value": null,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "key_facts": 1.0,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "**Karnataka, 2011 Census: key findings**\n\n- **Population:** The state had 6,10,95,297 people in 2011 [S13]. It grew by 15.6% from 2001, which added 82,44,735 people [S3].\n- **Urban share:** 38.67% of people lived in urban areas in 2011 [S20].\n- **Sex ratio:** It rose from 965 in 2001 to 973 in 2011 [S14]. The urban ratio rose by 21 points, from 942 to 963, while the rural ratio went from 977 to 979 [S1].\n- **Child sex ratio (0-6 years):** It rose slightly, from 946 in 2001 to 948 in 2011 [S15].\n- **Literacy:** The literacy rate rose from 66.64% to 75.36% [S2]. Male literacy went from 76.10% to 82.47%, and female literacy from 56.87% to 68.08%. The report says the gap between male and female literacy has narrowed [S2].\n- **Work:** The work participation rate rose from 44.53% to 45.62% [S17, S12]. It is 59.00% for males and 31.87% for females [S12].\n- **Scheduled Castes and Tribes:** Scheduled Castes make up 17.1% of the population and Scheduled Tribes 7.0% [S6].\n- **Districts:** Udupi has the highest sex ratio at 1094, and Bangalore the lowest at 916 [S4]. Dakshina Kannada has the highest literacy rate at 88.57%, and Yadgir the lowest at 51.83% [S11]. Chitradurga has the highest work participation rate at 51.62% [S12].",
+   "warnings": [],
+   "cited": [
+    "S13 karnataka p20",
+    "S3 karnataka p16",
+    "S20 karnataka p27",
+    "S14 karnataka p30",
+    "S1 karnataka p8",
+    "S15 karnataka p36",
+    "S2 karnataka p10",
+    "S17 karnataka p55",
+    "S12 karnataka p10",
+    "S6 karnataka p16",
+    "S4 karnataka p9",
+    "S11 karnataka p10"
+   ],
+   "tools": [
+    "read_skill",
+    "search_docs",
+    "query_facts",
+    "query_facts",
+    "query_facts",
+    "query_facts"
+   ],
+   "skills": [
+    "summarize"
+   ],
+   "rejected": [],
+   "seconds": 15.1,
+   "usage": {
+    "model": "claude-haiku-5-5",
+    "model_calls": 6,
+    "tool_calls": 5,
+    "input_tokens": 52610,
+    "cached_tokens": 45186,
+    "output_tokens": 2407,
+    "cost_usd": 0.00258301
+   }
+  },
+  {
+   "repeat": 2,
+   "should_refuse": false,
+   "id": "lookup-01",
+   "split": "dev",
+   "category": "lookup",
+   "brief_example": true,
+   "cost_usd": 0.00032601,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Yadgir's literacy rate was 51.83% in 2011 (total persons) [S1].",
+   "warnings": [],
+   "cited": [
+    "S1 karnataka p50"
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "rejected": [],
+   "seconds": 3.3,
+   "usage": {
+    "model": "claude-haiku-5-5",
+    "model_calls": 2,
+    "tool_calls": 2,
+    "input_tokens": 7862,
+    "cached_tokens": 6966,
+    "output_tokens": 289,
+    "cost_usd": 0.00032601
+   }
+  },
+  {
+   "repeat": 2,
+   "should_refuse": false,
+   "id": "lookup-04",
+   "split": "dev",
+   "category": "lookup",
+   "brief_example": false,
+   "cost_usd": 0.001764205,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "partial",
+   "text": "Nayagarh's urban population grew by 115.1% between 2001 and 2011 [S2, S4]. The 2011 urban population is 79,738 [S1]. The reports do not print the 2001 urban count, so I can't give the exact increase. Working back from the 115.1% rate, the increase is about 42,668, with 2001 at about 37,070 [R1]. This is approximate because the growth rate is rounded.",
+   "warnings": [],
+   "cited": [
+    "S2 odisha p13",
+    "S4 odisha p8",
+    "S1 odisha p13",
+    "R1  pNone"
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "query_facts",
+    "search_docs",
+    "run_python"
+   ],
+   "skills": [
+    "compute"
+   ],
+   "rejected": [
+    "There is no artifact R1. Known: ."
+   ],
+   "seconds": 13.8,
+   "usage": {
+    "model": "claude-haiku-5-5",
+    "model_calls": 6,
+    "tool_calls": 5,
+    "input_tokens": 38047,
+    "cached_tokens": 32768,
+    "output_tokens": 1554,
+    "cost_usd": 0.001764205
+   }
+  },
+  {
+   "repeat": 2,
+   "should_refuse": false,
+   "id": "artifact-01",
+   "split": "dev",
+   "category": "artifact",
+   "brief_example": true,
+   "cost_usd": 0.000862495,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "key_facts": null,
+    "artifact": true,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "The chart shows Karnataka's five fastest-growing districts by population change between 2001 and 2011. Bangalore leads at 47.18%, well ahead of the others. Yadgir follows at 22.81% [S26], then Bellary at 20.99% [S11], Bijapur at 20.50% [S3] and Gulbarga at 18.01% [S25]. Bangalore's figure is [S18]. The values come from the computed table [R1].",
+   "warnings": [],
+   "cited": [
+    "S26 karnataka p23",
+    "S11 karnataka p23",
+    "S3 karnataka p23",
+    "S25 karnataka p23",
+    "S18 karnataka p23",
+    "R1  pNone",
+    "S29 karnataka p23",
+    "S6 karnataka p23",
+    "S5 karnataka p23",
+    "S8 karnataka p23",
+    "S2 karnataka p23",
+    "S23 karnataka p23",
+    "S1 karnataka p23",
+    "S4 karnataka p23",
+    "S10 karnataka p23",
+    "S27 karnataka p23",
+    "S21 karnataka p23",
+    "S7 karnataka p23",
+    "S12 karnataka p23",
+    "S28 karnataka p23",
+    "S13 karnataka p23",
+    "S14 karnataka p23",
+    "S9 karnataka p23",
+    "S15 karnataka p23",
+    "S24 karnataka p23",
+    "S30 karnataka p23",
+    "S17 karnataka p23",
+    "S20 karnataka p23",
+    "S19 karnataka p23",
+    "S22 karnataka p23",
+    "S16 karnataka p23"
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [
+    "chart"
+   ],
+   "rejected": [],
+   "seconds": 6.8,
+   "usage": {
+    "model": "claude-haiku-5-5",
+    "model_calls": 3,
+    "tool_calls": 3,
+    "input_tokens": 15257,
+    "cached_tokens": 12582,
+    "output_tokens": 805,
+    "cost_usd": 0.000862495
+   }
+  },
+  {
+   "repeat": 2,
+   "should_refuse": false,
+   "id": "summary-01",
+   "split": "dev",
+   "category": "summary",
+   "brief_example": true,
+   "cost_usd": 0.00266612,
+   "scores": {
+    "value": null,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "key_facts": 0.5,
+    "artifact": null,
+    "passed": false
+   },
+   "status": "answered",
+   "text": "- **Population growth slowed.** Population grew 15.60% in 2001-11, a net addition of 82,44,735 people to the 2001 population of 5,28,50,562 [S6]. The 2001 Census growth rate was 17.51% [S6].\n- **Urban growth far outpaced rural.** Urban population grew 31.54% and rural 7.40% [S6]. Urban areas added 56,64,433 people and rural areas 25,80,302 [S2].\n- **Growth varied sharply by district.** Bangalore District had the highest growth, 47.18%, followed by Yadgir at 22.81% [S6]. Chikmagalur was the only district with negative growth, -0.26% [S10].\n- **Sex ratio is 973 overall.** It is 979 in rural areas and 963 in urban areas [S2]. The urban sex ratio rose by 21 points, from 942 to 963 [S1]. Udupi has the highest district sex ratio, 1,094, though this is below its 2001 figure of 1,130. Bangalore has the lowest, 916 [S3].\n- **Child sex ratio (0-6) is 948.** Kodagu has the highest child sex ratio at 978 and Bijapur the lowest at 931 [S2, S5].\n- **Literacy rose from 66.64% to 75.36%.** Male literacy rose from 76.10% to 82.47%, and female literacy from 56.87% to 68.08%. The gap between male and female literacy narrowed [S4]. Dakshina Kannada has the highest district literacy rate, 88.57%. Yadgir has the lowest, 51.83% [S12].\n- **Scheduled Castes and Scheduled Tribes.** SC population is 1,04,74,992, or 17.1% of the total. ST population is 42,48,987, or 7.0% [S9]. The sex ratio for both SC and ST populations is 990, well above the state figure [S3].",
+   "warnings": [],
+   "cited": [
+    "S6 karnataka p8",
+    "S2 karnataka p16",
+    "S10 karnataka p8",
+    "S1 karnataka p8",
+    "S3 karnataka p9",
+    "S5 karnataka p9",
+    "S4 karnataka p10",
+    "S12 karnataka p10",
+    "S9 karnataka p16"
+   ],
+   "tools": [
+    "read_skill",
+    "search_docs"
+   ],
+   "skills": [
+    "summarize"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"Here are the key findings from the Karnataka Primary Census Abstract Highlights, 2011.\": This claim has no reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Delete what you can't support."
+   ],
+   "seconds": 15.3,
+   "usage": {
+    "model": "claude-haiku-5-5",
+    "model_calls": 3,
+    "tool_calls": 2,
+    "input_tokens": 22236,
+    "cached_tokens": 15132,
+    "output_tokens": 3254,
+    "cost_usd": 0.00266612
+   }
+  },
+  {
+   "repeat": 3,
+   "should_refuse": false,
+   "id": "lookup-01",
+   "split": "dev",
+   "category": "lookup",
+   "brief_example": true,
+   "cost_usd": 0.000343885,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Yadgir's literacy rate was 51.83% in 2011, for persons of all residences [S1].",
+   "warnings": [],
+   "cited": [
+    "S1 karnataka p50"
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "rejected": [],
+   "seconds": 2.9,
+   "usage": {
+    "model": "claude-haiku-5-5",
+    "model_calls": 2,
+    "tool_calls": 2,
+    "input_tokens": 7889,
+    "cached_tokens": 6966,
+    "output_tokens": 318,
+    "cost_usd": 0.000343885
+   }
+  },
+  {
+   "repeat": 3,
+   "should_refuse": false,
+   "id": "lookup-04",
+   "split": "dev",
+   "category": "lookup",
+   "brief_example": false,
+   "cost_usd": 0.00138361,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "partial",
+   "text": "I can't give the absolute increase. The reports print Nayagarh's urban population for 2011 only, 79,738 [S1], and not for 2001. The printed decadal growth rate for Nayagarh's urban population from 2001 to 2011 is 115.1% [S2, S4], the highest of any district in Odisha [S4]. The 2001 urban count is not in the text I can search, so the number of people added can't be worked out from the printed figures.",
+   "warnings": [],
+   "cited": [
+    "S1 odisha p13",
+    "S2 odisha p13",
+    "S4 odisha p8"
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "query_facts",
+    "search_docs"
+   ],
+   "skills": [
+    "compute"
+   ],
+   "rejected": [],
+   "seconds": 11.6,
+   "usage": {
+    "model": "claude-haiku-5-5",
+    "model_calls": 4,
+    "tool_calls": 4,
+    "input_tokens": 20385,
+    "cached_tokens": 16411,
+    "output_tokens": 1446,
+    "cost_usd": 0.00138361
+   }
+  },
+  {
+   "repeat": 3,
+   "should_refuse": false,
+   "id": "artifact-01",
+   "split": "dev",
+   "category": "artifact",
+   "brief_example": true,
+   "cost_usd": 0.00119772,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "key_facts": null,
+    "artifact": true,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Bangalore grew fastest, by 47.18% between 2001 and 2011 [S48]. The next four were Yadgir at 22.81% [S56], Bellary at 20.99% [S41], Bijapur at 20.50% [S33] and Gulbarga at 18.01% [S55]. The chart shows the five districts, ranked by percentage change.",
+   "warnings": [],
+   "cited": [
+    "S48 karnataka p23",
+    "S56 karnataka p23",
+    "S41 karnataka p23",
+    "S33 karnataka p23",
+    "S55 karnataka p23"
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [
+    "chart"
+   ],
+   "rejected": [],
+   "seconds": 7.4,
+   "usage": {
+    "model": "claude-haiku-5-5",
+    "model_calls": 4,
+    "tool_calls": 4,
+    "input_tokens": 23562,
+    "cached_tokens": 19572,
+    "output_tokens": 1007,
+    "cost_usd": 0.00119772
+   }
+  },
+  {
+   "repeat": 3,
+   "should_refuse": false,
+   "id": "summary-01",
+   "split": "dev",
+   "category": "summary",
+   "brief_example": true,
+   "cost_usd": 0.001613105,
+   "scores": {
+    "value": null,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "key_facts": 1.0,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Key findings from the Karnataka Primary Census Abstract highlights, 2011:\n\n- **Population and growth:** Karnataka has 6,10,95,297 people, 5.05 per cent of India's population, and stays ninth in size. Population grew 15.6 per cent from 2001 [S7, S1].\n- **Urban share:** 38.7 per cent of people live in urban areas (2,36,25,962). The number of census towns rose from 44 to 127 [S6].\n- **Sex ratio:** The overall sex ratio is 973 females per 1,000 males. The urban ratio rose from 942 to 963 since 2001, and the rural ratio rose from 977 to 979 [S1, S4]. Udupi has the highest district ratio at 1,094, and Bangalore the lowest at 916 [S2].\n- **Child sex ratio:** The 0-6 sex ratio is 948. Kodagu (978) is highest and Bijapur (931) lowest among districts [S1, S5].\n- **Literacy:** The literacy rate is 75.4 per cent: 82.5 per cent for males and 68.1 per cent for females [S1, S3]. Dakshina Kannada is the top district at 88.57 per cent. Yadgir is lowest at 51.83 per cent [S9].\n- **Work:** The work participation rate is 45.6 per cent, up from 44.53 per cent in 2001. Male participation is 59.0 per cent and female 31.87 per cent [S11, S14]. Chitradurga has the highest rate at 51.62 per cent and Bidar the lowest at 41.25 per cent [S11, S12].\n- **Scheduled Castes and Tribes:** SCs are 17.1 per cent of the population and STs are 7.0 per cent [S3].\n- **Districts:** The number of districts rose from 27 to 30 [S6].",
+   "warnings": [],
+   "cited": [
+    "S7 karnataka p7",
+    "S1 karnataka p16",
+    "S6 karnataka p16",
+    "S4 karnataka p8",
+    "S2 karnataka p9",
+    "S5 karnataka p9",
+    "S3 karnataka p16",
+    "S9 karnataka p10",
+    "S11 karnataka p10",
+    "S14 karnataka p17",
+    "S12 karnataka p11"
+   ],
+   "tools": [
+    "read_skill",
+    "search_docs",
+    "search_docs"
+   ],
+   "skills": [
+    "summarize"
+   ],
+   "rejected": [],
+   "seconds": 7.8,
+   "usage": {
+    "model": "claude-haiku-5-5",
+    "model_calls": 3,
+    "tool_calls": 3,
+    "input_tokens": 21080,
+    "cached_tokens": 14593,
+    "output_tokens": 1313,
+    "cost_usd": 0.001613105
+   }
+  },
+  {
+   "repeat": 4,
+   "should_refuse": false,
+   "id": "lookup-01",
+   "split": "dev",
+   "category": "lookup",
+   "brief_example": true,
+   "cost_usd": 0.000352135,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Yadgir's literacy rate was 51.83% in 2011 (persons, total) [S1].",
+   "warnings": [],
+   "cited": [
+    "S1 karnataka p50"
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "rejected": [],
+   "seconds": 3.2,
+   "usage": {
+    "model": "claude-haiku-5-5",
+    "model_calls": 2,
+    "tool_calls": 2,
+    "input_tokens": 7903,
+    "cached_tokens": 6966,
+    "output_tokens": 331,
+    "cost_usd": 0.000352135
+   }
+  },
+  {
+   "repeat": 4,
+   "should_refuse": false,
+   "id": "lookup-04",
+   "split": "dev",
+   "category": "lookup",
+   "brief_example": false,
+   "cost_usd": 0.0015114,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "partial",
+   "text": "The reports don't print Nayagarh's 2001 urban population, so I can't give the exact increase. What they do give: Nayagarh's urban population was 79,738 in 2011 [S1], and its urban population grew by 115.1% over 2001\u20132011 [S2]. That growth rate is the highest urban decadal growth in Odisha [S3]. Working back from those two figures gives a 2001 urban population of about 37,070 and an increase of about 42,668 people [R1]. This is an estimate, because the 115.1% is rounded.",
+   "warnings": [],
+   "cited": [
+    "S1 odisha p13",
+    "S2 odisha p13",
+    "S3 odisha p8",
+    "R1  pNone"
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "query_facts",
+    "search_docs",
+    "run_python"
+   ],
+   "skills": [
+    "compute"
+   ],
+   "rejected": [],
+   "seconds": 12.8,
+   "usage": {
+    "model": "claude-haiku-5-5",
+    "model_calls": 5,
+    "tool_calls": 5,
+    "input_tokens": 29180,
+    "cached_tokens": 24320,
+    "output_tokens": 1322,
+    "cost_usd": 0.0015114
+   }
+  },
+  {
+   "repeat": 4,
+   "should_refuse": false,
+   "id": "artifact-01",
+   "split": "dev",
+   "category": "artifact",
+   "brief_example": true,
+   "cost_usd": 0.00106899,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "key_facts": null,
+    "artifact": true,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "The chart shows Karnataka's five fastest-growing districts by population change from 2001 to 2011. Bangalore grew fastest at 47.18%, far ahead of the rest. It is followed by Yadgir at 22.81% [S26], Bellary at 20.99% [S11], Bijapur at 20.50% [S3] and Gulbarga at 18.01% [S25]. Bangalore's figure is from [S18].\n\nThe chart is built from the district values in [R1].",
+   "warnings": [],
+   "cited": [
+    "S26 karnataka p23",
+    "S11 karnataka p23",
+    "S3 karnataka p23",
+    "S25 karnataka p23",
+    "S18 karnataka p23",
+    "R1  pNone",
+    "S29 karnataka p23",
+    "S6 karnataka p23",
+    "S5 karnataka p23",
+    "S8 karnataka p23",
+    "S2 karnataka p23",
+    "S23 karnataka p23",
+    "S1 karnataka p23",
+    "S4 karnataka p23",
+    "S10 karnataka p23",
+    "S27 karnataka p23",
+    "S21 karnataka p23",
+    "S7 karnataka p23",
+    "S12 karnataka p23",
+    "S28 karnataka p23",
+    "S13 karnataka p23",
+    "S14 karnataka p23",
+    "S9 karnataka p23",
+    "S15 karnataka p23",
+    "S24 karnataka p23",
+    "S30 karnataka p23",
+    "S17 karnataka p23",
+    "S20 karnataka p23",
+    "S19 karnataka p23",
+    "S22 karnataka p23",
+    "S16 karnataka p23"
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [
+    "chart"
+   ],
+   "rejected": [],
+   "seconds": 7.8,
+   "usage": {
+    "model": "claude-haiku-5-5",
+    "model_calls": 4,
+    "tool_calls": 4,
+    "input_tokens": 20598,
+    "cached_tokens": 17574,
+    "output_tokens": 1031,
+    "cost_usd": 0.00106899
+   }
+  },
+  {
+   "repeat": 4,
+   "should_refuse": false,
+   "id": "summary-01",
+   "split": "dev",
+   "category": "summary",
+   "brief_example": true,
+   "cost_usd": 0.00079115,
+   "scores": {
+    "value": null,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "key_facts": 1.0,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Karnataka's population reached 6,10,95,297 in 2011, ninth in India, and grew 15.6% over 2001 [S1, S7].\n\n- **Growth:** Population rose from 2001 by 82,44,735 persons, or 15.6%. Urban areas grew 31.5% and rural areas 7.4% [S1].\n- **Urban share:** 38.7% of people live in urban areas (2,36,25,962) and 61.3% in rural areas [S6].\n- **Sex ratio:** Rose from 965 in 2001 to 973 in 2011 [S11]. Udupi has the highest district ratio, 1,094, and Bangalore the lowest, 916 [S2].\n- **Child sex ratio (0-6):** 948 overall. Kodagu (978) is highest and Bijapur (931) lowest among districts [S1, S5].\n- **Literacy:** Rose from 66.64% to 75.36% [S12]. Male literacy is 82.5% and female 68.1% [S3]. Dakshina Kannada is highest among districts at 88.57%; Yadgir is lowest at 51.83% [S9].\n- **Work participation:** Rose from 44.53% to 45.62% [S13].\n- **Scheduled Castes and Tribes:** SCs are 17.1% of the population (1,04,74,992) and STs 7.0% (42,48,987) [S3]. The SC and ST sex ratio is 990, higher than the state figure [S2].\n- **Administrative change:** Districts rose from 27 to 30. Census towns rose from 44 to 127, and statutory towns fell from 226 to 220 [S6].",
+   "warnings": [],
+   "cited": [
+    "S1 karnataka p16",
+    "S7 karnataka p7",
+    "S6 karnataka p16",
+    "S11 karnataka p30",
+    "S2 karnataka p9",
+    "S5 karnataka p9",
+    "S12 karnataka p50",
+    "S3 karnataka p16",
+    "S9 karnataka p10",
+    "S13 karnataka p55"
+   ],
+   "tools": [
+    "read_skill",
+    "search_docs",
+    "query_facts"
+   ],
+   "skills": [
+    "summarize"
+   ],
+   "rejected": [],
+   "seconds": 7.2,
+   "usage": {
+    "model": "claude-haiku-5-5",
+    "model_calls": 3,
+    "tool_calls": 3,
+    "input_tokens": 19364,
+    "cached_tokens": 18710,
+    "output_tokens": 1045,
+    "cost_usd": 0.00079115
+   }
+  }
+ ]
+}

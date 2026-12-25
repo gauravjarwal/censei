@@ -46,13 +46,11 @@ def plain_numbers(node: Any) -> Any:
     return [plain_numbers(value) for value in node] if isinstance(node, list) else node
 
 
-def run(code: str, datasets: dict[str, str]) -> list[dict[str, str]]:
+def run(code: str, datasets: dict[str, str], artifacts: list[dict[str, str]]) -> None:
     import numpy as np  # noqa: PLC0415
     import pandas as pd  # noqa: PLC0415
     import plotly.express as px  # noqa: PLC0415
     import plotly.graph_objects as go  # noqa: PLC0415
-
-    artifacts: list[dict[str, str]] = []
 
     def save_chart(figure: Any, title: str) -> None:
         if not isinstance(figure, go.Figure):
@@ -80,7 +78,6 @@ def run(code: str, datasets: dict[str, str]) -> list[dict[str, str]]:
         "save_table": save_table,
     }
     exec(compile(code, "code.py", "exec"), names)  # noqa: S102
-    return artifacts
 
 
 def explain(error: BaseException) -> str:
@@ -97,10 +94,12 @@ def main() -> int:
     limit_myself()
     os.chdir(tempfile.mkdtemp())
     Path("code.py").write_text(request["code"])  # so that tracebacks can show the failing line
+    artifacts: list[dict[str, str]] = []
     try:
-        artifacts = run(request["code"], request["datasets"])
+        run(request["code"], request["datasets"], artifacts)
     except SystemExit as stop:
-        return 0 if stop.code in {None, 0} else 1
+        if stop.code not in {None, 0}:
+            return 1
     except BaseException as error:
         sys.stdout.flush()
         sys.stderr.write(explain(error))

@@ -19,6 +19,13 @@ from censei.workspace import to_csv
 
 PREVIEW_ROWS = 60
 MOST_ROWS = 1_000
+# The tables print no 2001 counts, but they do print the change since then.
+CHANGE_SINCE_2001 = {
+    "population": "population_decadal_change",
+    "sc_population": "sc_decadal_change",
+    "st_population": "st_decadal_change",
+}
+ASK_THE_TEXT = "The text may still mention it: try search_docs before saying it isn't there."
 
 
 class Sort(StrEnum):
@@ -98,13 +105,13 @@ def _resolve(
     for name in query.measures:
         measure = measure_names(ctx.ontology).find(name)
         if isinstance(measure, Unknown):
-            problems.append(f"Measure {measure}")
+            problems.append(f"Measure {measure} {ASK_THE_TEXT}")
         else:
             measures[measure.id] = measure
     for name in query.places:
         place = place_names(ctx.ontology).find(name)
         if isinstance(place, Unknown):
-            problems.append(f"Place {place}")
+            problems.append(f"Place {place} {ASK_THE_TEXT}")
         else:
             places[place.id] = place
     for name in query.districts_of:
@@ -179,6 +186,13 @@ async def _gaps(  # noqa: PLR0917
                     f"No {measure.name} for {part} {', '.join(missing)}. "
                     f"The reports have: {', '.join(there)}."
                 )
+                if part == "year" and (change := CHANGE_SINCE_2001.get(measure.id)):
+                    lacking.append(f"For the change since 2001, look up {change}.")
+                if part == "year" and any(p.state is None for p in places.values()):
+                    lacking.append(
+                        "The charts print state figures for earlier years: use search_docs with "
+                        "include_charts."
+                    )
         with_rows = {fact.place_id for fact, _, _ in found if fact.measure_id == measure.id}
         without = [p.name for p in places.values() if p.id not in with_rows | outside.keys()]
         if without and not lacking:

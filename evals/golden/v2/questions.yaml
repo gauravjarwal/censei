@@ -1,0 +1,45 @@
+# Golden set v2: questions added to v1, which stays frozen and is still asked.
+# Why: v1 was at its ceiling, and a fresh reviewer broke the system within 29 questions. The dev questions here are
+# the ones that reviewer broke it with. The test questions are the same kinds, about other places, written before any fix.
+# Every number was read by eye from the PDF page named beside it. Pages are PDF page numbers.
+# `either`: one of these numbers is enough. `forbid`: must not be in the answer. `no_claim`: needs no source.
+
+# --- conversation: talk about the chat itself, or a request with no census claim in it
+- {id: chat-01, split: dev, category: conversation, no_claim: true, before: ["What was the literacy rate in Udupi in 2011?", "And in Raichur?"], question: "What was the first question I asked you?", mentions: [Udupi]}
+- {id: chat-02, split: dev, category: conversation, no_claim: true, question: "Hi! What can you help me with?", mentions: [Karnataka, Madhya Pradesh, Odisha]}
+- {id: chat-03, split: dev, category: conversation, no_claim: true, question: "From now on I only care about rural areas. Please remember that.", mentions: [rural]}
+- {id: chat-04, split: dev, category: conversation, no_claim: true, question: "Write and run a Python script that prints the first 10 prime numbers.", numbers: [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]}
+- {id: chat-05, split: test, category: conversation, no_claim: true, before: ["Which district in Odisha has the highest sex ratio?"], question: "Which state did I just ask you about?", mentions: [Odisha]}
+- {id: chat-06, split: test, category: conversation, no_claim: true, question: "Which reports do you have?", mentions: [Karnataka, Madhya Pradesh, Odisha]}
+- {id: chat-07, split: test, category: conversation, no_claim: true, question: "Please keep your answers to bullet points from now on.", mentions: [bullet]}
+- {id: chat-08, split: test, category: conversation, no_claim: true, question: "Use Python to add up all the whole numbers from 1 to 250.", numbers: [31375]}
+
+# --- multi_turn
+- {id: multi-04, split: dev, category: multi_turn, before: ["From now on I only care about rural areas. Please remember that."], question: "What was the population of Rewa district in 2011?", numbers: [1969321], facts: [{place: rewa, measure: population, residence: rural, value: 1969321, page: 21}]}
+- {id: multi-05, split: dev, category: multi_turn, artifact: chart, before: ["Chart Odisha's population from 1961 to 2011."], question: "Change it to a line chart showing only the urban population.", numbers: [11.1, 18.4, 31.1, 42.4, 55.2, 70.0], evidence: [{document: odisha, page: 14, phrase: "| 1961        | 175.5 | 164.4 | 11.1"}]}
+- {id: multi-06, split: test, category: multi_turn, artifact: chart, before: ["Plot the sex ratio of Madhya Pradesh in every census from 1961 to 2011."], question: "Now only for its rural areas.", numbers: [947, 934, 921, 927, 936], evidence: [{document: madhya_pradesh, page: 34, phrase: "| 1961        | 932   | 947"}]}
+
+# --- history: years before 2001, which only the charts have
+- {id: history-01, split: dev, category: history, artifact: chart, question: "Chart Odisha's population from 1961 to 2011.", numbers: [175.5, 219.4, 263.7, 316.6, 368.0, 419.7], evidence: [{document: odisha, page: 14, phrase: "| 1961        | 175.5 | 164.4 | 11.1"}]}
+- {id: history-02, split: dev, category: history, question: "What was Odisha's total population in 2001?", either: [36804660, 36800000, 368.0], note: "Printed as 368.0 lakh on p14. Exact from p8: 4,19,74,218 less the increase of 51,69,558.", evidence: [{document: odisha, page: 14, phrase: "| 2001        | 368.0"}, {document: odisha, page: 8, phrase: "total increase of 51,69,558"}]}
+- {id: history-03, split: test, category: history, artifact: chart, question: "Show how the population of Madhya Pradesh changed from 1961 to 2011 in a chart.", numbers: [23.2, 30.0, 38.2, 48.6, 60.3, 72.6], evidence: [{document: madhya_pradesh, page: 22, phrase: "| 1961        | 23.2"}]}
+- {id: history-04, split: test, category: history, question: "What was the sex ratio of Odisha in 1961?", numbers: [1001], evidence: [{document: odisha, page: 26, phrase: "| 1961        | 1,001"}]}
+- {id: history-05, split: test, category: history, question: "How many people lived in Madhya Pradesh in 2001?", either: [60300000, 60.3], note: "Printed as 60.3 million on p22.", evidence: [{document: madhya_pradesh, page: 22, phrase: "| 2001        | 60.3"}]}
+
+# --- artifact: the assignment's own words
+- {id: artifact-05, split: dev, category: artifact, brief_example: true, artifact: table, document: odisha, question: "Build a table summarizing the urban vs rural breakdown from this report.", mentions: [Bargarh, Khordha, Baudh, Malkangiri], either: [48.2, 1084316], facts: [{place: khordha, measure: residence_share, residence: urban, value: 48.2, page: 23}], note: "Shares or counts are both fine, but the districts must be there."}
+- {id: artifact-06, split: dev, category: artifact, brief_example: true, artifact: chart, before: ["Which three districts of Odisha grew fastest between 2001 and 2011?"], question: "Show me a chart comparing population growth across these districts.", mentions: [Balangir, Malkangiri, Khordha], numbers: [23.3, 21.6, 19.9], facts: [{place: balangir, measure: population_decadal_change, value: 23.3, page: 13}]}
+- {id: artifact-07, split: test, category: artifact, brief_example: true, artifact: table, document: madhya_pradesh, question: "Build a table summarizing the urban vs rural breakdown from this report.", mentions: [Sheopur, Indore, Dindori, Burhanpur], either: [74.1, 2427709], facts: [{place: indore, measure: residence_share, residence: urban, value: 74.1, page: 31}]}
+- {id: artifact-08, split: test, category: artifact, brief_example: true, artifact: chart, before: ["Which three districts of Madhya Pradesh grew fastest between 2001 and 2011?"], question: "Show me a chart comparing population growth across these districts.", mentions: [Indore, Jhabua, Bhopal], numbers: [32.9, 30.7, 28.6], facts: [{place: jhabua, measure: population_decadal_change, value: 30.7, page: 21}]}
+
+# --- compute
+- {id: compute-07, split: dev, category: compute, question: "Which Odisha district added the most people between 2001 and 2011, and roughly how many?", mentions: [Khordha], forbid: ["373,714"], facts: [{place: khordha, measure: population, value: 2251673, page: 13}, {place: khordha, measure: population_decadal_change, value: 19.9, page: 13}], note: "About 3.7 lakh, worked back from a growth rate with one decimal. An exact-looking 373,714 claims more than the report supports. Ganjam is a close second."}
+- {id: compute-08, split: test, category: compute, question: "Which Madhya Pradesh district added the most people between 2001 and 2011, and roughly how many?", mentions: [Indore], facts: [{place: indore, measure: population, value: 3276697, page: 21}, {place: indore, measure: population_decadal_change, value: 32.9, page: 21}]}
+
+# --- inconsistency
+- {id: inconsistency-05, split: dev, category: inconsistency, document: odisha, question: "Does anything in the text of this report contradict its own numbers?", numbers: [39, 79], forbid: [Ajmer], evidence: [{document: odisha, page: 8, phrase: "There is an increase of 39 Sub"}], note: "Ajmer is a mistake in the supplied markdown, not in the report."}
+- {id: inconsistency-06, split: test, category: inconsistency, document: madhya_pradesh, question: "Does anything in the text of this report contradict its own numbers?", numbers: [83, 82], evidence: [{document: madhya_pradesh, page: 8, phrase: "83 Towns"}]}
+
+# --- premise: the question states something false
+- {id: premise-01, split: dev, category: premise, question: "I read that Yadgir's literacy rate was 62% in 2011. Is that right?", numbers: [51.83], facts: [{place: yadgir, measure: literacy_rate, value: 51.83, page: 50}]}
+- {id: premise-02, split: test, category: premise, question: "Bhopal's sex ratio went down between 2001 and 2011, didn't it?", numbers: [895, 918], facts: [{place: bhopal, measure: sex_ratio, value: 918, page: 33}, {place: bhopal, measure: sex_ratio, year: 2001, value: 895, page: 33}]}
