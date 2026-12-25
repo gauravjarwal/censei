@@ -65,6 +65,17 @@ NOT_DONE = re.compile(
     r"|not\s+checked)\b",
     re.I,
 )
+# Sentences that say what is missing, or speak to the user. The rest of a partial answer or a
+# refusal is a claim like any other.
+TO_THE_USER = re.compile(r"\b(?:I|you|your)\b", re.I)
+MISSING = re.compile(
+    r"\b(?:no|not|none|neither|nor|cannot|missing|without|only)\b|n['\u2019]t\b", re.I
+)
+IN_THE_REPORTS = re.compile(
+    r"\b(?:reports?|documents?|text|data|figures?|values?|tables?|charts?|census|available|given|"
+    r"covered|covers?|found|listed|mentioned|published|included|provided)\b",
+    re.I,
+)
 HEADING = re.compile(r"^\s*(?:#+\s.*|\*\*[^*]+\*\*:?)\s*$")
 TABLE_FRAME = re.compile(r"^\s*\|?[\s:|-]+\|?\s*$")
 
@@ -147,8 +158,8 @@ def check(
 ) -> list[Problem]:
     """`evidence` maps each known reference to its snippet. An empty result means it passed.
 
-    `chat` is what was said and run in this conversation. Only a reply that makes no claim about
-    the reports may take numbers from it.
+    `chat` is what the user said earlier, and code that has nothing to do with the census. Only a
+    reply that makes no claim about the reports may take numbers from it.
     """
     lines = text.splitlines()
     if status == AnswerStatus.NO_CLAIM:
@@ -201,16 +212,30 @@ def check_no_claim(lines: list[str], evidence: dict[str, str], chat: str) -> lis
         claims = numbers_in(NOT_CLAIMS.sub(" ", REFS.sub(" ", line)))
         if missing := [n.text for n in claims if not supported(n, known)]:
             problems.append(
-                Problem(i, f"{', '.join(missing)} was not said or worked out in this conversation.")
+                Problem(
+                    i,
+                    f"{', '.join(missing)} did not come from the user. If it is a figure from the "
+                    "reports, cite its reference, also when you gave it earlier.",
+                )
             )
     return problems
 
 
 def needs_source(line: str, status: AnswerStatus) -> bool:
-    """Only a full answer must be sourced throughout. The others also say what is missing."""
-    if status != AnswerStatus.ANSWERED or HEADING.match(line) or NOT_DONE.match(line):
+    """Every claim must be sourced. Saying what is missing, or asking something, isn't a claim."""
+    if HEADING.match(line) or NOT_DONE.match(line) or line.rstrip().endswith((":", "?")):
         return False
-    return not line.rstrip().endswith((":", "?"))
+    if status == AnswerStatus.ANSWERED:
+        return True
+    sentences = re.split(r"(?<=[.!?])\s+", line.strip())
+    return any(not is_about_the_gap(s) for s in sentences)
+
+
+def is_about_the_gap(sentence: str) -> bool:
+    """`Odisha has no coastal districts` is a claim. `The reports have no figure for it` isn't."""
+    if sentence.endswith("?") or TO_THE_USER.search(sentence):
+        return True
+    return bool(MISSING.search(sentence) and IN_THE_REPORTS.search(sentence))
 
 
 def explain(text: str, problems: list[Problem]) -> str:
@@ -230,3 +255,13 @@ def without(text: str, problems: list[Problem]) -> str:
     failed = {p.line for p in problems}
     kept = [line for i, line in enumerate(text.splitlines()) if i not in failed]
     return re.sub(r"\n{3,}", "\n\n", "\n".join(kept)).strip()
+
+
+def keep_supported(
+    text: str, status: AnswerStatus, evidence: dict[str, str], question: str, chat: str = ""
+) -> str:
+    """What is left once every failed line is gone. Checked again after each cut, because a line
+    may have leaned on a reference in the line that was removed."""
+    while text and (problems := check(text, status, evidence, question, chat)):
+        text = without(text, problems)
+    return text

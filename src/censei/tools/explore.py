@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import or_, select
 
 from censei.contracts import RelationKind
-from censei.db.models import Relation
+from censei.db.models import Document, Relation
 from censei.ontology.model import MeasureDef, PlaceDef
 from censei.ontology.names import Unknown, measure_names, place_names, plain
 from censei.tools.context import ToolContext, ToolInput, ToolResult
@@ -85,19 +85,22 @@ def _about_place(ctx: ToolContext, place: PlaceDef) -> ExploreResult:
 async def _relations(ctx: ToolContext, wanted: str) -> list[RelatedFact]:
     async with ctx.saving() as db:
         described = Relation.kind == RelationKind.DESCRIBED_AS
-        found = list(
-            await db.scalars(
-                select(Relation)
-                .where(
-                    or_(
-                        Relation.subject == wanted,
-                        Relation.object == wanted,
-                        described & Relation.object.icontains(wanted, autoescape=True),
-                    )
+        statement = (
+            select(Relation)
+            .where(
+                or_(
+                    Relation.subject == wanted,
+                    Relation.object == wanted,
+                    described & Relation.object.icontains(wanted, autoescape=True),
                 )
-                .order_by(Relation.id)
             )
+            .order_by(Relation.id)
         )
+        if ctx.document:
+            statement = statement.join(Document, Document.id == Relation.document_id).where(
+                Document.slug == ctx.document
+            )
+        found = list(await db.scalars(statement))
         refs = await add_sources(
             ctx, db, [Source(r.document_id, r.pdf_page, r.snippet) for r in found]
         )

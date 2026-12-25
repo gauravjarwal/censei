@@ -208,7 +208,7 @@ Python packages were all the newest release on 24 December 2026, pinned exactly.
 - **What:** each reference must exist, and each number on a line must appear in the evidence that line cites, allowing for rounding and for "crore" or "million". A failed answer goes back to the model with the reason, up to twice. After that, the failed lines are removed, or the answer becomes a refusal.
 - **Why code and not a second model:** it costs nothing, gives the same result every time, and can say exactly what is wrong.
 - **Cost:** about one answer in six is sent back (40 of 231 in the baseline), which adds a model call. The answer appears only after the check, not word by word.
-- **What it can't see:** whether a number is attached to the right place, year or meaning (see 27), and claims without numbers in a partial answer or a refusal. A wrong claim that something is missing is only caught in one way: a refusal is sent back if the agent never searched the text.
+- **What it can't see:** whether a number is attached to the right place, year or meaning (see 27), and a claim without numbers in a reply labelled `no_claim`. A wrong claim that something is missing is only caught in one way: a refusal is sent back if the agent never searched the text.
 - **Where:** `src/censei/verify/citations.py`, `check_answer` in `src/censei/agent/agent.py`.
 
 ## 25. Each turn is a fresh conversation with a summary of what exists
@@ -259,7 +259,7 @@ Python packages were all the newest release on 24 December 2026, pinned exactly.
 - **Why the evals missed it:** golden set v1 asked about the census only, and its artifact questions were easier than the assignment's own wording. We had written the questions and the system with the same assumptions.
 - **What we did first:** golden set v2. Its dev questions are the ones that failed. Its test questions are the same kinds about other places, written before any fix.
 - **Fixes and their causes:**
-  - A reply that makes no claim about the census has its own status, `no_claim`. It needs no source, but its numbers must have been said or printed in the conversation, so it isn't a way around the check.
+  - A reply that makes no claim about the census has its own status, `no_claim`. It needs no source, but its numbers have to come from the user or from unrelated code (tightened in 31).
   - A chart's title and its numbers were stored as separate passages, so a search found the title only. They are now one passage. Image descriptions that ran over several lines weren't recognised, which let misread chart values pass as printed ones.
   - A refusal is sent back if the agent never searched the text.
   - The check now rejects "Yes, it was 62% [S1]" when 62 comes only from the user, and reads "ninety percent". It accepts an openly rounded "about 373,700", which it used to push into a falsely exact 373,714.
@@ -273,3 +273,19 @@ Python packages were all the newest release on 24 December 2026, pinned exactly.
 
 - **How much to trust it:** three full runs during the last fixes gave v2 test 0.95, 0.90 and 0.92, so read it as about 0.9. Dev was tuned on, so its 1.00 says little. Set v2 was read from the PDFs by the author of the fixes, and nobody else has checked it yet.
 - **Where:** `evals/golden/v2/`, `src/censei/verify/citations.py`, `src/censei/ingest/report.py`.
+
+## 31. An independent code review found ten real problems
+
+- **What happened:** a cloud review read all the code (73 files) with no knowledge of how it was built. All ten findings were right: we reproduced nine on the old code and turned them into tests. The tenth, on ownership, was not a leak, but it broke our own rule.
+- **The check had three ways around it.** The evals missed them, because the model had not used them:
+  - After the last try, failed lines were cut and the rest was shown unchecked. A kept line could have relied on the reference in the line that was cut. Now what is left is checked again until it passes.
+  - A `no_claim` reply could take numbers from the agent's own notes and code output, and the agent writes both. Now only the user's words count, plus code output when the reply isn't about the census. Repeating an earlier figure needs its reference.
+  - Only a full answer needed a source for claims without numbers. Now a partial answer and a refusal do too, except where they say what is missing.
+- **Crashes and dead ends:** a lookup crashed if a row that failed our arithmetic checks came after one that passed. No fact fails them today, so nobody had seen it. If saving an answer failed, the stream ended with no message and the conversation stayed locked for minutes.
+- **Scope:** `explore_ontology` ignored the report the user had picked. A refusal could show a chart it never mentioned.
+- **Eval budget:** failed questions counted as free. They now count, and an unknown price counts as the most one question may cost.
+- **Sandbox queue:** the caller gave up after 50 seconds, but its run stayed in the queue. A run that would wait over 25 seconds is now turned away.
+- **Ownership:** four queries relied on an earlier ownership check. All now go through `owned()`, which joins to the user.
+- **Still open:** the agent picks its own status, so a claim without numbers labelled `no_claim` still passes.
+- **Measured** (Haiku, 3 repeats, `evals/runs/20261225-153752-review-fixes.json`): dev 0.992 (baseline 1.00), test 0.964 (baseline 0.973), v2 test 0.923 (the same). That is one more miss on each side, out of 120 and 111 answers, so the scores show no gain and no clear loss. The fixes close holes that the golden set doesn't test. The unit and API tests are their proof. `evals/baseline.json` stays as it was.
+- **Where:** `keep_supported` and `is_about_the_gap` in `src/censei/verify/citations.py`, `_said` in `src/censei/agent/agent.py`, `owned` in `src/censei/db/models.py`, `tests/unit/test_supervisor.py`.

@@ -350,7 +350,8 @@ async def test_an_unexpected_error_is_not_shown_to_the_user(server):
     user = await server.user()
     session = await server.session(user)
     steps = await server.ask(user, session, "Q?", explode)
-    assert steps[-1]["detail"] == {"message": "Something went wrong on our side. Please try again."}
+    assert steps[-1]["detail"]["message"] == "Something went wrong on our side. Please try again."
+    assert "secret" not in str(steps[-1])
 
 
 async def test_a_turn_left_by_a_killed_server_does_not_block_the_conversation(server):
@@ -440,11 +441,11 @@ async def test_without_a_model_key_only_asking_is_unavailable(server):
 
 
 @pytest.mark.req("R6")
-async def test_a_question_about_the_conversation_is_answered_without_a_source(server):
+async def test_a_question_about_the_conversation_is_answered(server):
     user = await server.user()
     session = await server.session(user)
     await server.ask(user, session, "Yadgir?", call("query_facts", **LITERACY), say(GOOD))
-    reply = "You first asked about Yadgir, and I said 51.83%."
+    reply = "You first asked about Yadgir, and I said 51.83% [S1]."
     steps = await server.ask(user, session, "What did I ask first?", say(reply, "no_claim"))
     answer = steps[-1]["detail"]["answer"]
     assert (answer["status"], answer["text"]) == ("no_claim", reply)
@@ -515,3 +516,74 @@ async def test_try_again_knows_which_question_failed(server):
     await server.ask(user, session, "Try again", call("query_facts", **LITERACY), say(GOOD))
     latest = server.model.seen[-1][-3].parts[-1].content
     assert "got no answer, because it failed: Literacy in Yadgir?" in latest
+
+
+# --- Cases the cloud review found
+
+
+async def test_a_note_or_a_print_cannot_pass_off_a_census_figure(server):
+    user = await server.user()
+    session = await server.session(user)
+    server.sandbox.result = RunResult(status=RunStatus.OK, stdout="94.0\n")
+    claim = "Kerala's literacy rate is 94.0%."
+    steps = await server.ask(
+        user, session, "Literacy in Kerala?",
+        call("save_note", text=claim), call("run_python", code="print(94.0)"),
+        *[say(claim, "no_claim")] * 3,
+    )  # fmt: skip
+    assert "94" not in steps[-1]["detail"]["answer"]["text"]
+
+
+async def test_an_earlier_figure_can_be_repeated_only_with_its_source(server):
+    user = await server.user()
+    session = await server.session(user)
+    await server.ask(user, session, "Yadgir?", call("query_facts", **LITERACY), say(GOOD))
+    cited = "You asked about Yadgir, and I said 51.83% [S1]."
+    steps = await server.ask(
+        user, session, "What did you say?",
+        say(cited.replace(" [S1]", ""), "no_claim"), say(cited, "no_claim"),
+    )  # fmt: skip
+    assert [s["kind"] for s in steps].count("rejected") == 1
+    assert steps[-1]["detail"]["answer"]["citations"][0]["page"] == 50
+
+
+async def test_a_refusal_does_not_show_a_chart_it_never_mentioned(server):
+    user = await server.user()
+    session = await server.session(user)
+    chart = RunArtifact(kind="chart", title="Literacy", content='{"data": []}')
+    server.sandbox.result = RunResult(status=RunStatus.OK, stdout="51.83", artifacts=[chart])
+    steps = await server.ask(
+        user, session, "Chart it for 2021",
+        call("query_facts", **LITERACY), call("search_docs", query="literacy 2021"),
+        call("run_python", code="save_chart()", datasets=["D1"]),
+        say("I can't find 2021 in the reports.", "refused"),
+    )  # fmt: skip
+    answer = steps[-1]["detail"]["answer"]
+    assert (answer["status"], answer["artifacts"], answer["citations"]) == ("refused", [], [])
+
+
+async def test_an_answer_that_cannot_be_saved_ends_in_an_error_and_frees_the_chat(
+    server, monkeypatch
+):
+    user = await server.user()
+    session = await server.session(user)
+
+    async def disk_full(*args):
+        raise OSError("No space left on device")
+
+    with monkeypatch.context() as broken:
+        broken.setattr(server.chat, "_save", disk_full)
+        steps = await server.ask(user, session, "Hi", say("Hello.", "no_claim"))
+    assert steps[-1]["kind"] == "error"
+    assert "couldn't be saved" in steps[-1]["detail"]["message"]
+    steps = await server.ask(user, session, "Hi again", say("Hello.", "no_claim"))
+    assert steps[-1]["kind"] == "answer"
+
+
+async def test_a_failed_turn_still_reports_what_it_used(server):
+    user = await server.user()
+    session = await server.session(user)
+    steps = await server.ask(user, session, "Loop?", *[call("query_facts", **LITERACY)] * 7)
+    server.model.replies.clear()
+    assert steps[-1]["kind"] == "error"
+    assert steps[-1]["detail"]["usage"]["model_calls"] == 6

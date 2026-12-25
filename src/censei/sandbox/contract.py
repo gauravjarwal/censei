@@ -9,6 +9,9 @@ from censei.contracts import ArtifactKind
 SOCKET = "/run/sandbox/sandbox.sock"
 
 TIME_LIMIT_SECONDS = 20
+WAIT_LIMIT_SECONDS = 25
+"""For a free slot, when other runs are going."""
+CALLER_WAITS_SECONDS = WAIT_LIMIT_SECONDS + TIME_LIMIT_SECONDS + 10
 OUTPUT_LIMIT_BYTES = 64 * 1024
 ARTIFACT_LIMIT_BYTES = 4 * 1024 * 1024
 

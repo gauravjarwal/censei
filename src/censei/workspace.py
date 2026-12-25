@@ -58,10 +58,9 @@ class Workspace:
             raise WorkspaceError(f"There is no dataset '{handle}'. Datasets: {known}.")
         return (self.folder / "data" / f"{handle}.csv").read_text()
 
-    def transcript(self) -> str:
-        """What was said, noted, run and printed. Not lookups: those have to be cited."""
-        kept = [n for n in self.files() if n in {"history.md", "notes.md"} or n.startswith("runs/")]
-        return "\n".join(self.read(name) for name in kept)
+    def code_runs(self) -> str:
+        """All code that was run in this conversation, and what it printed."""
+        return "\n".join(self.read(name) for name in self.files() if name.startswith("runs/"))
 
     # --- Writing
 
@@ -103,7 +102,8 @@ class Workspace:
 
 def to_csv(rows: list[dict[str, Any]]) -> str:
     text = io.StringIO()
-    writer = csv.DictWriter(text, fieldnames=list(rows[0]), lineterminator="\n")
+    columns = list(dict.fromkeys(key for row in rows for key in row))  # some rows have extra ones
+    writer = csv.DictWriter(text, fieldnames=columns, lineterminator="\n")
     writer.writeheader()
     writer.writerows(rows)
     return text.getvalue()

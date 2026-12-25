@@ -107,10 +107,10 @@ needed. That's also how it decides what kind of question it has, so a separate r
 
 **One agent, not several.** Each question is one line of work; handing it between agents adds calls and can lose evidence. Reconsider for long multi-document reports.
 
-**Answer type:** `answered | partial | refused | needs_clarification`, text with refs, artifacts, warnings.
+**Answer type:** `answered | partial | refused | needs_clarification | no_claim`, text with refs, artifacts, warnings.
 
 **Citation verifier** (plain code). Each ref must exist, and each number must appear in the evidence it cites, allowing rounding. If not, Pydantic AI sends the reason back and the
-model gets two more tries; after that we drop the claim or refuse. Known gap: code could print a hard-coded number; goes in the failure analysis.
+model gets two more tries; after that we drop the claim, check what is left again, or refuse. Known gap: code could print a hard-coded number; goes in the failure analysis.
 
 **Limits per question:** 12 model calls, a cost cap, a total time limit. Code errors return to the model as text so it can fix them.
 
@@ -129,6 +129,7 @@ Each turn gets recent Q&A, notes, and an index of artifacts and refs. Older deta
 ## 7. Sandbox
 
 New process per run, as a user id of its own: read-only filesystem except temp, no Linux capabilities, limits on CPU, memory, processes, output (64 KB) and time (20 s).
+Two runs at once. A run that finds no free slot within 25 s is turned away, so abandoned runs can't pile up.
 Inputs and outputs travel in the request, so it keeps no state and can be replicated. It shares the host kernel; the container runtime is configurable for gVisor, which is untested.
 
 ## 8. API

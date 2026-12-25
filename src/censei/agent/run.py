@@ -85,6 +85,7 @@ class CensusAgent:
                     if Agent.is_call_tools_node(node):
                         response = node.model_response
                         models.append(response.model_name or "unknown")
+                        deps.spent = usage_of(usage, models)
                         yield _model_step(response, round((time.monotonic() - asked) * 1000))
                         async with node.stream(run.ctx) as events:
                             async for event in events:
@@ -100,6 +101,8 @@ class CensusAgent:
             raise AgentFailedError(
                 "The language model didn't return a usable answer. Please try again."
             ) from error
+        finally:
+            deps.spent = usage_of(usage, models)
         if result is None:
             raise AgentFailedError(
                 "The language model stopped without an answer. Please try again."

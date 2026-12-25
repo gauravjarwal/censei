@@ -23,6 +23,7 @@ from censei.agent.agent import Deps, Draft, artifact_id
 from censei.agent.run import AgentFailedError, CensusAgent, Outcome, PastTurn
 from censei.contracts import (
     Answer,
+    AnswerStatus,
     ArtifactLink,
     Citation,
     Role,
@@ -31,7 +32,7 @@ from censei.contracts import (
     TurnStatus,
     Usage,
 )
-from censei.db.models import Artifact, ChatSession, Document, Evidence, Message, Turn
+from censei.db.models import Artifact, ChatSession, Document, Evidence, Message, Turn, owned
 from censei.ontology.model import Ontology
 from censei.retrieval.embeddings import Embedder
 from censei.sandbox.client import Sandbox
@@ -40,9 +41,11 @@ from censei.verify.citations import refs_in
 from censei.workspace import Workspace
 
 NEW_TITLE = "New chat"
+NOT_SAVED = "The answer couldn't be saved. Please ask again."
 TITLE_LENGTH = 60
 TURNS_SHOWN = 6
 SNIPPET_SHOWN = 160
+NOTHING_TO_SHOW = {AnswerStatus.REFUSED, AnswerStatus.NEEDS_CLARIFICATION}
 
 log = structlog.get_logger()
 
@@ -130,8 +133,8 @@ class Chat:
         """Yields every step. The last one is the answer, or an error that is safe to show."""
         started = time.monotonic()
         steps: list[Step] = []
-        usage = Usage()
         answer: Answer | None = None
+        deps: Deps | None = None
         # What it stays if we are stopped from outside. Every other ending sets its own.
         status, problem = TurnStatus.CANCELLED, "Stopped."
         workspace = Workspace(self.workspaces, asked.session_id)
@@ -146,7 +149,6 @@ class Chat:
                 deps, prompt, history = await self._prepare(asked, workspace)
                 async for event in self.agent.run(deps, prompt, history):
                     if isinstance(event, Outcome):
-                        usage = event.usage
                         answer = await self._finish(deps, event.draft)
                         status = TurnStatus.COMPLETED
                     else:
@@ -162,18 +164,36 @@ class Chat:
             status = TurnStatus.FAILED
             problem = "Something went wrong on our side. Please try again."
         finally:
+            usage = deps.spent if deps else Usage()
+            used = {"usage": usage.model_dump(mode="json")}
             if answer:
-                detail = {
-                    "answer": answer.model_dump(mode="json"),
-                    "usage": usage.model_dump(mode="json"),
-                }
+                detail = {"answer": answer.model_dump(mode="json")} | used
                 last = note(Step(kind=StepKind.ANSWER, detail=detail))
             else:
-                last = note(Step(kind=StepKind.ERROR, detail={"message": problem}))
-                usage = usage_so_far(steps)
+                last = note(Step(kind=StepKind.ERROR, detail={"message": problem} | used))
             # Saved even if the request is being cancelled, or the turn would look stuck forever.
-            await asyncio.shield(self._save(asked, workspace, status, answer, usage, steps))
+            try:
+                await asyncio.shield(self._save(asked, workspace, status, answer, usage, steps))
+            except Exception:
+                log.exception("turn_not_saved", turn_id=str(asked.turn_id))
+                last = note(Step(kind=StepKind.ERROR, detail={"message": NOT_SAVED} | used))
+                await asyncio.shield(self._close_unsaved(asked))
         yield last
+
+    async def _close_unsaved(self, asked: Asked) -> None:
+        """Frees the conversation for the next question. If the database is what failed, this
+        fails too, and `_release_if_stuck` frees it later."""
+        try:
+            async with self.sessions.begin() as db:
+                await db.execute(
+                    update(Turn)
+                    .where(Turn.id == asked.turn_id)
+                    .values(
+                        status=TurnStatus.FAILED, error=NOT_SAVED, finished_at=datetime.now(UTC)
+                    )
+                )
+        except Exception:
+            log.exception("turn_not_closed", turn_id=str(asked.turn_id))
 
     async def _prepare(
         self, asked: Asked, workspace: Workspace
@@ -200,7 +220,14 @@ class Chat:
             skills=self.skills,
             document=document.slug if document else None,
         )
-        deps = Deps(tools, asked.question, check_citations=self.check_citations)
+        # Numbered, so that "you have asked 3 questions" has something behind it.
+        asked_all = [*questions, *([unanswered] if unanswered else []), asked.question]
+        deps = Deps(
+            tools,
+            asked.question,
+            check_citations=self.check_citations,
+            asked_before=[f"{n}. {q}" for n, q in enumerate(asked_all, start=1)],
+        )
         prompt = prompt_for(
             asked.question, document.title if document else None, workspace, answers, unanswered
         )
@@ -211,9 +238,9 @@ class Chat:
         tools = deps.tools
         async with self.sessions() as db:
             rows = await db.execute(
-                select(Evidence, Document.slug)
+                owned(Evidence, tools.user_id, tools.session_id)
                 .outerjoin(Document, Document.id == Evidence.document_id)
-                .where(Evidence.session_id == tools.session_id)
+                .add_columns(Document.slug)
             )
             known = {
                 e.ref: Citation(
@@ -225,13 +252,13 @@ class Chat:
             made = {
                 artifact_id(a.path): a
                 for a in await db.scalars(
-                    select(Artifact)
-                    .where(Artifact.session_id == tools.session_id)
-                    .order_by(Artifact.created_at)
+                    owned(Artifact, tools.user_id, tools.session_id).order_by(Artifact.created_at)
                 )
             }
         new = [name for name, a in made.items() if a.turn_id == tools.turn_id]
-        shown = [a for a in draft.artifacts if a in made] or new[-1:]
+        shown = [a for a in draft.artifacts if a in made]
+        if not shown and draft.status not in NOTHING_TO_SHOW:
+            shown = new[-1:]  # the model drew it but forgot to list it
         cited = [known[ref] for ref in refs_in(draft.text) if ref in known]
         # What a cited calculation, or a chart or table, was made from. Those are claims as well.
         made_from = [c.source_refs for c in cited] + [made[a].source_refs for a in shown]
@@ -366,16 +393,3 @@ def history_of(turns: list[tuple[str, Answer]]) -> str:
         for number, (question, answer) in enumerate(turns, start=1)
     ]
     return "# Conversation\n\n" + "\n".join(parts)
-
-
-def usage_so_far(steps: list[Step]) -> Usage:
-    """For a turn that failed: what it had used by then. The cost isn't known."""
-    calls = [s for s in steps if s.kind == StepKind.MODEL_CALL]
-    return Usage(
-        model=" + ".join(dict.fromkeys(s.name for s in calls)) or None,
-        model_calls=len(calls),
-        tool_calls=sum(s.kind == StepKind.TOOL_CALL for s in steps),
-        input_tokens=sum(s.detail["input_tokens"] for s in calls),
-        cached_tokens=sum(s.detail["cached_tokens"] for s in calls),
-        output_tokens=sum(s.detail["output_tokens"] for s in calls),
-    )

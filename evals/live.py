@@ -30,7 +30,7 @@ import structlog
 from sqlalchemy import delete, select
 
 from censei.agent.models import build_model
-from censei.agent.run import CensusAgent
+from censei.agent.run import CensusAgent, Limits
 from censei.chat import Chat
 from censei.config import get_settings
 from censei.contracts import Answer, AnswerStatus, ArtifactKind, Citation, EvidenceKind, StepKind
@@ -182,6 +182,14 @@ class Budget:
         return self.spent >= self.limit
 
 
+def cost_of(usage: dict[str, Any]) -> float:
+    """If a price isn't known, assume the most one question may cost, so the budget still holds."""
+    if usage["cost_usd"] is not None:
+        return float(usage["cost_usd"])
+    is_free = "/" in (usage["model"] or "")  # NVIDIA's free tier, whose names look like a/b
+    return 0.0 if is_free or not usage["model_calls"] else float(Limits().cost_usd)
+
+
 async def ask(
     chat: Chat, user: uuid.UUID, documents: dict[str, int], pages: Pages, question: Question
 ) -> dict[str, Any]:
@@ -202,9 +210,9 @@ async def ask(
     for text in [*question.before, question.question]:
         asked = await chat.ask(user, session_id, text, str(uuid.uuid4()))
         steps = [step async for step in chat.answer(asked)]
+        record["cost_usd"] += cost_of(steps[-1].detail["usage"])
         if steps[-1].kind == StepKind.ERROR:
             return record | {"error": steps[-1].detail["message"], "scores": {"passed": False}}
-        record["cost_usd"] += steps[-1].detail["usage"]["cost_usd"] or 0.0
     answer = Answer.model_validate(steps[-1].detail["answer"])
     folder = chat.workspaces / str(session_id) / "artifacts"
     artifacts = [

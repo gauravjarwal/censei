@@ -24,9 +24,11 @@ from sqlalchemy import (
     Index,
     MetaData,
     Numeric,
+    Select,
     Text,
     UniqueConstraint,
     func,
+    select,
     text,
 )
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB, TSVECTOR
@@ -350,3 +352,14 @@ class Artifact(Base):
     path: Mapped[str]
     source_refs: Mapped[list[str]]
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+
+
+def owned[T: (Evidence, Artifact)](
+    kind: type[T], user_id: uuid.UUID, session_id: uuid.UUID
+) -> Select[T]:
+    """A conversation's evidence or artifacts, and nothing if it belongs to someone else."""
+    return (
+        select(kind)
+        .join(ChatSession, ChatSession.id == kind.session_id)
+        .where(ChatSession.id == session_id, ChatSession.user_id == user_id)
+    )

@@ -4,7 +4,7 @@ from typing import Protocol
 
 import httpx2
 
-from censei.sandbox.contract import SOCKET, TIME_LIMIT_SECONDS, RunRequest, RunResult
+from censei.sandbox.contract import CALLER_WAITS_SECONDS, SOCKET, RunRequest, RunResult
 
 
 class SandboxUnavailableError(Exception):
@@ -17,11 +17,10 @@ class Sandbox(Protocol):
 
 class SocketSandbox:
     def __init__(self, socket: str = SOCKET) -> None:
-        # Twice the limit of one run, because a run may wait for others to finish first.
         self._http = httpx2.AsyncClient(
             transport=httpx2.AsyncHTTPTransport(uds=socket),
             base_url="http://sandbox",
-            timeout=httpx2.Timeout(TIME_LIMIT_SECONDS * 2 + 10, connect=2),
+            timeout=httpx2.Timeout(CALLER_WAITS_SECONDS, connect=2),
         )
 
     async def run(self, request: RunRequest) -> RunResult:

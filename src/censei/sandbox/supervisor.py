@@ -14,6 +14,7 @@ from censei.sandbox.contract import (
     ARTIFACT_LIMIT_BYTES,
     OUTPUT_LIMIT_BYTES,
     TIME_LIMIT_SECONDS,
+    WAIT_LIMIT_SECONDS,
     RunArtifact,
     RunRequest,
     RunResult,
@@ -88,9 +89,22 @@ async def clean_up(user_id: int) -> None:
     await cleaner.wait()
 
 
+class BusyError(Exception):
+    """Too many other runs are waiting."""
+
+
 async def run(request: RunRequest, time_limit: float = TIME_LIMIT_SECONDS) -> RunResult:
-    async with _slots:
+    """Turned away if no slot frees up in time. Otherwise the caller would give up first, and its
+    abandoned run would still take a slot from the next one."""
+    try:
+        async with asyncio.timeout(WAIT_LIMIT_SECONDS):
+            await _slots.acquire()
+    except TimeoutError as error:
+        raise BusyError from error
+    try:
         return await _run(request, next(_user_ids), time_limit)
+    finally:
+        _slots.release()
 
 
 async def _run(request: RunRequest, user_id: int, time_limit: float) -> RunResult:

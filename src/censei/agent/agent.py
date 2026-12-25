@@ -6,15 +6,19 @@ from pathlib import Path
 
 from pydantic import BaseModel, Field
 from pydantic_ai import Agent, ModelRetry, RunContext
-from sqlalchemy import select
 
-from censei.contracts import AnswerStatus
-from censei.db.models import Artifact, Evidence
+from censei.contracts import AnswerStatus, Usage
+from censei.db.models import Artifact, Evidence, owned
 from censei.tools import explore, facts, memory, python, search
 from censei.tools.context import ToolContext
 from censei.verify import citations
 
 ANSWER_RETRIES = 2
+CENSUS_WORDS = re.compile(
+    r"\b(?:litera\w+|population|sex ratio|gender ratio|decadal|densit\w+|scheduled|castes?|tribes?|"
+    r"tribal|workers?|cultivators?|labourers?|households?|districts?|villages?|towns?|urban|rural)\b",
+    re.I,
+)
 NOT_AN_ANSWER = (
     "That isn't an answer yet, and the user sees only this text. Call the tools you need now, "
     "then answer the question."
@@ -52,7 +56,10 @@ class Deps:
     """The user's own words. Numbers in them don't need a source."""
     check_citations: bool = True
     """Only an experiment turns this off, to measure what the check is worth."""
+    asked_before: list[str] = field(default_factory=list)
     has_searched: bool = False
+    spent: Usage = field(default_factory=Usage)
+    """Kept up to date while the agent works, so that a turn that fails can report it too."""
     rejections: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
 
@@ -138,7 +145,7 @@ async def check_answer(ctx: RunContext[Deps], draft: Draft) -> Draft:
         deps.rejections.append(SEARCH_FIRST)
         raise ModelRetry(SEARCH_FIRST)
     evidence, artifacts = await _known(deps.tools)
-    said = deps.tools.workspace.transcript() if draft.status == AnswerStatus.NO_CLAIM else ""
+    said = _said(deps, draft)
     problems = citations.check(draft.text, draft.status, evidence, deps.question, said)
     unknown = [a for a in draft.artifacts if a not in artifacts]
     if not problems and not unknown:
@@ -151,7 +158,7 @@ async def check_answer(ctx: RunContext[Deps], draft: Draft) -> Draft:
     if not ctx.last_attempt:
         raise ModelRetry(message.strip())
 
-    kept = citations.without(draft.text, problems)
+    kept = citations.keep_supported(draft.text, draft.status, evidence, deps.question, said)
     shown = [a for a in draft.artifacts if a in artifacts]
     if draft.status == AnswerStatus.NO_CLAIM and kept:
         return Draft(status=AnswerStatus.NO_CLAIM, text=kept, artifacts=shown)
@@ -161,16 +168,24 @@ async def check_answer(ctx: RunContext[Deps], draft: Draft) -> Draft:
     return Draft(status=AnswerStatus.PARTIAL, text=kept, artifacts=shown)
 
 
+def _said(deps: Deps, draft: Draft) -> str:
+    """What a reply without claims may take numbers from: the user's words, and the output of code
+    that has nothing to do with the census. The model writes that code and its own notes, so
+    neither can vouch for a census figure."""
+    if draft.status != AnswerStatus.NO_CLAIM:
+        return ""
+    talk = f"{deps.question} {draft.text}"
+    places = (name for p in deps.tools.ontology.places for name in (p.name, *p.aliases))
+    about_census = CENSUS_WORDS.search(talk) or any(p.lower() in talk.lower() for p in places)
+    runs = [] if about_census else [deps.tools.workspace.code_runs()]
+    return "\n".join([*deps.asked_before, *runs])
+
+
 async def _known(tools: ToolContext) -> tuple[dict[str, str], list[str]]:
     async with tools.sessions() as db:
-        found = await db.execute(
-            select(Evidence.ref, Evidence.snippet).where(Evidence.session_id == tools.session_id)
-        )
-        evidence = {row.ref: row.snippet for row in found}
-        paths = await db.scalars(
-            select(Artifact.path).where(Artifact.session_id == tools.session_id)
-        )
-        return evidence, [artifact_id(path) for path in paths]
+        evidence = await db.scalars(owned(Evidence, tools.user_id, tools.session_id))
+        artifacts = await db.scalars(owned(Artifact, tools.user_id, tools.session_id))
+        return {e.ref: e.snippet for e in evidence}, [artifact_id(a.path) for a in artifacts]
 
 
 def artifact_id(path: str) -> str:

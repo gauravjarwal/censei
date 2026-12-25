@@ -29,7 +29,7 @@ from censei.tools.memory import (
 )
 from censei.tools.python import RunPython, run_python
 from censei.tools.search import SearchQuery, search_docs
-from censei.workspace import Workspace
+from censei.workspace import Workspace, to_csv
 from tests.fakes import DATA, FakeSandbox, NoModel
 
 pytestmark = pytest.mark.docker
@@ -398,3 +398,19 @@ async def test_skills_are_found_on_disk_when_asked_for(ctx):
     assert result.text == "Use a bar chart.\n\n---\nEnd."
     missing = await read_skill(ctx, ReadSkill(name="../chart"))
     assert missing.problems == ["There is no such skill. Skills: chart."]
+
+
+# --- Cases the cloud review found
+
+
+async def test_relations_stay_inside_the_report_the_user_picked(ctx):
+    everywhere = await explore_ontology(ctx, ExploreQuery(name="coastal"))
+    ctx.document = "madhya_pradesh"
+    result = await explore_ontology(ctx, ExploreQuery(name="coastal"))
+    assert everywhere.relations
+    assert result.relations == []
+
+
+def test_rows_with_a_failed_check_can_follow_rows_without_one():
+    rows = [{"ref": "S1", "value": 1}, {"ref": "S2", "value": 2, "check": "failed"}]
+    assert to_csv(rows) == "ref,value,check\nS1,1,\nS2,2,failed\n"

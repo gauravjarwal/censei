@@ -3,7 +3,7 @@
 import pytest
 
 from censei.contracts import AnswerStatus
-from censei.verify.citations import check, explain, numbers_in, refs_in, without
+from censei.verify.citations import check, explain, keep_supported, numbers_in, refs_in, without
 
 EVIDENCE = {
     "S1": "Statement 21: Literacy rate. Yadgir: Literacy rate 2011, total: 51.83",
@@ -126,7 +126,7 @@ def test_talk_about_the_chat_needs_no_source_but_cannot_bring_in_a_new_number():
     ok = "Your first question was about literacy in Udupi. I said 86.24%."
     assert check(ok, AnswerStatus.NO_CLAIM, EVIDENCE, "", chat) == []
     [problem] = check("Raichur is at 59.56%.", AnswerStatus.NO_CLAIM, EVIDENCE, "", chat)
-    assert "59.56 was not said" in problem.message
+    assert "59.56 did not come from the user" in problem.message
 
 
 def test_a_unit_named_in_a_charts_title_applies_to_its_numbers():
@@ -137,3 +137,25 @@ def test_a_unit_named_in_a_charts_title_applies_to_its_numbers():
     for text in ("368.0 lakh", "3.68 crore", "36.8 million"):
         assert check(f"It was {text} [S1].", AnswerStatus.ANSWERED, evidence, "") == []
     assert check("It was 368.0 lakh [S2].", AnswerStatus.ANSWERED, evidence, "") != []
+
+
+# --- Cases the cloud review found
+
+
+def test_a_line_that_leaned_on_a_removed_reference_is_removed_too():
+    text = "Population was 1,234 and literacy 51.83% [S1].\nThe rate is also 51.8 there."
+    kept = keep_supported(text, AnswerStatus.ANSWERED, EVIDENCE, "")
+    assert kept == ""
+
+
+@pytest.mark.parametrize("status", [AnswerStatus.PARTIAL, AnswerStatus.REFUSED])
+def test_a_claim_without_numbers_needs_a_source_in_a_partial_answer_too(status):
+    assert problems("Karnataka's literacy is the highest of the three.", status) != []
+    assert problems("Odisha has no coastal districts.", status) != []
+    for honest in (
+        "I can't find that figure in the text of the reports.",
+        "The reports don't cover income. I can look up literacy if you want.",
+        "Which state do you mean?",
+        "Karnataka's literacy is the highest of the three [S1].",
+    ):
+        assert problems(honest, status) == [], honest

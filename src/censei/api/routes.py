@@ -28,7 +28,7 @@ from censei.chat import (
     delete_session,
 )
 from censei.contracts import Answer, DocumentStatus, Role, Step, StepKind
-from censei.db.models import Artifact, ChatSession, Document, Message, Turn
+from censei.db.models import Artifact, ChatSession, Document, Message, Turn, owned
 from censei.workspace import Workspace
 
 router = APIRouter()
@@ -218,9 +218,8 @@ async def artifact(
     artifact_id: str, session: MySession, shared: Shared, db: Database
 ) -> schemas.ArtifactOut:
     found = await db.scalar(
-        select(Artifact).where(
-            Artifact.session_id == session.id,
-            Artifact.path.startswith(f"artifacts/{artifact_id}/", autoescape=True),
+        owned(Artifact, session.user_id, session.id).where(
+            Artifact.path.startswith(f"artifacts/{artifact_id}/", autoescape=True)
         )
     )
     if found is None:

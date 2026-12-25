@@ -6,7 +6,7 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from censei.contracts import EvidenceKind
-from censei.db.models import ChatSession, Evidence, Turn
+from censei.db.models import ChatSession, Evidence, Turn, owned
 from censei.tools.context import ToolContext
 
 
@@ -71,7 +71,7 @@ async def unknown_refs(ctx: ToolContext, db: AsyncSession, refs: list[str]) -> l
 
 
 async def _evidence(ctx: ToolContext, db: AsyncSession, kind: EvidenceKind) -> list[Evidence]:
-    owned = await db.scalar(
+    is_mine = await db.scalar(
         select(func.count())
         .select_from(Turn)
         .join(ChatSession, ChatSession.id == Turn.session_id)
@@ -81,9 +81,9 @@ async def _evidence(ctx: ToolContext, db: AsyncSession, kind: EvidenceKind) -> l
             ChatSession.user_id == ctx.user_id,
         )
     )
-    if not owned:
+    if not is_mine:
         raise NotYourSessionError
     found = await db.scalars(
-        select(Evidence).where(Evidence.session_id == ctx.session_id, Evidence.kind == kind)
+        owned(Evidence, ctx.user_id, ctx.session_id).where(Evidence.kind == kind)
     )
     return list(found)
