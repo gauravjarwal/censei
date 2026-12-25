@@ -305,8 +305,17 @@ Python packages were all the newest release on 24 December 2026, pinned exactly.
 
 - **What happened:** we checked the 77 questions of v1 and v2 against every line of the assignment. Expected figures covered 8 of 37 measures and never men or women separately. No question expected a clarifying question or a partial answer, and nobody asked where a figure came from.
 - **What:** v3 adds 85 questions, so there are 162. The cases for one point differ in wording, place, measure, sex, year or difficulty. `evals/COVERAGE.md` lists each point and what is still not covered. A test fails if any kind of question has fewer than two cases in either split.
-- **How far to trust it:** it was written before the agent saw it. Every table value read by eye matched the database. Nobody but its author has checked it.
+- **How far to trust it:** it was written before the agent saw it. Every table value read by eye matched the database. Three fresh agents then checked it (34).
 - **What the agent got wrong on the first try:** dev 0.825, test 0.822. That run also held three scoring mistakes, since corrected, and wasn't kept, so read these as rough. Weakest: where a figure comes from (0.25), running broken code (0.61) and long chats (0.71).
 - **Fixes:** the agent now sees the PDF page of each source and may name it, and the check confirms it. The first questions of a long chat stay listed. The check no longer rejects a clarifying question that says what the reports cover. Code is run even if it is expected to fail.
 - **Not measured yet:** the fixes have tests, but no eval has been run since, so there is no claim that scores improved.
 - **Where:** `evals/golden/v3/`, `evals/COVERAGE.md`, `src/censei/verify/citations.py`, `prompt_for` in `src/censei/chat.py`.
+
+## 34. Frozen golden sets are corrected beside the files, not in them
+
+- **What happened:** three fresh agents each checked all 162 questions and 24 search questions against the PDF pages. None found a wrong value, page or name. They found items where a right answer could fail or a wrong one could pass.
+- **What:** `evals/golden/corrections.yaml` holds 10 corrections, each with its reason and page, checked by hand before it went in. The frozen files are untouched, so old results can still be explained. The scorer also reads "six months" and "6 months" as the same.
+- **Examples:** two questions asked "roughly how many" and never checked the amount. Two asked for "anything" that contradicts, and accepted only one of several real contradictions.
+- **Not changed:** the urban and rural tables must still list districts, though all three agents called that unfair, because a one-row table is a poor answer to "summarize the breakdown". A page of the census form was left out because the supplied text lacks the line that answers the question.
+- **Effect on scores:** none measured yet. Scores from before and after are not comparable unless the old answers are scored again with the same key.
+- **Limit:** the agents worked from the PDFs, but a session hook showed them our progress notes part-way through, so they were not fully blind.

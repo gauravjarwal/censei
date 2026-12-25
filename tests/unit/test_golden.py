@@ -3,7 +3,8 @@
 from collections import Counter
 from pathlib import Path
 
-from evals.golden import VERSIONS, questions, search_questions
+import yaml
+from evals.golden import FOLDER, VERSIONS, corrections, questions, search_questions
 
 from censei.contracts import Residence, Sex
 from censei.ontology.model import load_ontology
@@ -30,6 +31,7 @@ def test_every_answer_can_be_scored():
             or q.status
             or q.numbers
             or q.either
+            or q.findings
             or q.mentions
             or q.mentions_any
             or q.key_facts
@@ -56,6 +58,20 @@ def test_facts_cover_every_sex_and_residence_and_all_three_reports():
 def test_earlier_versions_are_frozen():
     folder = Path(__file__).resolve().parents[2] / "evals" / "golden"
     assert all((folder / v / ".frozen").exists() for v in VERSIONS[:-1])
+
+
+def test_every_correction_changes_an_item_we_have_and_says_why():
+    frozen = {
+        item["id"]: item
+        for path in FOLDER.glob("v*/*.yaml")
+        for item in yaml.safe_load(path.read_text())
+    }
+    assert corrections()
+    for name, correction in corrections().items():
+        assert correction.why, name
+        assert "split" not in correction.change, name
+        for field, value in correction.change.items():
+            assert frozen[name].get(field) != value, f"{name}: {field} is not changed"
 
 
 def test_the_six_kinds_of_example_question_are_covered():

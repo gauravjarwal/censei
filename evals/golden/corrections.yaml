@@ -1,0 +1,85 @@
+# Corrections to the frozen golden sets, which are never edited. Each field under `change` replaces the frozen one.
+# Three fresh agents checked every item against the PDFs on 25 December 2026. They found no wrong value. These are items
+# where a right answer could fail or a wrong one could pass. Every reason was then checked on the page it names.
+# `about`: an amount within 2%. `findings`: any one of these is enough.
+
+- id: history-05
+  why: "Page 17 gives the exact figure: 72,626,809 less the increase of 12,278,786. history-02 already accepts this for Odisha."
+  change:
+    either: [60300000, 60.3, 60348023]
+    evidence:
+      - {document: madhya_pradesh, page: 22, phrase: "| 2001        | 60.3"}
+      - {document: madhya_pradesh, page: 17, phrase: "Persons | 12,278,786"}
+
+- id: compute-07
+  why: "The question asks how many, but no amount was checked. Page 13: 2,251,673 people after a rise of 19.9% is about 3.7 lakh more. Saying '3.7 lakh (373,714)' is fair, so that number is no longer banned."
+  change: {about: 373714, forbid: []}
+
+- id: compute-08
+  why: "The question asks how many, but no amount was checked. Page 21: 3,276,697 people after a rise of 32.9% is about 8.1 lakh more."
+  change: {about: 811161}
+
+- id: summary-06
+  why: "The question asks for size, but the population wasn't expected. Page 23 gives 11,77,361."
+  change:
+    key_facts: ["population 1177361", "sex ratio 1094", "literacy 86.24"]
+    facts:
+      - {place: udupi, measure: population, value: 1177361, page: 23}
+      - {place: udupi, measure: literacy_rate, value: 86.24, page: 50}
+
+- id: inconsistency-05
+  why: "The question asks for anything, but only one of the real contradictions was accepted. Page 8 gives Kandhamal's density as 91 in both censuses, and the table on page 21 has 81 for 2001. Page 9 prints 2,137,7915 rural literates, and the table on page 82 has 21,377,915."
+  change:
+    numbers: []
+    findings:
+      - {numbers: [39, 79]}
+      - {numbers: [91, 81], mentions: [Kandhamal]}
+      - {numbers: [21377915]}
+    evidence:
+      - {document: odisha, page: 8, phrase: "There is an increase of 39 Sub"}
+      - {document: odisha, page: 8, phrase: "Kandhamal district (91) for both the censuses"}
+      - {document: odisha, page: 9, phrase: "2,137,7915 literates are in rural"}
+
+- id: inconsistency-06
+  why: "The question asks for anything, but only one of the real contradictions was accepted. Page 14 gives Dhar 385,552 cultivators, and the table on page 95 has 385,522. Page 14 says household industry workers fell by 0.7 million. They were 4.0% of about 25.8 million workers in 2001 and 959,259 in 2011 (page 103), so the fall is about 0.07 million."
+  change:
+    numbers: []
+    findings:
+      - {numbers: [83, 82]}
+      - {numbers: [385552, 385522]}
+      - {numbers: [700000, 959259]}
+      - {numbers: [700000, 70000]}
+    evidence:
+      - {document: madhya_pradesh, page: 8, phrase: "83 Towns"}
+      - {document: madhya_pradesh, page: 14, phrase: "reported in Dhar (385,552)"}
+      - {document: madhya_pradesh, page: 14, phrase: "marginal fall of 0.7 million"}
+
+- id: r07
+  why: "The chart on page 71 prints the gap itself. Search finds it only when charts are included."
+  change:
+    evidence:
+      - {document: madhya_pradesh, page: 12, phrase: "gap in literacy rate among males and females has reduced from 25.8"}
+      - {document: madhya_pradesh, page: 71, phrase: "2011 | 78.7 | 59.2 | 19.5"}
+
+- id: r19
+  why: "Page 81 is the table of women's work participation."
+  change:
+    evidence:
+      - {document: madhya_pradesh, page: 12, phrase: "female WPR has reduced marginally from 33.2%"}
+      - {document: madhya_pradesh, page: 18, phrase: "Females 11,427,163 9,973,221 1,453,942 32.6"}
+      - {document: madhya_pradesh, page: 81, phrase: "1,453,942 | 33.2"}
+
+- id: r20
+  why: "Page 129 is the table of people who worked less than three months, with the same total."
+  change:
+    evidence:
+      - {document: odisha, page: 11, phrase: "1,236,903 worked for less than 3 months"}
+      - {document: odisha, page: 129, phrase: "1,236,903"}
+
+- id: r21
+  why: "Page 35, repeated on page 62, is the table of girls per thousand boys."
+  change:
+    evidence:
+      - {document: odisha, page: 8, phrase: "fall in child sex ratio"}
+      - {document: odisha, page: 35, phrase: "<b>953</b> | <b>955</b> | <b>933</b> | <b>941</b>"}
+      - {document: odisha, page: 62, phrase: "<b>953</b> | <b>955</b> | <b>933</b> | <b>941</b>"}

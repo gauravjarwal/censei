@@ -48,6 +48,8 @@ SMOKE = {
     "artifact-01", "multi-01", "refusal-01", "inconsistency-01",
 }  # fmt: skip
 AT_ONCE = 6
+CLOSE = Decimal("0.02")
+"""How near an amount must be when the question asks for it roughly."""
 WORDS = "zero one two three four five six seven eight nine ten eleven twelve".split()  # noqa: SIM905
 
 type Pages = dict[tuple[str, int], str]
@@ -108,19 +110,40 @@ def score_artifact(question: Question, artifacts: list[tuple[ArtifactKind, str]]
     )
 
 
+def words_of(text: str) -> str:
+    """Like `plain`, with "six" and "6" the same."""
+    for number, word in enumerate(WORDS):
+        if number:  # "zero" has to keep matching ZeroDivisionError
+            text = re.sub(rf"\b{word}\b", str(number), text, flags=re.I)
+    return plain(text)
+
+
+def has_finding(question: Question, text: str) -> bool:
+    """One of the right answers is there, whole."""
+    found, words = numbers_of([text]), words_of(text)
+    return not question.findings or any(
+        all(has_number(n, found) for n in f.numbers)
+        and all(words_of(m) in words for m in f.mentions)
+        for f in question.findings
+    )
+
+
 def score_value(question: Question, text: str) -> bool | None:
     """Every expected number and name is there."""
     q = question
-    if q.refuse or not (q.numbers or q.either or q.mentions or q.mentions_any or q.forbid):
+    expected = (q.numbers, q.either, q.about, q.findings, q.mentions, q.mentions_any, q.forbid)
+    if q.refuse or not any(expected):
         return None
     found = numbers_of([text])
-    words = plain(text)
+    words = words_of(text)
     return (
         all(has_number(n, found) for n in q.numbers)
         and (not q.either or any(has_number(n, found) for n in q.either))
-        and all(plain(m) in words for m in q.mentions)
-        and (not q.mentions_any or any(plain(m) in words for m in q.mentions_any))
-        and not any(plain(f) in words for f in q.forbid)
+        and (not q.about or any(abs(n - q.about) <= q.about * CLOSE for n in found))
+        and has_finding(q, text)
+        and all(words_of(m) in words for m in q.mentions)
+        and (not q.mentions_any or any(words_of(m) in words for m in q.mentions_any))
+        and not any(words_of(f) in words for f in q.forbid)
     )
 
 
@@ -148,8 +171,10 @@ def score_citation(question: Question, answer: Answer, pages: Pages) -> bool | N
         return True
     shown = " ; ".join(c.snippet for c in answer.citations)
     values = question.numbers or [f.value for f in question.facts]
-    return all(has_number(n, numbers_of([shown])) for n in values) and all(
-        plain(m) in plain(shown) for m in question.mentions
+    return (
+        all(has_number(n, numbers_of([shown])) for n in values)
+        and all(words_of(m) in words_of(shown) for m in question.mentions)
+        and has_finding(question, shown)
     )
 
 

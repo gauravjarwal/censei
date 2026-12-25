@@ -3,7 +3,7 @@
 import re
 from decimal import Decimal
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field
@@ -40,6 +40,13 @@ class Evidence(Strict):
     phrase: str
 
 
+class Finding(Strict):
+    """One right answer to a question that has several."""
+
+    numbers: list[Decimal]
+    mentions: list[str] = Field(default_factory=list)
+
+
 class Question(Strict):
     id: str
     added_in: str = "v1"
@@ -55,6 +62,10 @@ class Question(Strict):
     numbers: list[Decimal] = Field(default_factory=list)
     either: list[Decimal] = Field(default_factory=list)
     """Different ways to print one answer. One of them is enough."""
+    about: Decimal | None = None
+    """An amount the question asks for roughly."""
+    findings: list[Finding] = Field(default_factory=list)
+    """Different right answers. One of them is enough."""
     mentions: list[str] = Field(default_factory=list)
     mentions_any: list[str] = Field(default_factory=list)
     """Different ways to say one thing. One of them is enough."""
@@ -80,9 +91,24 @@ class SearchQuestion(Strict):
     evidence: list[Evidence]
 
 
+class Correction(Strict):
+    id: str
+    why: str
+    change: dict[str, Any]
+
+
+def corrections() -> dict[str, Correction]:
+    """Fixes to frozen items, kept apart so that the frozen files never change."""
+    items = yaml.safe_load((FOLDER / "corrections.yaml").read_text())
+    return {item["id"]: Correction.model_validate(item) for item in items}
+
+
 def questions() -> list[Question]:
+    fixed = corrections()
     return [
-        Question.model_validate(item | {"added_in": version})
+        Question.model_validate(
+            item | {"added_in": version} | (fixed[item["id"]].change if item["id"] in fixed else {})
+        )
         for version in VERSIONS
         for item in yaml.safe_load((FOLDER / version / "questions.yaml").read_text())
     ]
@@ -90,7 +116,13 @@ def questions() -> list[Question]:
 
 def search_questions() -> list[SearchQuestion]:
     items = yaml.safe_load((FOLDER / "v1" / "retrieval.yaml").read_text())
-    return [SearchQuestion.model_validate(item) for item in items]
+    fixed = corrections()
+    return [
+        SearchQuestion.model_validate(
+            item | (fixed[item["id"]].change if item["id"] in fixed else {})
+        )
+        for item in items
+    ]
 
 
 def plain(text: str) -> str:

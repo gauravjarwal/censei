@@ -41,6 +41,7 @@ Python 3.12, FastAPI, Pydantic AI, Postgres with pgvector, Streamlit.
 | `skills/` | How to do each kind of task, read by the agent when needed |
 | `evals/COVERAGE.md` | Each point of the assignment, the questions that test it, and what is still missing |
 | `evals/golden/`, `evals/fast.py`, `evals/live.py` | Expected answers read by eye from the PDFs, the checks that need no LLM, and the ones that do |
+| `evals/golden/corrections.yaml` | Fixes to frozen questions, each with its reason. The frozen files never change |
 | `evals/trials/` | One-off experiments behind a decision, with their results |
 | `migrations/` | Database changes |
 | `scripts/audit.py` | Checks requirements against their proof |
