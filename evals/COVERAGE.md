@@ -29,4 +29,3 @@ Each point of the assignment, the questions that test it, and what is still not 
 - **Very long chats.** The longest has eight questions.
 - **Invented problems.** If the tables agree and the answer claims they don't, `inconsistency-03` and `-07` still pass. This needs the LLM judge.
 - **Search pages that need comparing.** Some rankings can also be worked out from a district table. Only pages that state the answer count as a hit.
-- **A baseline for v3.** It has not been run since the fixes that it led to.

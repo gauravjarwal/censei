@@ -308,7 +308,9 @@ Python packages were all the newest release on 24 December 2026, pinned exactly.
 - **How far to trust it:** it was written before the agent saw it. Every table value read by eye matched the database. Three fresh agents then checked it (34).
 - **What the agent got wrong on the first try:** dev 0.825, test 0.822. That run also held three scoring mistakes, since corrected, and wasn't kept, so read these as rough. Weakest: where a figure comes from (0.25), running broken code (0.61) and long chats (0.71).
 - **Fixes:** the agent now sees the PDF page of each source and may name it, and the check confirms it. The first questions of a long chat stay listed. The check no longer rejects a clarifying question that says what the reports cover. Code is run even if it is expected to fail.
-- **Not measured yet:** the fixes have tests, but no eval has been run since, so there is no claim that scores improved.
+- **Measured after the fixes:** all 162 questions, three times each, on Haiku (`v3-full`, $0.54). Dev 0.996, test 0.912. On v3 alone, dev 0.992 and test 0.868. This is the new baseline.
+- **What that means:** 0.912 is the honest score. Dev is higher because we fixed what the dev questions showed. The run before the fixes had scoring mistakes, so how much they helped on test is not known. Weakest on test: where a figure comes from (3 of 6), clarifying (6 of 9), long chats (13 of 18). Four test questions fail every time.
+- **What reading the passing dev answers found:** one says a misprinted number "has an extra digit", when only its commas are wrong. One shows the internal name `[query_facts]` to the user. Both score full marks.
 - **Where:** `evals/golden/v3/`, `evals/COVERAGE.md`, `src/censei/verify/citations.py`, `prompt_for` in `src/censei/chat.py`.
 
 ## 34. Frozen golden sets are corrected beside the files, not in them
@@ -317,5 +319,5 @@ Python packages were all the newest release on 24 December 2026, pinned exactly.
 - **What:** `evals/golden/corrections.yaml` holds 10 corrections, each with its reason and page, checked by hand before it went in. The frozen files are untouched, so old results can still be explained. The scorer also reads "six months" and "6 months" as the same.
 - **Examples:** two questions asked "roughly how many" and never checked the amount. Two asked for "anything" that contradicts, and accepted only one of several real contradictions.
 - **Not changed:** the urban and rural tables must still list districts, though all three agents called that unfair, because a one-row table is a poor answer to "summarize the breakdown". A page of the census form was left out because the supplied text lacks the line that answers the question.
-- **Effect on scores:** none measured yet. Scores from before and after are not comparable unless the old answers are scored again with the same key.
+- **Effect on scores:** search recall didn't move. Live scores from before and after are not comparable unless the old answers are scored again with the same key.
 - **Limit:** the agents worked from the PDFs, but a session hook showed them our progress notes part-way through, so they were not fully blind.

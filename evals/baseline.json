@@ -1,6 +1,6 @@
 {
   "fast": {
-    "golden": "v1",
+    "golden": "v3",
     "metrics": {
       "facts_correct": 1.0,
       "quotes_on_page": 1.0,
@@ -45,28 +45,28 @@
     }
   },
   "live": {
-    "golden": "v2",
+    "golden": "v3",
     "model": "claude-haiku-5-5",
     "repeats": 3,
     "summary": {
-      "asked": 231,
+      "asked": 486,
       "errors": 0,
       "by_split": {
         "dev": {
-          "mean": 1.0,
+          "mean": 0.996,
           "range": [
-            1.0,
+            0.988,
             1.0
           ],
-          "n": 120
+          "n": 246
         },
         "test": {
-          "mean": 0.973,
+          "mean": 0.912,
           "range": [
-            0.973,
-            0.973
+            0.9,
+            0.925
           ],
-          "n": 111
+          "n": 240
         }
       },
       "by_golden_set": {
@@ -79,9 +79,9 @@
           "n": 81
         },
         "v1 test": {
-          "mean": 1.0,
+          "mean": 0.972,
           "range": [
-            1.0,
+            0.958,
             1.0
           ],
           "n": 72
@@ -95,22 +95,38 @@
           "n": 39
         },
         "v2 test": {
-          "mean": 0.923,
+          "mean": 0.949,
           "range": [
             0.923,
-            0.923
+            1.0
           ],
           "n": 39
+        },
+        "v3 dev": {
+          "mean": 0.992,
+          "range": [
+            0.976,
+            1.0
+          ],
+          "n": 126
+        },
+        "v3 test": {
+          "mean": 0.868,
+          "range": [
+            0.86,
+            0.884
+          ],
+          "n": 129
         }
       },
       "by_category": {
         "lookup": {
-          "mean": 1.0,
+          "mean": 0.938,
           "range": [
-            1.0,
-            1.0
+            0.938,
+            0.938
           ],
-          "n": 24
+          "n": 48
         },
         "synonym": {
           "mean": 1.0,
@@ -121,9 +137,9 @@
           "n": 15
         },
         "relationship": {
-          "mean": 1.0,
+          "mean": 0.933,
           "range": [
-            1.0,
+            0.8,
             1.0
           ],
           "n": 15
@@ -142,7 +158,7 @@
             1.0,
             1.0
           ],
-          "n": 24
+          "n": 45
         },
         "cross_state": {
           "mean": 1.0,
@@ -150,47 +166,47 @@
             1.0,
             1.0
           ],
-          "n": 9
-        },
-        "artifact": {
-          "mean": 0.958,
-          "range": [
-            0.875,
-            1.0
-          ],
-          "n": 24
-        },
-        "multi_turn": {
-          "mean": 1.0,
-          "range": [
-            1.0,
-            1.0
-          ],
-          "n": 18
-        },
-        "inconsistency": {
-          "mean": 0.933,
-          "range": [
-            0.8,
-            1.0
-          ],
           "n": 15
         },
-        "summary": {
+        "artifact": {
           "mean": 1.0,
           "range": [
             1.0,
             1.0
           ],
-          "n": 9
+          "n": 42
+        },
+        "multi_turn": {
+          "mean": 0.872,
+          "range": [
+            0.846,
+            0.923
+          ],
+          "n": 39
+        },
+        "inconsistency": {
+          "mean": 1.0,
+          "range": [
+            1.0,
+            1.0
+          ],
+          "n": 27
+        },
+        "summary": {
+          "mean": 0.889,
+          "range": [
+            0.889,
+            0.889
+          ],
+          "n": 27
         },
         "refusal": {
-          "mean": 1.0,
+          "mean": 0.978,
           "range": [
-            1.0,
+            0.933,
             1.0
           ],
-          "n": 21
+          "n": 45
         },
         "conversation": {
           "mean": 1.0,
@@ -201,9 +217,9 @@
           "n": 24
         },
         "history": {
-          "mean": 0.933,
+          "mean": 1.0,
           "range": [
-            0.8,
+            1.0,
             1.0
           ],
           "n": 15
@@ -214,33 +230,81 @@
             1.0,
             1.0
           ],
-          "n": 6
+          "n": 15
+        },
+        "wording": {
+          "mean": 1.0,
+          "range": [
+            1.0,
+            1.0
+          ],
+          "n": 18
+        },
+        "ranking": {
+          "mean": 1.0,
+          "range": [
+            1.0,
+            1.0
+          ],
+          "n": 24
+        },
+        "clarify": {
+          "mean": 0.833,
+          "range": [
+            0.667,
+            1.0
+          ],
+          "n": 18
+        },
+        "partial": {
+          "mean": 1.0,
+          "range": [
+            1.0,
+            1.0
+          ],
+          "n": 12
+        },
+        "source_request": {
+          "mean": 0.75,
+          "range": [
+            0.75,
+            0.75
+          ],
+          "n": 12
+        },
+        "code": {
+          "mean": 0.833,
+          "range": [
+            0.667,
+            1.0
+          ],
+          "n": 18
         }
       },
       "brief_examples": {
-        "mean": 0.967,
+        "mean": 1.0,
         "range": [
-          0.9,
+          1.0,
           1.0
         ],
-        "n": 30
+        "n": 42
       },
       "metrics": {
         "value": {
-          "mean": 0.985,
+          "mean": 0.965,
           "range": [
-            0.985,
-            0.985
+            0.955,
+            0.977
           ],
-          "n": 204
+          "n": 396
         },
         "citation": {
-          "mean": 0.99,
+          "mean": 0.979,
           "range": [
-            0.984,
-            1.0
+            0.977,
+            0.984
           ],
-          "n": 192
+          "n": 387
         },
         "supported": {
           "mean": 1.0,
@@ -248,57 +312,73 @@
             1.0,
             1.0
           ],
-          "n": 207
+          "n": 441
         },
-        "artifact": {
-          "mean": 1.0,
+        "tools": {
+          "mean": 0.926,
           "range": [
-            1.0,
+            0.889,
             1.0
           ],
-          "n": 39
+          "n": 27
+        },
+        "artifact": {
+          "mean": 0.965,
+          "range": [
+            0.947,
+            1.0
+          ],
+          "n": 57
         },
         "key_facts": {
-          "mean": 0.902,
+          "mean": 0.888,
           "range": [
-            0.886,
-            0.933
+            0.851,
+            0.906
           ],
-          "n": 9
+          "n": 27
         }
       },
       "refusal": {
-        "precision": 0.938,
-        "recall": 1.0
+        "precision": 0.905,
+        "recall": 0.974
       },
-      "sent_back": 40,
-      "cost_usd": 0.2743,
+      "after_code_failed": {
+        "mean": 1.0,
+        "range": [
+          1.0,
+          1.0
+        ],
+        "n": 3
+      },
+      "sent_back": 95,
+      "cost_usd": 0.5396,
       "seconds": {
-        "p50": 6.0,
-        "p95": 17.3
+        "p50": 5.9,
+        "p95": 15.9
       }
     },
-    "run": "20261225-145638-baseline-v2.json"
+    "run": "20261225-170945-v3-full.json"
   },
   "categories": {
     "lookup": {
-      "passed": 24,
-      "total": 24
+      "passed": 45,
+      "total": 48
     },
     "brief_examples": {
-      "passed": 29,
-      "total": 30
+      "passed": 42,
+      "total": 42
     },
     "citation": {
-      "passed": 190,
-      "total": 192
+      "passed": 379,
+      "total": 387
     },
     "synonym": {
       "passed": 15,
       "total": 15
     },
     "relationship": {
-      "passed": 15,
+      "passed": 14,
       "total": 15
     },
     "definition": {
@@ -306,44 +386,68 @@
       "total": 12
     },
     "compute": {
-      "passed": 24,
-      "total": 24
+      "passed": 45,
+      "total": 45
     },
     "cross_state": {
-      "passed": 9,
-      "total": 9
-    },
-    "artifact": {
-      "passed": 23,
-      "total": 24
-    },
-    "multi_turn": {
-      "passed": 18,
-      "total": 18
-    },
-    "inconsistency": {
-      "passed": 14,
+      "passed": 15,
       "total": 15
     },
+    "artifact": {
+      "passed": 42,
+      "total": 42
+    },
+    "multi_turn": {
+      "passed": 34,
+      "total": 39
+    },
+    "inconsistency": {
+      "passed": 27,
+      "total": 27
+    },
     "summary": {
-      "passed": 9,
-      "total": 9
+      "passed": 24,
+      "total": 27
     },
     "refusal": {
-      "passed": 21,
-      "total": 21
+      "passed": 44,
+      "total": 45
     },
     "conversation": {
       "passed": 24,
       "total": 24
     },
     "history": {
-      "passed": 14,
+      "passed": 15,
       "total": 15
     },
     "premise": {
-      "passed": 6,
-      "total": 6
+      "passed": 15,
+      "total": 15
+    },
+    "wording": {
+      "passed": 18,
+      "total": 18
+    },
+    "ranking": {
+      "passed": 24,
+      "total": 24
+    },
+    "clarify": {
+      "passed": 15,
+      "total": 18
+    },
+    "partial": {
+      "passed": 12,
+      "total": 12
+    },
+    "source_request": {
+      "passed": 9,
+      "total": 12
+    },
+    "code": {
+      "passed": 15,
+      "total": 18
     }
   }
 }
