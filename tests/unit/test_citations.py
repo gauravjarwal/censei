@@ -159,3 +159,22 @@ def test_a_claim_without_numbers_needs_a_source_in_a_partial_answer_too(status):
         "Karnataka's literacy is the highest of the three [S1].",
     ):
         assert problems(honest, status) == [], honest
+
+
+# --- Cases golden set v3 found
+
+
+def test_a_page_can_be_named_only_if_the_cited_source_is_on_it():
+    pages = {"S1": 50}
+    for right in ("It is on page 50 of the PDF [S1].", "See p. 50 [S1]."):
+        for status in (AnswerStatus.ANSWERED, AnswerStatus.NO_CLAIM):
+            assert check(right, status, EVIDENCE, "", pages=pages) == [], right
+            assert check(right.replace("50", "77"), status, EVIDENCE, "", pages=pages) != []
+    assert check("The rate was 50 [S1].", AnswerStatus.ANSWERED, EVIDENCE, "", pages=pages) != []
+
+
+def test_a_clarifying_question_may_say_what_the_reports_cover():
+    text = "The three reports cover population, literacy and work. Which one do you mean?"
+    assert problems(text, AnswerStatus.NEEDS_CLARIFICATION) == []
+    text = "The reports say Udupi is the richest. Which district do you mean?"
+    assert problems(text, AnswerStatus.NEEDS_CLARIFICATION) != []

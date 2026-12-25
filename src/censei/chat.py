@@ -7,7 +7,7 @@ import asyncio
 import shutil
 import time
 import uuid
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
@@ -15,7 +15,7 @@ from pathlib import Path
 from textwrap import shorten
 
 import structlog
-from sqlalchemy import func, select, update
+from sqlalchemy import ColumnElement, func, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
@@ -32,7 +32,16 @@ from censei.contracts import (
     TurnStatus,
     Usage,
 )
-from censei.db.models import Artifact, ChatSession, Document, Evidence, Message, Turn, owned
+from censei.db.models import (
+    Artifact,
+    ChatSession,
+    Document,
+    Evidence,
+    Message,
+    Turn,
+    TurnStep,
+    owned,
+)
 from censei.ontology.model import Ontology
 from censei.retrieval.embeddings import Embedder
 from censei.sandbox.client import Sandbox
@@ -45,6 +54,9 @@ NOT_SAVED = "The answer couldn't be saved. Please ask again."
 TITLE_LENGTH = 60
 TURNS_SHOWN = 6
 SNIPPET_SHOWN = 160
+POLL_SECONDS = 0.25
+DEAD_AFTER = timedelta(seconds=20)
+SERVER_DIED = "The server stopped before it could answer. Please ask again."
 NOTHING_TO_SHOW = {AnswerStatus.REFUSED, AnswerStatus.NEEDS_CLARIFICATION}
 
 log = structlog.get_logger()
@@ -96,7 +108,7 @@ class Chat:
                 if found := (await db.execute(same_key)).first():
                     turn, text = found
                     return Asked(turn.id, turn.number, user_id, session_id, text, is_new=False)
-                await self._release_if_stuck(db, session_id)
+                await _close_if_dead(db, Turn.session_id == session_id)
                 last = await db.scalar(
                     select(func.max(Turn.number)).where(Turn.session_id == session_id)
                 )
@@ -116,18 +128,51 @@ class Chat:
         except IntegrityError as error:  # the database allows one running turn per conversation
             raise SessionBusyError from error
 
-    async def _release_if_stuck(self, db: AsyncSession, session_id: uuid.UUID) -> None:
-        """A server that was killed can't close its turn. Past the time limit, nobody is on it."""
-        longest = timedelta(seconds=self.agent.limits.seconds + 30)
-        await db.execute(
-            update(Turn)
-            .where(
-                Turn.session_id == session_id,
-                Turn.status == TurnStatus.RUNNING,
-                Turn.created_at < datetime.now(UTC) - longest,
+    async def follow(self, turn_id: uuid.UUID) -> AsyncIterator[Step]:
+        """Every step from the start, then new ones as they come, whichever server is answering."""
+        seen = 0
+        while True:
+            async with self.sessions.begin() as db:
+                await _close_if_dead(db, Turn.id == turn_id)
+                # The status first: once it says finished, the last step is saved as well.
+                status = await db.scalar(select(Turn.status).where(Turn.id == turn_id))
+                new = await steps_of(db, turn_id, after=seen)
+            for step in new:
+                yield step
+            seen += len(new)
+            if status != TurnStatus.RUNNING:
+                return
+            await asyncio.sleep(POLL_SECONDS)
+
+    async def heartbeat(self, turn_id: uuid.UUID) -> bool:
+        """Says that this server is still answering. False if it should stop."""
+        async with self.sessions.begin() as db:
+            stop = await db.scalar(
+                update(Turn)
+                .where(Turn.id == turn_id, Turn.status == TurnStatus.RUNNING)
+                .values(heartbeat_at=func.now())
+                .returning(Turn.stop_requested)
             )
-            .values(status=TurnStatus.FAILED, error="The server stopped before it could answer.")
-        )
+        return stop is False
+
+    async def stop(self, turn_id: uuid.UUID) -> bool:
+        """Ask whichever server is answering to stop, and wait until it has."""
+        async with self.sessions.begin() as db:
+            running = await db.scalar(
+                update(Turn)
+                .where(Turn.id == turn_id, Turn.status == TurnStatus.RUNNING)
+                .values(stop_requested=True)
+                .returning(Turn.id)
+            )
+        if running is None:
+            return False
+        async for _ in self.follow(turn_id):
+            pass
+        return True
+
+    async def _record(self, asked: Asked, number: int, step: Step) -> None:
+        async with self.sessions.begin() as db:
+            db.add(_row(asked.turn_id, number, step))
 
     async def answer(self, asked: Asked) -> AsyncIterator[Step]:
         """Yields every step. The last one is the answer, or an error that is safe to show."""
@@ -152,7 +197,9 @@ class Chat:
                         answer = await self._finish(deps, event.draft)
                         status = TurnStatus.COMPLETED
                     else:
-                        yield note(event)
+                        step = note(event)
+                        await self._record(asked, len(steps) - 1, step)
+                        yield step
         except TimeoutError:
             status = TurnStatus.FAILED
             problem = "This question took too long, so I stopped. Try a narrower question."
@@ -176,22 +223,25 @@ class Chat:
                 await asyncio.shield(self._save(asked, workspace, status, answer, usage, steps))
             except Exception:
                 log.exception("turn_not_saved", turn_id=str(asked.turn_id))
-                last = note(Step(kind=StepKind.ERROR, detail={"message": NOT_SAVED} | used))
-                await asyncio.shield(self._close_unsaved(asked))
+                last = Step(
+                    kind=StepKind.ERROR, at_ms=last.at_ms, detail={"message": NOT_SAVED} | used
+                )
+                await asyncio.shield(self._close_unsaved(asked, len(steps) - 1, last))
         yield last
 
-    async def _close_unsaved(self, asked: Asked) -> None:
+    async def _close_unsaved(self, asked: Asked, number: int, last: Step) -> None:
         """Frees the conversation for the next question. If the database is what failed, this
-        fails too, and `_release_if_stuck` frees it later."""
+        fails too, and `_close_if_dead` frees it later."""
         try:
             async with self.sessions.begin() as db:
-                await db.execute(
+                closed = await db.scalar(
                     update(Turn)
-                    .where(Turn.id == asked.turn_id)
-                    .values(
-                        status=TurnStatus.FAILED, error=NOT_SAVED, finished_at=datetime.now(UTC)
-                    )
+                    .where(Turn.id == asked.turn_id, Turn.status == TurnStatus.RUNNING)
+                    .values(status=TurnStatus.FAILED, error=NOT_SAVED, finished_at=func.now())
+                    .returning(Turn.id)
                 )
+                if closed:
+                    db.add(_row(asked.turn_id, number, last))
         except Exception:
             log.exception("turn_not_closed", turn_id=str(asked.turn_id))
 
@@ -229,7 +279,12 @@ class Chat:
             asked_before=[f"{n}. {q}" for n, q in enumerate(asked_all, start=1)],
         )
         prompt = prompt_for(
-            asked.question, document.title if document else None, workspace, answers, unanswered
+            asked.question,
+            document.title if document else None,
+            workspace,
+            answers,
+            unanswered=unanswered,
+            older=questions[:-TURNS_SHOWN],
         )
         return deps, prompt, history
 
@@ -280,10 +335,16 @@ class Chat:
         usage: Usage,
         steps: list[Step],
     ) -> None:
-        trace = f"traces/turn_{asked.number:02d}.jsonl"
-        workspace.write(trace, "".join(step.model_dump_json() + "\n" for step in steps))
         async with self.sessions.begin() as db:
-            turn = await db.get_one(Turn, asked.turn_id)
+            turn = await db.scalar(
+                select(Turn)
+                .where(Turn.id == asked.turn_id, Turn.status == TurnStatus.RUNNING)
+                .with_for_update()
+            )
+            if turn is None:  # another server took us for dead and closed it
+                log.warning("turn_lost", turn_id=str(asked.turn_id))
+                return
+            db.add(_row(turn.id, len(steps) - 1, steps[-1]))
             turn.status = status
             turn.model = usage.model
             turn.model_calls = usage.model_calls
@@ -292,7 +353,6 @@ class Chat:
             turn.output_tokens = usage.output_tokens
             turn.cost_usd = Decimal(str(usage.cost_usd)) if usage.cost_usd is not None else None
             turn.latency_ms = steps[-1].at_ms
-            turn.trace_path = trace
             turn.finished_at = datetime.now(UTC)
             if answer:
                 db.add(
@@ -309,6 +369,37 @@ class Chat:
             "turn_finished", turn_id=str(asked.turn_id), status=status.value,
             latency_ms=steps[-1].at_ms, **usage.model_dump(),
         )  # fmt: skip
+
+
+def _row(turn_id: uuid.UUID, number: int, step: Step) -> TurnStep:
+    return TurnStep(turn_id=turn_id, number=number, step=step.model_dump(mode="json"))
+
+
+async def steps_of(db: AsyncSession, turn_id: uuid.UUID, after: int = 0) -> list[Step]:
+    rows = await db.scalars(
+        select(TurnStep.step)
+        .where(TurnStep.turn_id == turn_id, TurnStep.number >= after)
+        .order_by(TurnStep.number)
+    )
+    return [Step.model_validate(row) for row in rows]
+
+
+async def _close_if_dead(db: AsyncSession, which: ColumnElement[bool]) -> None:
+    """A server that was killed can't close its turn, so whoever notices does it."""
+    dead = await db.scalars(
+        select(Turn)
+        .where(
+            which, Turn.status == TurnStatus.RUNNING, Turn.heartbeat_at < func.now() - DEAD_AFTER
+        )
+        .with_for_update(skip_locked=True)
+    )
+    for turn in dead:
+        turn.status, turn.error = TurnStatus.FAILED, SERVER_DIED
+        turn.finished_at = datetime.now(UTC)
+        last = await db.scalar(select(func.max(TurnStep.number)).where(TurnStep.turn_id == turn.id))
+        step = Step(kind=StepKind.ERROR, detail={"message": SERVER_DIED})
+        db.add(_row(turn.id, 0 if last is None else last + 1, step))
+    await db.flush()
 
 
 async def owned_session(db: AsyncSession, user_id: uuid.UUID, session_id: uuid.UUID) -> ChatSession:
@@ -365,7 +456,9 @@ def prompt_for(
     document: str | None,
     workspace: Workspace,
     answers: list[Answer],
+    *,
     unanswered: str | None = None,
+    older: Sequence[str] = (),
 ) -> str:
     """The question, with what the agent should know about the conversation around it."""
     known = [f"Report picked by the user: {document or 'none, so all three are in scope'}"]
@@ -376,15 +469,24 @@ def prompt_for(
         known.append(f"Files from earlier turns: {', '.join(files) or 'none'}")
         cited = {c.ref: c for a in answers[-TURNS_SHOWN:] for c in a.citations}
         sources = "\n".join(
-            f"- {c.ref}: {' '.join(c.snippet.split())[:SNIPPET_SHOWN]}" for c in cited.values()
+            f"- {c.ref}{where_is(c)}: {' '.join(c.snippet.split())[:SNIPPET_SHOWN]}"
+            for c in cited.values()
         )
         known.append(f"References from earlier turns, still valid:\n{sources or 'none'}")
-    if len(answers) > TURNS_SHOWN:
-        known.append("Older questions and answers are in history.md.")
+    if older:
+        listed = "\n".join(f"{n}. {q}" for n, q in enumerate(older, start=1))
+        known.append(
+            f"The first questions of this conversation, oldest first. The later ones are shown "
+            f"in full. The answers to these are in history.md:\n{listed}"
+        )
     if unanswered:
         known.append(f"The user's last question got no answer, because it failed: {unanswered}")
     context = "\n\n".join(known)
     return f"<context>\n{context}\n</context>\n\n{question}"
+
+
+def where_is(citation: Citation) -> str:
+    return f" ({citation.document}, PDF page {citation.page})" if citation.page else ""
 
 
 def history_of(turns: list[tuple[str, Answer]]) -> str:

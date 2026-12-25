@@ -3,8 +3,9 @@
 from collections import Counter
 from pathlib import Path
 
-from evals.golden import questions, search_questions
+from evals.golden import VERSIONS, questions, search_questions
 
+from censei.contracts import Residence, Sex
 from censei.ontology.model import load_ontology
 
 ONTOLOGY = load_ontology(Path(__file__).resolve().parents[2] / "data" / "ontology.yaml")
@@ -24,8 +25,37 @@ def test_every_category_is_in_both_splits():
 
 def test_every_answer_can_be_scored():
     for q in questions():
-        assert q.refuse or q.numbers or q.either or q.mentions or q.key_facts or q.note, q.id
-        assert q.refuse or q.no_claim or q.facts or q.evidence, f"{q.id} has no source"
+        assert (
+            q.refuse
+            or q.status
+            or q.numbers
+            or q.either
+            or q.mentions
+            or q.mentions_any
+            or q.key_facts
+            or q.note
+        ), q.id
+        assert q.refuse or q.no_claim or q.category == "clarify" or q.facts or q.evidence, (
+            f"{q.id} has no source"
+        )
+
+
+def test_no_kind_of_question_rests_on_one_case():
+    counts = Counter((q.category, q.split) for q in questions())
+    assert {k: n for k, n in counts.items() if n < 2} == {}
+
+
+def test_facts_cover_every_sex_and_residence_and_all_three_reports():
+    facts = [f for q in questions() for f in q.facts]
+    state = {p.id: p.state or p.id for p in ONTOLOGY.places}
+    assert {f.sex for f in facts} == set(Sex)
+    assert {f.residence for f in facts} == set(Residence)
+    assert min(Counter(state[f.place] for f in facts).values()) >= 20
+
+
+def test_earlier_versions_are_frozen():
+    folder = Path(__file__).resolve().parents[2] / "evals" / "golden"
+    assert all((folder / v / ".frozen").exists() for v in VERSIONS[:-1])
 
 
 def test_the_six_kinds_of_example_question_are_covered():

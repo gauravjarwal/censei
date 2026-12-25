@@ -55,7 +55,8 @@ accurate. Estimate for a full eval (~720 calls): under $1 on Haiku, up to ~$15 o
 | `users`, `auth_tokens` | email, password hash; token hash, expiry, revoked |
 | `sessions` | user_id, title, chosen document (empty = all) |
 | `messages` | session_id, turn, role, content, answer JSON (citations, status) |
-| `turns` | session_id, idempotency key, model, calls, tokens, cost, latency, status, trace path. A unique index allows one running turn per session |
+| `turns` | session_id, idempotency key, model, calls, tokens, cost, latency, status, heartbeat, stop request. A unique index allows one running turn per session |
+| `turn_steps` | turn_id, number, step JSON, time. Every model call, tool call and result, saved as it happens |
 | `evidence` | session_id, ref (`S3`, `R1`), kind, document, page, snippet, box, source refs |
 | `artifacts` | session_id, turn, kind, title, path, source refs |
 | `documents`, `pages` | title, state, sha256 (unique), status; PDF page, printed page, text, has a text layer |
@@ -122,7 +123,6 @@ workspace/<session_id>/
   data/D3.csv         datasets
   runs/01.py, 01.out  code and output
   artifacts/<id>/     chart.json or table.csv, code.py, meta.json
-  traces/turn_02.jsonl
 ```
 Each turn gets recent Q&A, notes, and an index of artifacts and refs. Older detail is read on demand.
 
@@ -164,7 +164,7 @@ The answer appears after verification, not word by word; live steps show progres
 | Untrusted text | Document text is passed as data, never as instructions; the agent has no tool that can send data out |
 | Observability | Request and turn ids in every log, traces, cost and latency per turn |
 | Delivery | CI runs lint, types, tests, no-LLM evals, dependency and secret scans; pinned versions and image digests |
-| Scaling | `api`, `worker`, `sandbox` replicate separately. The workspace folder is the one thing tied to a machine; its interface allows S3 later |
+| Scaling | `api`, `worker`, `sandbox` replicate separately. Runs are shared through Postgres, so any `api` server can show or stop one. The workspace is a shared volume, or a network volume across machines |
 
 **Left out on purpose, listed in DESIGN.md:** GraphRAG, email verification, Kubernetes, object storage, HNSW. Nothing at this size would test them.
 

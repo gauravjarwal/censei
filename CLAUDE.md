@@ -39,6 +39,7 @@ Python 3.12, FastAPI, Pydantic AI, Postgres with pgvector, Streamlit.
 | `src/censei/chat.py` | One question from start to saved answer |
 | `src/censei/api/`, `auth.py` | Endpoints, live runs, accounts |
 | `skills/` | How to do each kind of task, read by the agent when needed |
+| `evals/COVERAGE.md` | Each point of the assignment, the questions that test it, and what is still missing |
 | `evals/golden/`, `evals/fast.py`, `evals/live.py` | Expected answers read by eye from the PDFs, the checks that need no LLM, and the ones that do |
 | `evals/trials/` | One-off experiments behind a decision, with their results |
 | `migrations/` | Database changes |
@@ -69,6 +70,8 @@ Python 3.12, FastAPI, Pydantic AI, Postgres with pgvector, Streamlit.
 - **Sandbox packages go in the `sandbox` group** (`uv add --group sandbox`), so the API image doesn't get them.
 - **Chart text is searched only with `include_charts`.** Years before 2001 exist nowhere else.
 - **A high score doesn't mean the answers are true.** The scorer can't see a wrong year or a wrong description. After changing prompts or data, read some passing answers too.
+- **Run state belongs in Postgres, never only in memory.** Any API server must be able to show, stop or close a run.
+- **`docker compose build api` builds nothing.** The `migrate` service builds the image that both use.
 - **Don't run Compose during a live eval.** It can restart the sandbox under it.
 - **`process.wait()` in asyncio also waits for leftover child processes** that hold its pipes open.
 - **Never change earlier parts of a Claude conversation**, including the instructions and tool list. Claude can reject the request.

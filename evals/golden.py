@@ -8,10 +8,11 @@ from typing import Literal
 import yaml
 from pydantic import BaseModel, ConfigDict, Field
 
-from censei.contracts import Residence, Sex
+from censei.contracts import AnswerStatus, Residence, Sex
 
-VERSION = "v2"
-"""Everything in v1, which is frozen, and the questions that v2 adds."""
+VERSIONS = ("v1", "v2", "v3")
+"""Each one adds questions. Earlier ones are frozen and still asked."""
+VERSION = VERSIONS[-1]
 FOLDER = Path(__file__).parent / "golden"
 
 Split = Literal["dev", "test"]
@@ -55,10 +56,17 @@ class Question(Strict):
     either: list[Decimal] = Field(default_factory=list)
     """Different ways to print one answer. One of them is enough."""
     mentions: list[str] = Field(default_factory=list)
+    mentions_any: list[str] = Field(default_factory=list)
+    """Different ways to say one thing. One of them is enough."""
     forbid: list[str] = Field(default_factory=list)
     """Known wrong claims."""
     no_claim: bool = False
     """The answer says nothing about the census, so it needs no source."""
+    status: list[AnswerStatus] = Field(default_factory=list)
+    """Which statuses are right. Empty means anything but a refusal, or a refusal if `refuse`."""
+    uses: list[str] = Field(default_factory=list)
+    """Tools that have to run for the last question."""
+    chart_type: Literal["bar", "line", "pie", "scatter"] | None = None
     key_facts: list[str] = Field(default_factory=list)
     facts: list[GoldenFact] = Field(default_factory=list)
     evidence: list[Evidence] = Field(default_factory=list)
@@ -75,7 +83,7 @@ class SearchQuestion(Strict):
 def questions() -> list[Question]:
     return [
         Question.model_validate(item | {"added_in": version})
-        for version in ("v1", VERSION)
+        for version in VERSIONS
         for item in yaml.safe_load((FOLDER / version / "questions.yaml").read_text())
     ]
 

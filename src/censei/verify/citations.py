@@ -5,6 +5,7 @@ or, if it cites nothing, in the evidence cited by its paragraph or table.
 """
 
 import re
+from collections.abc import Mapping
 from dataclasses import dataclass
 from decimal import Decimal
 
@@ -68,6 +69,11 @@ NOT_DONE = re.compile(
 # Sentences that say what is missing, or speak to the user. The rest of a partial answer or a
 # refusal is a claim like any other.
 TO_THE_USER = re.compile(r"\b(?:I|you|your)\b", re.I)
+# What the reports are about, which helps someone ask a better question.
+SCOPE = re.compile(
+    r"^\W*(?:the|these|all)\s+(?:\w+\s+)?reports?\s+(?:only\s+)?(?:cover|include)", re.I
+)
+PAGE = re.compile(r"\bp(?:ages?|\.)?\s?(\d+)\b", re.I)
 MISSING = re.compile(
     r"\b(?:no|not|none|neither|nor|cannot|missing|without|only)\b|n['\u2019]t\b", re.I
 )
@@ -76,6 +82,7 @@ IN_THE_REPORTS = re.compile(
     r"covered|covers?|found|listed|mentioned|published|included|provided)\b",
     re.I,
 )
+NO_PAGES: Mapping[str, int] = {}
 HEADING = re.compile(r"^\s*(?:#+\s.*|\*\*[^*]+\*\*:?)\s*$")
 TABLE_FRAME = re.compile(r"^\s*\|?[\s:|-]+\|?\s*$")
 
@@ -154,16 +161,24 @@ def blocks(lines: list[str]) -> list[list[int]]:
 
 
 def check(
-    text: str, status: AnswerStatus, evidence: dict[str, str], question: str, chat: str = ""
+    text: str,
+    status: AnswerStatus,
+    evidence: dict[str, str],
+    question: str,
+    chat: str = "",
+    *,
+    pages: Mapping[str, int] = NO_PAGES,
 ) -> list[Problem]:
-    """`evidence` maps each known reference to its snippet. An empty result means it passed.
+    """`pages` maps references to the PDF page they are on, so an answer may name it.
+
+    `evidence` maps each known reference to its snippet. An empty result means it passed.
 
     `chat` is what the user said earlier, and code that has nothing to do with the census. Only a
     reply that makes no claim about the reports may take numbers from it.
     """
     lines = text.splitlines()
     if status == AnswerStatus.NO_CLAIM:
-        return check_no_claim(lines, evidence, f"{question}\n{chat}")
+        return check_no_claim(lines, evidence, f"{question}\n{chat}", pages)
     problems = []
     all_refs = refs_in(text)
     if status == AnswerStatus.ANSWERED and not all_refs:
@@ -188,7 +203,7 @@ def check(
                 continue
             snippets = [evidence[ref] for ref in refs if ref in evidence]
             known = [n for snippet in snippets for n in numbers_shown(snippet)]
-            claims = numbers_in(NOT_CLAIMS.sub(" ", REFS.sub(" ", line)))
+            claims = claims_in(line, {pages[ref] for ref in refs if ref in pages})
             # The user's own number may be repeated, but not confirmed: "Yes, it was 62% [S1]"
             # needs 62 in S1. "No, it was 51.83%, not 62% [S1]" has something from S1 beside it.
             if not refs or any(supported(n, known) for n in claims):
@@ -201,7 +216,16 @@ def check(
     return problems
 
 
-def check_no_claim(lines: list[str], evidence: dict[str, str], chat: str) -> list[Problem]:
+def claims_in(line: str, pages: set[int]) -> list[Number]:
+    """Numbers that need a source. The page a cited source is on is right by definition."""
+    line = REFS.sub(" ", line)
+    line = PAGE.sub(lambda m: " " if int(m[1]) in pages else m[0], line)
+    return numbers_in(NOT_CLAIMS.sub(" ", line))
+
+
+def check_no_claim(
+    lines: list[str], evidence: dict[str, str], chat: str, pages: Mapping[str, int]
+) -> list[Problem]:
     """Small talk, or talk about the chat itself. Nothing to cite, but still no new numbers."""
     problems = []
     for i, line in enumerate(lines):
@@ -209,7 +233,7 @@ def check_no_claim(lines: list[str], evidence: dict[str, str], chat: str) -> lis
         if unknown := [ref for ref in refs if ref not in evidence]:
             problems.append(Problem(i, f"{', '.join(unknown)} doesn't exist."))
         known = numbers_in("\n".join([chat, *(evidence[ref] for ref in refs if ref in evidence)]))
-        claims = numbers_in(NOT_CLAIMS.sub(" ", REFS.sub(" ", line)))
+        claims = claims_in(line, {pages[ref] for ref in refs if ref in pages})
         if missing := [n.text for n in claims if not supported(n, known)]:
             problems.append(
                 Problem(
@@ -223,17 +247,17 @@ def check_no_claim(lines: list[str], evidence: dict[str, str], chat: str) -> lis
 
 def needs_source(line: str, status: AnswerStatus) -> bool:
     """Every claim must be sourced. Saying what is missing, or asking something, isn't a claim."""
-    if HEADING.match(line) or NOT_DONE.match(line) or line.rstrip().endswith((":", "?")):
+    if HEADING.match(line) or NOT_DONE.match(line) or line.rstrip().endswith(":"):
         return False
     if status == AnswerStatus.ANSWERED:
-        return True
+        return not line.rstrip().endswith("?")
     sentences = re.split(r"(?<=[.!?])\s+", line.strip())
     return any(not is_about_the_gap(s) for s in sentences)
 
 
 def is_about_the_gap(sentence: str) -> bool:
     """`Odisha has no coastal districts` is a claim. `The reports have no figure for it` isn't."""
-    if sentence.endswith("?") or TO_THE_USER.search(sentence):
+    if sentence.endswith("?") or TO_THE_USER.search(sentence) or SCOPE.match(sentence):
         return True
     return bool(MISSING.search(sentence) and IN_THE_REPORTS.search(sentence))
 
@@ -258,10 +282,16 @@ def without(text: str, problems: list[Problem]) -> str:
 
 
 def keep_supported(
-    text: str, status: AnswerStatus, evidence: dict[str, str], question: str, chat: str = ""
+    text: str,
+    status: AnswerStatus,
+    evidence: dict[str, str],
+    question: str,
+    chat: str = "",
+    *,
+    pages: Mapping[str, int] = NO_PAGES,
 ) -> str:
     """What is left once every failed line is gone. Checked again after each cut, because a line
     may have leaned on a reference in the line that was removed."""
-    while text and (problems := check(text, status, evidence, question, chat)):
+    while text and (problems := check(text, status, evidence, question, chat, pages=pages)):
         text = without(text, problems)
     return text

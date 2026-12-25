@@ -40,7 +40,7 @@ from censei.ontology.model import load_ontology
 from censei.retrieval.embeddings import Embedder
 from censei.verify.citations import check, numbers_in
 from evals.compose_sandbox import ComposeSandbox
-from evals.golden import VERSION, Question, plain, questions
+from evals.golden import VERSION, VERSIONS, Question, plain, questions
 
 HERE = Path(__file__).parent
 SMOKE = {
@@ -80,10 +80,38 @@ def artifact_text(content: str, kind: ArtifactKind) -> str:
     return " ; ".join(shown)
 
 
+def chart_types(content: str) -> set[str]:
+    """How a chart is drawn. Plotly calls a line chart a scatter with lines."""
+    found = set()
+    for trace in json.loads(content)["data"]:
+        kind = trace.get("type", "scatter")
+        if kind.startswith("scatter"):
+            kind = "line" if "lines" in trace.get("mode", "lines") else "scatter"
+        found.add(kind)
+    return found
+
+
+def score_artifact(question: Question, artifacts: list[tuple[ArtifactKind, str]]) -> bool | None:
+    """The right kind of artifact, drawn the way it was asked for, with the right values in it."""
+    if not question.artifact:
+        return None
+    made = [content for kind, content in artifacts if kind.value == question.artifact]
+    if question.chart_type:
+        made = [content for content in made if question.chart_type in chart_types(content)]
+    drawn = numbers_of(
+        [artifact_text(content, ArtifactKind(question.artifact)) for content in made]
+    )
+    return (
+        bool(made)
+        and all(has_number(n, drawn) for n in question.numbers)
+        and (not question.either or any(has_number(n, drawn) for n in question.either))
+    )
+
+
 def score_value(question: Question, text: str) -> bool | None:
     """Every expected number and name is there."""
     q = question
-    if q.refuse or not (q.numbers or q.either or q.mentions or q.forbid):
+    if q.refuse or not (q.numbers or q.either or q.mentions or q.mentions_any or q.forbid):
         return None
     found = numbers_of([text])
     words = plain(text)
@@ -91,6 +119,7 @@ def score_value(question: Question, text: str) -> bool | None:
         all(has_number(n, found) for n in q.numbers)
         and (not q.either or any(has_number(n, found) for n in q.either))
         and all(plain(m) in words for m in q.mentions)
+        and (not q.mentions_any or any(plain(m) in words for m in q.mentions_any))
         and not any(plain(f) in words for f in q.forbid)
     )
 
@@ -138,10 +167,15 @@ def score_key_facts(question: Question, text: str) -> float | None:
 
 
 def score(
-    question: Question, answer: Answer, artifacts: list[tuple[ArtifactKind, str]], pages: Pages
+    question: Question,
+    answer: Answer,
+    artifacts: list[tuple[ArtifactKind, str]],
+    pages: Pages,
+    tools: list[str],
 ) -> dict[str, Any]:
     refused = answer.status == AnswerStatus.REFUSED
     evidence = {c.ref: c.snippet for c in answer.citations}
+    on_pages = {c.ref: c.page for c in answer.citations if c.page is not None}
     text = answer.text
     shown = " ; ".join(artifact_text(content, kind) for kind, content in artifacts)
     result: dict[str, Any] = {
@@ -150,20 +184,16 @@ def score(
         # A reply without claims leans on the conversation, which this scorer doesn't have.
         "supported": None
         if answer.status == AnswerStatus.NO_CLAIM
-        else not check(text, answer.status, evidence, question.question),
-        "refusal": refused == question.refuse,
+        else not check(text, answer.status, evidence, question.question, pages=on_pages),
+        "refusal": answer.status in question.status
+        if question.status
+        else refused == question.refuse,
+        "tools": set(question.uses) <= set(tools) if question.uses else None,
         "key_facts": score_key_facts(question, text),
-        "artifact": None,
+        "artifact": score_artifact(question, artifacts),
     }
-    if question.artifact:
-        right_kind = [c for k, c in artifacts if k.value == question.artifact]
-        drawn = numbers_of([artifact_text(c, ArtifactKind(question.artifact)) for c in right_kind])
-        result["artifact"] = bool(right_kind) and all(
-            has_number(n, drawn) for n in question.numbers
-        )
-    parts = [
-        result[k] for k in ("value", "citation", "refusal", "artifact") if result[k] is not None
-    ]
+    must_pass = ("value", "citation", "refusal", "tools", "artifact")
+    parts = [result[k] for k in must_pass if result[k] is not None]
     if result["key_facts"] is not None:
         parts.append(result["key_facts"] >= 0.8)
     result["passed"] = all(parts)
@@ -224,17 +254,27 @@ async def ask(
     ]
     calls = [s for s in steps if s.kind == StepKind.TOOL_CALL]
     return record | {
-        "scores": score(question, answer, artifacts, pages),
+        "scores": score(question, answer, artifacts, pages, [s.name for s in calls]),
         "status": answer.status.value,
         "text": answer.text,
         "warnings": answer.warnings,
         "cited": [f"{c.ref} {c.document or ''} p{c.page}" for c in answer.citations],
         "tools": [s.name for s in calls],
         "skills": [s.detail["input"].get("name") for s in calls if s.name == "read_skill"],
+        "code_runs": [
+            s.detail["output"].get("status")
+            for s in steps
+            if s.kind == StepKind.TOOL_RESULT and s.name == "run_python"
+        ],
         "rejected": [s.detail["message"] for s in steps if s.kind == StepKind.REJECTED],
         "seconds": round(steps[-1].at_ms / 1000, 1),
         "usage": steps[-1].detail["usage"],
     }
+
+
+def failed_code(record: dict[str, Any]) -> bool:
+    """The agent's own code failed at least once. Did it recover? The user's broken code differs."""
+    return record["category"] != "code" and any(s != "ok" for s in record.get("code_runs", []))
 
 
 def summarize(records: list[dict[str, Any]]) -> dict[str, Any]:
@@ -265,14 +305,14 @@ def summarize(records: list[dict[str, Any]]) -> dict[str, Any]:
     refused, should_refuse = where("status", "refused"), where("should_refuse", True)
     right = sum(r["should_refuse"] for r in refused)
     categories = dict.fromkeys(r["category"] for r in done)
-    metrics = ("value", "citation", "supported", "artifact", "key_facts")
+    metrics = ("value", "citation", "supported", "tools", "artifact", "key_facts")
     return {
         "asked": len(done),
         "errors": sum("error" in r for r in done),
         "by_split": {s: rate(where("split", s), "passed") for s in ("dev", "test")},
         "by_golden_set": {
             f"{v} {s}": rate([r for r in where("split", s) if r["added_in"] == v], "passed")
-            for v in ("v1", "v2")
+            for v in VERSIONS
             for s in ("dev", "test")
         },
         "by_category": {c: rate(where("category", c), "passed") for c in categories},
@@ -282,6 +322,7 @@ def summarize(records: list[dict[str, Any]]) -> dict[str, Any]:
             "precision": share(right, len(refused)),
             "recall": share(right, len(should_refuse)),
         },
+        "after_code_failed": rate([r for r in done if failed_code(r)], "passed"),
         "sent_back": sum(bool(r.get("rejected")) for r in done),
         "cost_usd": round(sum(r["cost_usd"] for r in done), 4),
         "seconds": {
@@ -382,7 +423,7 @@ def main() -> None:
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--split", choices=["dev", "test", "all"], default="all")
     parser.add_argument("--only", help="question ids or their beginnings, separated by commas")
-    parser.add_argument("--added-in", choices=["v1", "v2"], help="only what this version added")
+    parser.add_argument("--added-in", choices=VERSIONS, help="only what this version added")
     parser.add_argument("--repeats", type=int, default=1)
     parser.add_argument("--model")
     parser.add_argument("--no-check", action="store_true", help="turn the citation check off")

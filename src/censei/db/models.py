@@ -295,9 +295,26 @@ class Turn(Base):
     cost_usd: Mapped[Decimal | None] = mapped_column(Numeric(12, 6))
     latency_ms: Mapped[int | None]
     error: Mapped[str | None]
-    trace_path: Mapped[str | None]
+    heartbeat_at: Mapped[datetime] = mapped_column(server_default=func.now())
+    """Kept fresh by the server that is answering. Old means that server died."""
+    stop_requested: Mapped[bool] = mapped_column(server_default=text("false"))
+    """Any server can set it. The one that is answering sees it with its next heartbeat."""
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
     finished_at: Mapped[datetime | None]
+
+
+class TurnStep(Base):
+    """Every model call, tool call and result, saved as it happens. The raw history of a turn, and
+    what any server reads to show a run that another one is working on."""
+
+    __tablename__ = "turn_steps"
+
+    turn_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("turns.id", ondelete="CASCADE"), primary_key=True
+    )
+    number: Mapped[int] = mapped_column(primary_key=True, autoincrement=False)
+    step: Mapped[dict[str, Any]]
+    created_at: Mapped[datetime] = mapped_column(server_default=func.now())
 
 
 class Message(Base):

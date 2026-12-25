@@ -414,3 +414,17 @@ async def test_relations_stay_inside_the_report_the_user_picked(ctx):
 def test_rows_with_a_failed_check_can_follow_rows_without_one():
     rows = [{"ref": "S1", "value": 1}, {"ref": "S2", "value": 2, "check": "failed"}]
     assert to_csv(rows) == "ref,value,check\nS1,1,\nS2,2,failed\n"
+
+
+async def test_every_measure_can_be_looked_up_by_every_name_in_every_state(ctx):
+    """The golden set asks about some measures. This covers the rest, without a model."""
+    states = [p.name for p in ctx.ontology.places if p.state is None]
+    for measure in ctx.ontology.measures:
+        # The share of people who live in towns or villages has no total.
+        residence = ["urban"] if measure.id == "residence_share" else ["total"]
+        for name in (measure.id, measure.name, *measure.aliases):
+            result = await query_facts(
+                ctx, FactQuery(measures=[name], places=states, residences=residence)
+            )
+            rows = list(csv.DictReader(io.StringIO(result.rows)))
+            assert {row["measure"] for row in rows} == {measure.id}, f"{name}: {result.problems}"

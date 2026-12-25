@@ -22,12 +22,12 @@ from censei.api.services import (
 )
 from censei.chat import (
     NEW_TITLE,
-    Chat,
     SessionBusyError,
     SessionNotFoundError,
     delete_session,
+    steps_of,
 )
-from censei.contracts import Answer, DocumentStatus, Role, Step, StepKind
+from censei.contracts import Answer, DocumentStatus, Role, Step, TurnStatus
 from censei.db.models import Artifact, ChatSession, Document, Message, Turn, owned
 from censei.workspace import Workspace
 
@@ -146,9 +146,11 @@ async def get_session(session: MySession, db: Database) -> schemas.SessionDetail
 
 @router.delete("/sessions/{session_id}", status_code=204)
 async def remove_session(session: MySession, shared: Shared, db: Database) -> None:
-    turns = await db.scalars(select(Turn.id).where(Turn.session_id == session.id))
-    for turn_id in turns.all():
-        await shared.runs.cancel(turn_id)
+    running = select(Turn.id).where(
+        Turn.session_id == session.id, Turn.status == TurnStatus.RUNNING
+    )
+    if shared.chat and (turn_id := await db.scalar(running)):
+        await shared.chat.stop(turn_id)
     await delete_session(db, session, shared.workspaces)
 
 
@@ -174,22 +176,8 @@ async def accepted(
     except SessionBusyError:
         raise HTTPException(409, "Still answering your last question.") from None
     if asked.is_new:
-        return shared.runs.start(shared.chat, asked).follow()
-    if run := shared.runs.get(asked.turn_id):
-        return run.follow()
-    return _saved_steps(shared.chat, session_id, asked.number)
-
-
-async def _saved_steps(chat: Chat, session_id: uuid.UUID, number: int) -> AsyncIterator[Step]:
-    for step in _read_trace(Workspace(chat.workspaces, session_id), number):
-        yield step
-
-
-def _read_trace(workspace: Workspace, number: int) -> list[Step]:
-    name = f"traces/turn_{number:02d}.jsonl"
-    if name not in workspace.files():
-        return [Step(kind=StepKind.ERROR, detail={"message": "There is no trace for this turn."})]
-    return [Step.model_validate_json(line) for line in workspace.read(name).splitlines()]
+        shared.runs.start(shared.chat, asked)
+    return shared.chat.follow(asked.turn_id)
 
 
 @router.post("/sessions/{session_id}/turns", response_class=EventSourceResponse)
@@ -203,14 +191,12 @@ async def ask(
 
 @router.post("/sessions/{session_id}/turns/{number}/cancel", status_code=202)
 async def cancel(turn: MyTurn, shared: Shared) -> dict[str, bool]:
-    return {"stopped": await shared.runs.cancel(turn.id)}
+    return {"stopped": shared.chat is not None and await shared.chat.stop(turn.id)}
 
 
 @router.get("/sessions/{session_id}/turns/{number}/trace")
-async def trace(turn: MyTurn, shared: Shared) -> list[Step]:
-    if turn.trace_path is None:
-        raise HTTPException(404, "There is no trace for this question yet.")
-    return _read_trace(Workspace(shared.workspaces, turn.session_id), turn.number)
+async def trace(turn: MyTurn, db: Database) -> list[Step]:
+    return await steps_of(db, turn.id)
 
 
 @router.get("/sessions/{session_id}/artifacts/{artifact_id}")

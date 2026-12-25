@@ -4,6 +4,7 @@ import asyncio
 import json
 import uuid
 from collections.abc import Callable
+from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
 from datetime import timedelta
 
@@ -18,7 +19,7 @@ from pydantic_ai.messages import (
     UserPromptPart,
 )
 from pydantic_ai.models.function import AgentInfo, FunctionModel
-from sqlalchemy import update
+from sqlalchemy import select, update
 
 from censei import auth
 from censei.agent.run import CensusAgent, Limits
@@ -26,7 +27,7 @@ from censei.api.app import create_app
 from censei.api.services import Services
 from censei.chat import Chat
 from censei.config import Settings
-from censei.db.models import Turn
+from censei.db.models import Turn, TurnStep
 from censei.ontology.model import load_ontology
 from censei.sandbox.contract import RunArtifact, RunResult, RunStatus
 from tests.fakes import DATA, FakeSandbox, NoModel
@@ -94,6 +95,19 @@ def steps_in(stream: str) -> list[dict]:
 
 @pytest.fixture
 async def server(reports_db, tmp_path):
+    async with a_server(reports_db, tmp_path) as server:
+        yield server
+
+
+@pytest.fixture
+async def two_servers(reports_db, tmp_path):
+    """As behind a load balancer: one database and one workspace, but nothing shared in memory."""
+    async with a_server(reports_db, tmp_path) as one, a_server(reports_db, tmp_path) as two:
+        yield one, two
+
+
+@asynccontextmanager
+async def a_server(reports_db, tmp_path):
     settings = Settings(
         _env_file=None,
         anthropic_api_key="",
@@ -220,7 +234,7 @@ async def test_later_questions_see_earlier_answers_files_and_references(server):
     [latest] = [p.content for p in sent[-1].parts if isinstance(p, UserPromptPart)]
     assert "Karnataka" in latest
     assert "data/D1.csv" in latest
-    assert "S1: " in latest
+    assert "S1 (karnataka, PDF page 50): " in latest
     history = (server.chat.workspaces / session / "history.md").read_text()
     assert history.count(GOOD) == 2
 
@@ -299,7 +313,7 @@ async def test_a_second_question_must_wait_and_a_run_can_be_stopped(server):
     assert second.status_code == 409
     stopped = await server.http.post(f"{url}/1/cancel", headers=user)
     assert stopped.json() == {"stopped": True}
-    assert (await first)[-1]["detail"] == {"message": "Stopped."}
+    assert (await first)[-1]["detail"]["message"] == "Stopped."
     [turn] = (await server.http.get(f"/sessions/{session}", headers=user)).json()["turns"]
     assert (turn["status"], turn["error"]) == ("cancelled", "Stopped.")
     assert (await server.ask(user, session, "Now?", say("No.", "no_claim")))[-1]["kind"] == "answer"
@@ -362,7 +376,7 @@ async def test_a_turn_left_by_a_killed_server_does_not_block_the_conversation(se
         await db.execute(
             update(Turn)
             .where(Turn.session_id == uuid.UUID(session))
-            .values(created_at=Turn.created_at - timedelta(minutes=10))
+            .values(heartbeat_at=Turn.heartbeat_at - timedelta(minutes=1))
         )
     assert (await server.ask(user, session, "Next?", say("No.", "no_claim")))[-1][
         "kind"
@@ -587,3 +601,179 @@ async def test_a_failed_turn_still_reports_what_it_used(server):
     server.model.replies.clear()
     assert steps[-1]["kind"] == "error"
     assert steps[-1]["detail"]["usage"]["model_calls"] == 6
+
+
+# --- Cases golden set v3 found
+
+
+async def test_the_agent_knows_the_page_of_an_earlier_figure_and_may_name_it(server):
+    user = await server.user()
+    session = await server.session(user)
+    await server.ask(user, session, "Yadgir?", call("query_facts", **LITERACY), say(GOOD))
+    steps = await server.ask(
+        user, session, "What page is that on?", say("It is on page 50 of the Karnataka PDF [S1].")
+    )
+    assert "S1 (karnataka, PDF page 50)" in str(server.model.seen[-1])
+    assert [s["kind"] for s in steps].count("rejected") == 0
+
+
+async def test_the_first_question_of_a_long_chat_is_not_forgotten(server):
+    user = await server.user()
+    session = await server.session(user)
+    for number in range(1, 9):
+        await server.ask(user, session, f"Question {number}?", say("Hello.", "no_claim"))
+    prompt = str(server.model.seen[-1][-1])
+    assert "1. Question 1?" in prompt
+    assert "2. Question 2?" not in prompt  # still shown in full
+
+
+async def test_a_clarifying_question_is_asked_even_if_the_check_removes_the_rest(server):
+    user = await server.user()
+    session = await server.session(user)
+    bad = say("Udupi leads all other districts.", "needs_clarification")
+    steps = await server.ask(user, session, "Is it higher there?", bad, bad, bad)
+    answer = steps[-1]["detail"]["answer"]
+    assert (answer["status"], answer["text"][-1]) == ("needs_clarification", "?")
+
+
+async def test_the_agent_can_fix_its_own_broken_code(server):
+    user = await server.user()
+    session = await server.session(user)
+    traceback = "KeyError: 'litracy_rate'"
+    server.sandbox.result = RunResult(status=RunStatus.ERROR, stderr=traceback)
+
+    async def fixed() -> ModelResponse:
+        assert traceback in str(server.model.seen[-1])
+        server.sandbox.result = RunResult(status=RunStatus.OK, stdout="51.83")
+        return call("run_python", code="print(data['D1'].value[0])", datasets=["D1"])
+
+    steps = await server.ask(
+        user, session, "Compute it",
+        call("query_facts", **LITERACY),
+        call("run_python", code="print(data['D1'].litracy_rate)", datasets=["D1"]),
+        fixed, say("The rate is 51.83% [R1]."),
+    )  # fmt: skip
+    runs = [s for s in steps if s["kind"] == "tool_result" and s["name"] == "run_python"]
+    assert [r["detail"]["output"]["status"] for r in runs] == ["error", "ok"]
+    assert steps[-1]["detail"]["answer"]["status"] == "answered"
+
+
+# --- More than one API server
+
+
+async def running_turn(server, user, session, reply) -> asyncio.Task:
+    """A question that `server` is busy with, once its first model call has started."""
+    started = asyncio.Event()
+
+    async def when_called() -> ModelResponse:
+        started.set()
+        return await reply()
+
+    asking = asyncio.create_task(
+        server.ask(user, session, "Yadgir?", call("query_facts", **LITERACY), when_called, key="k")
+    )
+    await started.wait()
+    return asking
+
+
+async def test_another_server_shows_the_same_run_live(two_servers):
+    one, two = two_servers
+    user = await one.user()
+    session = await one.session(user)
+    go = asyncio.Event()
+
+    async def when_told() -> ModelResponse:
+        await go.wait()
+        return say(GOOD)
+
+    asking = await running_turn(one, user, session, when_told)
+    joined = asyncio.create_task(two.ask(user, session, "Yadgir?", key="k"))
+    await asyncio.sleep(0.5)
+    trace = (await two.http.get(f"/sessions/{session}/turns/1/trace", headers=user)).json()
+    assert "tool_result" in [step["kind"] for step in trace]  # before the run is over
+    go.set()
+    assert await joined == await asking
+    assert two.model.seen == []
+
+
+async def test_another_server_can_stop_a_run(two_servers):
+    one, two = two_servers
+    user = await one.user()
+    session = await one.session(user)
+
+    async def think_forever() -> ModelResponse:
+        await asyncio.sleep(60)
+        raise AssertionError
+
+    asking = await running_turn(one, user, session, think_forever)
+    stopped = await two.http.post(f"/sessions/{session}/turns/1/cancel", headers=user)
+    assert stopped.json() == {"stopped": True}
+    assert (await asking)[-1]["detail"]["message"] == "Stopped."
+    assert (await two.ask(user, session, "Next?", say("No.", "no_claim")))[-1]["kind"] == "answer"
+
+
+async def test_a_dead_servers_run_is_closed_by_another_and_stays_closed(two_servers, monkeypatch):
+    one, two = two_servers
+    user = await one.user()
+    session = await one.session(user)
+    go = asyncio.Event()
+
+    async def when_told() -> ModelResponse:
+        await go.wait()
+        return say(GOOD)
+
+    async def silent(turn_id) -> bool:
+        return True
+
+    monkeypatch.setattr(one.chat, "heartbeat", silent)  # as if it had frozen
+    asking = await running_turn(one, user, session, when_told)
+    async with two.chat.sessions.begin() as db:
+        await db.execute(
+            update(Turn)
+            .where(Turn.session_id == uuid.UUID(session))
+            .values(heartbeat_at=Turn.heartbeat_at - timedelta(minutes=1))
+        )
+    followed = await two.ask(user, session, "Yadgir?", key="k")
+    assert "server stopped" in followed[-1]["detail"]["message"]
+    go.set()  # it wakes up and tries to finish a turn that is no longer its own
+    await asking
+    await asyncio.sleep(0.3)
+    [turn] = (await two.http.get(f"/sessions/{session}", headers=user)).json()["turns"]
+    assert turn["status"] == "failed"
+    trace = (await two.http.get(f"/sessions/{session}/turns/1/trace", headers=user)).json()
+    assert [step["kind"] for step in trace].count("error") == 1
+
+
+async def test_a_chart_made_on_one_server_opens_on_another(two_servers):
+    one, two = two_servers
+    user = await one.user()
+    session = await one.session(user)
+    chart = RunArtifact(kind="chart", title="Literacy", content='{"data": []}')
+    one.sandbox.result = RunResult(status=RunStatus.OK, stdout="51.83", artifacts=[chart])
+    await one.ask(
+        user, session, "Chart it",
+        call("query_facts", **LITERACY),
+        call("run_python", code="save_chart()", datasets=["D1"]),
+        say(GOOD, artifacts=["A1"]),
+    )  # fmt: skip
+    opened = await two.http.get(f"/sessions/{session}/artifacts/A1", headers=user)
+    assert opened.json()["title"] == "Literacy"
+
+
+async def test_every_step_is_kept_in_the_database_with_its_time(server):
+    user = await server.user()
+    session = await server.session(user)
+    live = await server.ask(user, session, "Yadgir?", call("query_facts", **LITERACY), say(GOOD))
+    async with server.chat.sessions() as db:
+        rows = list(
+            await db.scalars(
+                select(TurnStep)
+                .join(Turn)
+                .where(Turn.session_id == uuid.UUID(session))
+                .order_by(TurnStep.number)
+            )
+        )
+    assert [row.step for row in rows] == live
+    times = [row.created_at for row in rows]
+    assert times == sorted(times)
+    assert len(set(times)) > 1

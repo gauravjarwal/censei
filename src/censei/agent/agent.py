@@ -29,6 +29,7 @@ SEARCH_FIRST = (
     "You haven't searched the text of the reports. Before saying something isn't there, call "
     "search_docs. For years before 2001, or a trend, set include_charts."
 )
+WHICH_ONE = "Which figure do you mean, and for which district or state?"
 NOTHING_LEFT = (
     "I found related material, but I couldn't back up an answer with the text of the reports, "
     "so I'd rather not give one."
@@ -144,9 +145,9 @@ async def check_answer(ctx: RunContext[Deps], draft: Draft) -> Draft:
     if draft.status == AnswerStatus.REFUSED and not deps.has_searched and not ctx.last_attempt:
         deps.rejections.append(SEARCH_FIRST)
         raise ModelRetry(SEARCH_FIRST)
-    evidence, artifacts = await _known(deps.tools)
+    evidence, pages, artifacts = await _known(deps.tools)
     said = _said(deps, draft)
-    problems = citations.check(draft.text, draft.status, evidence, deps.question, said)
+    problems = citations.check(draft.text, draft.status, evidence, deps.question, said, pages=pages)
     unknown = [a for a in draft.artifacts if a not in artifacts]
     if not problems and not unknown:
         return draft
@@ -158,8 +159,16 @@ async def check_answer(ctx: RunContext[Deps], draft: Draft) -> Draft:
     if not ctx.last_attempt:
         raise ModelRetry(message.strip())
 
-    kept = citations.keep_supported(draft.text, draft.status, evidence, deps.question, said)
-    shown = [a for a in draft.artifacts if a in artifacts]
+    kept = citations.keep_supported(
+        draft.text, draft.status, evidence, deps.question, said, pages=pages
+    )
+    return _last_resort(deps, draft, kept, [a for a in draft.artifacts if a in artifacts])
+
+
+def _last_resort(deps: Deps, draft: Draft, kept: str, shown: list[str]) -> Draft:
+    """No tries left: what to say with only the lines that passed."""
+    if draft.status == AnswerStatus.NEEDS_CLARIFICATION:
+        return Draft(status=draft.status, text=kept or WHICH_ONE)
     if draft.status == AnswerStatus.NO_CLAIM and kept:
         return Draft(status=AnswerStatus.NO_CLAIM, text=kept, artifacts=shown)
     if not citations.refs_in(kept) and not shown:
@@ -181,11 +190,16 @@ def _said(deps: Deps, draft: Draft) -> str:
     return "\n".join([*deps.asked_before, *runs])
 
 
-async def _known(tools: ToolContext) -> tuple[dict[str, str], list[str]]:
+async def _known(tools: ToolContext) -> tuple[dict[str, str], dict[str, int], list[str]]:
+    """What each reference says, the PDF page it is on, and the charts and tables so far."""
     async with tools.sessions() as db:
-        evidence = await db.scalars(owned(Evidence, tools.user_id, tools.session_id))
+        evidence = list(await db.scalars(owned(Evidence, tools.user_id, tools.session_id)))
         artifacts = await db.scalars(owned(Artifact, tools.user_id, tools.session_id))
-        return {e.ref: e.snippet for e in evidence}, [artifact_id(a.path) for a in artifacts]
+        return (
+            {e.ref: e.snippet for e in evidence},
+            {e.ref: e.pdf_page for e in evidence if e.pdf_page is not None},
+            [artifact_id(a.path) for a in artifacts],
+        )
 
 
 def artifact_id(path: str) -> str:

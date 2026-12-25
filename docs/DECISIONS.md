@@ -221,7 +221,7 @@ Python packages were all the newest release on 24 December 2026, pinned exactly.
 ## 26. A question is answered by the server, not by the connection
 
 - **What:** each run is a task of its own. Closing the browser doesn't stop it, asking again with the same key joins it, and a shutdown saves it as cancelled.
-- **Limit:** "stop" and "join" only work on the copy of the API that is running the question. With several copies, send a user's requests to the same one, or pass these messages through Postgres.
+- **Changed by 32:** "stop" and "join" used to work only on the copy of the API that was running the question. Now they work on any copy.
 - **Where:** `src/censei/api/runs.py`.
 
 ## 27. Reading the answers found what the scores missed
@@ -289,3 +289,24 @@ Python packages were all the newest release on 24 December 2026, pinned exactly.
 - **Still open:** the agent picks its own status, so a claim without numbers labelled `no_claim` still passes.
 - **Measured** (Haiku, 3 repeats, `evals/runs/20261225-153752-review-fixes.json`): dev 0.992 (baseline 1.00), test 0.964 (baseline 0.973), v2 test 0.923 (the same). That is one more miss on each side, out of 120 and 111 answers, so the scores show no gain and no clear loss. The fixes close holes that the golden set doesn't test. The unit and API tests are their proof. `evals/baseline.json` stays as it was.
 - **Where:** `keep_supported` and `is_about_the_gap` in `src/censei/verify/citations.py`, `_said` in `src/censei/agent/agent.py`, `owned` in `src/censei/db/models.py`, `tests/unit/test_supervisor.py`.
+
+## 32. Any API server can show, stop or close a run
+
+- **What:** every step of an answer is saved in Postgres (`turn_steps`) as it happens, with its time. The server that is answering updates a heartbeat each second, and sees a stop request with the next one. After 20 seconds without a heartbeat, any other server closes the turn, so the chat isn't stuck.
+- **Why:** runs lived in one server's memory. Behind a load balancer, "stop" or a reconnect could reach a server that knew nothing about the run. It was first written down as a known limit. That was the wrong call for a system meant to be production ready.
+- **Why Postgres and not Redis:** it is already there, and it also gives us the raw history of every turn. The trace files on disk are gone, so there is one source of truth.
+- **How a run is followed:** by asking the database four times a second, on every server, including the one that is answering. One path is easier to trust than two. With hundreds of people watching at once, switch to `LISTEN`/`NOTIFY`.
+- **A frozen server can't overwrite:** an answer is saved only if the turn still belongs to the server that wrote it. The last step and the final status are saved together.
+- **Tried for real:** two API containers on one database. Both streamed the same 15 steps. A stop sent to the other server took 0.8 seconds. After `docker kill`, the other server closed the turn in 20 seconds and the chat went on.
+- **Limit:** charts, datasets and notes are files on a shared volume. Servers on different machines need a network volume. A killed server's question is closed, not continued: the user asks again.
+- **Where:** `follow`, `heartbeat`, `stop` and `_close_if_dead` in `src/censei/chat.py`, `src/censei/api/runs.py`, `migrations/versions/0002_shared_runs.py`.
+
+## 33. Golden set v3: several cases for every point of the assignment
+
+- **What happened:** we checked the 77 questions of v1 and v2 against every line of the assignment. Expected figures covered 8 of 37 measures and never men or women separately. No question expected a clarifying question or a partial answer, and nobody asked where a figure came from.
+- **What:** v3 adds 85 questions, so there are 162. The cases for one point differ in wording, place, measure, sex, year or difficulty. `evals/COVERAGE.md` lists each point and what is still not covered. A test fails if any kind of question has fewer than two cases in either split.
+- **How far to trust it:** it was written before the agent saw it. Every table value read by eye matched the database. Nobody but its author has checked it.
+- **What the agent got wrong on the first try:** dev 0.825, test 0.822. That run also held three scoring mistakes, since corrected, and wasn't kept, so read these as rough. Weakest: where a figure comes from (0.25), running broken code (0.61) and long chats (0.71).
+- **Fixes:** the agent now sees the PDF page of each source and may name it, and the check confirms it. The first questions of a long chat stay listed. The check no longer rejects a clarifying question that says what the reports cover. Code is run even if it is expected to fail.
+- **Not measured yet:** the fixes have tests, but no eval has been run since, so there is no claim that scores improved.
+- **Where:** `evals/golden/v3/`, `evals/COVERAGE.md`, `src/censei/verify/citations.py`, `prompt_for` in `src/censei/chat.py`.
