@@ -4,7 +4,9 @@ import json
 
 import pytest
 from evals.golden import questions
-from evals.live import chart_types, cost_of, score_key_facts, score_value
+from evals.live import chart_types, cost_of, score_citation, score_key_facts, score_value
+
+from censei.contracts import Answer, Citation
 
 
 @pytest.mark.parametrize(
@@ -67,6 +69,26 @@ GOLDEN = {q.id: q for q in questions()}
 )
 def test_a_right_answer_passes_and_a_wrong_one_fails(question, answer, right):
     assert score_value(GOLDEN[question], answer) is right
+
+
+def test_a_summary_may_give_the_exact_figure_behind_a_rounded_one():
+    text = "There were {} cultivators, 12.2 million labourers, 8.6 million others, 1.0 million in "
+    text += "household industries; 69.8% farm."
+    assert score_key_facts(GOLDEN["summary-10"], text.format("9,844,439")) == 1
+    assert score_key_facts(GOLDEN["summary-10"], text.format("9,944,439")) < 1
+
+
+def test_the_page_of_a_cited_source_counts_as_shown():
+    source = Citation(
+        ref="S1", kind="source", document="madhya_pradesh", page=95,
+        snippet="Statement 31. Betul: Cultivators 2011, total: 253,602",
+    )  # fmt: skip
+    text = "Betul had 253,602 [S1], on page 95 [S1]."
+    pages = {("madhya_pradesh", 95): "31 253,602", ("madhya_pradesh", 98): "31 253,602"}
+    for page, right in ((95, True), (98, False)):
+        cited = source.model_copy(update={"page": page})
+        answer = Answer(status="answered", text=text, citations=[cited])
+        assert score_citation(GOLDEN["citation-09"], answer, pages) is right
 
 
 def test_a_profile_must_give_the_size_it_was_asked_for():

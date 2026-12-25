@@ -10,7 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from censei.contracts import AnswerStatus, Residence, Sex
 
-VERSIONS = ("v1", "v2", "v3")
+VERSIONS = ("v1", "v2", "v3", "v4")
 """Each one adds questions. Earlier ones are frozen and still asked."""
 VERSION = VERSIONS[-1]
 FOLDER = Path(__file__).parent / "golden"

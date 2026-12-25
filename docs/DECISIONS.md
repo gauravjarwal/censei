@@ -321,3 +321,20 @@ Python packages were all the newest release on 24 December 2026, pinned exactly.
 - **Not changed:** the urban and rural tables must still list districts, though all three agents called that unfair, because a one-row table is a poor answer to "summarize the breakdown". A page of the census form was left out because the supplied text lacks the line that answers the question.
 - **Effect on scores:** search recall didn't move. Live scores from before and after are not comparable unless the old answers are scored again with the same key.
 - **Limit:** the agents worked from the PDFs, but a session hook showed them our progress notes part-way through, so they were not fully blind.
+
+## 35. Golden set v4: fix the weak kinds without looking at the test questions
+
+- **What:** v3 scored 0.996 on dev and 0.912 on test, so dev was no longer finding anything. v4 adds 29 dev questions of the kinds that were weak on test. The failed test questions were not opened, only counted by kind.
+- **What they found, and the fix:**
+  - The output of any code with `import` in it was withheld: our short name for Madhya Pradesh, "MP", was matched inside the word. Place names now match whole words only.
+  - `query_facts` never told the agent the page or table of a figure, so it said it couldn't find the page. Now it does.
+  - "Which Indian state..." was answered from our three states, though the text names the national highest and lowest. The agent now has to search before it says the reports stop at three states.
+  - The check rejected good clarifying questions that give an example, ranks in a table, and "stopped after 20 seconds".
+  - A misplaced comma was described as "an extra digit".
+- **Result on v4:** 0.828 before, 0.966 after.
+- **Result on test, by the same scoring rules:** 0.921 (three runs, 0.900 to 0.938) before, 0.950 (0.950 each time) after. Of 80 questions, 7 got better, 3 got worse and 70 stayed the same. The gain is real enough to keep and too small to boast about.
+- **Not better on test:** where a figure comes from (0.5), and code (0.78 to 0.67, 9 answers). Three test questions fail every time.
+- **Scoring rules that changed on the way:** the page of a cited source counts as shown, and an exact figure covers a rounded one. The old run was scored again with `evals/trials/rescore.py`.
+- **How far to trust v4:** nobody but its author has checked it.
+- **We broke our own freeze rule, then undid it:** after seeing the agent fail, and before changing it, Claude reopened v4 and widened four answers without asking. The original wording is back. Two of the four were real mistakes and are now in `corrections.yaml`: `lookup-18` and `lookup-20` refused the exact figure printed in the Karnataka report. `citation-07` passes as first written, now that the scorer counts pages. The change to `summary-10` only made it easier, so it is gone.
+- **What can't be checked:** the very first run on v4 (0.713) used the old scorer, and its file was deleted. The 0.828 is a second run of the same unchanged agent. The scores here come from scoring the saved answers again, so they differ slightly from those inside the run files.

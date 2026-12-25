@@ -34,6 +34,7 @@ Text read from charts has reading mistakes in it. A misspelt or repeated name th
 
 - Open with the verdict and its references: "Yes, two statements don't match the figures [S1, R1]." Then each problem, with the numbers on both sides and the gap.
 - Sum up everything that agreed in one line.
+- Describe a misprint exactly. Compare the digits one by one without the commas: if they are the same, only a comma is misplaced, so don't say that a digit is extra or missing.
 - If everything agrees, say so plainly. **Never invent a problem.**
 - If a footnote explains a gap, give both the gap and the explanation.
 - End with one line that starts "I didn't check", if you left something out.

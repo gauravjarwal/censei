@@ -25,6 +25,17 @@ NOT_AN_ANSWER = (
 )
 PLAN = re.compile(r"^\W*(let me|i'll|i will|i need to|first,? i)\b[^.\n]*[.:\u2026]*\s*$", re.I)
 """A lone sentence about what the model is going to do."""
+NOT_STARTED = re.compile(
+    r"^\W*i (?:still )?(?:need|have) to (?:search|look|check|find|read)\b"
+    r"|\bi haven['\u2019]t (?:found|searched|looked|checked)\b[^.\n]*\byet\b",
+    re.I,
+)
+ONLY_THREE = re.compile(
+    r"\b(?:only|just)\b[^.\n]{0,40}\bthree\b|\b(?:other|all) states\b"
+    r"|\b(?:across|all of|rest of|whole of) (?:the country|india)\b",
+    re.I,
+)
+"""Says the reports stop at three states. Their text also quotes India and other states."""
 SEARCH_FIRST = (
     "You haven't searched the text of the reports. Before saying something isn't there, call "
     "search_docs. For years before 2001, or a trend, set include_charts."
@@ -136,13 +147,19 @@ async def check_answer(ctx: RunContext[Deps], draft: Draft) -> Draft:
     deps = ctx.deps
     if not deps.check_citations:
         return draft
-    is_plan = draft.status == AnswerStatus.NO_CLAIM and PLAN.match(draft.text)
+    is_plan = draft.status == AnswerStatus.NO_CLAIM and (
+        PLAN.match(draft.text) or NOT_STARTED.search(draft.text)
+    )
     if is_plan or not draft.text.strip():
         if ctx.last_attempt:
             return Draft(status=AnswerStatus.REFUSED, text=NOTHING_LEFT)
         deps.rejections.append(NOT_AN_ANSWER)
         raise ModelRetry(NOT_AN_ANSWER)
-    if draft.status == AnswerStatus.REFUSED and not deps.has_searched and not ctx.last_attempt:
+    says_missing = draft.status == AnswerStatus.REFUSED or (
+        draft.status in {AnswerStatus.ANSWERED, AnswerStatus.PARTIAL}
+        and ONLY_THREE.search(draft.text)
+    )
+    if says_missing and not deps.has_searched and not ctx.last_attempt:
         deps.rejections.append(SEARCH_FIRST)
         raise ModelRetry(SEARCH_FIRST)
     evidence, pages, artifacts = await _known(deps.tools)
@@ -185,7 +202,9 @@ def _said(deps: Deps, draft: Draft) -> str:
         return ""
     talk = f"{deps.question} {draft.text}"
     places = (name for p in deps.tools.ontology.places for name in (p.name, *p.aliases))
-    about_census = CENSUS_WORDS.search(talk) or any(p.lower() in talk.lower() for p in places)
+    # Whole words only: "MP" is also inside "import" and "example".
+    named = re.compile(rf"\b(?:{'|'.join(map(re.escape, places))})\b", re.I)
+    about_census = CENSUS_WORDS.search(talk) or named.search(talk)
     runs = [] if about_census else [deps.tools.workspace.code_runs()]
     return "\n".join([*deps.asked_before, *runs])
 

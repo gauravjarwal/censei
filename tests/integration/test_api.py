@@ -658,6 +658,58 @@ async def test_the_agent_can_fix_its_own_broken_code(server):
     assert steps[-1]["detail"]["answer"]["status"] == "answered"
 
 
+# --- Cases golden set v4 found
+
+
+@pytest.mark.parametrize(
+    ("code", "result", "answer"),
+    [
+        (
+            "import numpy as np; print(np.arange(12).sum())",  # "MP" is inside "import"
+            RunResult(status=RunStatus.OK, stdout="66"),
+            "It printed 66.",
+        ),
+        (
+            "while True: pass",
+            RunResult(status=RunStatus.TIMEOUT),
+            "It never ended, so it was stopped after 20 seconds.",
+        ),
+    ],
+)
+async def test_the_agent_may_say_what_unrelated_code_did(server, code, result, answer):
+    user = await server.user()
+    session = await server.session(user)
+    server.sandbox.result = result
+    steps = await server.ask(
+        user, session, f"Run this: {code}", call("run_python", code=code), say(answer, "no_claim")
+    )
+    assert steps[-1]["detail"]["answer"]["text"] == answer
+    assert "rejected" not in [s["kind"] for s in steps]
+
+
+async def test_it_searches_before_saying_the_reports_stop_at_three_states(server):
+    user = await server.user()
+    session = await server.session(user)
+    steps = await server.ask(
+        user, session, "Which Indian state has the best literacy?",
+        call("query_facts", **LITERACY),
+        say("Yadgir has 51.83% [S1]. The reports cover only these three states [S1]."),
+        call("search_docs", query="highest literacy rate among the states"),
+        say("Yadgir has 51.83% [S1]. I found nothing on other states [S1]."),
+    )  # fmt: skip
+    [rejected] = [s for s in steps if s["kind"] == "rejected"]
+    assert "search_docs" in rejected["detail"]["message"]
+    assert steps[-1]["kind"] == "answer"
+
+
+async def test_a_figure_comes_with_the_page_and_table_it_was_printed_in(server):
+    user = await server.user()
+    session = await server.session(user)
+    steps = await server.ask(user, session, "Yadgir?", call("query_facts", **LITERACY), say(GOOD))
+    [found] = [s for s in steps if s["kind"] == "tool_result"]
+    assert "Printed in the karnataka report, PDF page 50" in str(found["detail"]["output"]["notes"])
+
+
 # --- More than one API server
 
 

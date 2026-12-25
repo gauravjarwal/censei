@@ -178,3 +178,47 @@ def test_a_clarifying_question_may_say_what_the_reports_cover():
     assert problems(text, AnswerStatus.NEEDS_CLARIFICATION) == []
     text = "The reports say Udupi is the richest. Which district do you mean?"
     assert problems(text, AnswerStatus.NEEDS_CLARIFICATION) != []
+
+
+# --- Cases golden set v4 found
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Which place do you mean? For example, the literacy rate for Karnataka or for Udupi.",
+        'Which measure? For example: "Is literacy in Udupi higher than in Kolar?"',
+        "I can't tell what you mean. Name both, such as a district and the sex ratio.",
+        "Which rate? The reports have many, such as the literacy rate.",
+    ],
+)
+def test_a_clarifying_question_may_give_an_example(text):
+    assert problems(text, AnswerStatus.NEEDS_CLARIFICATION) == []
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Udupi is the richest. Which district do you mean?",
+        "Which place? For example, Udupi, where 99.9% can read.",
+    ],
+)
+def test_a_clarifying_question_may_not_slip_in_a_claim(text):
+    assert problems(text, AnswerStatus.NEEDS_CLARIFICATION) != []
+
+
+def test_a_rank_in_a_table_is_not_a_figure():
+    table = "| Rank | Place | Rate |\n|---|---|---|\n| {} | Yadgir | {} | [S1] |"
+    assert problems(table.format(1, 51.83)) == []
+    assert problems(table.format(1, 53.81)) != []
+
+
+def test_the_number_of_a_quoted_heading_is_not_a_figure():
+    assert problems('Under "9. Literacy", Yadgir has 51.83% [S1].') == []
+    assert problems('Under "Literacy", Yadgir has 9 towns [S1].') != []
+
+
+def test_the_name_of_a_tool_is_not_a_reference():
+    assert (
+        "not a reference" in problems("Mumbai isn't there [query_facts].", AnswerStatus.REFUSED)[0]
+    )

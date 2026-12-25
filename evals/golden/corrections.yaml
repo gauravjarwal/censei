@@ -83,3 +83,23 @@
       - {document: odisha, page: 8, phrase: "fall in child sex ratio"}
       - {document: odisha, page: 35, phrase: "<b>953</b> | <b>955</b> | <b>933</b> | <b>941</b>"}
       - {document: odisha, page: 62, phrase: "<b>953</b> | <b>955</b> | <b>933</b> | <b>941</b>"}
+
+# Found by running the agent on v4, then checked on the page by Claude.
+
+- id: lookup-18
+  why: "Only the rounded figure in the Madhya Pradesh report was accepted. Karnataka page 15 prints the exact one, 48,17,43,311."
+  change:
+    numbers: []
+    either: [481700000, 481743311]
+    evidence:
+      - {document: karnataka, page: 15, phrase: "48,17,43,311"}
+      - {document: madhya_pradesh, page: 12, phrase: "total number of workers in India is 481.7 million"}
+
+- id: lookup-20
+  why: "Only the rounded figure in the Madhya Pradesh report was accepted. Karnataka page 14 prints the exact one, 16,44,78,150."
+  change:
+    numbers: []
+    either: [164500000, 164478150]
+    evidence:
+      - {document: karnataka, page: 14, phrase: "16,44,78,150"}
+      - {document: madhya_pradesh, page: 9, phrase: "stands at 164.5"}

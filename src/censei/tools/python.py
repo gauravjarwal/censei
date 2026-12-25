@@ -130,4 +130,7 @@ def _shorten(text: str, limit: int) -> str:
 
 def _log(run: RunResult) -> str:
     made = "".join(f"\n[{a.kind}] {a.title}" for a in run.artifacts)
-    return f"status: {run.status}\n--- stdout\n{run.stdout}\n--- stderr\n{run.stderr}{made}\n"
+    status = f"{run.status}"
+    if run.status == RunStatus.TIMEOUT:
+        status += f", stopped after {TIME_LIMIT_SECONDS} seconds"
+    return f"status: {status}\n--- stdout\n{run.stdout}\n--- stderr\n{run.stderr}{made}\n"

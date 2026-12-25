@@ -27,7 +27,9 @@ SCALE = {
 NOT_CLAIMS = re.compile(
     r"\b(?:19|20)\d\d\s*[-\u2013/]\s*(?:\d{4}|\d\d)\b|\b(?:1991|2001|2011)\b"
     r"|\b0\s*[-\u2013]\s*6\b"
-    r"|\bper\s+(?:1,?000|100)\b|^\s*\d+[.)]\s",
+    r"|\bper\s+(?:1,?000|100)\b|^\s*\d+[.)]\s"
+    # A rank in the first column of a table, and the number of a quoted section heading.
+    r"|^\s*\|\s*\d{1,3}\s*\|(?=\s*[^\W\d])|(?<=[\"\u201c])\d{1,2}\.\s+(?=[A-Z])",
     re.I,
 )
 UNIT_IN_TITLE = re.compile(r"\bin\s+(thousand|lakh|million|crore|billion)s?\b", re.I)
@@ -69,6 +71,13 @@ NOT_DONE = re.compile(
 # Sentences that say what is missing, or speak to the user. The rest of a partial answer or a
 # refusal is a claim like any other.
 TO_THE_USER = re.compile(r"\b(?:I|you|your)\b", re.I)
+# How a clarifying question helps the user to answer it. Its numbers are still checked.
+HELPS_TO_ASK = re.compile(
+    r"^\W*(?:for example|e\.g\.|such as|please|name|tell|say|give|pick|choose)\b"
+    r"|^\W*(?:the|these|all)\s+(?:\w+\s+)?reports?\s+have\s+(?:many|several)\b",
+    re.I,
+)
+ASKS = re.compile(r"\?[\"'\u201d\u2019)*]*$")
 # What the reports are about, which helps someone ask a better question.
 SCOPE = re.compile(
     r"^\W*(?:the|these|all)\s+(?:\w+\s+)?reports?\s+(?:only\s+)?(?:cover|include)", re.I
@@ -82,6 +91,7 @@ IN_THE_REPORTS = re.compile(
     r"covered|covers?|found|listed|mentioned|published|included|provided)\b",
     re.I,
 )
+TOOL_AS_REF = re.compile(r"\[([a-z]+_[a-z_]+)\]")
 NO_PAGES: Mapping[str, int] = {}
 HEADING = re.compile(r"^\s*(?:#+\s.*|\*\*[^*]+\*\*:?)\s*$")
 TABLE_FRAME = re.compile(r"^\s*\|?[\s:|-]+\|?\s*$")
@@ -201,6 +211,9 @@ def check(
             if unknown := [ref for ref in refs_in(line) if ref not in evidence]:
                 problems.append(Problem(i, f"{', '.join(unknown)} doesn't exist."))
                 continue
+            if tool := TOOL_AS_REF.search(line):
+                problems.append(Problem(i, f"{tool[1]} is not a reference. Leave it out."))
+                continue
             snippets = [evidence[ref] for ref in refs if ref in evidence]
             known = [n for snippet in snippets for n in numbers_shown(snippet)]
             claims = claims_in(line, {pages[ref] for ref in refs if ref in pages})
@@ -252,6 +265,8 @@ def needs_source(line: str, status: AnswerStatus) -> bool:
     if status == AnswerStatus.ANSWERED:
         return not line.rstrip().endswith("?")
     sentences = re.split(r"(?<=[.!?])\s+", line.strip())
+    if status == AnswerStatus.NEEDS_CLARIFICATION:
+        sentences = [s for s in sentences if not (HELPS_TO_ASK.match(s) or ASKS.search(s))]
     return any(not is_about_the_gap(s) for s in sentences)
 
 

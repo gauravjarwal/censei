@@ -10,7 +10,7 @@ description: Answer a question about one or more printed figures, a ranking, or 
 3. **Growth or change since 2001** in population, Scheduled Castes or Scheduled Tribes: the reports print the change itself, not the 2001 count. Look up `population_decadal_change`, `sc_decadal_change` or `st_decadal_change`, also for `rural` and `urban`.
 4. **A state's figure for 2001 or earlier** that `query_facts` doesn't have: call `search_docs` with `include_charts`. The charts print state figures for each census back to 1951 or 1961.
 5. **A definition or an explanation:** call `search_docs`.
-6. **A place or figure outside the three states:** the reports sometimes quote national figures or other states. Try `search_docs` once before saying it isn't there.
+6. **India, another state, or "which state":** start with `search_docs`, not `query_facts`. The text quotes national figures and names the highest and lowest states, in the words "Among the States/UTs" or "in the country".
 7. **A relationship** ("new districts", "coastal", "made up of"): start with `explore_ontology`, then look up the figures.
 
 ## Writing the answer

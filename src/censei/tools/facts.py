@@ -76,6 +76,11 @@ async def query_facts(ctx: ToolContext, query: FactQuery) -> FactResult:
     if query.sort != Sort.REPORT:
         rows.sort(key=lambda row: row["value"], reverse=query.sort == Sort.HIGHEST)
     notes = [_about(m) for m in measures.values()]
+    printed_in = {
+        f"Printed in the {slug} report, PDF page {table.pdf_page}: {_heading(table)}"
+        for _, table, slug in found
+    }
+    notes += sorted(printed_in)
     if any(fact.check_status == CheckStatus.FAILED for fact, _, _ in found):
         notes.append(
             "Some values fail our arithmetic checks (check = failed). Say so if you use them."

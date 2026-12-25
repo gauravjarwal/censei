@@ -169,7 +169,8 @@ def score_citation(question: Question, answer: Answer, pages: Pages) -> bool | N
     golden = {(e.document, e.page) for e in question.evidence}
     if golden & {(c.document, c.page) for c in sources}:
         return True
-    shown = " ; ".join(c.snippet for c in answer.citations)
+    # The page of a cited source is shown too, for questions that ask where a figure is.
+    shown = " ; ".join(f"{c.snippet} ; {c.page or ''}" for c in answer.citations)
     values = question.numbers or [f.value for f in question.facts]
     return (
         all(has_number(n, numbers_of([shown])) for n in values)
@@ -179,15 +180,20 @@ def score_citation(question: Question, answer: Answer, pages: Pages) -> bool | N
 
 
 def score_key_facts(question: Question, text: str) -> float | None:
-    """Share of the listed facts whose number is in the summary, near a word that names it."""
+    """Share of the listed facts whose number is in the summary, near a word that names it.
+
+    A fact written as "9.8 million" is also covered by the exact figure it was rounded from."""
     if not question.key_facts:
         return None
     found = numbers_of([text])
     covered = 0
     for fact in question.key_facts:
-        wanted = numbers_of([fact])
+        wanted = numbers_in(fact)
         names = [w for w in re.findall(r"[A-Z][a-z]+", fact) if w not in {"Scheduled", "Tribes"}]
-        covered += all(has_number(n, found) for n in wanted) and all(n in text for n in names)
+        covered += all(
+            has_number(n.value, found) or any(abs(n.value - f) <= n.tolerance for f in found)
+            for n in wanted
+        ) and all(n in text for n in names)
     return covered / len(question.key_facts)
 
 

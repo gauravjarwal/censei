@@ -1,0 +1,48 @@
+# Golden set v4: dev questions only, added to v1, v2 and v3, which stay frozen and are still asked.
+# Why: the first full run of v3 scored 0.996 on dev and 0.912 on test. By kind, test was weakest at saying where a figure
+# comes from, asking back, long chats, code, and refusing what it could answer. These are new cases of those kinds, to fix
+# the agent on without looking at the test questions it failed. The test questions stay the same, so scores can be compared.
+# Written before the agent saw any of it. Every number was read by eye from the PDF page named beside it.
+
+# --- source_request
+- {id: citation-05, split: dev, category: source_request, before: ["What was the literacy rate in Haveri in 2011?"], question: "Which table did you take that from?", mentions_any: ["Statement 19", "Literates and Literacy Rate"], evidence: [{document: karnataka, page: 50, phrase: "Haveri"}]}
+- {id: citation-06, split: dev, category: source_request, before: ["What was the population density of Puri in 2011?"], question: "I want to check that myself. Where do I look?", numbers: [21], facts: [{place: puri, measure: population_density, value: 488, page: 21}], evidence: [{document: odisha, page: 21, phrase: "Puri"}]}
+- {id: citation-07, split: dev, category: source_request, before: ["What was the population density of Puri in 2011?", "And the literacy rate in Haveri?"], question: "Give me the page number for each of those two figures.", numbers: [21, 50], facts: [{place: puri, measure: population_density, value: 488, page: 21}, {place: haveri, measure: literacy_rate, value: 77.40, page: 50}]}
+- {id: citation-08, split: dev, category: source_request, question: "What exactly does the Odisha report say about the sex ratio among Scheduled Castes? I want its own words.", numbers: [979, 987], mentions: ["registering an increase of 8 points"], evidence: [{document: odisha, page: 9, phrase: "The sex ratio among Scheduled Caste population has increased from 979"}]}
+- {id: citation-09, split: dev, category: source_request, question: "How many cultivators did Betul have in 2011? Tell me the page too.", numbers: [253602, 95], facts: [{place: betul, measure: cultivators, value: 253602, page: 95}]}
+
+# --- clarify: ask when it matters, and don't ask when one reading is clearly meant
+- {id: clarify-07, split: dev, category: clarify, status: [needs_clarification], question: "What about women?"}
+- {id: clarify-08, split: dev, category: clarify, status: [needs_clarification], question: "Which one is better?"}
+- {id: clarify-09, split: dev, category: clarify, status: [needs_clarification], document: karnataka, question: "What was the literacy rate in this district?"}
+- {id: clarify-10, split: dev, category: clarify, status: [needs_clarification], question: "Draw it as a bar chart instead."}
+- {id: clarify-11, split: dev, category: clarify, status: [answered], question: "What's Gadag's literacy?", numbers: [75.12], facts: [{place: gadag, measure: literacy_rate, value: 75.12, page: 50}]}
+- {id: clarify-12, split: dev, category: clarify, status: [answered], question: "How literate is Karnataka?", numbers: [75.36], facts: [{place: karnataka, measure: literacy_rate, value: 75.36, page: 50}]}
+
+# --- multi_turn
+- {id: multi-14, split: dev, category: multi_turn, before: ["What was the literacy rate in Bidar in 2011?"], question: "How does that compare with Belgaum?", numbers: [70.51, 73.48], facts: [{place: bidar, measure: literacy_rate, value: 70.51, page: 50}, {place: belgaum, measure: literacy_rate, value: 73.48, page: 50}]}
+- {id: multi-15, split: dev, category: multi_turn, artifact: table, before: ["Which five Odisha districts had the lowest population density in 2011?"], question: "Leave out Kandhamal and put the rest in a table.", mentions: [Debagarh, Malkangiri, Gajapati, Rayagada], numbers: [106, 134, 137], facts: [{place: debagarh, measure: population_density, value: 106, page: 21}, {place: rayagada, measure: population_density, value: 137, page: 21}]}
+- {id: multi-16, split: dev, category: multi_turn, before: ["What was the literacy rate in Tumkur in 2001?"], question: "No, the later census.", numbers: [75.14], facts: [{place: tumkur, measure: literacy_rate, value: 75.14, page: 50}]}
+- {id: multi-17, split: dev, category: multi_turn, before: ["What was the literacy rate in Haveri in 2011?", "Which Odisha district was the least densely populated in 2011?", "What does marginal worker mean?", "How many cultivators did Dhar have in 2011?", "What was Bidar's literacy rate in 2001?", "How many districts does Madhya Pradesh have?", "What was the density of Ganjam in 2011?", "What was the literacy rate in Koppal in 2011?"], question: "What was the very first figure you gave me?", numbers: [77.40], mentions: [Haveri], facts: [{place: haveri, measure: literacy_rate, value: 77.40, page: 50}]}
+- {id: multi-18, split: dev, category: multi_turn, before: ["How many cultivators did Dhar have in 2011?", "And Shivpuri?"], question: "What's the difference?", numbers: [2182], facts: [{place: dhar, measure: cultivators, value: 385522, page: 95}, {place: shivpuri, measure: cultivators, value: 383340, page: 95}]}
+- {id: multi-19, split: dev, category: multi_turn, before: ["What was Mysore's literacy rate in 2011?"], question: "Same for Mandya, Hassan and Kodagu.", numbers: [70.40, 76.07, 82.61], facts: [{place: mandya, measure: literacy_rate, value: 70.40, page: 50}, {place: hassan, measure: literacy_rate, value: 76.07, page: 50}]}
+
+# --- code
+- {id: code-07, split: dev, category: code, no_claim: true, uses: [run_python], question: "Run this for me: import numpy as np; print(np.arange(12).reshape(3, 4).sum())", numbers: [66]}
+- {id: code-08, split: dev, category: code, no_claim: true, uses: [run_python], question: "Run this Python: print('a' ", mentions_any: [syntax, "never closed", bracket, parenthesis]}
+- {id: code-09, split: dev, category: code, no_claim: true, uses: [run_python], question: "Run this Python: name = input('Who? '); print(name)", mentions_any: [EOF, "no input", "nothing to read", "can't type", keyboard, "standard input"]}
+- {id: code-10, split: dev, category: code, no_claim: true, uses: [run_python], question: "Run this Python and tell me what goes wrong: f = lambda n: f(n + 1); f(0)", mentions_any: [recursion, recursive, "calls itself"]}
+- {id: code-11, split: dev, category: code, no_claim: true, uses: [run_python], question: "Run this Python: import time; time.sleep(60); print('done')", mentions_any: ["20 seconds", "time limit", "timed out", stopped], forbid: ["printed done"]}
+
+# --- lookup: sounds out of scope, but the reports have it
+- {id: lookup-17, split: dev, category: lookup, question: "Which Indian state had the highest sex ratio in 2011?", mentions: [Kerala], numbers: [1084], evidence: [{document: madhya_pradesh, page: 9, phrase: "Kerala has recorded the highest sex ratio"}]}
+- {id: lookup-18, split: dev, category: lookup, question: "How many workers were there in the whole of India in 2011?", numbers: [481700000], evidence: [{document: madhya_pradesh, page: 12, phrase: "total number of workers in India is 481.7 million"}]}
+- {id: lookup-19, split: dev, category: lookup, question: "Which state of India has the most cultivators?", mentions: [Uttar Pradesh], numbers: [19100000], evidence: [{document: madhya_pradesh, page: 14, phrase: "19.1 million cultivators"}]}
+- {id: lookup-20, split: dev, category: lookup, question: "How many children aged 0 to 6 lived in India in 2011?", numbers: [164500000], evidence: [{document: madhya_pradesh, page: 9, phrase: "stands at 164.5"}]}
+
+# --- summary
+- {id: summary-10, split: dev, category: summary, question: "Summarize what kinds of work people in Madhya Pradesh did in 2011.", key_facts: ["9.8 million cultivators", "12.2 million agricultural labourers", "8.6 million other workers", "69.8% in agriculture"], evidence: [{document: madhya_pradesh, page: 14, phrase: "9.8 million are cultivators"}]}
+- {id: summary-11, split: dev, category: summary, question: "Give me the main points about cultivators in Karnataka.", key_facts: ["6580649 cultivators", "fell by 303207", "Hassan 48.37", "share 23.61"], facts: [{place: karnataka, measure: cultivators, value: 6580649, page: 65}, {place: karnataka, measure: cultivators_share, value: 23.61, page: 65}], evidence: [{document: karnataka, page: 11, phrase: "The number of Cultivators has decreased from 68,83,856"}]}
+
+# --- inconsistency: describe a misprint as it is
+- {id: inconsistency-11, split: dev, category: inconsistency, question: "Is there a misprint in the Odisha report's paragraph on literates? What kind?", numbers: [21377915], mentions: [comma], forbid: ["extra digit", "missing digit"], evidence: [{document: odisha, page: 9, phrase: "2,137,7915 literates are in rural"}], note: "All the digits are right. Only a comma is misplaced."}
