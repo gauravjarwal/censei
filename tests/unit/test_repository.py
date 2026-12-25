@@ -57,3 +57,16 @@ def test_only_the_agent_package_knows_the_agent_framework():
         and any(m.split(".")[0] == "pydantic_ai" for m in imported_modules(file))
     ]
     assert offenders == []
+
+
+@pytest.mark.req("R17")
+def test_the_web_app_only_shares_types_with_the_rest():
+    """So that it can run without the database, the models or the agent."""
+    shared = {"censei.contracts", "censei.api.schemas"}
+    used = {
+        module
+        for file in (ROOT / "ui").glob("*.py")
+        for module in imported_modules(file)
+        if module.split(".")[0] == "censei"
+    }
+    assert used == shared

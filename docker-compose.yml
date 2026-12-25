@@ -43,6 +43,7 @@ services:
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       NVIDIA_API_KEY: ${NVIDIA_API_KEY:-}
       CLAUDE_MODEL: ${CLAUDE_MODEL:-claude-haiku-5-5}
+      DEMO_USER: ${DEMO_USER:-true}
     ports:
       - "127.0.0.1:8000:8000"
     volumes:
@@ -63,6 +64,30 @@ services:
       start_interval: 500ms
       start_period: 30s
     stop_grace_period: 20s
+    restart: unless-stopped
+
+  ui:
+    build:
+      context: .
+      dockerfile: docker/ui.Dockerfile
+    image: censei-ui
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:8501:8501"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    # Healthy, not ready: if a key is missing, the UI is what tells the user.
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8501/_stcore/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_interval: 500ms
+      start_period: 30s
     restart: unless-stopped
 
   # Runs code written by the model. It has nothing worth stealing and nowhere to send it.

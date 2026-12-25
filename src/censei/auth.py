@@ -50,6 +50,12 @@ async def login(db: AsyncSession, email: str, password: str) -> str:
     return await issue_token(db, user)
 
 
+async def demo_login(db: AsyncSession, email: str) -> str | None:
+    """A token for the shared demo account, which is open to everyone. None if there isn't one."""
+    user = await db.scalar(select(User).where(User.email == email.lower()))
+    return await issue_token(db, user) if user else None
+
+
 async def issue_token(db: AsyncSession, user: User) -> str:
     token = secrets.token_urlsafe(32)
     expires = datetime.now(UTC) + TOKEN_LIFE

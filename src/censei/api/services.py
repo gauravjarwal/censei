@@ -15,6 +15,7 @@ from censei import auth
 from censei.api.runs import Runs
 from censei.chat import Chat, SessionNotFoundError, owned_session
 from censei.db.models import ChatSession, Turn, User
+from censei.pages import PageImages
 from censei.sandbox.client import SocketSandbox
 
 
@@ -28,6 +29,9 @@ class Services:
     sandbox: SocketSandbox
     runs: Runs
     workspaces: Path
+    pages: PageImages
+    demo_email: str | None
+    """The account anyone may use without a password. None when it is turned off."""
 
 
 def services(request: Request) -> Services:

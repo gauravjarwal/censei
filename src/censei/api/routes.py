@@ -5,6 +5,7 @@ from collections.abc import AsyncIterator
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Response
+from fastapi.responses import FileResponse
 from fastapi.sse import EventSourceResponse, ServerSentEvent
 from sqlalchemy import func, select
 from sqlalchemy.exc import SQLAlchemyError
@@ -28,7 +29,9 @@ from censei.chat import (
     steps_of,
 )
 from censei.contracts import Answer, DocumentStatus, Role, Step, TurnStatus
-from censei.db.models import Artifact, ChatSession, Document, Message, Turn, owned
+from censei.db.models import Artifact, ChatSession, Document, Evidence, Message, Turn, owned
+from censei.pages import Box
+from censei.verify.citations import claims_in, refs_in
 from censei.workspace import Workspace
 
 router = APIRouter()
@@ -55,6 +58,15 @@ async def login(body: schemas.Login, db: Database) -> schemas.Token:
     return schemas.Token(token=token, email=body.email.lower())
 
 
+@router.post("/auth/demo")
+async def demo(db: Database, shared: Shared) -> schemas.Token:
+    """One click, no password. Everyone who uses it shares one history."""
+    token = await auth.demo_login(db, shared.demo_email) if shared.demo_email else None
+    if token is None or shared.demo_email is None:
+        raise HTTPException(404, "This server has no demo account.")
+    return schemas.Token(token=token, email=shared.demo_email)
+
+
 @router.post("/auth/logout", status_code=204)
 async def logout(db: Database, user: CurrentUser, credentials: Credentials) -> None:
     if credentials:
@@ -71,6 +83,18 @@ async def documents(db: Database, user: CurrentUser) -> list[schemas.DocumentOut
         schemas.DocumentOut(slug=d.slug, title=d.title, state=d.state, page_count=d.page_count)
         for d in await db.scalars(ready)
     ]
+
+
+@router.get("/documents/{slug}/pages/{number}.webp", response_class=FileResponse)
+async def page_image(
+    slug: str, number: int, db: Database, user: CurrentUser, shared: Shared
+) -> FileResponse:
+    # Only a report we know, so that the name can never lead to another folder.
+    known = await db.scalar(select(Document.slug).where(Document.slug == slug))
+    image = shared.pages.image(known, number) if known else None
+    if image is None:
+        raise HTTPException(404, "There is no such page.")
+    return FileResponse(image, headers={"Cache-Control": "private, max-age=86400"})
 
 
 async def shown(db: AsyncSession, session: ChatSession) -> schemas.SessionOut:
@@ -189,6 +213,14 @@ async def ask(
         yield ServerSentEvent(event=step.kind.value, data=step)
 
 
+@router.get("/sessions/{session_id}/turns/{number}/stream", response_class=EventSourceResponse)
+async def rejoin(turn: MyTurn, shared: Shared) -> AsyncIterator[ServerSentEvent]:
+    """The same stream again, from its first step. For a page that was reloaded or cut off."""
+    if shared.chat:
+        async for step in shared.chat.follow(turn.id):
+            yield ServerSentEvent(event=step.kind.value, data=step)
+
+
 @router.post("/sessions/{session_id}/turns/{number}/cancel", status_code=202)
 async def cancel(turn: MyTurn, shared: Shared) -> dict[str, bool]:
     return {"stopped": shared.chat is not None and await shared.chat.stop(turn.id)}
@@ -197,6 +229,28 @@ async def cancel(turn: MyTurn, shared: Shared) -> dict[str, bool]:
 @router.get("/sessions/{session_id}/turns/{number}/trace")
 async def trace(turn: MyTurn, db: Database) -> list[Step]:
     return await steps_of(db, turn.id)
+
+
+@router.get("/sessions/{session_id}/turns/{number}/sources/{ref}/highlight")
+async def highlight(
+    ref: str, turn: MyTurn, session: MySession, shared: Shared, db: Database
+) -> list[Box]:
+    """Where a source is printed on its page. Empty when that isn't certain."""
+    found = (
+        await db.execute(
+            owned(Evidence, session.user_id, session.id)
+            .join(Document, Document.id == Evidence.document_id)
+            .where(Evidence.ref == ref)
+            .add_columns(Document.slug)
+        )
+    ).one_or_none()
+    if found is None:
+        raise HTTPException(404, "There is no such source.")
+    source, report = found
+    said = select(Message.content).where(Message.turn_id == turn.id, Message.role == Role.ASSISTANT)
+    citing = [line for line in (await db.scalar(said) or "").splitlines() if ref in refs_in(line)]
+    figures = [n.text for line in citing for n in claims_in(line, {source.pdf_page})]
+    return shared.pages.highlight(report, source.pdf_page, source.snippet, figures)
 
 
 @router.get("/sessions/{session_id}/artifacts/{artifact_id}")

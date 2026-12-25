@@ -13,6 +13,11 @@ def results(passed=(), not_passed=()):
     return recorded
 
 
+def test_pytest_can_keep_the_recorder_in_a_set():
+    recorded = TestResults()
+    assert recorded in {recorded}
+
+
 def test_reads_the_requirements_table():
     parsed = parse_requirements("| Id | Requirement |\n|---|---|\n" + ROW.format(status="done"))
     assert parsed == [Requirement("R1", "Answer questions", ("test", "eval:lookup"), True)]

@@ -28,7 +28,7 @@ class Requirement:
     done: bool
 
 
-@dataclass
+@dataclass(eq=False)  # pytest keeps its plugins in sets
 class TestResults:
     """pytest plugin that records the outcome of every test, grouped by requirement id."""
 

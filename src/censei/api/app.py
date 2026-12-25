@@ -21,6 +21,7 @@ from censei.chat import Chat
 from censei.config import Settings, get_settings
 from censei.db.engine import create_engine, create_session_factory
 from censei.ontology.model import load_ontology
+from censei.pages import PageImages
 from censei.retrieval.embeddings import Embedder
 from censei.sandbox.client import SocketSandbox
 
@@ -56,6 +57,8 @@ async def lifespan(app: FastAPI, settings: Settings) -> AsyncIterator[None]:
         sandbox=sandbox,
         runs=runs,
         workspaces=settings.workspace_dir,
+        pages=PageImages(settings.data_dir / "pages"),
+        demo_email=settings.demo_email if settings.demo_user else None,
     )
     if settings.demo_user:
         with contextlib.suppress(auth.EmailTakenError):

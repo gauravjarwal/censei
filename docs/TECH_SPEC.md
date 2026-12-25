@@ -141,7 +141,9 @@ Inputs and outputs travel in the request, so it keeps no state and can be replic
 | `POST /sessions/{id}/turns` | Ask; streams `model_call`, `tool_call`, `tool_result`, `artifact`, `rejected`, then `answer` or `error` |
 | `POST /sessions/{id}/turns/{n}/cancel`, `GET .../trace` | Stop a run; trace viewer |
 | `GET /sessions/{id}/artifacts/{A1}` | A chart or table, with its code and sources. Citations come inside the answer |
-| `GET /documents/{slug}/pages/{n}.png` *(phase 5)* | Page viewer |
+| `GET /documents/{slug}/pages/{n}.webp`, `GET /sessions/{id}/turns/{n}/sources/{ref}/highlight` | Page viewer |
+| `GET /sessions/{id}/turns/{n}/stream` | Join an answer again after a reload |
+| `POST /auth/demo` | The shared demo account |
 | `GET /documents` | List and status |
 | `GET /health/live`, `/health/ready` | Running; DB, sandbox and key ready, reports loaded |
 
@@ -152,7 +154,7 @@ The answer appears after verification, not word by word; live steps show progres
 - **Chat:** live steps, inline charts and tables, downloads, clickable examples, past chats, "Continue as demo user".
 - **Document picker:** all or one document, so "this report" is never ambiguous.
 - **Cited page viewer:** click a citation to see the PDF page and snippet, with the source row or passage under a soft amber band, the exact cell slightly stronger, the rest gently dimmed. MP first; the scanned documents once the OCR extra is built. Never a wrong highlight.
-- **Trace tab:** every model call, tool input/output, code, stdout, tokens, cost, time.
+- **Trace, opened from its answer:** every model call, tool input/output, code, stdout, tokens, cost, time.
 - **Setup check:** names what's wrong and the fix.
 
 ## 10. Production readiness
@@ -176,7 +178,7 @@ ui/  skills/  evals/  tests/  migrations/  data/ (markdown, ontology.yaml, embed
 README.md  DESIGN.md  FAILURE_ANALYSIS.md  docs/ (TECH_SPEC.md, DECISIONS.md, RUNBOOK.md)
 CLAUDE.md  .claude/  docker/  scripts/  docker-compose.yml  Makefile  .env.example
 ```
-PDFs (118 MB) stay out of git; a setup step downloads them with checksums. Chat works without them; only the page viewer needs them.
+PDFs (118 MB) stay out of git. The page images made from them (24 MB) are in it, so nothing has to be downloaded.
 
 ## 12. Evals (designed before the agent)
 

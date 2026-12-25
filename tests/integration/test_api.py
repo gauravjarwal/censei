@@ -1,151 +1,29 @@
 """The whole server with a scripted model: login, asking, checking, memory, history, privacy."""
 
 import asyncio
-import json
 import uuid
-from collections.abc import Callable
-from contextlib import asynccontextmanager
-from dataclasses import dataclass, field
 from datetime import timedelta
 
 import httpx2
 import pytest
-import uvicorn
 from pydantic_ai.messages import (
-    ModelMessage,
     ModelResponse,
-    TextPart,
-    ToolCallPart,
     UserPromptPart,
 )
-from pydantic_ai.models.function import AgentInfo, FunctionModel
 from sqlalchemy import select, update
 
 from censei import auth
-from censei.agent.run import CensusAgent, Limits
-from censei.api.app import create_app
-from censei.api.services import Services
-from censei.chat import Chat
-from censei.config import Settings
 from censei.db.models import Turn, TurnStep
-from censei.ontology.model import load_ontology
 from censei.sandbox.contract import RunArtifact, RunResult, RunStatus
-from tests.fakes import DATA, FakeSandbox, NoModel
+from tests.server import (
+    GOOD,
+    LITERACY,
+    call,
+    say,
+    steps_in,
+)
 
 pytestmark = pytest.mark.docker
-
-SKILLS = DATA.parent / "skills"
-LITERACY = {"measures": ["literacy rate"], "places": ["Yadgir"], "years": [2011]}
-GOOD = "Yadgir's literacy rate was 51.83% in 2011 [S1]."
-
-
-def call(tool: str, **args) -> ModelResponse:
-    return ModelResponse(parts=[ToolCallPart(tool, args)])
-
-
-def say(text: str, status: str = "answered", artifacts: list[str] | None = None) -> ModelResponse:
-    draft = {"status": status, "text": text, "artifacts": artifacts or []}
-    return ModelResponse(parts=[TextPart(json.dumps(draft))])
-
-
-@dataclass
-class ScriptedModel:
-    """Plays back replies in order, and keeps every conversation it was sent."""
-
-    replies: list[ModelResponse | Callable] = field(default_factory=list)
-    seen: list[list[ModelMessage]] = field(default_factory=list)
-
-    async def __call__(self, messages: list[ModelMessage], info: AgentInfo) -> ModelResponse:
-        self.seen.append(messages)
-        reply = self.replies.pop(0)
-        return await reply() if callable(reply) else reply
-
-
-@dataclass
-class Server:
-    http: httpx2.AsyncClient
-    model: ScriptedModel
-    sandbox: FakeSandbox
-    chat: Chat
-    services: Services
-
-    async def user(self) -> dict[str, str]:
-        body = {"email": f"{uuid.uuid4()}@example.com", "password": "correct horse"}
-        reply = await self.http.post("/auth/register", json=body)
-        return {"Authorization": f"Bearer {reply.json()['token']}"}
-
-    async def session(self, user: dict[str, str], **body) -> str:
-        reply = await self.http.post("/sessions", json=body, headers=user)
-        return reply.json()["id"]
-
-    async def ask(self, user, session: str, question: str, *replies, key: str | None = None):
-        """The steps, in order. `replies` is what the model will say."""
-        self.model.replies += replies
-        headers = user | ({"Idempotency-Key": key} if key else {})
-        reply = await self.http.post(
-            f"/sessions/{session}/turns", json={"question": question}, headers=headers
-        )
-        assert reply.status_code == 200, reply.text
-        return steps_in(reply.text)
-
-
-def steps_in(stream: str) -> list[dict]:
-    return [json.loads(line[6:]) for line in stream.splitlines() if line.startswith("data: ")]
-
-
-@pytest.fixture
-async def server(reports_db, tmp_path):
-    async with a_server(reports_db, tmp_path) as server:
-        yield server
-
-
-@pytest.fixture
-async def two_servers(reports_db, tmp_path):
-    """As behind a load balancer: one database and one workspace, but nothing shared in memory."""
-    async with a_server(reports_db, tmp_path) as one, a_server(reports_db, tmp_path) as two:
-        yield one, two
-
-
-@asynccontextmanager
-async def a_server(reports_db, tmp_path):
-    settings = Settings(
-        _env_file=None,
-        anthropic_api_key="",
-        nvidia_api_key="",
-        postgres_host=reports_db.host,
-        postgres_port=reports_db.port,
-        postgres_user=reports_db.username,
-        postgres_password=reports_db.password,
-        postgres_db=reports_db.database,
-        data_dir=DATA,
-        skills_dir=SKILLS,
-        workspace_dir=tmp_path,
-        sandbox_socket="/nowhere",
-    )
-    app = create_app(settings)
-    running = uvicorn.Server(uvicorn.Config(app, port=0, log_level="error"))
-    serving = asyncio.create_task(running.serve())
-    async with asyncio.timeout(20):
-        while not running.started:  # noqa: ASYNC110
-            await asyncio.sleep(0.01)
-    port = running.servers[0].sockets[0].getsockname()[1]
-    model, sandbox = ScriptedModel(), FakeSandbox()
-    services = app.state.services
-    chat = Chat(
-        sessions=services.sessions,
-        agent=CensusAgent(FunctionModel(model), SKILLS, Limits(model_calls=6, seconds=5)),
-        ontology=load_ontology(DATA / "ontology.yaml"),
-        embedder=NoModel(DATA),
-        sandbox=sandbox,
-        skills=SKILLS,
-        workspaces=tmp_path,
-    )
-    services.chat = chat
-    async with httpx2.AsyncClient(base_url=f"http://127.0.0.1:{port}", timeout=20) as http:
-        yield Server(http, model, sandbox, chat, services)
-    running.should_exit = True
-    await serving
-
 
 # --- Asking
 
@@ -708,6 +586,53 @@ async def test_a_figure_comes_with_the_page_and_table_it_was_printed_in(server):
     steps = await server.ask(user, session, "Yadgir?", call("query_facts", **LITERACY), say(GOOD))
     [found] = [s for s in steps if s["kind"] == "tool_result"]
     assert "Printed in the karnataka report, PDF page 50" in str(found["detail"]["output"]["notes"])
+
+
+# --- What the web app needs
+
+
+async def test_a_report_page_can_be_seen_after_logging_in(server):
+    user = await server.user()
+    page = await server.http.get("/documents/karnataka/pages/50.webp", headers=user)
+    assert (page.status_code, page.headers["content-type"]) == (200, "image/webp")
+    assert (await server.http.get("/documents/karnataka/pages/50.webp")).status_code == 401
+    for wrong in ("karnataka/pages/83", "kerala/pages/1", "..%2Fpages%2Fkarnataka/pages/50"):
+        reply = await server.http.get(f"/documents/{wrong}.webp", headers=user)
+        assert reply.status_code == 404
+
+
+async def test_a_source_is_marked_on_its_page_for_its_owner_only(server):
+    user = await server.user()
+    session = await server.session(user)
+    await server.ask(
+        user, session, "Balaghat?",
+        call("query_facts", measures=["sex ratio"], places=["Balaghat"], years=[2011]),
+        say("Balaghat had 1,021 females per 1,000 males in 2011 [S1]."),
+    )  # fmt: skip
+    path = f"/sessions/{session}/turns/1/sources/{{}}/highlight"
+    boxes = (await server.http.get(path.format("S1"), headers=user)).json()
+    assert [b["exact"] for b in boxes] == [False, True]
+    assert (await server.http.get(path.format("S9"), headers=user)).status_code == 404
+    stranger = await server.user()
+    assert (await server.http.get(path.format("S1"), headers=stranger)).status_code == 404
+
+
+async def test_a_finished_answer_can_be_streamed_again(server):
+    user = await server.user()
+    session = await server.session(user)
+    steps = await server.ask(user, session, "Yadgir?", call("query_facts", **LITERACY), say(GOOD))
+    path = f"/sessions/{session}/turns/1/stream"
+    assert steps_in((await server.http.get(path, headers=user)).text) == steps
+    stranger = await server.user()
+    assert (await server.http.get(path, headers=stranger)).status_code == 404
+
+
+async def test_the_demo_account_needs_no_password_and_can_be_turned_off(server):
+    token = (await server.http.post("/auth/demo")).json()["token"]
+    headers = {"Authorization": f"Bearer {token}"}
+    assert (await server.http.get("/sessions", headers=headers)).status_code == 200
+    server.services.demo_email = None
+    assert (await server.http.post("/auth/demo")).status_code == 404
 
 
 # --- More than one API server

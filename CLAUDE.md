@@ -3,7 +3,7 @@
 A chat agent that answers questions about Indian census reports, with a page citation for every claim.
 Python 3.12, FastAPI, Pydantic AI, Postgres with pgvector, Streamlit.
 
-**Current phase: 0 to 4 (setup, framework trial, data, sandbox and tools, agent and API) done, 5 (UI) next.** What is built and proven: `docs/REQUIREMENTS.md`.
+**Current phase: 0 to 5 (setup, framework trial, data, sandbox and tools, agent and API, UI) done, 6 (harden) next.** What is built and proven: `docs/REQUIREMENTS.md`.
 
 ## Commands
 
@@ -16,7 +16,7 @@ Python 3.12, FastAPI, Pydantic AI, Postgres with pgvector, Streamlit.
 | `make eval-fast` | Check ingestion and search against the golden set. Free, no LLM |
 | `make eval-smoke` | Ask 8 golden questions for real. About a cent on Haiku |
 | `make eval` | Ask every golden question 3 times. Stops at `MAX_USD` |
-| `make up` | Start the full system. The API is on port 8000 |
+| `make up` | Start the full system. The app is on port 8501, the API on 8000 |
 | `make format` | Format and auto-fix |
 | `uv run alembic revision --autogenerate -m "..."` | New migration after changing `db/models.py` |
 | `uv add --bounds exact <package>` | Add a dependency, always pinned |
@@ -38,6 +38,8 @@ Python 3.12, FastAPI, Pydantic AI, Postgres with pgvector, Streamlit.
 | `src/censei/verify/` | The citation check |
 | `src/censei/chat.py` | One question from start to saved answer |
 | `src/censei/api/`, `auth.py` | Endpoints, live runs, accounts |
+| `src/censei/pages.py`, `data/pages/` | Pictures of the report pages, and where a source is printed on them |
+| `ui/` | The Streamlit app. `client.py` talks to the API, `chat.py` is the page, `sources.py` the citations, `steps.py` the trace |
 | `skills/` | How to do each kind of task, read by the agent when needed |
 | `evals/COVERAGE.md` | Each point of the assignment, the questions that test it, and what is still missing |
 | `evals/golden/`, `evals/fast.py`, `evals/live.py` | Expected answers read by eye from the PDFs, the checks that need no LLM, and the ones that do |
@@ -52,7 +54,7 @@ Python 3.12, FastAPI, Pydantic AI, Postgres with pgvector, Streamlit.
 1. **Never print, read or commit keys.** They live in `.env`. Use `.env.example` to see the names.
 2. **Every factual claim has a citation**, checked by code. Never weaken the checker to make an eval pass.
 3. **District figures come from `facts`, never from similarity search.**
-4. **Only `agent/` imports `pydantic_ai`.** A test enforces this.
+4. **Only `agent/` imports `pydantic_ai`, and `ui/` imports only `contracts` and `api.schemas` from `censei`.** Tests enforce this.
 5. **Every query for a session, evidence or artifact filters by user.**
 6. **No claim of improvement without an eval run** compared with the baseline.
 7. **Nothing is done without proof**: a passing test, a saved eval, or a file named in `docs/REQUIREMENTS.md`.
@@ -72,6 +74,7 @@ Python 3.12, FastAPI, Pydantic AI, Postgres with pgvector, Streamlit.
 - **Chart text is searched only with `include_charts`.** Years before 2001 exist nowhere else.
 - **A high score doesn't mean the answers are true.** The scorer can't see a wrong year or a wrong description. After changing prompts or data, read some passing answers too.
 - **Run state belongs in Postgres, never only in memory.** Any API server must be able to show, stop or close a run.
+- **`st.html` removes SVG**, so marks on a page are drawn into the picture itself.
 - **`docker compose build api` builds nothing.** The `migrate` service builds the image that both use.
 - **Don't run Compose during a live eval.** It can restart the sandbox under it.
 - **`process.wait()` in asyncio also waits for leftover child processes** that hold its pipes open.

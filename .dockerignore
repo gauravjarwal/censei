@@ -6,6 +6,8 @@
 !migrations
 !skills
 !data
+!ui
+!.streamlit
 data/pdf
 data/models
 **/__pycache__

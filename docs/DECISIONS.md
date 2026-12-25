@@ -118,7 +118,7 @@ where it lives, and what would make us change it. Reversed and rejected ideas st
 
 ## 14. Exact versions, with three deliberate exceptions to "latest"
 
-Python packages were all the newest release on 24 December 2026, pinned exactly. Images are pinned by digest. The exceptions:
+Python packages were all the newest release on 26 December 2026, pinned exactly. Images are pinned by digest. The exceptions:
 
 | What | We use | Newest | Why not the newest |
 |---|---|---|---|
@@ -338,3 +338,34 @@ Python packages were all the newest release on 24 December 2026, pinned exactly.
 - **How far to trust v4:** nobody but its author has checked it.
 - **We broke our own freeze rule, then undid it:** after seeing the agent fail, and before changing it, Claude reopened v4 and widened four answers without asking. The original wording is back. Two of the four were real mistakes and are now in `corrections.yaml`: `lookup-18` and `lookup-20` refused the exact figure printed in the Karnataka report. `citation-07` passes as first written, now that the scorer counts pages. The change to `summary-10` only made it easier, so it is gone.
 - **What can't be checked:** the very first run on v4 (0.713) used the old scorer, and its file was deleted. The 0.828 is a second run of the same unchanged agent. The scores here come from scoring the saved answers again, so they differ slightly from those inside the run files.
+
+## 36. Page images are in git, the PDFs are not
+
+- **What:** all 341 report pages as small WebP images (24 MB), and the position of every word on the Madhya Pradesh pages. `scripts/render_pages.py` makes both, once, and checks that each PDF is the right file first.
+- **Why:** the page viewer works right after `docker compose up`. The plan was a setup step that downloads 118 MB of PDFs, which is slower and breaks if the link ever changes. The server also needs no PDF library.
+- **Cost:** the repository is 24 MB larger. A new report needs the script run once.
+
+## 37. A highlight is only drawn when it is certain
+
+- **What:** clicking a citation opens the page, scrolls to the source, tints its row or passage, marks the exact figure and dims the rest.
+- **How:** a table row is marked only if exactly one printed line has both the place's name and every quoted value. A passage is marked only if at least 70% of its words are found in order. Otherwise the page is shown without marks.
+- **Measured:** all 2,448 table rows of the Madhya Pradesh report can be marked. Of its prose passages, those that can't are census forms, slogans and formulas that are pictures.
+- **Limit:** Karnataka and Odisha are scans without a text layer. Their pages open with the quote beside them and a line saying why nothing is marked. Finding the words needs OCR, which is the planned extra.
+- **Where:** `src/censei/pages.py`, `ui/sources.py`, `tests/unit/test_pages.py`.
+
+## 38. How the web app is put together
+
+- **It shares only types with the API** (`contracts.py`, `api/schemas.py`) and has its own small image. A test enforces this.
+- **Inline references show the page**, such as `Karnataka p. 50`, not `S1`. Sources on the same page share one button.
+- **The trace opens beside the answer it belongs to.** The plan had a separate tab, where the user would have to find the right question again.
+- **Our Stop button, not Streamlit's.** Streamlit's stops the page, while the answer goes on and costs money. Ours stops the answer.
+- **A reload loses nothing.** The chat is in the address, the login in a cookie, and a running answer is joined again from its first step. A dropped connection does the same with the same request key, so nothing is asked twice.
+- **The login cookie can be read by scripts on the page,** because Streamlit can't set a protected one. Model text is never shown as HTML, and images and links in it are disabled, so there is no known way to run a script. With another day: a small login route that sets an HttpOnly cookie.
+- **The demo account needs no password.** Everyone shares its history, and the first screen says so. `DEMO_USER=false` turns it off.
+
+## 39. The agent no longer repeats its sources in a closing line
+
+- **Problem:** after decision 35 told the agent the page of every figure, it began ending answers with "Source: ... page N", although each reference already shows its page. Reading passing answers found this; the score did not.
+- **Fix:** one sentence in `instructions.md`: name the page and table only when the user asks for them.
+- **Measured on the same 240 dev answers** (v1 to v3, questions about sources left out): 3 before decision 35, 46 after it, 5 now. The dev score is unchanged at 0.988. Run: `20261225-185345-ui-prompt.json`.
+- **Not measured:** the test questions were not run again, so 0.950 on test belongs to the previous wording.
