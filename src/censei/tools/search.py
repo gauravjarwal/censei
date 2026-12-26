@@ -4,9 +4,17 @@ from pydantic import BaseModel, Field
 
 from censei.contracts import ChunkKind
 from censei.ontology.names import Unknown, state_names
-from censei.retrieval.search import search
+from censei.retrieval.search import Passage, search
 from censei.tools.context import ToolContext, ToolInput, ToolResult
 from censei.tools.evidence import Source, add_sources
+
+FROM_AN_IMAGE = "Read from an image. Check it against query_facts before using a number."
+SHARE_OF_ITS_COLUMN = (
+    "A percentage under Rural, Urban, Males or Females is a share of all rural, urban, male or "
+    "female people or workers, not a split of this group. Under Urban, 'Percentage to total "
+    "workers' means: of all urban workers, this many per cent are in this group. For how a group "
+    "splits, divide its counts with run_python."
+)
 
 
 class SearchQuery(ToolInput):
@@ -62,10 +70,14 @@ async def search_docs(ctx: ToolContext, query: SearchQuery) -> SearchResult:
                 page=p.pdf_page,
                 section=p.section,
                 text=p.text,
-                warning="Read from an image. Check it against query_facts before using a number."
-                if p.kind == ChunkKind.CHART_DERIVED
-                else None,
+                warning=_warning(p),
             )
             for ref, p in zip(refs, found, strict=True)
         ]
     )
+
+
+def _warning(passage: Passage) -> str | None:
+    if passage.kind == ChunkKind.CHART_DERIVED:
+        return FROM_AN_IMAGE
+    return SHARE_OF_ITS_COLUMN if "Percentage to total" in passage.text else None

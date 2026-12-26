@@ -4,9 +4,11 @@ import asyncio
 import csv
 import io
 import json
+import re
 import uuid
 
 import pytest
+from evals.golden import chart_searches
 from sqlalchemy import select
 
 from censei.contracts import CheckStatus, EvidenceKind, TurnStatus
@@ -112,6 +114,23 @@ async def test_all_districts_of_a_state_can_be_ranked(ctx):
     assert "Never add up or average" in result.notes[0]
 
 
+async def test_a_district_s_source_shows_its_rank_among_all_the_others(ctx):
+    query = FactQuery(measures=["sex ratio"], districts_of=["Karnataka"], years=[2011])
+    refs = {r["place"]: r["ref"] for r in rows(await query_facts(ctx, query))}
+    sources = await saved(ctx)
+    ours = "Our ranking of all districts of Karnataka: {} for Sex ratio 2011, total"
+    assert sources[refs["Udupi"]].snippet.endswith(ours.format("highest"))
+    assert sources[refs["Dakshina Kannada"]].snippet.endswith(ours.format("2nd highest"))
+    assert sources[refs["Bangalore"]].snippet.endswith(ours.format("lowest"))
+
+
+async def test_no_rank_is_given_when_some_districts_were_not_asked_for(ctx):
+    query = FactQuery(measures=["sex ratio"], places=["Udupi", "Bangalore"], years=[2011])
+    refs = [r["ref"] for r in rows(await query_facts(ctx, query))]
+    sources = await saved(ctx)
+    assert not any("ranking" in sources[ref].snippet for ref in refs)
+
+
 async def test_the_full_result_is_saved_for_code_when_only_part_is_shown(ctx):
     query = FactQuery(
         measures=["population"], districts_of=["Karnataka", "Odisha"], residences=["rural", "urban"]
@@ -135,6 +154,14 @@ async def test_a_missing_2001_count_leads_to_the_printed_change(ctx):
     result = await query_facts(ctx, query)
     assert result.row_count == 1
     assert result.problems[-1] == "For the change since 2001, look up population_decadal_change."
+
+
+async def test_a_state_s_missing_2001_count_leads_to_both_ways_of_getting_it(ctx):
+    query = FactQuery(measures=["population"], places=["Madhya Pradesh"], years=[2001])
+    hint = (await query_facts(ctx, query)).problems[-1]
+    # `make eval-fast` checks that these words really bring up the pages with the figures.
+    in_text, in_charts = re.findall(r"'([^']+)'", hint)
+    assert {in_text, in_charts} == {s.query for s in chart_searches() if s.id.startswith("h")}
 
 
 async def test_an_unknown_name_gets_suggestions_and_no_guess(ctx):
@@ -238,6 +265,15 @@ async def test_text_read_from_images_carries_a_warning(ctx):
     query = SearchQuery(query="bar chart decadal change literacy", include_charts=True, top_k=12)
     warned = [p for p in (await search_docs(ctx, query)).passages if p.warning]
     assert warned
+
+
+async def test_a_table_of_shares_says_what_they_are_shares_of(ctx):
+    query = SearchQuery(query="total other workers percentage to total workers", report="MP")
+    tables = [
+        p for p in (await search_docs(ctx, query)).passages if "Percentage to total" in p.text
+    ]
+    assert tables
+    assert all("of all urban workers" in (p.warning or "") for p in tables)
 
 
 # --- explore_ontology

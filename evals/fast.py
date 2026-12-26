@@ -20,8 +20,15 @@ from censei.contracts import CheckStatus
 from censei.db.engine import create_engine, create_session_factory
 from censei.db.models import Document, Fact, Page, SourceTable
 from censei.retrieval.embeddings import Embedder
-from censei.retrieval.search import SearchMode, search
-from evals.golden import VERSION, Evidence, plain, questions, search_questions
+from censei.retrieval.search import Passage, SearchMode, search
+from evals.golden import (
+    VERSION,
+    Evidence,
+    chart_searches,
+    plain,
+    questions,
+    search_questions,
+)
 
 HERE = Path(__file__).parent
 BASELINE = HERE / "baseline.json"
@@ -76,15 +83,32 @@ async def check_search(
     misses = []
     for question in search_questions():
         found = await search(db, embedder, question.query, mode=mode, top_k=TOP_K)
-        hit = any(
-            p.document == e.document and p.pdf_page == e.page and plain(e.phrase) in plain(p.text)
-            for p in found
-            for e in question.evidence
-        )
+        hit = is_hit(found, question.evidence)
         hits[question.split].append(hit)
         if not hit:
             misses.append(f"{question.id} ({question.split}): {question.query}")
     return {split: round(sum(h) / len(h), 3) for split, h in hits.items()}, misses
+
+
+def is_hit(found: list[Passage], evidence: list[Evidence]) -> bool:
+    return any(
+        p.document == e.document and p.pdf_page == e.page and plain(e.phrase) in plain(p.text)
+        for p in found
+        for e in evidence
+    )
+
+
+async def check_charts(db: AsyncSession, embedder: Embedder) -> tuple[float, list[str]]:
+    """Like `check_search`, the way the agent searches: six passages, charts included."""
+    asked = chart_searches()
+    misses = []
+    for item in asked:
+        found = await search(
+            db, embedder, item.query, document=item.document, include_charts=item.include_charts
+        )
+        if not is_hit(found, item.evidence):
+            misses.append(f"{item.id} (dev): {item.query}")
+    return round(1 - len(misses) / len(asked), 3), misses
 
 
 async def run() -> tuple[dict[str, Any], dict[str, list[str]]]:
@@ -98,14 +122,16 @@ async def run() -> tuple[dict[str, Any], dict[str, list[str]]]:
             select(func.count()).where(Fact.check_status == CheckStatus.FAILED)
         )
         searches = {mode: await check_search(db, embedder, mode) for mode in SearchMode}
+        charts, chart_misses = await check_charts(db, embedder)
     await engine.dispose()
     metrics = {
         "facts_correct": facts,
         "quotes_on_page": quotes,
         "failed_checks": failed or 0,
         "recall_at_5": {str(mode): recall for mode, (recall, _) in searches.items()},
+        "chart_recall_at_6": charts,
     }
-    misses = {"facts": fact_misses, "quotes": quote_misses}
+    misses = {"facts": fact_misses, "quotes": quote_misses, "charts": chart_misses}
     misses |= {f"search_{mode}": missed for mode, (_, missed) in searches.items()}
     return metrics, misses
 

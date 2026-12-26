@@ -40,7 +40,7 @@ Streamlit ──HTTP/SSE──> FastAPI ── Pydantic AI agent ──> Claude 
 | Charts | Plotly JSON | PNG images | Interactive, and evals can check plotted values |
 | Login | `pwdlib` (Argon2) + random tokens stored hashed | JWT | Tokens can be revoked at once; no signing keys to manage |
 | Tracing, logs | OpenTelemetry, `structlog` | Langfuse only | Open standard, not tied to a vendor |
-| Evals | Our own runner and metrics | Pydantic Evals, Ragas, DeepEval | Most checks are exact (numbers, pages) and need no model. An LLM judge for claims without numbers is built, and not trusted until it agrees with hand labels |
+| Evals | Our own runner and metrics | Pydantic Evals, Ragas, DeepEval | Most checks are exact (numbers, pages) and need no model. An LLM judge checks descriptions, after passing its own test (decision 46) |
 | OCR + tables *(extra)* | Docling with RapidOCR | PaddleOCR, Marker | Open licence, runs on CPU, gives page and box positions. Marker's weights restrict commercial use |
 | Jobs *(extra)* | Procrastinate | Celery + Redis, Kafka | Few, slow jobs; Postgres is already there |
 | Quality | `uv` lockfile, `ruff`, `mypy`, `pytest`, `testcontainers`, GitHub Actions | | DB tests run on real Postgres |
@@ -183,12 +183,12 @@ PDFs (118 MB) stay out of git. The page images made from them (24 MB) are in it,
 
 ## 12. Evals (designed before the agent)
 
-Golden set: 191 questions in four frozen versions, 111 for dev and 80 for test. Expected values are read **from the PDF pages by eye**, not from our parser.
+Golden set: 206 questions in five frozen versions, 126 for dev and 80 for test. Expected values are read **from the PDF pages by eye**, not from our parser.
 
 | Stage | Metric | Target |
 |---|---|---|
 | Ingest | Right page per statement; totals add up | 100% |
-| Retrieval | recall@5 for vector, keyword, combined | ≥ 0.90 |
+| Retrieval | recall@5 for vector, keyword, combined; recall@6 for charts | ≥ 0.90; reported |
 | Answers | Correct value: lookup, synonyms, relationships, compute, cross-state, multi-turn, inconsistency | baseline first |
 | Citations | Right page, number present in evidence | baseline first |
 | Refusal | Precision and recall, with near-misses ("literacy in 2021", "Kerala districts") | baseline first |

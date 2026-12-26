@@ -1,4 +1,4 @@
-"""Label the claims by hand: `make label`. Every answer is saved at once, so stop any time."""
+"""Label the claims that have no label yet: `make label`. Each answer is saved at once."""
 
 import json
 from pathlib import Path

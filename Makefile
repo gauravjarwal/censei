@@ -49,10 +49,10 @@ eval: migrate    ## Ask every golden question 3 times for real. Stops at MAX_USD
 	uv run python -m censei.ingest.load
 	uv run python -m evals.live --repeats 3 --name full
 
-label:           ## Label claims by hand, to find out if the LLM judge can be trusted
+label:           ## Label the claims that have no label yet, to test the LLM judge
 	PYTHONPATH=. uv run streamlit run evals/judge/label.py --server.port 8502
 
-judge-check:     ## Compare the LLM judge with the hand labels
+judge-check:     ## Compare the LLM judge with the labels
 	uv run python -m evals.judge.judge --check
 
 audit:           ## Run all tests, then check docs/REQUIREMENTS.md against its proof

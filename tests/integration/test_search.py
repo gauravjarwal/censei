@@ -1,6 +1,7 @@
 """Search over a few small passages in a real database."""
 
 import pytest
+from sqlalchemy import select
 
 from censei.contracts import ChunkKind, DocumentStatus
 from censei.db.models import Chunk, Document, Page
@@ -8,6 +9,7 @@ from censei.retrieval.embeddings import Embedder
 from censei.retrieval.search import SearchMode, fuse, search
 
 pytestmark = pytest.mark.docker
+CHART = "quokka chart\nyear | quokkas\n2001 | 7"
 
 
 def direction(axis: int) -> list[float]:
@@ -38,7 +40,7 @@ async def reports(session):
             Chunk(**where, kind=ChunkKind.PROSE, text=f"quokka in {slug}", embedding=direction(1))
         )
         if slug == "test-a":
-            chart = "quokka quokka chart"
+            chart = CHART
             session.add(
                 Chunk(**where, kind=ChunkKind.CHART_DERIVED, text=chart, embedding=direction(0))
             )
@@ -55,9 +57,22 @@ async def test_search_stays_inside_the_chosen_report(session, reports):
 
 
 async def test_text_read_from_charts_is_left_out_unless_asked_for(session, reports):
-    chart = "quokka quokka chart"
+    chart = CHART
     assert chart not in await find(session, "quokka", document="test-a")
     assert chart in await find(session, "quokka", document="test-a", include_charts=True)
+
+
+async def test_half_of_the_places_go_to_charts_that_hold_figures(session, reports):
+    page = await session.scalar(select(Page).join(Document).where(Document.slug == "test-a"))
+    where = {"document_id": page.document_id, "pdf_page": 1, "section": "Zebra"}
+    title = Chunk(
+        **where, kind=ChunkKind.CHART_DERIVED, text="QUOKKA QUOKKA", embedding=direction(0)
+    )
+    more = Chunk(**where, kind=ChunkKind.PROSE, text="quokka quokka", embedding=direction(0))
+    session.add_all([title, more])
+    await session.flush()
+    found = await find(session, "quokka", document="test-a", include_charts=True, top_k=2)
+    assert found == [CHART, "quokka quokka"]
 
 
 async def test_keyword_search_needs_only_one_matching_word(session, reports):

@@ -16,6 +16,9 @@ You need [Docker](https://docs.docker.com/get-started/get-docker/) with Compose,
 | Typical time per answer | 5 s | 35 s |
 | Cost per question | about $0.001 | free |
 
+"Passed" means that the expected figure and its page were right. It doesn't mean that every sentence is true: code checks
+the numbers, not the words around them. [What we found when we checked the words](docs/DECISIONS.md#47-we-check-numbers-not-sentences)
+
 With both keys, NVIDIA only answers when Claude can't be reached. [Why Claude](docs/DECISIONS.md#29-haiku-55-answers-the-questions)
 
 ```sh

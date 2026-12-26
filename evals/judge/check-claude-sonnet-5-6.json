@@ -1,0 +1,29 @@
+{
+ "model": "claude-sonnet-5-6",
+ "cost_usd": 0.1487,
+ "labelled": 50,
+ "agree": 48,
+ "caught": "26 of 27 wrong claims",
+ "flagged_wrongly": "1 of 23 right claims",
+ "can_be_trusted": true,
+ "differ": [
+  {
+   "id": "artifact-01.0.0",
+   "claim": "Bangalore grew fastest, at 47.18% over 2001-2011 [S48]. It is well ahead of the next four: Yadgir 22.81% [S56], Bellary 20.99% [S41], Bijapur 20.50% [S33] and Gulbarga 18.01% [S55]. The chart shows the five values, which come from the Karnataka report's decadal change table [R1].",
+   "label": "supported",
+   "judge": {
+    "reason": "The sources give figures for only these five districts, so nothing shows that Bangalore grew fastest of all districts or that the other four are the next in rank.",
+    "verdict": "unsupported"
+   }
+  },
+  {
+   "id": "artifact-02.0.0",
+   "claim": "The five most populous districts of Odisha in 2011 are Ganjam, Cuttack, Mayurbhanj, Baleshwar and Khordha. Ganjam is the largest, with 3529031 people [R1]. Khordha has the largest urban population of the five, 1084316 [R1]. The table is below.",
+   "label": "unsupported",
+   "judge": {
+    "reason": "The calculation's table, sorted by 2011 total population, lists these five districts, with Ganjam largest at 3529031 and Khordha having the highest urban population of the five at 1084316.",
+    "verdict": "supported"
+   }
+  }
+ ]
+}

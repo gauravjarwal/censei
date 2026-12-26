@@ -52,6 +52,8 @@ where it lives, and what would make us change it. Reversed and rejected ideas st
 | 43 | [What the citation check and the ontology are worth](#43-what-the-citation-check-and-the-ontology-are-worth) | Accepted |
 | 44 | [A fresh reviewer found what our scores missed](#44-a-fresh-reviewer-found-what-our-scores-missed) | Accepted |
 | 45 | [Where we left the plan without saying so](#45-where-we-left-the-plan-without-saying-so) | Recorded late |
+| 46 | [An LLM judge, tested before it was trusted](#46-an-llm-judge-tested-before-it-was-trusted) | Accepted |
+| 47 | [We check numbers, not sentences](#47-we-check-numbers-not-sentences) | Accepted |
 
 ## 1. Pydantic AI runs the agent
 
@@ -482,3 +484,54 @@ On 26 December 2026 an agent compared the approved plan with the code, line by l
 - **Some place names come from outside the reports.** Belagavi, Bengaluru, Kalaburagi and Coorg are other names for districts that the reports list as Belgaum, Bangalore, Gulbarga and Kodagu. They only help to find the district. Every figure still comes from a report.
 - **Empty columns.** `box` (on `evidence`, `chunks` and `facts`) and `pages.printed_page` are in the database, but nothing fills them. Marks on a page are worked out from the words printed there instead (37).
 - **`GET /documents` has no status.** It lists only the reports that are ready.
+
+## 46. An LLM judge, tested before it was trusted
+
+- **What:** Claude Sonnet 5.6 reads each cited line of a saved answer beside its sources, and says if they show everything in it. It runs in evals only.
+- **Why:** our scorer checks numbers and pages. It can't see a right number with a wrong description.
+- **How it was tested:** 50 claims, 20 of them altered by a fixed rule. The limits were set before any label existed: catch at least 85% of the wrong claims, and wrongly flag at most 10% of the right ones.
+- **Who made the labels:** Opus and Codex labelled all 50 separately, without knowing which were altered, and agreed on 47. A person labelled the 3 they disagreed on and 4 random ones. The person first passed an altered claim that called a female rate male. That label was corrected after both models' labels and the judge's answer were known.
+
+| Judge | Wrong claims caught | Right claims wrongly flagged | Cost for 50 |
+|---|---|---|---|
+| **Sonnet 5.6** | 26 of 27 | 1 of 23 | $0.15 |
+| Haiku 5.5 | 24 of 27 | 2 of 23 | $0.01 |
+
+- **Why Sonnet:** it passes with or without the corrected label. Haiku passes only with it. The labels are few and made mostly by models, so read these as rough figures.
+- **What it found:** in one round of `review2-full` it called 0.863 of 182 dev claims and 0.873 of 157 test claims supported. We read the 25 flagged dev claims:
+  - **Two are false, in answers our scorer had passed.** `compute-11` says Koraput has the lowest female literacy in Odisha (38.6%), but Nabarangapur has 35.8% in the same output. `summary-10` says 82.0% of other workers are urban. The table says 82.0% of urban workers are other workers; the share asked about is 65.6%.
+  - **One is misleading.** `history-02` says the exact 2001 population of Odisha can't be given, but it follows from two printed figures.
+  - **The other 22 say more than their source shows.** Half are rankings: the source shows the named district but not the ones it was compared with.
+- **Where:** `evals/judge/`. Results are in `check-*.json` and `*-judged.json`.
+
+## 47. We check numbers, not sentences
+
+- **The gap:** we ran the live citation check on the 20 altered claims from 46, where a year, sex, place or direction was swapped. It stopped none of them, because every number was still in its source. Our scorer has the same blind spot: 20 of 111 dev questions had a line the judge flagged, and 19 of those passed.
+- **How much it matters:** little so far. In real answers the judge found no swapped year, sex or place. Reading what it flagged, we found 2 false lines and 1 misleading one among 182.
+- **What we fixed**, each after writing questions for it (v5, 15 dev questions):
+
+| Mistake | Fix |
+|---|---|
+| Picked a lowest value by eye from a table sorted by something else | The compute skill makes code print every rank |
+| Read "82.0% of urban workers" as "82.0% live in towns" | `search_docs` says what a table's percentages are shares of |
+| Gave up on a 2001 total that two printed figures add up to | `query_facts` and the prompt say how to work it out |
+| Said the reports don't print a figure that a chart shows | Charts get half the places in a chart search, and charts without figures are left out. An answer can't say this before the charts were searched |
+| Cited one district's row for "the highest" | When every district is looked up, each source also shows our ranking, marked as ours |
+
+- **Measured** (Haiku, 3 repeats, `v5-before`, `review2-full` and `truth-full`):
+
+| | Before | After |
+|---|---|---|
+| New questions (v5) | 0.822 (0.733 to 0.933) | 0.978 (0.933 to 1.0) |
+| Chart searches that find the right chart (15) | 0.60 | 0.80 |
+| The same 111 dev questions | 0.988 | 0.988 |
+| The same 80 test questions | 0.938 (0.938 to 0.938) | 0.950 (0.938 to 0.975) |
+| Dev lines the judge flags, one round, same questions | 25 of 182 | 18 of 181 |
+| Test lines the judge calls supported, one round | 0.873 of 157 | 0.855 of 124 |
+| Dev answers that say the reports don't print something | 13 of 333 | 5 of 333 |
+
+- **What that means:** the five mistakes are gone or rarer on dev. On test, neither score moved by more than its noise. The judge found one new false line: `summary-11` says the share of agricultural labourers in Karnataka rose to 25.67%, but it fell from 26.46%. So false lines still happen, in about 1 of 100.
+- **Still open:** an answer may still say "the reports don't print it" after a chart search that missed the chart (`history-09`).
+- **Not built: a model that checks the meaning of every answer before it is shown.** It would catch swapped years and sexes. It would also add a call and a wait to every question, and could reject good answers. Haiku only just passed the test in 46. Build it if false lines turn out more common in real use.
+- **How far to trust v5:** its author read the answers from the PDF pages. Nobody else has checked them.
+- **Where:** `_ranks` in `src/censei/tools/facts.py`, `search` in `src/censei/retrieval/search.py`, `_warning` in `src/censei/tools/search.py`, `NOT_PRINTED` in `src/censei/agent/agent.py`, `evals/golden/v5/`, `evals/golden/chart_search.yaml`.

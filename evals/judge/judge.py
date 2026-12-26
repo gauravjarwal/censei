@@ -1,11 +1,13 @@
 """An LLM that says whether a cited source really says what a line of an answer claims.
 
-    python -m evals.judge.judge --check             compare it with the labels made by hand
+    python -m evals.judge.judge --check             compare it with labels.json
     python -m evals.judge.judge evals/runs/X.json   judge every cited line of a saved run
 
 The code check proves that a number is in the source. It can't see a wrong year, a wrong place or a
 wrong description. This can, but it can also be wrong itself, so its score only counts once
-`--check` has passed. It is used in evals only, never on a user's question.
+`--check` has passed. The labels were made by Opus and Codex, separately and without seeing what
+the judge says. A person decided the claims they disagreed on, and checked four others. The judge is
+used in evals only, never on a user's question.
 """
 
 import argparse
@@ -82,7 +84,7 @@ async def judge(claims: list[Claim], model: Model) -> tuple[list[Verdict], float
 
 
 def compare(labels: Mapping[str, str], verdicts: Mapping[str, str]) -> dict[str, Any]:
-    """How often the judge agrees with the person, on the claims the person was sure about."""
+    """How often the judge agrees with the labels, leaving out the unsure ones."""
     pairs = [(label, verdicts[i]) for i, label in labels.items() if label != "unsure"]
     wrong = [said for label, said in pairs if label == "unsupported"]
     right = [said for label, said in pairs if label == "supported"]
@@ -105,7 +107,7 @@ async def check(name: str) -> dict[str, Any]:
     verdicts, cost = await judge(claims, model_named(name))
     said = {c.id: v.verdict for c, v in zip(claims, verdicts, strict=True)}
     differ = [
-        {"id": c.id, "claim": c.text, "person": labels[c.id], "judge": v.model_dump()}
+        {"id": c.id, "claim": c.text, "label": labels[c.id], "judge": v.model_dump()}
         for c, v in zip(claims, verdicts, strict=True)
         if labels.get(c.id, "unsure") not in {"unsure", v.verdict}
     ]

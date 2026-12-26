@@ -578,6 +578,24 @@ async def test_the_agent_may_say_what_unrelated_code_did(server, code, result, a
     assert "rejected" not in [s["kind"] for s in steps]
 
 
+async def test_it_searches_the_charts_before_saying_something_is_not_printed(server):
+    """An answer can have the right figure and still say something false about the reports."""
+    user = await server.user()
+    session = await server.session(user)
+    right = "Yadgir's literacy rate was 51.83% in 2011 [S1]."
+    steps = await server.ask(
+        user, session, "Literacy in Yadgir in 2011?",
+        call("query_facts", **LITERACY),
+        call("search_docs", query="literacy 1991"),
+        say(f"{right} The reports don't print the total for 1991 [S1]."),
+        call("search_docs", query="literacy 1991", include_charts=True),
+        say(right),
+    )  # fmt: skip
+    [rejected] = [s for s in steps if s["kind"] == "rejected"]
+    assert "include_charts" in rejected["detail"]["message"]
+    assert steps[-1]["detail"]["answer"]["text"] == right
+
+
 async def test_it_searches_before_saying_the_reports_stop_at_three_states(server):
     user = await server.user()
     session = await server.session(user)

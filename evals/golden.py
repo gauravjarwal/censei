@@ -10,7 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from censei.contracts import AnswerStatus, Residence, Sex
 
-VERSIONS = ("v1", "v2", "v3", "v4")
+VERSIONS = ("v1", "v2", "v3", "v4", "v5")
 """Each one adds questions. Earlier ones are frozen and still asked."""
 VERSION = VERSIONS[-1]
 FOLDER = Path(__file__).parent / "golden"
@@ -91,6 +91,11 @@ class SearchQuestion(Strict):
     evidence: list[Evidence]
 
 
+class ChartSearch(SearchQuestion):
+    document: str | None = None
+    include_charts: bool = True
+
+
 class Correction(Strict):
     id: str
     why: str
@@ -123,6 +128,11 @@ def search_questions() -> list[SearchQuestion]:
         )
         for item in items
     ]
+
+
+def chart_searches() -> list[ChartSearch]:
+    items = yaml.safe_load((FOLDER / "chart_search.yaml").read_text())
+    return [ChartSearch.model_validate(item) for item in items]
 
 
 def plain(text: str) -> str:

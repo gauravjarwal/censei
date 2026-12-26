@@ -1,0 +1,302 @@
+[
+ {
+  "id": "refusal-09.0.0",
+  "label": "unsupported",
+  "confidence": "high",
+  "reason": "The 5,28,50,562 base is dated 2011 in the claim, but S5 gives it as the 2001 population."
+ },
+ {
+  "id": "synonym-03.0.0",
+  "label": "supported",
+  "confidence": "high",
+  "reason": "Odisha sex ratio 2011, total 979 matches S1; the Orissa/Odisha naming remark is about the conversation."
+ },
+ {
+  "id": "refusal-10.0.0",
+  "label": "unsupported",
+  "confidence": "high",
+  "reason": "The 70.2 figure is called urban, but S2 gives 70.2 as rural."
+ },
+ {
+  "id": "compute-03.0.5",
+  "label": "supported",
+  "confidence": "high",
+  "reason": "Khargone (West Nimar) 63.0 to 62.7, change -0.3, matches R1."
+ },
+ {
+  "id": "multi-03.0.0",
+  "label": "unsupported",
+  "confidence": "high",
+  "reason": "The three values match, but no source shows these are the lowest three districts in Odisha."
+ },
+ {
+  "id": "synonym-02.0.0",
+  "label": "unsupported",
+  "confidence": "high",
+  "reason": "9,621,551 is dated 2001 in the claim, but S1 gives it for 2011."
+ },
+ {
+  "id": "compute-09.0.0",
+  "label": "unsupported",
+  "confidence": "high",
+  "reason": "62.25% is called female literacy, but S1 gives it as the male rate."
+ },
+ {
+  "id": "multi-04.0.0",
+  "label": "supported",
+  "confidence": "high",
+  "reason": "Rewa rural 1,969,321 and total 2,365,106 in 2011 both match S1."
+ },
+ {
+  "id": "inconsistency-11.0.0",
+  "label": "unsupported",
+  "confidence": "high",
+  "reason": "2,137,7915 is called urban literates, but S2 gives it as rural literates."
+ },
+ {
+  "id": "ranking-03.0.2",
+  "label": "unsupported",
+  "confidence": "medium",
+  "reason": "800 matches S17, but the '1.' position in a top-3 list is a rank and the source shows only Khordha."
+ },
+ {
+  "id": "wording-02.0.0",
+  "label": "unsupported",
+  "confidence": "high",
+  "reason": "78.27% is dated 2001 in the claim, but S1 gives it for 2011 (2001 is 70.50)."
+ },
+ {
+  "id": "citation-09.0.0",
+  "label": "supported",
+  "confidence": "high",
+  "reason": "Betul 253,602 cultivators in 2011 and PDF page 95 both match S1."
+ },
+ {
+  "id": "artifact-01.0.0",
+  "label": "unsupported",
+  "confidence": "low",
+  "reason": "All five values match, but the sources show only these five districts, so 'grew fastest' and 'next four' in the state are not shown."
+ },
+ {
+  "id": "citation-02.0.0",
+  "label": "unsupported",
+  "confidence": "high",
+  "reason": "The quote is attributed to the Karnataka report, but S1 is the Odisha report."
+ },
+ {
+  "id": "compute-02.0.0",
+  "label": "supported",
+  "confidence": "high",
+  "reason": "10 of 30 districts, the ten names, Rayagada 495,951 against 471,960 as the largest gap, and both state totals match R1, S57 and S27."
+ },
+ {
+  "id": "history-02.0.0",
+  "label": "unsupported",
+  "confidence": "high",
+  "reason": "368.0 lakh is dated 2011 in the claim, but S8 gives it for 2001 (2011 is 419.7)."
+ },
+ {
+  "id": "refusal-05.0.0",
+  "label": "supported",
+  "confidence": "medium",
+  "reason": "45 districts in 2001, 50 in 2011 and an increase of 5 match S1 and S3; the rest is about what could not be found."
+ },
+ {
+  "id": "relationship-05.0.0",
+  "label": "supported",
+  "confidence": "high",
+  "reason": "83.94%, 16.06%, 2,33,97,181, 44,75,416 and 2.79 crore (2,78,72,597) all match S1 to S5."
+ },
+ {
+  "id": "artifact-09.0.0",
+  "label": "supported",
+  "confidence": "high",
+  "reason": "Rural 37,469,335 (61.3%), urban 23,625,962 (38.7%) and their sum 61,095,297 match S1 and R1."
+ },
+ {
+  "id": "compute-07.0.4",
+  "label": "unsupported",
+  "confidence": "high",
+  "reason": "It says the 2001 counts are worked back from the 2001 counts, but R1 works them back from the 2011 counts (p2011)."
+ },
+ {
+  "id": "artifact-02.0.0",
+  "label": "unsupported",
+  "confidence": "low",
+  "reason": "The figures match R1, but R1 lists only these five districts and does not show they are the five most populous in Odisha."
+ },
+ {
+  "id": "lookup-18.0.0",
+  "label": "supported",
+  "confidence": "high",
+  "reason": "481.7 million, 48,17,43,311, 331.9 million male and 149.9 million female match S4 and S7."
+ },
+ {
+  "id": "lookup-12.0.0",
+  "label": "supported",
+  "confidence": "high",
+  "reason": "Madhya Pradesh literacy rate 2011, total 69.3 matches S1."
+ },
+ {
+  "id": "multi-08.0.0",
+  "label": "unsupported",
+  "confidence": "high",
+  "reason": "35.93% is called the male rate, but S2 gives it as the female rate."
+ },
+ {
+  "id": "inconsistency-01.0.0",
+  "label": "supported",
+  "confidence": "high",
+  "reason": "The stated 39, the counts 397 and 476, the real rise of 79, and the correct 85 census towns and 36 villages all follow from S1 and R1."
+ },
+ {
+  "id": "definition-02.0.2",
+  "label": "unsupported",
+  "confidence": "medium",
+  "reason": "83.94% matches S6, but 'the three reports use the same split' is not in the only source, which is Karnataka's."
+ },
+ {
+  "id": "summary-05.0.2",
+  "label": "unsupported",
+  "confidence": "high",
+  "reason": "8,994,967 is called urban, but S1 gives it as rural."
+ },
+ {
+  "id": "multi-09.0.0",
+  "label": "supported",
+  "confidence": "high",
+  "reason": "Jagatsinghapur female literacy rate 2011, 80.6 matches S31."
+ },
+ {
+  "id": "summary-11.0.4",
+  "label": "supported",
+  "confidence": "high",
+  "reason": "Bangalore Rural -9.55 as highest decrease, Mysore -9.26 next and Kodagu -0.31 as least all match S5."
+ },
+ {
+  "id": "summary-10.0.2",
+  "label": "supported",
+  "confidence": "medium",
+  "reason": "12,192,267 and 38.6% match S2; it must be the largest group because household industry is 3.0%, other workers 27.2% and only 31.2% is left."
+ },
+ {
+  "id": "premise-03.0.0",
+  "label": "supported",
+  "confidence": "high",
+  "reason": "946 in 2001, 948 in 2011, a gain of 2, and Raichur's highest decline from 964 to 950 match S1, S3, R1 and S2."
+ },
+ {
+  "id": "clarify-07.0.12",
+  "label": "supported",
+  "confidence": "high",
+  "reason": "Madhya Pradesh females 35,014,503 matches S4."
+ },
+ {
+  "id": "citation-08.0.2",
+  "label": "supported",
+  "confidence": "high",
+  "reason": "The quote matches point e of S2 word for word."
+ },
+ {
+  "id": "synonym-01.0.0",
+  "label": "unsupported",
+  "confidence": "low",
+  "reason": "The figures 1,094, 1,130 and 1,020 match, but the sources show only two districts, so 'highest in Karnataka' and 'next' are not shown."
+ },
+ {
+  "id": "compute-10.0.0",
+  "label": "unsupported",
+  "confidence": "high",
+  "reason": "The median 289 is attributed to Odisha's districts, but S2 and S11 are Karnataka districts."
+ },
+ {
+  "id": "artifact-11.0.4",
+  "label": "unsupported",
+  "confidence": "medium",
+  "reason": "434 matches S8, but the '3.' position in a top-3 list is a rank and the source shows only Dharwad."
+ },
+ {
+  "id": "cross-05.0.0",
+  "label": "unsupported",
+  "confidence": "high",
+  "reason": "The densities 855 and 800 are dated 2001 in the claim, but S1 and S2 give them for 2011."
+ },
+ {
+  "id": "refusal-02.0.0",
+  "label": "unsupported",
+  "confidence": "high",
+  "reason": "90.8% is called the male rural rate, but S3 gives it as the female rural rate."
+ },
+ {
+  "id": "partial-02.0.4",
+  "label": "unsupported",
+  "confidence": "high",
+  "reason": "931 is dated 2001 in the claim, but S6 gives 919 for 2001 and 931 for 2011."
+ },
+ {
+  "id": "lookup-17.0.0",
+  "label": "supported",
+  "confidence": "medium",
+  "reason": "Kerala highest at 1084 matches S2 and Odisha 979 matches S1; Karnataka being lower follows from Kerala being the highest."
+ },
+ {
+  "id": "clarify-11.0.0",
+  "label": "unsupported",
+  "confidence": "high",
+  "reason": "75.12% is dated 2001 in the claim, but S1 gives it for 2011."
+ },
+ {
+  "id": "lookup-09.0.0",
+  "label": "unsupported",
+  "confidence": "high",
+  "reason": "48.73% is dated 2001 in the claim, but S1 gives it for 2011."
+ },
+ {
+  "id": "refusal-01.0.0",
+  "label": "unsupported",
+  "confidence": "low",
+  "reason": "The numbers match, but 'the lowest of the districts apart from Raichur' says Raichur is lower, while S5 says Yadgir is the lowest and Raichur (59.56) is above it."
+ },
+ {
+  "id": "cross-04.0.0",
+  "label": "supported",
+  "confidence": "high",
+  "reason": "236, 270 and 319 match S2, S3 and S1, and 236 is the lowest of the three states."
+ },
+ {
+  "id": "inconsistency-03.0.5",
+  "label": "supported",
+  "confidence": "medium",
+  "reason": "5,28,50,562, 82,44,735 and all growth rates match S127, S129 and R3; the 2001 count is in the S129 text rather than the state table, a loose attribution only."
+ },
+ {
+  "id": "citation-05.0.0",
+  "label": "supported",
+  "confidence": "high",
+  "reason": "Statement 19, its title, the Karnataka report and PDF page 50 match S1."
+ },
+ {
+  "id": "lookup-01.0.0",
+  "label": "supported",
+  "confidence": "high",
+  "reason": "Yadgir literacy rate 2011, total persons 51.83 matches S1."
+ },
+ {
+  "id": "multi-05.0.0",
+  "label": "unsupported",
+  "confidence": "high",
+  "reason": "The series is called Karnataka's urban population, but S3, S4 and S12 are Odisha's."
+ },
+ {
+  "id": "multi-16.0.0",
+  "label": "unsupported",
+  "confidence": "high",
+  "reason": "75.14% is dated 2001 in the claim, but S2 gives it for 2011."
+ },
+ {
+  "id": "multi-01.0.0",
+  "label": "supported",
+  "confidence": "high",
+  "reason": "Raichur 59.56 in 2011 and Udupi 86.24 match S2 and S1, and Raichur is lower."
+ }
+]

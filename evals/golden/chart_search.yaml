@@ -1,0 +1,18 @@
+# Searches with `include_charts`, which v1's search questions don't cover. All dev. Any one listed passage is enough.
+# c01 to c10 are worded like searches the agent makes. h01 to h05 are the words that query_facts suggests for a state's
+# 2001 population (`STATE_POPULATION_2001`), so changing that hint for the worse fails here.
+- {id: c01, split: dev, query: "population 2001 Karnataka Madhya Pradesh Odisha total population census", evidence: &both [{document: madhya_pradesh, page: 22, phrase: "2001 | 60.3 | 44.4"}, {document: odisha, page: 14, phrase: "2001 | 368.0 | 312.8"}]}
+- {id: c02, split: dev, query: "Madhya Pradesh population 2001", document: madhya_pradesh, evidence: &mp [{document: madhya_pradesh, page: 22, phrase: "2001 | 60.3 | 44.4"}]}
+- {id: c03, split: dev, query: "rural population of Madhya Pradesh in 2001", document: madhya_pradesh, evidence: *mp}
+- {id: c04, split: dev, query: "total population 2001 census", document: madhya_pradesh, evidence: *mp}
+- {id: c05, split: dev, query: "Madhya Pradesh total population 2001 in millions", evidence: *mp}
+- {id: c06, split: dev, query: "Odisha population 2001", document: odisha, evidence: &od [{document: odisha, page: 14, phrase: "2001 | 368.0 | 312.8"}]}
+- {id: c07, split: dev, query: "population of Odisha by residence 1961 to 2011", evidence: *od}
+- {id: c08, split: dev, query: "Odisha population 2001 total rural urban persons", evidence: *od}
+- {id: c09, split: dev, query: "urban population Odisha 1961-2011 lakhs", evidence: *od}
+- {id: c10, split: dev, query: "state population each census year 1961 1971 1981 1991 2001", evidence: *both}
+- {id: h01, split: dev, query: "population by residence: persons, bar chart of total, rural and urban", document: madhya_pradesh, evidence: *mp}
+- {id: h02, split: dev, query: "population by residence: persons, bar chart of total, rural and urban", document: odisha, evidence: *od}
+- {id: h03, split: dev, query: "decadal change 2001-2011 absolute: net addition, total increase of persons", document: karnataka, include_charts: false, evidence: [{document: karnataka, page: 8, phrase: "net addition of 82,44,735 persons"}, {document: karnataka, page: 16, phrase: "82,44,735 | 25,80,302"}]}
+- {id: h04, split: dev, query: "decadal change 2001-2011 absolute: net addition, total increase of persons", document: madhya_pradesh, include_charts: false, evidence: [{document: madhya_pradesh, page: 17, phrase: "12,278,786 | 8,176,526"}]}
+- {id: h05, split: dev, query: "decadal change 2001-2011 absolute: net addition, total increase of persons", document: odisha, include_charts: false, evidence: [{document: odisha, page: 8, phrase: "total increase of 51,69,558"}]}

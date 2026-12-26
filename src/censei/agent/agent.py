@@ -42,6 +42,17 @@ SEARCH_FIRST = (
     "You haven't searched the text of the reports. Before saying something isn't there, call "
     "search_docs. For years before 2001, or a trend, set include_charts."
 )
+NOT_PRINTED = re.compile(
+    r"\b(?:reports?|documents?|text|tables?)\s+(?:do|does)(?:n['\u2019]t| not)\s+(?:\w+ly\s+)?"
+    r"(?:print|give|show|state|contain|include|publish)\b"
+    r"|\bnot (?:\w+ly )?(?:printed|given|shown|published) (?:in|by|anywhere)\b",
+    re.I,
+)
+SEARCH_THE_CHARTS = (
+    "You say that the reports don't have something, but you haven't searched their charts, where "
+    "many state figures are. Call search_docs with include_charts. If it isn't there either, say "
+    "that you didn't find it. If you worked the figure out, just say how."
+)
 WHICH_ONE = "Which figure do you mean, and for which district or state?"
 NOT_SHOWN = "The drafted answer was held back because no source backed it up."
 PARTLY_SHOWN = "Part of this answer was removed because no source backed it up."
@@ -74,6 +85,7 @@ class Deps:
     """Only an experiment turns this off, to measure what the check is worth."""
     asked_before: list[str] = field(default_factory=list)
     has_searched: bool = False
+    has_searched_charts: bool = False
     spent: Usage = field(default_factory=Usage)
     """Kept up to date while the agent works, so that a turn that fails can report it too."""
     rejections: list[str] = field(default_factory=list)
@@ -109,6 +121,7 @@ def build_agent(skills: Path) -> Agent[Deps, Draft]:
         """Search the text of the reports: definitions, explanations, highlights, footnotes and
         national figures. For a district's figures, use query_facts instead."""
         ctx.deps.has_searched = True
+        ctx.deps.has_searched_charts |= query.include_charts
         return await search.search_docs(ctx.deps.tools, query)
 
     @agent.tool
@@ -167,6 +180,9 @@ async def check_answer(ctx: RunContext[Deps], draft: Draft) -> Draft:
     if says_missing and not deps.has_searched and not ctx.last_attempt:
         deps.rejections.append(SEARCH_FIRST)
         raise ModelRetry(SEARCH_FIRST)
+    if NOT_PRINTED.search(draft.text) and not deps.has_searched_charts and not ctx.last_attempt:
+        deps.rejections.append(SEARCH_THE_CHARTS)
+        raise ModelRetry(SEARCH_THE_CHARTS)
     evidence, pages, artifacts = await _known(deps.tools)
     said = _said(deps, draft)
     problems = citations.check(draft.text, draft.status, evidence, deps.question, said, pages=pages)

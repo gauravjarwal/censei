@@ -16,7 +16,7 @@ from pathlib import Path
 from pydantic import BaseModel
 
 ROW = re.compile(r"(?:^|[.:] )([^.:;]+): [^:;]+ \d{4}, (?:total|rural|urban)")
-CELL = re.compile(r": (-?[\d.,]*\d)(?=;|$)")
+CELL = re.compile(r": (-?[\d.,]*\d)(?=;|\. |$)")
 ENOUGH = 0.7
 """How much of a passage has to be found on the page before it is marked."""
 SHORTEST_RUN = 3

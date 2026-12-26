@@ -29,6 +29,12 @@ def test_a_table_row_is_marked_with_its_exact_figure():
     assert 0.5 < cell.left < cell.right < 0.7  # the total for 2011, not 2001
 
 
+def test_our_ranking_after_the_printed_row_does_not_disturb_the_mark():
+    row = ROW.format("Balaghat", "total", "1,021")
+    ranked = f"{row}. Our ranking of all districts of Madhya Pradesh: highest for Sex ratio 2011"
+    assert REAL.highlight("madhya_pradesh", 33, ranked) == REAL.highlight("madhya_pradesh", 33, row)
+
+
 @pytest.mark.parametrize(
     "snippet",
     [

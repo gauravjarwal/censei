@@ -25,6 +25,13 @@ CHANGE_SINCE_2001 = {
     "sc_population": "sc_decadal_change",
     "st_population": "st_decadal_change",
 }
+# How the reports word it, so that search finds it.
+STATE_POPULATION_2001 = (
+    "For the exact 2001 population of a state, search_docs for 'decadal change 2001-2011 "
+    "absolute: net addition, total increase of persons', and subtract that increase from the 2011 "
+    "figure with run_python. Some charts print it rounded: search_docs with include_charts for "
+    "'population by residence: persons, bar chart of total, rural and urban'."
+)
 ASK_THE_TEXT = "The text may still mention it: try search_docs before saying it isn't there."
 
 
@@ -195,8 +202,10 @@ async def _gaps(  # noqa: PLR0917
                     lacking.append(f"For the change since 2001, look up {change}.")
                 if part == "year" and any(p.state is None for p in places.values()):
                     lacking.append(
-                        "The charts print state figures for earlier years: use search_docs with "
-                        "include_charts."
+                        STATE_POPULATION_2001
+                        if measure.id == "population" and "2001" in missing
+                        else "The charts print state figures for earlier years: use search_docs "
+                        "with include_charts."
                     )
         with_rows = {fact.place_id for fact, _, _ in found if fact.measure_id == measure.id}
         without = [p.name for p in places.values() if p.id not in with_rows | outside.keys()]
@@ -214,20 +223,24 @@ async def _rows_with_refs(
     places: dict[str, PlaceDef],
 ) -> list[dict[str, Any]]:
     """One reference per printed row, quoting only the cells that were asked for."""
+    ranks = _ranks(ctx, found, places)
+    ranked: dict[tuple[int, int], list[str]] = defaultdict(list)
     cells: dict[tuple[int, int], list[str]] = defaultdict(list)
     tables: dict[int, SourceTable] = {}
     for fact, table, _ in found:
         tables[table.id] = table
         printed = table.rows[fact.row_index][fact.column_index]
         sex = "" if fact.sex == Sex.PERSONS else f", {fact.sex}"
-        cells[table.id, fact.row_index].append(
-            f"{measures[fact.measure_id].name} {fact.year}, {fact.residence}{sex}: {printed}"
-        )
+        cell = f"{measures[fact.measure_id].name} {fact.year}, {fact.residence}{sex}"
+        cells[table.id, fact.row_index].append(f"{cell}: {printed}")
+        if rank := ranks.get(fact.id):
+            ranked[table.id, fact.row_index].append(f"{rank} for {cell}")
     sources = [
         Source(
             tables[table_id].document_id,
             tables[table_id].pdf_page,
-            f"{_heading(tables[table_id])}. {tables[table_id].rows[row][1]}: {'; '.join(texts)}",
+            f"{_heading(tables[table_id])}. {tables[table_id].rows[row][1]}: {'; '.join(texts)}"
+            + _our_ranking(ctx, places, ranked[table_id, row]),
         )
         for (table_id, row), texts in cells.items()
     ]
@@ -246,6 +259,55 @@ async def _rows_with_refs(
         | ({"check": "failed"} if fact.check_status == CheckStatus.FAILED else {})
         for fact, table, _ in found
     ]
+
+
+def _whole_states(ctx: ToolContext, places: dict[str, PlaceDef]) -> dict[str, str]:
+    """States of which every district was asked for, by id."""
+    left_out = {p.state for p in ctx.ontology.places if p.state and p.id not in places}
+    return {
+        p.id: p.name
+        for p in ctx.ontology.places
+        if p.state is None and p.id not in left_out and ctx.document in {None, p.id}
+    }
+
+
+def _ranks(ctx: ToolContext, found: list[Found], places: dict[str, PlaceDef]) -> dict[int, str]:
+    """Where each district stands among all those asked for, by fact. A single row can't show that
+    it is the highest, so its source has to say so."""
+    states = _whole_states(ctx, places)
+    everyone = {p.id for p in places.values() if p.state in states}
+    columns: dict[tuple[object, ...], list[Fact]] = defaultdict(list)
+    for fact, _, _ in found:
+        if fact.place_id in everyone:
+            columns[fact.measure_id, fact.year, fact.residence, fact.sex].append(fact)
+    ranks = {}
+    for facts in columns.values():
+        if len(facts) < len(everyone):  # without the missing ones, the order isn't certain
+            continue
+        values = [fact.value for fact in facts]
+        for fact in facts:
+            above = sum(value > fact.value for value in values)
+            below = sum(value < fact.value for value in values)
+            place, end = min((above, "highest"), (below, "lowest"))
+            tied = "joint " if values.count(fact.value) > 1 else ""
+            ranks[fact.id] = f"{tied}{_ordinal(place + 1)}{end}"
+    return ranks
+
+
+def _ordinal(place: int) -> str:
+    """`2nd `, and nothing for the first."""
+    if place == 1:
+        return ""
+    ending = {1: "st", 2: "nd", 3: "rd"}.get(place % 10, "th")
+    return f"{place}{'th' if place in {11, 12, 13} else ending} "
+
+
+def _our_ranking(ctx: ToolContext, places: dict[str, PlaceDef], ranked: list[str]) -> str:
+    """Kept apart from what is printed, and without any figure that an answer could cite."""
+    if not ranked:
+        return ""
+    states = ", ".join(_whole_states(ctx, places).values())
+    return f". Our ranking of all districts of {states}: {'; '.join(ranked)}"
 
 
 def _heading(table: SourceTable) -> str:

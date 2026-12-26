@@ -1,0 +1,126 @@
+{
+ "run": "20261226-130337-truth-full.json",
+ "round": 0,
+ "model": "claude-sonnet-5-6",
+ "cost_usd": 1.0701,
+ "dev": {
+  "supported": 0.896,
+  "claims": 212
+ },
+ "test": {
+  "supported": 0.855,
+  "claims": 124
+ },
+ "unsupported": [
+  {
+   "id": "synonym-03.0.0",
+   "claim": "Odisha's sex ratio in 2011 was 979 females per 1,000 males [S1]. The report uses the name Odisha, which was Orissa before. The report is the Odisha report.",
+   "reason": "The 979 figure for Odisha in 2011 matches S1, but the source does not state that Odisha was formerly called Orissa."
+  },
+  {
+   "id": "relationship-01.0.2",
+   "claim": "- **Ramanagara** (new, from Bangalore Rural): 69.22% vs 77.93% for Bangalore Rural, a gap of 8.71 points [S13, S12, R1]",
+   "reason": "The figures and gap match, but no source states that Ramanagara is a new district or was split from Bangalore Rural; the calculation only pairs the two."
+  },
+  {
+   "id": "relationship-01.0.3",
+   "claim": "- **Chikkaballapura** (new, from Kolar): 69.76% vs 74.39% for Kolar, a gap of 4.63 points [S11, S10, R1]",
+   "reason": "The literacy figures and 4.63-point gap match, but no source states that Chikkaballapura is a new district split from Kolar; the calculation only pairs the two."
+  },
+  {
+   "id": "relationship-01.0.4",
+   "claim": "- **Yadgir** (new, from Gulbarga): 51.83% vs 64.85% for Gulbarga, a gap of 13.02 points [S9, S8, R1]",
+   "reason": "The figures and 13.02 gap match, but none of the sources states that Yadgir is a new district split from Gulbarga; they only give and compare the two literacy rates."
+  },
+  {
+   "id": "relationship-02.0.0",
+   "claim": "About 62% of Odisha's workers were in agriculture in 2011. The census counts agriculture as cultivators plus agricultural labourers. Cultivators were 23.4% of total workers [S7], and agricultural labourers were 38.4% [S8]. Together they make 61.8% of the 17,541,589 total workers [S6, R1].",
+   "reason": "The figures and sum check out, but no cited source states that the census counts agriculture as cultivators plus agricultural labourers."
+  },
+  {
+   "id": "compute-02.0.0",
+   "claim": "10 of Odisha's 30 districts had more women than men in 2011 [R1]. They are Gajapati, Kalahandi, Kandhamal, Kendrapara, Koraput, Malkangiri, Mayurbhanj, Nabarangapur, Nuapada and Rayagada [R1]. The other 20 had more men [R1]. The census counts behind this are in [S1, S31] for Bargarh as an example of the printed population tables, and the full set is in [R1].",
+   "reason": "The ten districts and the 10/20 split match, but R1 does not contain the full set of census counts as claimed, since it lists male and female figures only for the 10 districts with more females."
+  },
+  {
+   "id": "artifact-01.0.0",
+   "claim": "The five fastest-growing districts of Karnataka for 2001-2011 are Bangalore at 47.18%, Yadgir at 22.81%, Bellary at 20.99%, Bijapur at 20.50% and Gulbarga at 18.01% [R1]. Bangalore grew more than twice as fast as any other district in the top five. The chart shows the five bars, longest at the top.",
+   "reason": "The figures and the twice-as-fast comparison match, but R1 is an unlabelled list of five values that does not show they are growth rates for 2001-2011 or the top five among all Karnataka districts."
+  },
+  {
+   "id": "refusal-05.0.0",
+   "claim": "I can't find the names of the five new districts in the text of the Madhya Pradesh report. The report gives only the count: 45 districts in 2001 and 50 in 2011, an increase of 5 [S4]. It also says the same thing in its text [S1]. The district tables give 2011 figures only, with no 2001 district figures to show which districts were new [S11]. I can give the 2011 district list or the 2011 figures for any district you name, if that helps.",
+   "reason": "The 45-to-50 district counts match, but S11 does not show that district tables give only 2011 figures; it is a single decadal-change entry, which itself reflects a comparison with 2001."
+  },
+  {
+   "id": "ranking-01.0.0",
+   "claim": "Udupi, in Karnataka, had the highest sex ratio in 2011: 1,094 females per 1,000 males (total population) [S15]. The next highest were Rayagada in Odisha at 1,051 [S107] and Gajapati in Odisha at 1,043 [S100]. I took \"gender ratio\" to mean the sex ratio, as the reports define it.",
+   "reason": "The sources rank Udupi, Rayagada and Gajapati first to third only among districts of Karnataka, Madhya Pradesh and Odisha, but the line states the ranking without that limit."
+  },
+  {
+   "id": "compute-11.0.0",
+   "claim": "Yes. Across Odisha's 30 districts, a higher Scheduled Tribe share goes with lower female literacy in 2011. The correlation is strong and negative: r = -0.82 (Pearson) and -0.83 (rank-based) [R3]. This shows an association across districts, not a cause.",
+   "reason": "The correlations, district count and direction match R3, but nothing in the source shows the figures are for 2011."
+  },
+  {
+   "id": "artifact-10.0.0",
+   "claim": "Across Odisha's 30 districts in 2011, the higher the Scheduled Tribe share, the lower the female literacy tends to be. The correlation is about -0.82 [R1]. The districts with the highest ST shares, such as Mayurbhanj (58.7% ST, 52.7% female literacy), Malkangiri (57.8%, 38.3%) and Rayagada (56.0%, 39.2%) [R1], sit at the low end of female literacy. The districts with the lowest ST shares, such as Puri (0.4%, 78.3%) and Jagatsinghapur (0.7%, 80.6%) [R1], sit at the high end. Sundargarh (50.7%, 65.5%) [R1] is an exception among high-ST districts.",
+   "reason": "The figures, ranking descriptions and correlation match R1, but R1 gives no year, so the claim that these are 2011 data is not shown by the source."
+  },
+  {
+   "id": "artifact-10.0.2",
+   "claim": "ST share is the Scheduled Tribe population divided by the total population, both from the Odisha report, 2011 [R1].",
+   "reason": "R1 gives only st_share and female literacy values, with nothing showing how the share was computed, or that the figures come from the Odisha report for 2011."
+  },
+  {
+   "id": "artifact-11.0.6",
+   "claim": "Bangalore Rural, at 431 [S29], is just below Dharwad.",
+   "reason": "The source shows Bangalore Rural at 431 ranked 4th, but says nothing about Dharwad or that it ranks just above."
+  },
+  {
+   "id": "inconsistency-07.0.7",
+   "claim": "The text matches the tables too [S94, S95, S96, S98, S99]:",
+   "reason": "The cited sources are only narrative text passages with no tables to compare them against, so they cannot show that the text matches the tables."
+  },
+  {
+   "id": "multi-17.0.0",
+   "claim": "The very first figure I gave was Haveri's literacy rate in 2011: 77.40% (persons) [S1].",
+   "reason": "S1 confirms Haveri's 2011 total literacy rate of 77.40%, but nothing in the sources shows that this was the first figure given."
+  },
+  {
+   "id": "lookup-17.0.0",
+   "claim": "Kerala had the highest sex ratio in 2011, at 1084 females per 1,000 males [S1]. The Madhya Pradesh report gives this ranking in its national text. Among the three reports, Udupi in Karnataka has the highest district figure, at 1094 [S6]. That is a district, not a state, so it does not change the answer.",
+   "reason": "Kerala's 1084 is supported, but the sources cover only two reports and cannot show that Udupi's 1094 is the highest district figure among three."
+  },
+  {
+   "id": "lookup-20.0.0",
+   "claim": "The reports give 16,44,78,150 children aged 0 to 6 in India in 2011, which is 13.6% of the total population [S1]. Of these, 12,12,85,762 lived in rural areas and 4,31,92,388 in urban areas [S1]. This figure is from the India table in the Karnataka report, which is the only place the three reports print the national child count.",
+   "reason": "The figures match S1, but nothing shows that the Karnataka report is the only place among the three reports that prints the national child count."
+  },
+  {
+   "id": "summary-11.0.5",
+   "claim": "- **Other workers grew.** 'Other Workers' rose to 47.44 per cent of all workers, up 7.23 percentage points since 2001 [S3]. Agricultural labourers also rose, to 25.67 per cent of workers [S2].",
+   "reason": "S2 says agricultural labourers' share of workers fell from 26.46 to 25.67 per cent (only their number rose), so saying they rose to 25.67 per cent is wrong."
+  },
+  {
+   "id": "compute-18.0.4",
+   "claim": "- **Highest SC share:** Kolar, 30.32% of its population [R1, S57, S87]. Its literacy is 74.39% [S27], so it is not an exception to the trend.",
+   "reason": "Kolar's 30.32% share and 74.39% literacy match, but despite having the highest SC share it ranks 15th of 30 in literacy, above the high-SC group average of about 69.7%, so the sources don't show it follows the negative trend."
+  },
+  {
+   "id": "artifact-15.0.2",
+   "claim": "The chart plots each district's Scheduled Tribe share of population against its female literacy rate, 2011. Tribal share is my calculation from the Scheduled Tribe and total population counts for each district, so it is cited to the computation [R2]. Districts with a higher tribal share tend to have lower female literacy (correlation about -0.58 [R2]). Alirajpur has a tribal share of 89.0% [R2], and Jhabua 87.0% [R2].",
+   "reason": "The figures and correlation match [R2], but the source gives no year, so the 2011 date is not shown, nor is it shown that tribal share was computed from Scheduled Tribe and total population counts."
+  },
+  {
+   "id": "history-09.0.0",
+   "claim": "The three states had about 15 crore (150,003,245) people in 2001, combined [R1].",
+   "reason": "The total of 150,003,245 (about 15 crore) matches, but the cited calculation lists only state names and numbers, with nothing showing they are populations or from 2001."
+  },
+  {
+   "id": "history-10.0.0",
+   "claim": "Yes, but only as a rounded figure in a chart. Graph 1 on page 22 of the PDF shows the 2001 total population as 60.3 million (rural 44.4 million, urban 16.0 million) [S9]. The chart was read from an image, so treat it as approximate.",
+   "reason": "The figures and page match, but one excerpted chart cannot show that the 2001 population appears only there as a rounded figure."
+  }
+ ]
+}
