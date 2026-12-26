@@ -28,7 +28,7 @@ Everything the assignment asks for, where it is met, and what proves it.
 | R16 | Typed contracts between components | `contracts.py` | test | done |
 | R17 | Modular structure that is easy to navigate | `src/censei/` | test | done |
 | R18 | `docker compose up` starts the full system | `docker-compose.yml` | file:docs/proof/clean_clone.md | open |
-| R19 | See which calls fired, what they returned and which tools ran | `telemetry/`, `ui/` | test | done |
+| R19 | See which calls fired, what they returned and which tools ran | `turn_steps` table, `telemetry.py`, `ui/` | test | done |
 | R20 | Pinned dependencies | `uv.lock`, image digests | test | done |
 | R21 | README, and a DESIGN.md that explains decisions and corners cut | | file:README.md + file:DESIGN.md | open |
 | R22 | Failure analysis: 3 inputs, root cause, proposed fix | | file:FAILURE_ANALYSIS.md | open |

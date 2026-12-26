@@ -33,7 +33,7 @@ def readable(answer: Answer, states: Mapping[str, str]) -> str:
 
 def harmless(text: str) -> str:
     """Keeps tables, lists and bold text. Images and links could send data to another site."""
-    text = text.replace("](", "]\\(").replace("$", "\\$").replace("~", "\\~")
+    text = text.replace("](", "]\\(").replace("]:", "]\\:").replace("$", "\\$").replace("~", "\\~")
     return re.sub(r"(https?):", r"\1\\:", text)
 
 

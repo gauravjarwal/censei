@@ -15,7 +15,7 @@ from pathlib import Path
 from textwrap import shorten
 
 import structlog
-from sqlalchemy import ColumnElement, func, select, update
+from sqlalchemy import ColumnElement, case, func, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
@@ -40,6 +40,7 @@ from censei.db.models import (
     Message,
     Turn,
     TurnStep,
+    User,
     owned,
 )
 from censei.ontology.model import Ontology
@@ -54,6 +55,8 @@ NOT_SAVED = "The answer couldn't be saved. Please ask again."
 TITLE_LENGTH = 60
 TURNS_SHOWN = 6
 SNIPPET_SHOWN = 160
+REFS_SHOWN = 60
+NOTES_SHOWN = 4_000
 POLL_SECONDS = 0.25
 DEAD_AFTER = timedelta(seconds=20)
 SERVER_DIED = "The server stopped before it could answer. Please ask again."
@@ -68,6 +71,10 @@ class SessionNotFoundError(Exception):
 
 class SessionBusyError(Exception):
     """The conversation is still answering an earlier question."""
+
+
+class TooManyQuestionsError(Exception):
+    """The user has reached the limit for this minute."""
 
 
 @dataclass
@@ -92,6 +99,8 @@ class Chat:
     skills: Path
     workspaces: Path
     check_citations: bool = True
+    questions_per_minute: int | None = None
+    """For each user, across all servers. None means no limit."""
 
     async def ask(
         self, user_id: uuid.UUID, session_id: uuid.UUID, question: str, idempotency_key: str
@@ -108,6 +117,8 @@ class Chat:
                 if found := (await db.execute(same_key)).first():
                     turn, text = found
                     return Asked(turn.id, turn.number, user_id, session_id, text, is_new=False)
+                if self.questions_per_minute:
+                    await _count_question(db, user_id, self.questions_per_minute)
                 await _close_if_dead(db, Turn.session_id == session_id)
                 last = await db.scalar(
                     select(func.max(Turn.number)).where(Turn.session_id == session_id)
@@ -364,11 +375,30 @@ class Chat:
             else:
                 turn.error = steps[-1].detail["message"]
             await db.flush()
-            workspace.write("history.md", history_of(await _turns(db, asked.session_id)))
+            try:
+                workspace.write("history.md", history_of(await _turns(db, asked.session_id)))
+            except OSError:  # a copy for the agent to read. A full disk mustn't cost the answer
+                log.exception("history_not_written", turn_id=str(asked.turn_id))
         log.info(
             "turn_finished", turn_id=str(asked.turn_id), status=status.value,
             latency_ms=steps[-1].at_ms, **usage.model_dump(),
         )  # fmt: skip
+
+
+async def _count_question(db: AsyncSession, user_id: uuid.UUID, limit: int) -> None:
+    """One statement, so that questions sent at the same moment can't slip past the limit."""
+    is_new = User.minute_started_at < func.now() - timedelta(minutes=1)
+    asked = await db.scalar(
+        update(User)
+        .where(User.id == user_id)
+        .values(
+            asked_this_minute=case((is_new, 1), else_=User.asked_this_minute + 1),
+            minute_started_at=case((is_new, func.now()), else_=User.minute_started_at),
+        )
+        .returning(User.asked_this_minute)
+    )
+    if asked is not None and asked > limit:
+        raise TooManyQuestionsError
 
 
 def _row(turn_id: uuid.UUID, number: int, step: Step) -> TurnStep:
@@ -463,18 +493,19 @@ def prompt_for(
     """The question, with what the agent should know about the conversation around it."""
     known = [f"Report picked by the user: {document or 'none, so all three are in scope'}"]
     if "notes.md" in workspace.files():
-        known.append(f"Your notes:\n{workspace.read('notes.md').strip()}")
+        notes = workspace.read("notes.md").strip()
+        cut = " [the older notes are in notes.md]\n" if len(notes) > NOTES_SHOWN else ""
+        known.append(f"Your notes:\n{cut}{notes[-NOTES_SHOWN:]}")
     if answers:
         files = [name for name in workspace.files() if name.startswith(("data/", "artifacts/"))]
         known.append(f"Files from earlier turns: {', '.join(files) or 'none'}")
-        cited = {c.ref: c for a in answers[-TURNS_SHOWN:] for c in a.citations}
+        cited = _refs_worth_showing(answers[-TURNS_SHOWN:])
         sources = "\n".join(
-            f"- {c.ref}{where_is(c)}: {' '.join(c.snippet.split())[:SNIPPET_SHOWN]}"
-            for c in cited.values()
+            f"- {c.ref}{where_is(c)}: {' '.join(c.snippet.split())[:SNIPPET_SHOWN]}" for c in cited
         )
         known.append(f"References from earlier turns, still valid:\n{sources or 'none'}")
     if older:
-        listed = "\n".join(f"{n}. {q}" for n, q in enumerate(older, start=1))
+        listed = "\n".join(f"{n}. {q[:SNIPPET_SHOWN]}" for n, q in enumerate(older, start=1))
         known.append(
             f"The first questions of this conversation, oldest first. The later ones are shown "
             f"in full. The answers to these are in history.md:\n{listed}"
@@ -483,6 +514,15 @@ def prompt_for(
         known.append(f"The user's last question got no answer, because it failed: {unanswered}")
     context = "\n\n".join(known)
     return f"<context>\n{context}\n</context>\n\n{question}"
+
+
+def _refs_worth_showing(answers: list[Answer]) -> list[Citation]:
+    """Those named in an answer first, then the sources behind its charts and calculations. One
+    chart can have hundreds, and every one would be sent again with each later question."""
+    newest = answers[::-1]
+    named = {c.ref: c for a in newest for c in a.citations if c.ref in refs_in(a.text)}
+    behind = {c.ref: c for a in newest for c in a.citations if c.ref not in named}
+    return [*named.values(), *behind.values()][:REFS_SHOWN]
 
 
 def where_is(citation: Citation) -> str:

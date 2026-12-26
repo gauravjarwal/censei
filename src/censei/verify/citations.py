@@ -13,7 +13,9 @@ from censei.contracts import AnswerStatus
 
 REFS = re.compile(r"\[([SR]\d+(?:\s*[,;]\s*[SR]\d+)*)\]")
 NUMBER = re.compile(
-    r"(?<![\w.,])(\d[\d,]*(?:\.\d+)?)(?!\w)(?:\s*(thousand|lakh|million|crore|billion)s?\b)?", re.I
+    r"(?<![\w.,])(\d[\d,]*+(?:\.\d++)?+)"
+    r"(?:\s*(thousand|lakh|million|crore|billion)s?\b|(k|m|mn|bn|cr|pp|x)\b|(?!\w))",
+    re.I,
 )
 SCALE = {
     "": 1,
@@ -22,6 +24,13 @@ SCALE = {
     "million": 10**6,
     "crore": 10**7,
     "billion": 10**9,
+    "k": 10**3,
+    "m": 10**6,
+    "mn": 10**6,
+    "cr": 10**7,
+    "bn": 10**9,
+    "pp": 1,
+    "x": 1,
 }
 # Numbers that are names, not claims: census years, spans of years, the 0-6 age group, "per 1000".
 NOT_CLAIMS = re.compile(
@@ -77,18 +86,46 @@ HELPS_TO_ASK = re.compile(
     r"|^\W*(?:the|these|all)\s+(?:\w+\s+)?reports?\s+have\s+(?:many|several)\b",
     re.I,
 )
+# Speaks to the user, and still states something: "As you may know, Kerala is highest."
+STATES = re.compile(
+    r"\bas you\b|\byou (?:may|might|probably|surely) (?:already )?know\b"
+    r"|(?<!once )\bI (?:know|believe|think|recall|remember)\b",
+    re.I,
+)
+# Where a sentence turns from what is missing to a claim: "I can't find it, but Kerala is highest."
+TURNS = re.compile(
+    r"(?:[,;:]|\s[-\u2013\u2014])\s+(?:but|however|though|although|while|whereas)\b", re.I
+)
 ASKS = re.compile(r"\?[\"'\u201d\u2019)*]*$")
 # What the reports are about, which helps someone ask a better question.
 SCOPE = re.compile(
     r"^\W*(?:the|these|all)\s+(?:\w+\s+)?reports?\s+(?:only\s+)?(?:cover|include)", re.I
 )
+# A table's own number, which isn't a figure from it.
+STATEMENT = re.compile(r"\bStatement[\s-]+\d+", re.I)
+FELL = re.compile(
+    r"\b(?:f[ae]ll\w*|declin\w*|decreas\w*|drop\w*|los[tes]\w*|losing|shr[aiu]nk\w*|reduc\w*|"
+    r"negative|minus|down|lower|less|fewer|change[ds]?|smallest|lowest|slowest|below|under|"
+    r"narrow\w*|contract\w*|differ\w*|gap|than|behind|trail\w*)\b|[-\u2212\u2013]\s?\d",
+    re.I,
+)
+# How a line repeats the user's own number without stating it as a figure: as a limit, or as wrong.
+SETS_APART = re.compile(
+    r"\b(?:not|no|above|below|over|under|than|least|most|top|bottom|first|last|limit|threshold|"
+    r"target|exceeds?|cross(?:es|ed)?|passed|reach(?:es|ed)?|between|within|if|your?|said|rather)\b"
+    r"|n['\u2019]t\b|[<>\u2264\u2265]",
+    re.I,
+)
 PAGE = re.compile(r"\bp(?:ages?|\.)?\s?(\d+)\b", re.I)
 MISSING = re.compile(
-    r"\b(?:no|not|none|neither|nor|cannot|missing|without|only)\b|n['\u2019]t\b", re.I
+    r"\b(?:no|not|none|neither|nor|cannot|missing|without|only|stops?|nahi|nahin)\b|n['\u2019]t\b"
+    r"|नहीं|नही",
+    re.I,
 )
 IN_THE_REPORTS = re.compile(
     r"\b(?:reports?|documents?|text|data|figures?|values?|tables?|charts?|census|available|given|"
-    r"covered|covers?|found|listed|mentioned|published|included|provided)\b",
+    r"covered|covers?|found|listed|mentioned|named|published|included|provided|conversation|aankd[ea]|jankari)\b"
+    r"|रिपोर्ट|दस्तावेज़|आंकड़|आँकड़|डेटा|जानकारी|जनगणना|उपलब्ध",
     re.I,
 )
 TOOL_AS_REF = re.compile(r"\[([a-z]+_[a-z_]+)\]")
@@ -109,6 +146,7 @@ class Number:
     tolerance: Decimal
     """Half of the last digit shown, so 51.8 matches a printed 51.83."""
     text: str
+    is_negative: bool = False
 
 
 def refs_in(text: str) -> list[str]:
@@ -130,7 +168,9 @@ def numbers_in(text: str) -> list[Number]:
     numbers = []
     text = WORD_NUMBER.sub(in_digits, text)
     for match in NUMBER.finditer(text):
-        digits, word = match[1], match[2] or ""
+        digits, word = match[1], match[2] or match[3] or ""
+        before = text[max(match.start() - 2, 0) : match.start()]
+        is_negative = before[-1:] in {"-", "\u2212"} and not before[:-1].strip(" |:([")
         plain = digits.rstrip(",").replace(",", "")
         scale = SCALE[word.lower()]
         decimals = len(plain.partition(".")[2])
@@ -141,22 +181,35 @@ def numbers_in(text: str) -> list[Number]:
                 Decimal(10) ** (len(plain) - len(plain.rstrip("0"))) if int(plain) else Decimal(1)
             )
         numbers.append(
-            Number(Decimal(plain) * scale, last_digit / 2 * scale, f"{digits} {word}".strip(" ,"))
+            Number(
+                Decimal(plain) * scale,
+                last_digit / 2 * scale,
+                f"{digits} {word}".strip(" ,"),
+                is_negative,
+            )
         )
     return numbers
 
 
 def numbers_shown(snippet: str) -> list[Number]:
     """A source may name its unit once, as in "Population (in lakhs)", and then print 368.0."""
-    found = numbers_in(snippet)
+    found = numbers_in(STATEMENT.sub(" ", snippet))
     units = {SCALE[word.lower()] for word in UNIT_IN_TITLE.findall(snippet)}
     return found + [
-        Number(n.value * unit, n.tolerance * unit, n.text) for unit in units for n in found
+        Number(n.value * unit, n.tolerance * unit, n.text, n.is_negative)
+        for unit in units
+        for n in found
     ]
 
 
 def supported(number: Number, evidence: list[Number]) -> bool:
     return any(abs(number.value - known.value) <= number.tolerance for known in evidence)
+
+
+def is_a_fall(number: Number, evidence: list[Number]) -> bool:
+    """The source has it only with a minus sign."""
+    same = [known for known in evidence if abs(number.value - known.value) <= number.tolerance]
+    return bool(same) and all(known.is_negative for known in same)
 
 
 def blocks(lines: list[str]) -> list[list[int]]:
@@ -207,7 +260,9 @@ def check(
             line = lines[i]
             if TABLE_FRAME.match(line):
                 continue
-            refs = refs_in(line) or (all_refs if HEADING.match(line) else block_refs)
+            introduces = any(other.strip() for other in lines[i + 1 :])
+            is_heading = HEADING.match(line) and introduces
+            refs = refs_in(line) or (all_refs if is_heading else block_refs)
             if unknown := [ref for ref in refs_in(line) if ref not in evidence]:
                 problems.append(Problem(i, f"{', '.join(unknown)} doesn't exist."))
                 continue
@@ -216,21 +271,30 @@ def check(
                 continue
             snippets = [evidence[ref] for ref in refs if ref in evidence]
             known = [n for snippet in snippets for n in numbers_shown(snippet)]
-            claims = claims_in(line, {pages[ref] for ref in refs if ref in pages})
+            claims = claims_in(
+                line, {pages[ref] for ref in refs if ref in pages}, "\n".join(snippets)
+            )
             # The user's own number may be repeated, but not confirmed: "Yes, it was 62% [S1]"
             # needs 62 in S1. "No, it was 51.83%, not 62% [S1]" has something from S1 beside it.
-            if not refs or any(supported(n, known) for n in claims):
+            # So has "62%, up from 51.83% [S1]", but nothing there says that 62 isn't a figure.
+            if not refs or (any(supported(n, known) for n in claims) and SETS_APART.search(line)):
                 known += asked
             if missing := [n.text for n in claims if not supported(n, known)]:
                 where = f"in {', '.join(refs)}" if refs else "backed by any reference"
                 problems.append(Problem(i, f"{', '.join(missing)} is not {where}."))
-            elif not refs and needs_source(line, status):
+            elif not FELL.search(line) and (falls := [n for n in claims if is_a_fall(n, known)]):
+                which = ", ".join(n.text for n in falls)
+                problems.append(Problem(i, f"{which} is negative in {', '.join(refs)}. Say so."))
+            elif not refs and needs_source(line, status, introduces=introduces):
                 problems.append(Problem(i, "This claim has no reference."))
     return problems
 
 
-def claims_in(line: str, pages: set[int]) -> list[Number]:
-    """Numbers that need a source. The page a cited source is on is right by definition."""
+def claims_in(line: str, pages: set[int], sources: str = "") -> list[Number]:
+    """Numbers that need a source. The page a cited source is on is right by definition, and so is
+    the number of a table that the source names."""
+    named = {name.lower() for name in STATEMENT.findall(sources)}
+    line = STATEMENT.sub(lambda m: " " if m[0].lower() in named else m[0], line)
     line = REFS.sub(" ", line)
     line = PAGE.sub(lambda m: " " if int(m[1]) in pages else m[0], line)
     return numbers_in(NOT_CLAIMS.sub(" ", line))
@@ -258,13 +322,16 @@ def check_no_claim(
     return problems
 
 
-def needs_source(line: str, status: AnswerStatus) -> bool:
-    """Every claim must be sourced. Saying what is missing, or asking something, isn't a claim."""
-    if HEADING.match(line) or NOT_DONE.match(line) or line.rstrip().endswith(":"):
-        return False
-    if status == AnswerStatus.ANSWERED:
-        return not line.rstrip().endswith("?")
+def needs_source(line: str, status: AnswerStatus, *, introduces: bool = True) -> bool:
+    """Every claim must be sourced. Saying what is missing, or asking something, isn't a claim.
+
+    A heading or a line ending in a colon isn't one either, as long as it introduces something.
+    """
+    if HEADING.match(line) or line.rstrip().endswith(":"):
+        return not introduces
     sentences = re.split(r"(?<=[.!?])\s+", line.strip())
+    if status == AnswerStatus.ANSWERED and not NOT_DONE.match(line):
+        return not line.rstrip().endswith("?")
     if status == AnswerStatus.NEEDS_CLARIFICATION:
         sentences = [s for s in sentences if not (HELPS_TO_ASK.match(s) or ASKS.search(s))]
     return any(not is_about_the_gap(s) for s in sentences)
@@ -272,6 +339,12 @@ def needs_source(line: str, status: AnswerStatus) -> bool:
 
 def is_about_the_gap(sentence: str) -> bool:
     """`Odisha has no coastal districts` is a claim. `The reports have no figure for it` isn't."""
+    turn = TURNS.search(sentence)
+    # What follows "but" has to stand on its own.
+    if turn and not is_about_the_gap(sentence[turn.start() :].lstrip(" ,;:-\u2013\u2014")):
+        return False
+    if STATES.search(sentence):
+        return False
     if sentence.endswith("?") or TO_THE_USER.search(sentence) or SCOPE.match(sentence):
         return True
     return bool(MISSING.search(sentence) and IN_THE_REPORTS.search(sentence))

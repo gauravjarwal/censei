@@ -56,6 +56,25 @@ save_table(df.sort_values("value"), "Sorted")
     assert (table.kind, table.content) == ("table", "place,value\nKolar,1.0\nUdupi,1.5\n")
 
 
+async def test_a_saved_table_keeps_its_row_labels_and_every_column(sandbox):
+    code = """
+save_table(pd.DataFrame({"2011": [1, 2]}, index=["Rural", "Urban"]), "Labels")
+df = data["D1"]
+save_table(df.pivot(index="place", columns=["measure", "area"], values="value"), "Pivot")
+"""
+    rows = "Udupi,rate,rural,1\nUdupi,rate,urban,2\nUdupi,people,rural,3\nUdupi,people,urban,4\n"
+    result = await run(sandbox, code, D1=f"place,measure,area,value\n{rows}")
+    labels, pivot = [a.content.splitlines() for a in result.artifacts]
+    assert labels[1:] == ["Rural,1", "Urban,2"]
+    assert pivot[0] == "place,rate rural,rate urban,people rural,people urban"
+
+
+async def test_the_reason_code_gives_for_stopping_is_reported(sandbox):
+    result = await run(sandbox, "import sys\nsys.exit('no rows for 2001')")
+    assert result.status == RunStatus.ERROR
+    assert "no rows for 2001" in result.stderr
+
+
 async def test_code_that_stops_itself_early_keeps_what_it_saved(sandbox):
     result = await run(sandbox, "import sys\nsave_table(pd.DataFrame({'a': [1]}), 'T')\nsys.exit()")
     assert (result.status, [a.title for a in result.artifacts]) == ("ok", ["T"])

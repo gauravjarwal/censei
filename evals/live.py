@@ -4,6 +4,7 @@
     make eval                                       every question, 3 times
     python -m evals.live --split dev --repeats 1    while tuning
     python -m evals.live --no-check --split dev     experiment: without the citation check
+    python -m evals.live --no-ontology --split dev  experiment: without the ontology
 
 The run stops asking new questions once MAX_USD (default 3) is spent. Results go to evals/runs/.
 """
@@ -36,9 +37,11 @@ from censei.config import get_settings
 from censei.contracts import Answer, AnswerStatus, ArtifactKind, Citation, EvidenceKind, StepKind
 from censei.db.engine import create_engine, create_session_factory
 from censei.db.models import ChatSession, Document, Page, User
-from censei.ontology.model import load_ontology
+from censei.ontology.model import Ontology, load_ontology
 from censei.retrieval.embeddings import Embedder
-from censei.verify.citations import check, numbers_in
+from censei.tools import explore
+from censei.tools.context import ToolContext
+from censei.verify.citations import check, numbers_in, refs_in
 from evals.compose_sandbox import ComposeSandbox
 from evals.golden import VERSION, VERSIONS, Question, plain, questions
 
@@ -53,6 +56,24 @@ CLOSE = Decimal("0.02")
 WORDS = "zero one two three four five six seven eight nine ten eleven twelve".split()  # noqa: SIM905
 
 type Pages = dict[tuple[str, int], str]
+
+
+def without_ontology(ontology: Ontology) -> Ontology:
+    """Only the bare names of measures and places: no other names, meanings or relationships."""
+
+    async def nothing_known(ctx: ToolContext, query: explore.ExploreQuery) -> explore.ExploreResult:
+        return explore.ExploreResult(problems=["Nothing is recorded about this."])
+
+    explore.explore_ontology = nothing_known
+    return ontology.model_copy(
+        update={
+            "measures": [
+                m.model_copy(update={"aliases": [], "definition": "", "can_be_summed": True})
+                for m in ontology.measures
+            ],
+            "places": [p.model_copy(update={"aliases": []}) for p in ontology.places],
+        }
+    )
 
 
 # --- Scoring. Each function returns None when the check doesn't apply to the question.
@@ -290,6 +311,13 @@ async def ask(
         "text": answer.text,
         "warnings": answer.warnings,
         "cited": [f"{c.ref} {c.document or ''} p{c.page}" for c in answer.citations],
+        "question": question.question,
+        # Only what the text cites, for the judge. A chart can have hundreds more behind it.
+        "evidence": [
+            {"ref": c.ref, "document": c.document, "page": c.page, "text": c.snippet}
+            for c in answer.citations
+            if c.ref in refs_in(answer.text)
+        ],
         "tools": [s.name for s in calls],
         "skills": [s.detail["input"].get("name") for s in calls if s.name == "read_skill"],
         "code_runs": [
@@ -418,12 +446,13 @@ async def run(args: argparse.Namespace) -> dict[str, Any]:
             print("." if record["scores"]["passed"] else "x", end="", flush=True, file=sys.stderr)
             return record
 
+    ontology = load_ontology(settings.data_dir / "ontology.yaml")
     try:
         with tempfile.TemporaryDirectory() as folder:
             chat = Chat(
                 sessions=sessions,
                 agent=CensusAgent(language_model, settings.skills_dir),
-                ontology=load_ontology(settings.data_dir / "ontology.yaml"),
+                ontology=without_ontology(ontology) if args.no_ontology else ontology,
                 embedder=embedder,
                 sandbox=ComposeSandbox(),
                 skills=settings.skills_dir,
@@ -441,6 +470,7 @@ async def run(args: argparse.Namespace) -> dict[str, Any]:
         "golden": VERSION,
         "model": model,
         "citation_check": not args.no_check,
+        "ontology": not args.no_ontology,
         "repeats": args.repeats,
         "split": args.split,
         "skipped_for_budget": sum("skipped" in r for r in records),
@@ -458,6 +488,7 @@ def main() -> None:
     parser.add_argument("--repeats", type=int, default=1)
     parser.add_argument("--model")
     parser.add_argument("--no-check", action="store_true", help="turn the citation check off")
+    parser.add_argument("--no-ontology", action="store_true", help="turn the ontology off")
     parser.add_argument("--save-baseline", action="store_true")
     parser.add_argument("--name", default="live", help="for the result's file name")
     args = parser.parse_args()

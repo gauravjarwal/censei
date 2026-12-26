@@ -46,6 +46,30 @@ def plain_numbers(node: Any) -> Any:
     return [plain_numbers(value) for value in node] if isinstance(node, list) else node
 
 
+def plain_table(table: Any) -> Any:
+    """One header row with a different name for each column, and row labels as columns.
+
+    A pivot has several header rows, and its labels aren't in any column. Without this, the app
+    would show fewer columns than were saved, or figures with nothing to say what they are.
+    """
+    import pandas as pd  # noqa: PLC0415
+
+    table = table.copy()
+    table.columns = [
+        " ".join(str(part) for part in name if str(part)) if isinstance(name, tuple) else str(name)
+        for name in table.columns
+    ]
+    # Whole numbers without a name are only the row numbers left over from sorting or filtering.
+    is_row_number = table.index.names == [None] and pd.api.types.is_integer_dtype(table.index)
+    if not is_row_number:
+        labels = table.index.to_frame(index=False)
+        labels.columns = [str(name) if name is not None else "" for name in table.index.names]
+        table = pd.concat([labels, table.reset_index(drop=True)], axis=1)
+    if repeated := sorted({name for name in table.columns if list(table.columns).count(name) > 1}):
+        raise ValueError(f"save_table needs a different name for each column: {repeated}")
+    return table
+
+
 def run(code: str, datasets: dict[str, str], artifacts: list[dict[str, str]]) -> None:
     import numpy as np  # noqa: PLC0415
     import pandas as pd  # noqa: PLC0415
@@ -63,8 +87,7 @@ def run(code: str, datasets: dict[str, str], artifacts: list[dict[str, str]]) ->
             raise TypeError("save_table needs a pandas DataFrame")
         if table.empty:
             raise ValueError("save_table was given an empty table")
-        named_index = any(name is not None for name in table.index.names)
-        content = table.to_csv(index=named_index)
+        content = plain_table(table).to_csv(index=False)
         artifacts.append({"kind": "table", "title": str(title), "content": content})
 
     names = {
@@ -99,6 +122,8 @@ def main() -> int:
         run(request["code"], request["datasets"], artifacts)
     except SystemExit as stop:
         if stop.code not in {None, 0}:
+            sys.stdout.flush()
+            sys.stderr.write(f"The code stopped itself with sys.exit({stop.code!r})")
             return 1
     except BaseException as error:
         sys.stdout.flush()

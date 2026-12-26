@@ -53,6 +53,58 @@ def test_unsupported_claims_are_caught(text, complaint):
     assert complaint in " ".join(problems(text))
 
 
+@pytest.mark.req("R7", "R15")
+@pytest.mark.parametrize(
+    ("text", "status"),
+    [
+        ("I can't find that figure, but Kerala is the most literate state.", AnswerStatus.REFUSED),
+        ("As you may know, Kerala is the most literate state.", AnswerStatus.REFUSED),
+        ("51.83% [S1].\n\nI didn't check ages, but Kerala is best.", AnswerStatus.ANSWERED),
+        ("51.83% [S1].\n\n**Udupi is the richest district**", AnswerStatus.ANSWERED),
+        ("51.83% [S1].\n\nPoverty explains the low rate:", AnswerStatus.ANSWERED),
+    ],
+)
+def test_a_claim_cannot_hide_beside_something_that_needs_no_source(text, status):
+    assert problems(text, status) == ["This claim has no reference."]
+
+
+@pytest.mark.req("R5", "R7")
+@pytest.mark.parametrize(
+    "text",
+    [
+        "मुझे यह आंकड़ा रिपोर्ट में नहीं मिला।",
+        "Yeh data reports mein nahi hai.",
+        "I can't find it in the text, but it may be on a page you can look at.",
+        "The 2011 reports stop at district level.",
+        "Once I know the district, I can look it up for you.",
+    ],
+)
+def test_an_honest_refusal_passes_also_in_hindi(text):
+    assert problems(text, AnswerStatus.REFUSED) == []
+
+
+def test_the_users_wrong_number_is_not_confirmed_by_a_right_one_beside_it():
+    asked = "I read that Yadgir was at 62%. Right?"
+    claim = "Yadgir was at 62% in 2011, up from 51.83% [S1]."
+    assert "62 is not in S1" in problems(claim, question=asked)[0]
+    assert problems("No, it was 51.83%, not 62% [S1].", question=asked) == []
+
+
+def test_a_fall_cannot_be_called_growth():
+    assert "negative in S3" in problems("Rural Udupi grew by 6.91% [S3].")[0]
+    assert problems("Rural Udupi changed by -6.91% [S3].") == []
+
+
+def test_the_number_of_a_table_is_not_a_figure():
+    assert "21 is not in S1" in problems("Yadgir has 21 taluks [S1].")[0]
+    assert problems("Statement 21 gives 51.83% for Yadgir [S1].") == []
+
+
+def test_short_units_are_numbers_too():
+    assert "71M is not in S2" in problems("Karnataka had 71M people [S2].")[0].replace(" M", "M")
+    assert problems("Karnataka had 61.1M people [S2].") == []
+
+
 def test_numbers_the_user_typed_need_no_source():
     text = "I found nothing for 2021, so I can't list 5 districts."
     assert problems(text, AnswerStatus.REFUSED, "Top 5 districts in 2021?") == []

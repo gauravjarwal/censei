@@ -9,7 +9,8 @@ from typing import Any
 
 from pydantic import BaseModel
 from pydantic_ai import Agent, UsageLimitExceeded, UsageLimits
-from pydantic_ai.exceptions import AgentRunError
+from pydantic_ai.capabilities import Instrumentation
+from pydantic_ai.exceptions import AgentRunError, FallbackExceptionGroup, ModelHTTPError
 from pydantic_ai.messages import (
     FunctionToolCallEvent,
     FunctionToolResultEvent,
@@ -21,11 +22,16 @@ from pydantic_ai.messages import (
     UserPromptPart,
 )
 from pydantic_ai.models import Model
+from pydantic_ai.models.instrumented import InstrumentationSettings
 from pydantic_ai.usage import RunUsage
 
 from censei.agent.agent import Deps, Draft, build_agent
 from censei.contracts import Step, StepKind, Usage
 from censei.tools.python import PythonResult
+
+# Which model and tool ran, how long and how many tokens. Not what anyone said: traces may go to
+# another company, and the full steps are in our own database.
+TRACED = InstrumentationSettings(include_content=False)
 
 
 @dataclass(frozen=True)
@@ -73,6 +79,7 @@ class CensusAgent:
                 deps=deps,
                 message_history=_messages(history),
                 usage=usage,
+                capabilities=[Instrumentation(settings=TRACED)],
                 usage_limits=UsageLimits(
                     request_limit=self.limits.model_calls, cost_limit=self.limits.cost_usd
                 ),
@@ -97,10 +104,8 @@ class CensusAgent:
             raise AgentFailedError(
                 "This question took too many steps, so I stopped. Try a narrower question."
             ) from error
-        except AgentRunError as error:
-            raise AgentFailedError(
-                "The language model didn't return a usable answer. Please try again."
-            ) from error
+        except (AgentRunError, FallbackExceptionGroup) as error:
+            raise AgentFailedError(what_went_wrong(error)) from error
         finally:
             deps.spent = usage_of(usage, models)
         if result is None:
@@ -108,6 +113,22 @@ class CensusAgent:
                 "The language model stopped without an answer. Please try again."
             )
         yield Outcome(result.output, usage_of(usage, models))
+
+
+def what_went_wrong(error: Exception) -> str:
+    """Says what the user can do about it. With a backup, the first provider's problem counts."""
+    first = error.exceptions[0] if isinstance(error, FallbackExceptionGroup) else error
+    if isinstance(first, ModelHTTPError):
+        if first.status_code in {401, 403}:
+            return (
+                "The model provider rejected the key. Check ANTHROPIC_API_KEY or NVIDIA_API_KEY, "
+                "then run: docker compose up -d api"
+            )
+        if first.status_code == 402 or "credit balance" in str(first.body).lower():
+            return "The model provider says this account has no credit left."
+        if first.status_code in {429, 529}:
+            return "The model provider is busy. Please try again in a minute."
+    return "The language model didn't return a usable answer. Please try again."
 
 
 def usage_of(usage: RunUsage, models: list[str]) -> Usage:

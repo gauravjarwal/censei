@@ -13,7 +13,7 @@ from censei.api.schemas import ArtifactOut, DocumentOut, Readiness, SessionDetai
 from censei.contracts import Step
 
 RECONNECTS = 3
-LONGEST_SILENCE = 180
+LONGEST_SILENCE = 200
 """Seconds. Longer than the agent's own time limit, so the API is the one to give up first."""
 
 Opened = Callable[[], AbstractContextManager[httpx2.Response]]

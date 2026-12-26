@@ -1,7 +1,7 @@
 # Tech spec
 
 What the system is made of. The reasons behind each choice are in [DECISIONS.md](DECISIONS.md).
-This describes the target design; `docs/REQUIREMENTS.md` shows what is built and proven so far.
+Rows marked *(extra)* are planned and not built. `docs/REQUIREMENTS.md` shows what is proven.
 
 ## 1. Services
 
@@ -12,7 +12,7 @@ This describes the target design; `docs/REQUIREMENTS.md` shows what is built and
 | `api` | FastAPI, Uvicorn, Pydantic AI | Agent, tools, login, history, streaming |
 | `sandbox` | Small FastAPI app on a **unix socket**, `network_mode: none` | Runs the agent's Python. No network, keys or database |
 | `ui` | Streamlit | Chat, artifacts, page viewer, traces |
-| `worker` *(extra)* | Docling + RapidOCR, Procrastinate | New PDFs → pages, tables, chunks, facts. Starts only with `--profile ingest` |
+| `worker` *(extra)* | Docling + RapidOCR, Procrastinate | Not built. New PDFs → pages, tables, chunks, facts |
 
 ```
 Streamlit ──HTTP/SSE──> FastAPI ── Pydantic AI agent ──> Claude (fallback: NVIDIA)           
@@ -40,13 +40,13 @@ Streamlit ──HTTP/SSE──> FastAPI ── Pydantic AI agent ──> Claude 
 | Charts | Plotly JSON | PNG images | Interactive, and evals can check plotted values |
 | Login | `pwdlib` (Argon2) + random tokens stored hashed | JWT | Tokens can be revoked at once; no signing keys to manage |
 | Tracing, logs | OpenTelemetry, `structlog` | Langfuse only | Open standard, not tied to a vendor |
-| Evals | Pydantic Evals + our metrics | Ragas, DeepEval | Our checks are exact (numbers, pages), so they don't need an LLM judge |
+| Evals | Our own runner and metrics | Pydantic Evals, Ragas, DeepEval | Most checks are exact (numbers, pages) and need no model. An LLM judge for claims without numbers is built, and not trusted until it agrees with hand labels |
 | OCR + tables *(extra)* | Docling with RapidOCR | PaddleOCR, Marker | Open licence, runs on CPU, gives page and box positions. Marker's weights restrict commercial use |
 | Jobs *(extra)* | Procrastinate | Celery + Redis, Kafka | Few, slow jobs; Postgres is already there |
 | Quality | `uv` lockfile, `ruff`, `mypy`, `pytest`, `testcontainers`, GitHub Actions | | DB tests run on real Postgres |
 
-**Model.** Prices per 1M tokens in/out: Haiku 5.5 **$0.10/$0.50**, Sonnet 5.6 **$2/$10**. Both run on the dev questions; Haiku stays unless Sonnet is clearly more
-accurate. Estimate for a full eval (~720 calls): under $1 on Haiku, up to ~$15 on Sonnet without caching, so Sonnet gets one small run first.
+**Model.** Claude Haiku 5.5, chosen by measurement. Sonnet 5.6 passed the same dev questions (27 of golden set v1) at about 16 times the cost. The free NVIDIA model passed 0.70 of
+all 191 questions against 0.97, and took 35 seconds against 5, so it is only the backup. A full eval costs about $0.63 on Haiku. See decisions 9 and 29.
 
 ## 3. Database
 
@@ -57,12 +57,12 @@ accurate. Estimate for a full eval (~720 calls): under $1 on Haiku, up to ~$15 o
 | `messages` | session_id, turn, role, content, answer JSON (citations, status) |
 | `turns` | session_id, idempotency key, model, calls, tokens, cost, latency, status, heartbeat, stop request. A unique index allows one running turn per session |
 | `turn_steps` | turn_id, number, step JSON, time. Every model call, tool call and result, saved as it happens |
-| `evidence` | session_id, ref (`S3`, `R1`), kind, document, page, snippet, box, source refs |
+| `evidence` | session_id, ref (`S3`, `R1`), kind, document, page, snippet, source refs |
 | `artifacts` | session_id, turn, kind, title, path, source refs |
-| `documents`, `pages` | title, state, sha256 (unique), status; PDF page, printed page, text, has a text layer |
-| `chunks` | document, page, section, kind (prose/table/chart_derived), text, box, `tsv`, `embedding vector(384)` |
+| `documents`, `pages` | title, state, sha256 (unique), status; PDF page, text, has a text layer |
+| `chunks` | document, page, section, kind (prose/table/chart_derived), text, `tsv`, `embedding vector(384)` |
 | `source_tables` | document, page, title, columns and rows as printed. A cited row can always be shown exactly as it appears |
-| `facts` | source table, row, column, place_id, measure_id, sex, residence, year, value, box, check status |
+| `facts` | source table, row, column, place_id, measure_id, sex, residence, year, value, check status |
 | `measures`, `places`, `relations` | names and aliases, definition, formula, unit, can be summed; state; part-of, created-from and described-as links, each with its page |
 
 Every session, evidence and artifact query filters by user, with tests that a second user gets a 404. Census documents are shared by all users.
@@ -77,7 +77,7 @@ Every session, evidence and artifact query filters by user, with tests that a se
 5. **Chunk** prose by section, never across pages, ~300 tokens. Tables that don't fit the facts model become table chunks.
 6. **Embed and publish** in one transaction. The vectors are saved in `data/embeddings.npz` and shipped, so a new database loads in seconds. `make ingest` rebuilds them (decision 17).
 
-**Extra: new PDFs.** `make ingest FILE=...` runs Docling, using OCR only on pages without text, then joins at step 3. Its output is compared with the provided markdown to **measure OCR accuracy**.
+**Extra, not built: new PDFs.** Docling, using OCR only on pages without text, then joins at step 3. Its output will be compared with the provided markdown to **measure OCR accuracy**.
 Other states' versions of this report should load into `facts`. Unfamiliar tables get search and page citations, not typed lookups.
 
 ## 5. RAG and lookups
@@ -96,7 +96,7 @@ Other states' versions of this report should load into `facts`. Unfamiliar table
 | `query_facts` | measures, places, all districts of a state, sex, residence, year, sort order | Preview rows with `S#` refs, a dataset handle `D#`, and ontology notes (definition, "can't be summed"). Unknown place or year: says so, with close matches |
 | `search_docs` | query, report, top_k, include_charts | Passages with `S#` refs |
 | `run_python` | code, datasets (`D#`), sources (`S#`) for typed-in numbers | stdout, stderr, status, artifacts, ref `R#`. No ref without sources |
-| `explore_ontology` | a measure, place or group | Definition, formula, parts, parent or new districts, with `S#` refs. For questions that start from a relationship |
+| `explore_ontology` | a measure, place or group | Definition and formula of a measure, or parts, parent and new districts. Relationships have `S#` refs. A definition is cited through `search_docs`. For questions that start from a relationship |
 | `read_skill` | name | Skill instructions |
 | `read_workspace` | path | Earlier notes, code, results from this session |
 | `save_note` | text | Adds to `notes.md` |
@@ -144,7 +144,7 @@ Inputs and outputs travel in the request, so it keeps no state and can be replic
 | `GET /documents/{slug}/pages/{n}.webp`, `GET /sessions/{id}/turns/{n}/sources/{ref}/highlight` | Page viewer |
 | `GET /sessions/{id}/turns/{n}/stream` | Join an answer again after a reload |
 | `POST /auth/demo` | The shared demo account |
-| `GET /documents` | List and status |
+| `GET /documents` | The reports that are ready |
 | `GET /health/live`, `/health/ready` | Running; DB, sandbox and key ready, reports loaded |
 
 The answer appears after verification, not word by word; live steps show progress. Trade-off: slower first word, no unverified numbers on screen.
@@ -165,24 +165,25 @@ The answer appears after verification, not word by word; live steps show progres
 | Security | Hashed passwords and tokens, per-user checks, rate limit per user, path checks in the workspace, secrets only in environment |
 | Untrusted text | Document text is passed as data, never as instructions; the agent has no tool that can send data out |
 | Observability | Request and turn ids in every log, traces, cost and latency per turn |
-| Delivery | CI runs lint, types, tests, no-LLM evals, dependency and secret scans; pinned versions and image digests |
-| Scaling | `api`, `worker`, `sandbox` replicate separately. Runs are shared through Postgres, so any `api` server can show or stop one. The workspace is a shared volume, or a network volume across machines |
+| Delivery | CI is set up for lint, types, tests, no-LLM evals, dependency and secret scans, and starts running with the first push; pinned versions and image digests |
+| Recovery | Tried by hand: API killed mid-question, sandbox down, no key, wrong key, full restart, database backup and restore. See `RUNBOOK.md` |
+| Scaling | `api` and `sandbox` replicate separately. Runs are shared through Postgres, so any `api` server can show or stop one. The workspace is a shared volume, or a network volume across machines |
 
-**Left out on purpose, listed in DESIGN.md:** GraphRAG, email verification, Kubernetes, object storage, HNSW. Nothing at this size would test them.
+**Left out on purpose:** GraphRAG, email verification, Kubernetes, object storage, HNSW. Nothing at this size would test them.
 
 ## 11. Repo layout
 
 ```
-src/censei/  contracts.py  config.py  chat.py  auth.py  workspace.py  db/  ontology/  ingest/  retrieval/  agent/  tools/  verify/  sandbox/  telemetry/  api/
+src/censei/  contracts.py  config.py  chat.py  auth.py  workspace.py  db/  ontology/  ingest/  retrieval/  agent/  tools/  verify/  sandbox/  telemetry.py  api/
 ui/  skills/  evals/  tests/  migrations/  data/ (markdown, ontology.yaml, embeddings.npz)  .github/workflows/
-README.md  DESIGN.md  FAILURE_ANALYSIS.md  docs/ (TECH_SPEC.md, DECISIONS.md, RUNBOOK.md)
+README.md  DESIGN.md and FAILURE_ANALYSIS.md (not written yet)  docs/ (TECH_SPEC.md, DECISIONS.md, RUNBOOK.md)
 CLAUDE.md  .claude/  docker/  scripts/  docker-compose.yml  Makefile  .env.example
 ```
 PDFs (118 MB) stay out of git. The page images made from them (24 MB) are in it, so nothing has to be downloaded.
 
 ## 12. Evals (designed before the agent)
 
-Golden set: v1 has 51 questions, v2 adds 26 harder ones. Dev/test split, expected values read **from the PDF pages by eye**, not from our parser.
+Golden set: 191 questions in four frozen versions, 111 for dev and 80 for test. Expected values are read **from the PDF pages by eye**, not from our parser.
 
 | Stage | Metric | Target |
 |---|---|---|
@@ -198,4 +199,4 @@ Golden set: v1 has 51 questions, v2 adds 26 harder ones. Dev/test split, expecte
 
 - `make eval-fast` (no LLM, about a minute), `make eval-smoke` (8 questions), `make eval` (all × 3 repeats, to measure noise). Live runs stop at `MAX_USD`.
 - Results saved in `evals/runs/`, compared with `evals/baseline.json`.
-- **Headline experiments:** verifier on vs off; Haiku vs Sonnet; ontology on vs off.
+- **Headline experiments:** verifier on vs off; Haiku vs Sonnet vs NVIDIA; ontology on vs off.

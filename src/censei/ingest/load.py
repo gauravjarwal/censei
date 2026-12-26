@@ -38,6 +38,7 @@ from censei.retrieval.embeddings import CachedVectors, Embedder
 
 log = structlog.get_logger()
 
+READERS = sorted(Path(__file__).parent.glob("*.py"))
 LOAD_LOCK = 20_110_301
 """Any fixed number. Makes a second loader wait instead of loading the same thing twice."""
 
@@ -214,8 +215,10 @@ async def load_all(
     await load_vocabulary(db, ontology)
     for source in load_sources(data / "documents.yaml"):
         content = (data / "markdown" / f"{source.slug}.md").read_bytes()
-        # The ontology decides how a report is read, so changing it means loading again.
-        sha256 = hashlib.sha256(content + ontology_file.read_bytes()).hexdigest()
+        # The ontology and our own code decide how a report is read, so changing either one means
+        # loading again. Otherwise an upgrade would keep what the old version stored.
+        reader = b"".join(file.read_bytes() for file in READERS)
+        sha256 = hashlib.sha256(content + ontology_file.read_bytes() + reader).hexdigest()
         current = await db.scalar(select(Document.sha256).where(Document.slug == source.slug))
         if current == sha256 and not rebuild:
             continue

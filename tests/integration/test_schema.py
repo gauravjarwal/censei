@@ -1,5 +1,6 @@
 """The rules the database itself enforces."""
 
+import asyncio
 import uuid
 
 import pytest
@@ -9,6 +10,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from censei.contracts import ChunkKind, DocumentStatus, EvidenceKind, TurnStatus
+from censei.db.engine import create_engine
 from censei.db.models import ChatSession, Chunk, Document, Evidence, Page, Turn, User
 from tests.conftest import alembic_config
 
@@ -33,6 +35,23 @@ def turn(chat: ChatSession, number: int, status: TurnStatus, key: str | None = N
 
 def test_models_and_migrations_match(migrated):
     command.check(alembic_config(migrated))
+
+
+async def test_every_migration_can_be_undone(postgres):
+    """Undoing a release depends on it. In a database of its own, because it drops everything."""
+    engine = create_engine(postgres).execution_options(isolation_level="AUTOCOMMIT")
+    async with engine.connect() as db:
+        await db.execute(text("CREATE DATABASE undone"))
+    await engine.dispose()
+
+    def down_and_up() -> None:
+        config = alembic_config(postgres.set(database="undone"))
+        command.upgrade(config, "head")
+        command.downgrade(config, "base")
+        command.upgrade(config, "head")
+        command.check(config)
+
+    await asyncio.to_thread(down_and_up)
 
 
 async def test_a_session_cannot_run_two_turns_at_once(session):

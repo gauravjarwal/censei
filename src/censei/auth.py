@@ -50,6 +50,26 @@ async def login(db: AsyncSession, email: str, password: str) -> str:
     return await issue_token(db, user)
 
 
+async def set_demo(db: AsyncSession, email: str, password: str | None) -> None:
+    """Opens the shared demo account, or closes it: also for people who are already signed in."""
+    if password is not None:
+        hashed = await asyncio.to_thread(_passwords.hash, password)
+        await db.execute(
+            insert(User)
+            .values(email=email.lower(), password_hash=hashed)
+            .on_conflict_do_update(index_elements=[User.email], set_={"password_hash": hashed})
+        )
+        return
+    user = await db.scalar(select(User).where(User.email == email.lower()))
+    if user:
+        user.password_hash = await asyncio.to_thread(_passwords.hash, secrets.token_urlsafe(32))
+        await db.execute(
+            update(AuthToken)
+            .where(AuthToken.user_id == user.id, AuthToken.revoked_at.is_(None))
+            .values(revoked_at=datetime.now(UTC))
+        )
+
+
 async def demo_login(db: AsyncSession, email: str) -> str | None:
     """A token for the shared demo account, which is open to everyone. None if there isn't one."""
     user = await db.scalar(select(User).where(User.email == email.lower()))

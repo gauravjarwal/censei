@@ -5,8 +5,10 @@ import shutil
 from pathlib import Path
 
 import pytest
+from pydantic_ai.exceptions import FallbackExceptionGroup, ModelHTTPError
 
 from censei.agent.agent import instructions
+from censei.agent.run import what_went_wrong
 from censei.tools import explore, facts, memory, python, search
 from censei.tools.context import ToolContext, ToolInput, ToolResult
 
@@ -48,3 +50,21 @@ def test_every_tool_has_a_typed_input_and_output(tool):
     assert context is ToolContext
     assert issubclass(request, ToolInput)
     assert issubclass(signature.return_annotation, ToolResult)
+
+
+@pytest.mark.parametrize(
+    ("status", "body", "says"),
+    [
+        (401, {"error": {"message": "invalid x-api-key"}}, "rejected the key"),
+        (400, {"error": {"message": "Your credit balance is too low"}}, "no credit left"),
+        (429, None, "busy"),
+        (529, None, "busy"),
+        (500, None, "didn't return a usable answer"),
+    ],
+)
+def test_a_provider_problem_is_explained(status, body, says):
+    problem = ModelHTTPError(status, "claude-haiku-5-5", body)
+    assert says in what_went_wrong(problem)
+    # The same when the backup failed too, whatever its own reason was.
+    both = FallbackExceptionGroup("both failed", [problem, ModelHTTPError(500, "backup")])
+    assert says in what_went_wrong(both)

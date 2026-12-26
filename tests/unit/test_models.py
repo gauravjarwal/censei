@@ -1,6 +1,7 @@
 """Choosing a provider, and keeping conversations with Claude append-only."""
 
 import json
+import time
 from typing import Any
 
 import httpx2
@@ -9,7 +10,8 @@ from pydantic import BaseModel
 from pydantic_ai import Agent, ModelRetry
 from pydantic_ai.models.fallback import FallbackModel
 
-from censei.agent.models import NoProviderKeyError, build_model, claude
+from censei.agent.models import NoProviderKeyError, build_model, claude, http, nvidia
+from censei.agent.run import Limits
 from censei.config import Settings
 
 
@@ -83,3 +85,66 @@ async def test_sending_an_answer_back_only_adds_to_the_conversation(name):
     first, second = requests
     assert second["system"] == first["system"]
     assert second["messages"][: len(first["messages"])] == first["messages"]
+
+
+@pytest.mark.parametrize("wait", ["120", "Wed, 30 Dec 2026 07:28:00 GMT"])
+async def test_a_rate_limited_provider_hands_over_to_the_backup_at_once(wait):
+    asked = []
+
+    def rate_limited(request: httpx2.Request) -> httpx2.Response:
+        asked.append(request)
+        error = {"type": "rate_limit_error", "message": "Slow down."}
+        return httpx2.Response(
+            429, headers={"retry-after": wait}, json={"type": "error", "error": error}
+        )
+
+    def backup(request: httpx2.Request) -> httpx2.Response:
+        message = {"role": "assistant", "content": "Hello from the backup."}
+        choice = {"index": 0, "message": message, "finish_reason": "stop"}
+        body = {"id": "1", "object": "chat.completion", "created": 1, "model": "m"}
+        return httpx2.Response(200, json=body | {"choices": [choice]})
+
+    first = claude("claude-haiku-5-5", "key", http(httpx2.MockTransport(rate_limited)))
+    second = nvidia("m", "key", http(httpx2.MockTransport(backup)))
+    started = time.monotonic()
+    result = await Agent(FallbackModel(first, second)).run("Hello")
+    assert result.output == "Hello from the backup."
+    assert len(asked) == 1
+    assert time.monotonic() - started < 2
+
+
+async def test_a_silent_provider_leaves_time_for_the_backup():
+    waited = []
+
+    def silent(request: httpx2.Request) -> httpx2.Response:
+        waited.append(request.extensions["timeout"]["read"])
+        raise httpx2.ReadTimeout("no answer", request=request)
+
+    def backup(request: httpx2.Request) -> httpx2.Response:
+        message = {"role": "assistant", "content": "Hello from the backup."}
+        choice = {"index": 0, "message": message, "finish_reason": "stop"}
+        body = {"id": "1", "object": "chat.completion", "created": 1, "model": "m"}
+        return httpx2.Response(200, json=body | {"choices": [choice]})
+
+    first = claude("claude-haiku-5-5", "key", http(httpx2.MockTransport(silent)))
+    second = nvidia("m", "key", http(httpx2.MockTransport(backup)))
+    result = await Agent(FallbackModel(first, second)).run("Hello")
+    assert result.output == "Hello from the backup."
+    assert sum(waited) <= Limits().seconds / 3
+
+
+async def test_a_short_hiccup_is_simply_tried_again():
+    replies = [
+        httpx2.Response(529, json={"type": "error", "error": {"type": "overloaded_error"}}),
+        httpx2.Response(
+            200,
+            json={
+                "id": "msg", "type": "message", "role": "assistant", "model": "claude-haiku-5-5",
+                "content": [{"type": "text", "text": "Hello."}], "stop_reason": "end_turn",
+                "stop_sequence": None, "usage": {"input_tokens": 1, "output_tokens": 1},
+            },
+        ),
+    ]  # fmt: skip
+    transport = httpx2.MockTransport(lambda _: replies.pop(0))
+    result = await Agent(claude("claude-haiku-5-5", "key", http(transport))).run("Hello")
+    assert result.output == "Hello."

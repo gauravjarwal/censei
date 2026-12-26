@@ -13,7 +13,7 @@ from pydantic_ai.messages import (
 from sqlalchemy import select, update
 
 from censei import auth
-from censei.db.models import Turn, TurnStep
+from censei.db.models import Turn, TurnStep, User
 from censei.sandbox.contract import RunArtifact, RunResult, RunStatus
 from tests.server import (
     GOOD,
@@ -74,6 +74,19 @@ async def test_a_claim_the_model_keeps_getting_wrong_is_never_shown(server):
     answer = steps[-1]["detail"]["answer"]
     assert answer["status"] == "refused"
     assert "99" not in answer["text"]
+    assert "held back" in answer["warnings"][0]  # or the trace would say that the check passed
+
+
+async def test_a_missing_chart_costs_the_chart_and_not_the_answer(server):
+    user = await server.user()
+    session = await server.session(user)
+    steps = await server.ask(
+        user, session, "Literacy?",
+        call("query_facts", **LITERACY), *[say(GOOD, artifacts=["A7"])] * 3,
+    )  # fmt: skip
+    answer = steps[-1]["detail"]["answer"]
+    assert (answer["status"], answer["text"], answer["artifacts"]) == ("answered", GOOD, [])
+    assert "wasn't made" in answer["warnings"][0]
 
 
 async def test_a_chart_can_be_fetched_with_its_code_and_sources(server):
@@ -633,6 +646,63 @@ async def test_the_demo_account_needs_no_password_and_can_be_turned_off(server):
     assert (await server.http.get("/sessions", headers=headers)).status_code == 200
     server.services.demo_email = None
     assert (await server.http.post("/auth/demo")).status_code == 404
+
+
+async def test_closing_the_demo_account_also_ends_logins_that_exist(server):
+    login = {"email": "closing@example.com", "password": "census-demo"}
+    sessions = server.services.sessions
+    async with sessions.begin() as db:
+        await auth.set_demo(db, login["email"], login["password"])
+    token = (await server.http.post("/auth/login", json=login)).json()["token"]
+    headers = {"Authorization": f"Bearer {token}"}
+
+    async with sessions.begin() as db:
+        await auth.set_demo(db, login["email"], None)
+    assert (await server.http.get("/sessions", headers=headers)).status_code == 401
+    assert (await server.http.post("/auth/login", json=login)).status_code == 401
+
+    async with sessions.begin() as db:
+        await auth.set_demo(db, login["email"], login["password"])
+    assert (await server.http.post("/auth/login", json=login)).status_code == 200
+
+
+# --- Limits and traces
+
+
+async def test_a_user_can_ask_only_so_many_questions_a_minute(server):
+    server.chat.questions_per_minute = 2
+    user, other = await server.user(), await server.user()
+    session = await server.session(user)
+    for _ in range(2):
+        await server.ask(user, session, "Hello", say("Hello.", "no_claim"))
+    await server.http.delete(f"/sessions/{session}", headers=user)  # doesn't reset the count
+    session = await server.session(user)
+    path, body = f"/sessions/{session}/turns", {"question": "Hello"}
+    reply = await server.http.post(path, json=body, headers=user)
+    assert (reply.status_code, reply.headers["retry-after"]) == (429, "60")
+    assert "wait a minute" in reply.json()["detail"]
+    theirs = await server.session(other)
+    await server.ask(other, theirs, "Hello", say("Hello.", "no_claim"))
+
+    async with server.services.sessions.begin() as db:
+        await db.execute(
+            update(User).values(minute_started_at=User.created_at - timedelta(hours=1))
+        )
+    await server.ask(user, session, "Hello", say("Hello.", "no_claim"))
+
+
+async def test_questions_sent_together_cannot_slip_past_the_limit(server):
+    server.chat.questions_per_minute = 3
+    user = await server.user()
+    chats = [await server.session(user) for _ in range(8)]
+    server.model.replies += [say("Hello.", "no_claim")] * 3
+    replies = await asyncio.gather(
+        *(
+            server.http.post(f"/sessions/{c}/turns", json={"question": "Hello"}, headers=user)
+            for c in chats
+        )
+    )
+    assert sorted(r.status_code for r in replies) == [200] * 3 + [429] * 5
 
 
 # --- More than one API server

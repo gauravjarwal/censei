@@ -15,7 +15,7 @@ where it lives, and what would make us change it. Reversed and rejected ideas st
 | 6 | [Plain code checks every citation](#6-plain-code-checks-every-citation) | Accepted |
 | 7 | [Generated code runs in a container with no network](#7-generated-code-runs-in-a-container-with-no-network) | Accepted |
 | 8 | [Files are working memory, Postgres is the record](#8-files-are-working-memory-postgres-is-the-record) | Accepted |
-| 9 | [Claude Haiku by default, other providers as backup](#9-claude-haiku-by-default-other-providers-as-backup) | To be confirmed by evals |
+| 9 | [Claude Haiku by default, other providers as backup](#9-claude-haiku-by-default-other-providers-as-backup) | Accepted, confirmed by evals (29) |
 | 10 | [Read the supplied markdown, keep OCR optional](#10-read-the-supplied-markdown-keep-ocr-optional) | Accepted |
 | 11 | [Streamlit for the UI](#11-streamlit-for-the-ui) | Accepted |
 | 12 | [Passwords and revocable tokens](#12-passwords-and-revocable-tokens) | Accepted |
@@ -26,6 +26,32 @@ where it lives, and what would make us change it. Reversed and rejected ideas st
 | 17 | [Reports are loaded at first start, with saved vectors](#17-reports-are-loaded-at-first-start-with-saved-vectors) | Accepted |
 | 18 | [Printed values are checked against each other](#18-printed-values-are-checked-against-each-other) | Accepted |
 | 19 | [Search merges keywords and meaning by rank](#19-search-merges-keywords-and-meaning-by-rank) | Accepted, to be watched |
+| 20 | [Every code run gets its own throwaway user](#20-every-code-run-gets-its-own-throwaway-user) | Accepted |
+| 21 | [The sandbox is reached through a socket file](#21-the-sandbox-is-reached-through-a-socket-file) | Accepted |
+| 22 | [A computed number must name its sources](#22-a-computed-number-must-name-its-sources) | Accepted |
+| 23 | [Names are matched exactly, and near matches are only suggested](#23-names-are-matched-exactly-and-near-matches-are-only-suggested) | Accepted |
+| 24 | [Answers are checked by code, line by line](#24-answers-are-checked-by-code-line-by-line) | Accepted |
+| 25 | [Each turn is a fresh conversation with a summary of what exists](#25-each-turn-is-a-fresh-conversation-with-a-summary-of-what-exists) | Accepted |
+| 26 | [A question is answered by the server, not by the connection](#26-a-question-is-answered-by-the-server-not-by-the-connection) | Accepted |
+| 27 | [Reading the answers found what the scores missed](#27-reading-the-answers-found-what-the-scores-missed) | Accepted |
+| 28 | [Scoring a citation](#28-scoring-a-citation) | Accepted |
+| 29 | [Haiku 5.5 answers the questions](#29-haiku-55-answers-the-questions) | Accepted, measured against Sonnet and NVIDIA |
+| 30 | [A fresh reviewer broke what the evals had passed](#30-a-fresh-reviewer-broke-what-the-evals-had-passed) | Accepted |
+| 31 | [An independent code review found ten real problems](#31-an-independent-code-review-found-ten-real-problems) | Accepted |
+| 32 | [Any API server can show, stop or close a run](#32-any-api-server-can-show-stop-or-close-a-run) | Accepted |
+| 33 | [Golden set v3: several cases for every point of the assignment](#33-golden-set-v3-several-cases-for-every-point-of-the-assignment) | Accepted |
+| 34 | [Frozen golden sets are corrected beside the files, not in them](#34-frozen-golden-sets-are-corrected-beside-the-files-not-in-them) | Accepted |
+| 35 | [Golden set v4: fix the weak kinds without looking at the test questions](#35-golden-set-v4-fix-the-weak-kinds-without-looking-at-the-test-questions) | Accepted |
+| 36 | [Page images are in git, the PDFs are not](#36-page-images-are-in-git-the-pdfs-are-not) | Accepted |
+| 37 | [A highlight is only drawn when it is certain](#37-a-highlight-is-only-drawn-when-it-is-certain) | Accepted |
+| 38 | [How the web app is put together](#38-how-the-web-app-is-put-together) | Accepted |
+| 39 | [The agent no longer repeats its sources in a closing line](#39-the-agent-no-longer-repeats-its-sources-in-a-closing-line) | Accepted |
+| 40 | [Each user has a limit of 20 questions a minute](#40-each-user-has-a-limit-of-20-questions-a-minute) | Accepted |
+| 41 | [Exported traces don't contain what was said](#41-exported-traces-dont-contain-what-was-said) | Accepted |
+| 42 | [A provider that asks for a long wait is given up at once](#42-a-provider-that-asks-for-a-long-wait-is-given-up-at-once) | Accepted |
+| 43 | [What the citation check and the ontology are worth](#43-what-the-citation-check-and-the-ontology-are-worth) | Accepted |
+| 44 | [A fresh reviewer found what our scores missed](#44-a-fresh-reviewer-found-what-our-scores-missed) | Accepted |
+| 45 | [Where we left the plan without saying so](#45-where-we-left-the-plan-without-saying-so) | Recorded late |
 
 ## 1. Pydantic AI runs the agent
 
@@ -50,7 +76,7 @@ where it lives, and what would make us change it. Reversed and rejected ideas st
 - **What:** district figures are rows in a `facts` table. Prose, definitions and irregular tables are searched by keyword and by meaning, and the two lists are merged.
 - **Why:** rows for different districts look almost the same to an embedding, so similarity search can return the wrong district with no warning. A lookup either finds the exact cell or finds nothing.
 - **Alternatives:** search for everything (simpler, unsafe for numbers); letting the model write SQL (flexible, but harder to check and to secure).
-- **Not measured yet:** whether vectors help at all on so little text. Evals compare keyword, vector and combined search, and we report the result either way.
+- **Measured in 19:** keyword, vector and combined search.
 - **Where:** `src/censei/db/models.py` (`Fact`, `SourceTable`, `Chunk`).
 
 ## 4. Postgres with pgvector for everything stored
@@ -67,6 +93,7 @@ where it lives, and what would make us change it. Reversed and rejected ideas st
 - **Why:** the brief's own example says "gender ratio" where the reports say "sex ratio". It also stops wrong arithmetic, such as averaging rates.
 - **Why not GraphRAG:** we searched the documents for cross-references and found none in the text. We then listed the questions a graph is good at; each needed one or two joins, or fit in one prompt.
 - **Change it when:** the documents are many and refer to each other, as legislation does.
+- **What it is worth:** no measurable gain in answers. See decision 43.
 
 ## 6. Plain code checks every citation
 
@@ -74,6 +101,7 @@ where it lives, and what would make us change it. Reversed and rejected ideas st
 - **Why:** a model asked to check itself can repeat its own mistake. Code gives the same result every time and costs nothing.
 - **Cost:** the answer appears all at once, after checking, so the first word arrives later. Live steps show progress.
 - **Known gap:** generated code could print a number that isn't in its data.
+- **What it is worth:** measured in decision 43.
 
 ## 7. Generated code runs in a container with no network
 
@@ -84,16 +112,16 @@ where it lives, and what would make us change it. Reversed and rejected ideas st
 
 ## 8. Files are working memory, Postgres is the record
 
-- **What:** each conversation has a folder with notes, datasets, code runs, artifacts and traces. Messages, evidence and ownership live in Postgres.
+- **What:** each conversation has a folder with notes, datasets, code runs and artifacts. Traces moved to Postgres (32). Messages, evidence and ownership live in Postgres.
 - **Why:** files suit an agent: it can list, read and reuse them, and a person can open them. A database suits what must be safe, shared and access-controlled.
-- **Cost:** the folder ties the API to one machine. Its interface allows object storage later.
+- **Cost:** several API servers have to share the folder through a volume (32). Its interface allows object storage later.
 
 ## 9. Claude Haiku by default, other providers as backup
 
 - **What:** Claude Haiku 5.5, with NVIDIA as the backup. Either key works alone. Groq and Gemini were planned and then dropped: we had no key to test them with, and the setup file offered keys that did nothing.
 - **Why:** Haiku costs $0.10 / $0.50 per million tokens in / out, against $2 / $10 for Sonnet 5.6. NVIDIA's free models were tried first: two small ones answered in about 2 seconds, larger ones took about 30 seconds or timed out.
 - **Early signal:** in the framework trial (decision 1), a question needing a lookup and a calculation took Haiku and Sonnet about 5 seconds each. Sonnet cost roughly 15 to 20 times as much.
-- **Measured since:** see 29.
+- **Measured since (29):** Haiku passes 0.97 of the questions and the free NVIDIA model 0.70. Sonnet passed no more than Haiku on the questions both were asked.
 
 ## 10. Read the supplied markdown, keep OCR optional
 
@@ -113,7 +141,7 @@ where it lives, and what would make us change it. Reversed and rejected ideas st
 
 ## 13. OpenTelemetry for traces
 
-- **What:** every model and tool call is recorded as a JSON line in the conversation's folder, and served by the API. The OpenTelemetry export is **not built yet** (phase 6).
+- **What:** every model and tool call is saved in Postgres (32) and served by the API. Setting `OTEL_EXPORTER_OTLP_ENDPOINT` also sends traces to any OpenTelemetry collector (decision 41).
 - **Why not only a hosted tool such as Langfuse:** traces must work on a fresh machine with no extra account. OpenTelemetry is an open standard, so Langfuse can still receive them.
 
 ## 14. Exact versions, with three deliberate exceptions to "latest"
@@ -207,14 +235,14 @@ Python packages were all the newest release on 26 December 2026, pinned exactly.
 
 - **What:** each reference must exist, and each number on a line must appear in the evidence that line cites, allowing for rounding and for "crore" or "million". A failed answer goes back to the model with the reason, up to twice. After that, the failed lines are removed, or the answer becomes a refusal.
 - **Why code and not a second model:** it costs nothing, gives the same result every time, and can say exactly what is wrong.
-- **Cost:** about one answer in six is sent back (40 of 231 in the baseline), which adds a model call. The answer appears only after the check, not word by word.
+- **Cost:** about one answer in six is sent back (103 of 573 in `review2-full`), which adds a model call. The answer appears only after the check, not word by word.
 - **What it can't see:** whether a number is attached to the right place, year or meaning (see 27), and a claim without numbers in a reply labelled `no_claim`. A wrong claim that something is missing is only caught in one way: a refusal is sent back if the agent never searched the text.
 - **Where:** `src/censei/verify/citations.py`, `check_answer` in `src/censei/agent/agent.py`.
 
 ## 25. Each turn is a fresh conversation with a summary of what exists
 
 - **What:** a new question goes to the model with the last six questions and answers, the notes, and a list of earlier files and references. Old tool results stay on disk, and the agent reads them when it needs them.
-- **Why:** the prompt stays small however long the chat is, references such as `[S3]` stay valid for the whole conversation, and switching provider halfway is safe because nothing provider-specific is stored.
+- **Why:** the prompt stays small in a long chat (since 44 also after a chart with hundreds of sources), references such as `[S3]` stay valid for the whole conversation, and switching provider halfway is safe because nothing provider-specific is stored.
 - **Cost:** the agent sometimes repeats a lookup it did earlier. A lookup takes milliseconds.
 - **Where:** `prompt_for` in `src/censei/chat.py`.
 
@@ -227,7 +255,7 @@ Python packages were all the newest release on 26 December 2026, pinned exactly.
 ## 27. Reading the answers found what the scores missed
 
 - **What happened:** with dev scores near 100%, we read passing answers and found two false claims: that 2011 Scheduled Caste figures were from 2001, and that a table was mislabelled. Both came from our own code. When a long table was split, every piece got the table's first header, even after the table had switched to different columns.
-- **Fix:** each piece now carries the header that applies to it. Both claims disappeared.
+- **Fix:** each piece now carries the header that applies to it. Both claims disappeared. Two rows were still wrong until 44.
 - **Lesson:** our scorer checks numbers, sources and refusals. It doesn't check that a year or a description is right. That needs a person reading a sample, or a second model as a judge.
 - **Where:** `table_chunks` in `src/censei/ingest/report.py`.
 
@@ -249,9 +277,26 @@ Python packages were all the newest release on 26 December 2026, pinned exactly.
 
 - **Why:** the questions can't tell them apart, and Haiku costs about a sixteenth as much.
 - **What the score doesn't show:** Sonnet's summaries and consistency checks go deeper. For open-ended questions it is the better writer.
-- **Measured on golden set v1.** Sonnet has not been run on v2. The current baseline is in 30.
+- **Measured on golden set v1.** Sonnet has not been run on later sets.
 - **Where:** `evals/baseline.json`, `evals/runs/`, `src/censei/config.py`.
-- **The backup:** the free NVIDIA model alone passed 7 of the 8 smoke questions, at about 20 seconds each. Good enough to keep answering during an outage, not as the default. It has no price data, so the cost cap doesn't apply to it. The limits on calls and time do.
+- **Why not the free NVIDIA model** (`nemotron-3.5-lightning-30b-a3b`), measured on all 191 questions, 26 December 2026:
+
+| | Haiku 5.5, 3 repeats | NVIDIA, 1 repeat |
+|---|---|---|
+| All questions | **0.97** | **0.70** |
+| Held-out test questions (80) | 0.94 | 0.70 |
+| The assignment's own examples (14) | 0.98 | 0.50 |
+| Lookups of one figure | 0.97 | 0.90 |
+| Calculations | 1.00 | 0.53 |
+| Charts and tables | 0.95 | 0.36 |
+| Summaries | 0.97 | 0.45 |
+| Half of the answers within | 5.3 s | 35 s |
+| Cost of one repeat | $0.21 | free |
+
+- **What that means:** NVIDIA can look things up, but loses its way when a question needs several steps: 9 ran out of time and 8 out of model calls. It stays as the backup for when Claude can't be reached, because a weaker answer that passed the citation check is better than none.
+- **How fair this is:** the prompts were tuned on Haiku only, and one repeat has no measure of noise. Neither explains a gap this large. Three questions that hit NVIDIA's rate limit were asked again, and count with their second result. Runs: `review2-full`, `nvidia-full`, `nvidia-busy-again`.
+- **A mistake to learn from:** we had called NVIDIA good enough after it passed 7 of 8 smoke questions. Eight easy questions can't show this.
+- **Cost cap:** NVIDIA has no price data, so the cap doesn't apply to it. The limits on calls and time do.
 
 ## 30. A fresh reviewer broke what the evals had passed
 
@@ -269,7 +314,7 @@ Python packages were all the newest release on 26 December 2026, pinned exactly.
 | | v1 dev | v1 test | v2 dev | v2 test |
 |---|---|---|---|---|
 | Before the fixes | 1.00 | 0.986 | 0.41 (0.385 to 0.46) | 0.385 |
-| After, `evals/baseline.json` | 1.00 | 1.00 | 1.00 | 0.92 |
+| After, run `baseline-v2` | 1.00 | 1.00 | 1.00 | 0.92 |
 
 - **How much to trust it:** three full runs during the last fixes gave v2 test 0.95, 0.90 and 0.92, so read it as about 0.9. Dev was tuned on, so its 1.00 says little. Set v2 was read from the PDFs by the author of the fixes, and nobody else has checked it yet.
 - **Where:** `evals/golden/v2/`, `src/censei/verify/citations.py`, `src/censei/ingest/report.py`.
@@ -286,7 +331,7 @@ Python packages were all the newest release on 26 December 2026, pinned exactly.
 - **Eval budget:** failed questions counted as free. They now count, and an unknown price counts as the most one question may cost.
 - **Sandbox queue:** the caller gave up after 50 seconds, but its run stayed in the queue. A run that would wait over 25 seconds is now turned away.
 - **Ownership:** four queries relied on an earlier ownership check. All now go through `owned()`, which joins to the user.
-- **Still open:** the agent picks its own status, so a claim without numbers labelled `no_claim` still passes.
+- **Still open:** the agent picks its own status, so a claim without numbers labelled `no_claim` still passes. 44 lists more ways past the check, and what is left.
 - **Measured** (Haiku, 3 repeats, `evals/runs/20261225-153752-review-fixes.json`): dev 0.992 (baseline 1.00), test 0.964 (baseline 0.973), v2 test 0.923 (the same). That is one more miss on each side, out of 120 and 111 answers, so the scores show no gain and no clear loss. The fixes close holes that the golden set doesn't test. The unit and API tests are their proof. `evals/baseline.json` stays as it was.
 - **Where:** `keep_supported` and `is_about_the_gap` in `src/censei/verify/citations.py`, `_said` in `src/censei/agent/agent.py`, `owned` in `src/censei/db/models.py`, `tests/unit/test_supervisor.py`.
 
@@ -308,7 +353,7 @@ Python packages were all the newest release on 26 December 2026, pinned exactly.
 - **How far to trust it:** it was written before the agent saw it. Every table value read by eye matched the database. Three fresh agents then checked it (34).
 - **What the agent got wrong on the first try:** dev 0.825, test 0.822. That run also held three scoring mistakes, since corrected, and wasn't kept, so read these as rough. Weakest: where a figure comes from (0.25), running broken code (0.61) and long chats (0.71).
 - **Fixes:** the agent now sees the PDF page of each source and may name it, and the check confirms it. The first questions of a long chat stay listed. The check no longer rejects a clarifying question that says what the reports cover. Code is run even if it is expected to fail.
-- **Measured after the fixes:** all 162 questions, three times each, on Haiku (`v3-full`, $0.54). Dev 0.996, test 0.912. On v3 alone, dev 0.992 and test 0.868. This is the new baseline.
+- **Measured after the fixes:** all 162 questions, three times each, on Haiku (`v3-full`, $0.54). Dev 0.996, test 0.912. On v3 alone, dev 0.992 and test 0.868. This was the baseline until v4.
 - **What that means:** 0.912 is the honest score. Dev is higher because we fixed what the dev questions showed. The run before the fixes had scoring mistakes, so how much they helped on test is not known. Weakest on test: where a figure comes from (3 of 6), clarifying (6 of 9), long chats (13 of 18). Four test questions fail every time.
 - **What reading the passing dev answers found:** one says a misprinted number "has an extra digit", when only its commas are wrong. One shows the internal name `[query_facts]` to the user. Both score full marks.
 - **Where:** `evals/golden/v3/`, `evals/COVERAGE.md`, `src/censei/verify/citations.py`, `prompt_for` in `src/censei/chat.py`.
@@ -360,12 +405,80 @@ Python packages were all the newest release on 26 December 2026, pinned exactly.
 - **The trace opens beside the answer it belongs to.** The plan had a separate tab, where the user would have to find the right question again.
 - **Our Stop button, not Streamlit's.** Streamlit's stops the page, while the answer goes on and costs money. Ours stops the answer.
 - **A reload loses nothing.** The chat is in the address, the login in a cookie, and a running answer is joined again from its first step. A dropped connection does the same with the same request key, so nothing is asked twice.
-- **The login cookie can be read by scripts on the page,** because Streamlit can't set a protected one. Model text is never shown as HTML, and images and links in it are disabled, so there is no known way to run a script. With another day: a small login route that sets an HttpOnly cookie.
-- **The demo account needs no password.** Everyone shares its history, and the first screen says so. `DEMO_USER=false` turns it off.
+- **The login cookie can be read by scripts on the page,** because Streamlit can't set a protected one. Model text is never shown as HTML, and images and links in it are disabled (since 44 also those written as a reference), so there is no known way to run a script. With another day: a small login route that sets an HttpOnly cookie.
+- **The demo account needs no password.** Everyone shares its history, and the first screen says so. `DEMO_USER=false` turns it off, and since 44 also signs out who is using it.
 
 ## 39. The agent no longer repeats its sources in a closing line
 
 - **Problem:** after decision 35 told the agent the page of every figure, it began ending answers with "Source: ... page N", although each reference already shows its page. Reading passing answers found this; the score did not.
 - **Fix:** one sentence in `instructions.md`: name the page and table only when the user asks for them.
 - **Measured on the same 240 dev answers** (v1 to v3, questions about sources left out): 3 before decision 35, 46 after it, 5 now. The dev score is unchanged at 0.988. Run: `20261225-185345-ui-prompt.json`.
-- **Not measured:** the test questions were not run again, so 0.950 on test belongs to the previous wording.
+- **Measured later on test:** 0.938 (0.912 to 0.950), against 0.950 for the previous wording. See 44.
+
+## 40. Each user has a limit of 20 questions a minute
+
+- **Why:** each question costs money, and one user or one broken script could use up everyone's budget.
+- **How:** a counter on the user's row, changed in one statement. It holds across servers and for questions sent at the same moment. Counting saved questions would be simpler, but a user could reset that by deleting chats.
+- **Cost:** a fixed window, so 40 questions can fit around the turn of a minute. The demo account is one user, so its visitors share the limit. Change it with `QUESTIONS_PER_MINUTE`.
+- **Not limited:** wrong passwords. Argon2 makes each guess slow, but a public server should also limit them.
+
+## 41. Exported traces don't contain what was said
+
+- **What:** with a collector set, each question becomes one trace: the request, each model call with its tokens, and each tool call. Log lines carry the same `trace_id`.
+- **Why without the text:** the collector may belong to another company. The full steps are in our own database, and the app shows them.
+- **Proof:** `tests/integration/test_telemetry.py` runs a small collector and checks that neither the question nor the figure in the answer reaches it.
+
+## 42. A provider that asks for a long wait is given up at once
+
+- **Problem:** the Anthropic SDK waits for as long as a rate limit's `Retry-After` says, with no upper limit, and does so twice. Measured with a 5 second header: 10 seconds before the backup was tried. With two minutes, the question would run out of time first.
+- **Fix:** if the wait is over 5 seconds, or given as a date, we tell the SDK not to try again. The backup answers at once, or the user gets a clear error if there is none. Short problems are tried again once (44).
+- **Where:** `no_long_waits` in `src/censei/agent/models.py`.
+
+## 43. What the citation check and the ontology are worth
+
+Each was turned off and the 111 dev questions asked three times (333 answers), against the same agent with both on. Runs: `ui-prompt` (both on), `check-off`, `ontology-off`, all of 25 December 2026.
+
+| | Both on | No citation check | No ontology |
+|---|---|---|---|
+| Passed | 0.988 (0.982 to 0.991) | 0.994 (0.991 to 1.0) | 0.985 (0.982 to 0.991) |
+| Every line backed by its source | 1.0 by design | **0.818** (0.798 to 0.828) | 1.0 by design |
+| Cost | $0.36 | $0.32 | $0.36 |
+| Half of the answers within | 5.1 s | 4.4 s | 4.9 s |
+
+- **The citation check doesn't make answers more correct. It makes them traceable.** Without it, 18% of answers have at least one line that its source doesn't back. With it, 58 of 333 answers were sent back once or more, mostly for a number that isn't in the cited source: a difference worked out in the model's head, or "aged 7 and above" from memory. Many of those were true. The assignment asks for a source for every claim, so the check stays. It costs about 10% more money and 0.7 seconds.
+- **The ontology makes no measurable difference to the answers.** We expected synonyms such as "gender ratio" to need it. They don't: the model already knows them, and search finds the relationships in the text. The file stays because loading needs it, to name each measure and to check that totals add up. We don't claim that it improves answers.
+- **Read the 1.0 with care:** the score uses the same check that lets an answer out, so with the check on it can only be 1.0. The 0.818 is the measurement.
+- **Limits:** dev questions only, and few of them are about relationships (3 questions). "Backed" means that the numbers are in the source, not that the line describes them correctly.
+
+## 44. A fresh reviewer found what our scores missed
+
+An agent that saw only the assignment and the repository reviewed the system on 26 December 2026. We checked each finding in the code before changing anything.
+
+- **A wrong figure in one of the assignment's own example questions.** Every saved Madhya Pradesh summary with the check on (7 of 7) gave the child sex ratio as 932. That is the figure for 2001; for 2011 it is 918. All 7 passed: 932 is on the cited page, and no golden question asked for this figure.
+  - **Cause:** on page 17 the row is printed below the columns Total, Rural and Urban, but holds 2001 and 2011. Our passage repeated that layout.
+  - **Fix:** a row between two sections that doesn't fill the section's columns goes back to the first header. The first version of the fix broke Karnataka, where the same row does mean total, rural and urban. Comparing all 738 passages before and after showed it. Now only these two rows of Madhya Pradesh change.
+- **Ways past the citation check, now closed:** a claim after "I can't find it, but ..."; a claim alone in bold or before a closing colon; the user's own wrong number beside a right one; a fall called growth; the number of a table taken as a figure; "61M".
+  - **An honest refusal in Hindi was rejected.** It now passes.
+  - **How we avoided making it too strict:** 3,566 saved answers went through the old and the new check. Three lines were newly rejected, one of them wrongly, and that is fixed.
+- **Still possible:** a right number with the wrong year or description, numbers written as words ("seven districts"), and a claim without numbers next to a cited one. Refusals are recognised in English, Hindi and Hinglish only. The LLM judge is meant for the first and the last.
+- **Also fixed:** saved tables lost row labels and some columns of a pivot; the backup model was never asked when Claude stayed silent; `DEMO_USER=false` left the demo login open; the trace said the check had passed when the answer was held back; a chart with 245 sources filled every later prompt; a new version of our parser didn't reach a database that was already loaded.
+- **Measured** (Haiku, all 191 questions, 3 repeats, range over repeats in brackets):
+
+| | Before this review | After, `review2-full` |
+|---|---|---|
+| Dev | 0.988 (0.982 to 0.991), `ui-prompt` | 0.988 (0.982 to 0.991) |
+| Test | 0.938 (0.912 to 0.950), `phase5-test` | 0.938 (0.938 to 0.938) |
+
+- **What that means:** the scores don't move, because no golden question tests what was fixed. The tests are the proof of the fixes. The older test score of 0.950 (`v4-full`) lies within the spread of repeats, so read test as about 0.94. The `phase5-test` run used the corrected passages, so it doesn't measure those.
+- **Not changed:** a failed question isn't counted when the user asks "what was my second question?".
+- **Where:** `table_chunks` in `src/censei/ingest/report.py`, `src/censei/verify/citations.py`, `src/censei/agent/agent.py`, `plain_table` in `src/censei/sandbox/harness.py`.
+
+## 45. Where we left the plan without saying so
+
+On 26 December 2026 an agent compared the approved plan with the code, line by line. Most changes were already in this file. These were not.
+
+- **Our own eval runner instead of Pydantic Evals.** Our checks need the saved evidence, repeats, a cost limit and a dev and test split, and the runner is one file of about 500 lines. The price is that we maintain it, and that comparing a live run with the baseline is done by hand.
+- **No warning when a new district is compared with 2001.** We expected 2001 figures to follow the old boundaries. The report prints separate 2001 figures for Yadgir (literacy 39.90) and for Gulbarga (54.34), although Yadgir was created later. So its 2001 figures appear to be for today's districts already, and a warning would mislead. The report doesn't explain how they were worked out.
+- **Some place names come from outside the reports.** Belagavi, Bengaluru, Kalaburagi and Coorg are other names for districts that the reports list as Belgaum, Bangalore, Gulbarga and Kodagu. They only help to find the district. Every figure still comes from a report.
+- **Empty columns.** `box` (on `evidence`, `chunks` and `facts`) and `pages.printed_page` are in the database, but nothing fills them. Marks on a page are worked out from the words printed there instead (37).
+- **`GET /documents` has no status.** It lists only the reports that are ready.

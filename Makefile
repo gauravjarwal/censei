@@ -1,4 +1,4 @@
-.PHONY: help setup up down db migrate ingest format lint types test eval-fast eval-smoke eval audit audit-final secrets deps-audit check
+.PHONY: help setup up down db migrate ingest format lint types test eval-fast eval-smoke eval label judge-check audit audit-final secrets deps-audit check
 
 help:            ## Show this help
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | sed -E 's/:[^#]*## /\t/' | expand -t 16
@@ -48,6 +48,12 @@ eval: migrate    ## Ask every golden question 3 times for real. Stops at MAX_USD
 	docker compose up --build --wait sandbox
 	uv run python -m censei.ingest.load
 	uv run python -m evals.live --repeats 3 --name full
+
+label:           ## Label claims by hand, to find out if the LLM judge can be trusted
+	PYTHONPATH=. uv run streamlit run evals/judge/label.py --server.port 8502
+
+judge-check:     ## Compare the LLM judge with the hand labels
+	uv run python -m evals.judge.judge --check
 
 audit:           ## Run all tests, then check docs/REQUIREMENTS.md against its proof
 	uv run python -m scripts.audit

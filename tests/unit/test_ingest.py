@@ -157,6 +157,23 @@ def test_a_split_table_keeps_each_value_under_its_own_header():
     assert all(" | ".join(row) in values for row in rows)
 
 
+def test_a_row_between_sections_keeps_the_years_it_was_printed_with(reports):
+    """Madhya Pradesh p17: 932 is the child sex ratio of 2001 and 918 that of 2011. Under "Total",
+    932 was given as the figure for 2011. Karnataka p16 looks the same, and means total and rural.
+    """
+
+    def above(state: str, page: int, row: str) -> str:
+        [text] = [c.text for c in reports[state].chunks if c.page == page and row in c.text]
+        lines = text.splitlines()
+        return lines[lines.index(row) - 1]
+
+    child = above("madhya_pradesh", 17, "Child Sex Ratio |  | 932 | 918 |  |  |  | ")
+    assert child == " |  | 2001 | 2011 | Increase |  |  | "
+    both = above("madhya_pradesh", 17, "Sex Ratio |  | 919 | 931 |  |  |  | ")
+    assert both == " |  | 2001 | 2011 | Increase |  |  | "
+    assert "2001" not in above("karnataka", 16, "Child Sex Ratio |  | 948 | 950 | 946 |  |  | ")
+
+
 def test_a_chart_is_stored_with_its_title_and_its_numbers_together(reports):
     """Kept apart, a search found the title and the agent said the numbers weren't there."""
     [chunk] = [

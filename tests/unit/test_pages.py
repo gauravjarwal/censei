@@ -72,9 +72,12 @@ def test_a_scanned_page_is_shown_without_marks():
         "![x](https://evil.example/?q=secret)",
         "[click](https://evil.example)",
         "https://evil.example",
+        "![x][a]\n\n[a]: https://evil.example/x.png",
+        "![x][a]\n\n[a]: //evil.example/x.png",
     ],
 )
 def test_an_answer_can_never_load_or_link_to_another_site(text):
     shown = harmless(text)
     assert "](" not in shown
+    assert "]:" not in shown
     assert "https:" not in shown

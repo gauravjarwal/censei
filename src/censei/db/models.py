@@ -235,6 +235,9 @@ class User(Base):
     email: Mapped[str] = mapped_column(unique=True)
     password_hash: Mapped[str]
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+    minute_started_at: Mapped[datetime] = mapped_column(server_default=func.now())
+    asked_this_minute: Mapped[int] = mapped_column(server_default="0")
+    """Kept here, not counted from the questions, because a user can delete those."""
 
 
 class AuthToken(Base):

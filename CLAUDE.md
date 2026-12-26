@@ -3,7 +3,7 @@
 A chat agent that answers questions about Indian census reports, with a page citation for every claim.
 Python 3.12, FastAPI, Pydantic AI, Postgres with pgvector, Streamlit.
 
-**Current phase: 0 to 5 (setup, framework trial, data, sandbox and tools, agent and API, UI) done, 6 (harden) next.** What is built and proven: `docs/REQUIREMENTS.md`.
+**Current phase: 0 to 5 (setup, framework trial, data, sandbox and tools, agent and API, UI) done, 6 (harden) in progress.** What is built and proven: `docs/REQUIREMENTS.md`.
 
 ## Commands
 
@@ -16,6 +16,7 @@ Python 3.12, FastAPI, Pydantic AI, Postgres with pgvector, Streamlit.
 | `make eval-fast` | Check ingestion and search against the golden set. Free, no LLM |
 | `make eval-smoke` | Ask 8 golden questions for real. About a cent on Haiku |
 | `make eval` | Ask every golden question 3 times. Stops at `MAX_USD` |
+| `make label`, `make judge-check` | Label claims by hand, then compare the LLM judge with them |
 | `make up` | Start the full system. The app is on port 8501, the API on 8000 |
 | `make format` | Format and auto-fix |
 | `uv run alembic revision --autogenerate -m "..."` | New migration after changing `db/models.py` |
@@ -27,6 +28,7 @@ Python 3.12, FastAPI, Pydantic AI, Postgres with pgvector, Streamlit.
 |---|---|
 | `src/censei/contracts.py` | Shared types. Imports no framework |
 | `src/censei/config.py` | Settings and keys |
+| `src/censei/telemetry.py` | Optional trace export |
 | `src/censei/db/` | Tables and connections |
 | `src/censei/ontology/`, `data/ontology.yaml` | Measures, places and relationships |
 | `src/censei/ingest/` | Markdown to pages, facts, checks and passages |
@@ -44,6 +46,7 @@ Python 3.12, FastAPI, Pydantic AI, Postgres with pgvector, Streamlit.
 | `evals/COVERAGE.md` | Each point of the assignment, the questions that test it, and what is still missing |
 | `evals/golden/`, `evals/fast.py`, `evals/live.py` | Expected answers read by eye from the PDFs, the checks that need no LLM, and the ones that do |
 | `evals/golden/corrections.yaml` | Fixes to frozen questions, each with its reason. The frozen files never change |
+| `evals/judge/` | The LLM judge, and the hand labels that decide whether it can be trusted |
 | `evals/trials/` | One-off experiments behind a decision, with their results |
 | `migrations/` | Database changes |
 | `scripts/audit.py` | Checks requirements against their proof |

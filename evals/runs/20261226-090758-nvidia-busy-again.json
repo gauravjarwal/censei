@@ -1,0 +1,414 @@
+{
+ "kind": "live",
+ "golden": "v4",
+ "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "citation_check": true,
+ "ontology": true,
+ "repeats": 1,
+ "split": "all",
+ "skipped_for_budget": 0,
+ "summary": {
+  "asked": 3,
+  "errors": 0,
+  "by_split": {
+   "dev": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   },
+   "test": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 2
+   }
+  },
+  "by_golden_set": {
+   "v1 dev": null,
+   "v1 test": null,
+   "v2 dev": null,
+   "v2 test": null,
+   "v3 dev": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   },
+   "v3 test": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 2
+   },
+   "v4 dev": null,
+   "v4 test": null
+  },
+  "by_category": {
+   "artifact": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 2
+   },
+   "summary": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   }
+  },
+  "brief_examples": {
+   "mean": 1.0,
+   "range": [
+    1.0,
+    1.0
+   ],
+   "n": 1
+  },
+  "metrics": {
+   "value": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 2
+   },
+   "citation": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 3
+   },
+   "supported": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 3
+   },
+   "tools": null,
+   "artifact": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 2
+   },
+   "key_facts": {
+    "mean": 0.8,
+    "range": [
+     0.8,
+     0.8
+    ],
+    "n": 1
+   }
+  },
+  "refusal": {
+   "precision": null,
+   "recall": null
+  },
+  "after_code_failed": {
+   "mean": 1.0,
+   "range": [
+    1.0,
+    1.0
+   ],
+   "n": 2
+  },
+  "sent_back": 3,
+  "cost_usd": 0.0,
+  "seconds": {
+   "p50": 78.0,
+   "p95": 78.0
+  }
+ },
+ "records": [
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "artifact-12",
+   "split": "test",
+   "category": "artifact",
+   "added_in": "v3",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "tools": null,
+    "key_facts": null,
+    "artifact": true,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "**Male and Female Literacy Rate (2011) \u2013 Yadgir, Raichur, Chamarajanagar (Karnataka)**\n\n| District | Male literacy | Female literacy |\n|----------|--------------|-----------------|\n| Yadgir   | 62.25\u202f% [S11] | 41.38\u202f% [S14] |\n| Raichur  | 70.47\u202f% [S9]  | 48.73\u202f% [S12] |\n| Chamarajanagar | 67.93\u202f% [S10] | 54.92\u202f% [S13] |\n\nThe grouped bar chart (artifact **A1**) displays these literacy rates for the three districts. [R2]",
+   "warnings": [],
+   "cited": [
+    "S11 karnataka p52",
+    "S14 karnataka p53",
+    "S9 karnataka p52",
+    "S12 karnataka p53",
+    "S10 karnataka p52",
+    "S13 karnataka p53",
+    "R2  pNone"
+   ],
+   "question": "Make a grouped bar chart of male and female literacy in Yadgir, Raichur and Chamarajanagar in 2011.",
+   "evidence": [
+    {
+     "ref": "S11",
+     "document": "karnataka",
+     "page": 52,
+     "text": "Statement 20: Literates and Literacy Rate by residence : 2011 (Males). Yadgir: Literacy rate 2011, total, males: 62.25"
+    },
+    {
+     "ref": "S14",
+     "document": "karnataka",
+     "page": 53,
+     "text": "Statement 21: Literates and Literacy Rate by residence : 2011 (Females). Yadgir: Literacy rate 2011, total, females: 41.38"
+    },
+    {
+     "ref": "S9",
+     "document": "karnataka",
+     "page": 52,
+     "text": "Statement 20: Literates and Literacy Rate by residence : 2011 (Males). Raichur: Literacy rate 2011, total, males: 70.47"
+    },
+    {
+     "ref": "S12",
+     "document": "karnataka",
+     "page": 53,
+     "text": "Statement 21: Literates and Literacy Rate by residence : 2011 (Females). Raichur: Literacy rate 2011, total, females: 48.73"
+    },
+    {
+     "ref": "S10",
+     "document": "karnataka",
+     "page": 52,
+     "text": "Statement 20: Literates and Literacy Rate by residence : 2011 (Males). Chamarajanagar: Literacy rate 2011, total, males: 67.93"
+    },
+    {
+     "ref": "S13",
+     "document": "karnataka",
+     "page": 53,
+     "text": "Statement 21: Literates and Literacy Rate by residence : 2011 (Females). Chamarajanagar: Literacy rate 2011, total, females: 54.92"
+    },
+    {
+     "ref": "R2",
+     "document": null,
+     "page": null,
+     "text": "chart saved\n"
+    }
+   ],
+   "tools": [
+    "query_facts",
+    "search_docs",
+    "query_facts",
+    "query_facts",
+    "run_python",
+    "read_skill",
+    "run_python",
+    "run_python"
+   ],
+   "skills": [
+    "chart"
+   ],
+   "code_runs": [
+    "error",
+    "ok",
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"| Yadgir   | 62.25\u202f% [S9] | 41.38\u202f% [S10] |\": 62.25, 41.38 is not in S9, S10.\n- \"| Raichur  | 70.47\u202f% [S11] | 48.73\u202f% [S12] |\": 70.47 is not in S11, S12.\n- \"| Chamarajanagar | 67.93\u202f% [S13] | 54.92\u202f% [S14] |\": 67.93 is not in S13, S14.\n- \"The grouped bar chart (artifact **A1**) visualises these figures: each district has one bar for males and one for females, with the literacy rate shown as a percentage. The chart is based on the 2011 \": 52, 53, 20, 21 is not backed by any reference.\n- \"- Yadgir male 62.25\u202f% \u2013 *Karnataka report, PDF p.\u202f52, Statement\u202f20* [S9]\": 62.25, 20 is not in S9.\n- \"- Yadgir female 41.38\u202f% \u2013 *Karnataka report, PDF p.\u202f53, Statement\u202f21* [S10]\": 41.38, 53, 21 is not in S10.\n- \"- Raichur male 70.47\u202f% \u2013 *Karnataka report, PDF p.\u202f52, Statement\u202f20* [S11]\": 70.47, 20 is not in S11.\n- \"- Raichur female 48.73\u202f% \u2013 *Karnataka report, PDF p.\u202f53, Statement\u202f21* [S12]\": 21 is not in S12.\n- \"- Chamarajanagar male 67.93\u202f% \u2013 *Karnataka report, PDF p.\u202f52, Statement\u202f20* [S13]\": 67.93, 52, 20 is not in S13.\n- \"- Chamarajanagar female 54.92\u202f% \u2013 *Karnataka report, PDF p.\u202f53, Statement\u202f21* [S14]\": 54.92, 21 is not in S14.\n- \"A1 \u2013 Male and Female Literacy Rate in Selected Districts, Karnataka 2011 (grouped horizontal bar chart).\": This claim has no reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support.",
+    "The citation check rejected this answer:\n- \"The grouped bar chart (artifact **A1**) visualises these figures: each district has one bar for males and one for females, with the literacy rate shown as a percentage. The chart is based on the 2011 \": 52, 53, 20, 21 is not backed by any reference.\n- \"- Yadgir male 62.25\u202f% \u2013 *Karnataka report, PDF p.\u202f52, Statement\u202f20 (Males)* [S11]\": 20 is not in S11.\n- \"- Yadgir female 41.38\u202f% \u2013 *Karnataka report, PDF p.\u202f53, Statement\u202f21 (Females)* [S14]\": 21 is not in S14.\n- \"- Raichur male 70.47\u202f% \u2013 *Karnataka report, PDF p.\u202f52, Statement\u202f20 (Males)* [S9]\": 20 is not in S9.\n- \"- Raichur female 48.73\u202f% \u2013 *Karnataka report, PDF p.\u202f53, Statement\u202f21 (Females)* [S12]\": 21 is not in S12.\n- \"- Chamarajanagar male 67.93\u202f% \u2013 *Karnataka report, PDF p.\u202f52, Statement\u202f20 (Males)* [S10]\": 20 is not in S10.\n- \"- Chamarajanagar female 54.92\u202f% \u2013 *Karnataka report, PDF p.\u202f53, Statement\u202f21 (Females)* [S13]\": 21 is not in S13.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 97.5,
+   "usage": {
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "model_calls": 11,
+    "tool_calls": 8,
+    "input_tokens": 87129,
+    "cached_tokens": 63360,
+    "output_tokens": 5880,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "artifact-14",
+   "split": "test",
+   "category": "artifact",
+   "added_in": "v3",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "tools": null,
+    "key_facts": null,
+    "artifact": true,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Female literacy rate (%) in 2001 and 2011:\n\n- Karnataka: **56.87%** in 2001, **68.08%** in 2011 [S1]\n- Madhya Pradesh: **50.30%** in 2001, **59.20%** in 2011 [S2]\n- Odisha: **50.50%** in 2001, **64.00%** in 2011 [S3]",
+   "warnings": [],
+   "cited": [
+    "S1 karnataka p53",
+    "S2 madhya_pradesh p69",
+    "S3 odisha p86"
+   ],
+   "question": "Draw a line chart of female literacy in 2001 and 2011 for the three states.",
+   "evidence": [
+    {
+     "ref": "S1",
+     "document": "karnataka",
+     "page": 53,
+     "text": "Statement 21: Literates and Literacy Rate by residence : 2011 (Females). KARNATAKA: Literacy rate 2001, total, females: 56.87; Literacy rate 2011, total, females: 68.08"
+    },
+    {
+     "ref": "S2",
+     "document": "madhya_pradesh",
+     "page": 69,
+     "text": "Statement 21 : Literates and Literacy Rate by residence : 2011 (FEMALES). MADHYA PRADESH: Literacy rate 2001, total, females: 50.3; Literacy rate 2011, total, females: 59.2"
+    },
+    {
+     "ref": "S3",
+     "document": "odisha",
+     "page": 86,
+     "text": "Statement 21: Literates and Literacy Rate by residence : 2011 (FEMALES). ODISHA: Literacy rate 2001, total, females: 50.5; Literacy rate 2011, total, females: 64.0"
+    }
+   ],
+   "tools": [
+    "query_facts",
+    "query_facts",
+    "run_python",
+    "run_python"
+   ],
+   "skills": [],
+   "code_runs": [
+    "ok",
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"Line chart of female literacy in 2001 and 2011 for the three states: ![A1](artifact:A1)\": This claim has no reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 46.7,
+   "usage": {
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "model_calls": 6,
+    "tool_calls": 4,
+    "input_tokens": 27850,
+    "cached_tokens": 19008,
+    "output_tokens": 3174,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "summary-04",
+   "split": "dev",
+   "category": "summary",
+   "added_in": "v3",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": null,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "tools": null,
+    "key_facts": 0.8,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "- Administrative units: 50 districts, 342 sub\u2011districts (tahsil), 476 towns (364 statutory + 112 census) and 54,903 villages\u202f[S2].\n- Total population: 72,626,809 persons, 72.4\u202f% rural and 27.6\u202f% urban\u202f[S5].\n- Population density: 236\u202fpeople per square kilometre\u202f[S7].\n- Sex ratio: 931 females per 1000 males\u202f[S8].\n- Literacy rate: 69.3\u202f% effective literacy\u202f[S11].",
+   "warnings": [],
+   "cited": [
+    "S2 madhya_pradesh p8",
+    "S5 madhya_pradesh p17",
+    "S7 madhya_pradesh p29",
+    "S8 madhya_pradesh p33",
+    "S11 madhya_pradesh p11"
+   ],
+   "question": "Summarize the key findings in this district report.",
+   "evidence": [
+    {
+     "ref": "S2",
+     "document": "madhya_pradesh",
+     "page": 8,
+     "text": "Census 2011 in Madhya Pradesh covered 50 districts, 342 Sub-districts(Tahsil), 476 Towns (Statutory Towns 364 & Census Towns 112) and 54,903 Villages. In Census 2001, the corresponding figures were 45 Districts, 259 Sub-districts (Tahsil), 394 Towns (Statutory Towns 339 & Census Towns 55) and 55,393 Villages. There has been an increase of 5 Districts, 83 Sub-districts (Tahsil), 83 Towns (Statutory Towns 26 and Census Towns 57) and a decrease of 490 Villages in Census 2011 as compared to Census 2001."
+    },
+    {
+     "ref": "S5",
+     "document": "madhya_pradesh",
+     "page": 17,
+     "text": "MADHYA PRADESH\n |  | 2001 | 2011 | Increase |  |  | \nNo. of Divisions |  | 9 | 10 | 1 |  |  | \nNo. of Districts |  | 45 | 50 | 5 |  |  | \nNo. of Sub-Districts |  | 259 | 342 | 83 |  |  | \nNo. of Towns |  | 394 | 476 | 83 |  |  | \nNo. of Statutory Towns |  | 339 | 364 | 26 |  |  | \nNo. of Census Towns |  | 55 | 112 | 57 |  |  | \nNo. of Villages |  | 55,393 | 54,903 | (490) |  |  | \nTotal population |  | Absolute |  |  | Percentage |  | \n |  | Total | Rural | Urban | Total | Rural | Urban\n | Persons | 72,626,809 | 52,557,404 | 20,069,405 | 100.0 | 72.4 | 27.6\n | Males | 37,612,306 | 27,149,388 | 10,462,918 | 100.0 | 72.2 | 27.8\n | Females | 35,014,503 | 25,408,016 | 9,606,487 | 100.0 | 72.6 | 27.4"
+    },
+    {
+     "ref": "S7",
+     "document": "madhya_pradesh",
+     "page": 29,
+     "text": "Statement 4 : Density of population (per Sq. Km.) by residence : 2001-2011. MADHYA PRADESH: Population density 2011, total: 236"
+    },
+    {
+     "ref": "S8",
+     "document": "madhya_pradesh",
+     "page": 33,
+     "text": "Statement 6 : Sex Ratio (number of females per 1000 males) by residence : 2001-2011. MADHYA PRADESH: Sex ratio 2011, total: 931"
+    },
+    {
+     "ref": "S11",
+     "document": "madhya_pradesh",
+     "page": 11,
+     "text": "- The Effective Literacy Rate in India is 73.0% (Rural- 67.8%; Urban- 84.1%). There has been an increase of 8.2 percentage points (9.1 percentage points in rural areas and 4.2 percentage points in urban areas) during the last decade.\nThe effective literacy rate in Madhya Pradesh is 69.3% (Rural-63.9%; Urban- 82.8%) marking an increase of 5.6 percentage points (6.1 percentage points in rural areas and 3.4 percentage points in urban areas) during the last decade.\n- Male Literacy : The male Literacy rate in India is 80.9% (Rural-77.2%; Urban-88.8%). The highest male literacy rate in rural areas is returned from Kerala (95.4%), while the lowest is returned from Arunachal Pradesh (67.4%). In urban areas, the lowest male literacy rate is returned from Uttar Pradesh (80.4%) and the highest is in Mizoram (98.0%).\nIn Madhya Pradesh, the male literacy rate is 78.7% (Rural- 74.7%; urban 88.7%). The highest male literacy rate in rural areas is in Bhind (84.8%), while the lowest is in Alirajpur (37.9%). In urban areas, the lowest male literacy rate is in Tikamgarh (82.2%) and the highest is in Seoni (93.3%)."
+    }
+   ],
+   "tools": [
+    "search_docs",
+    "query_facts",
+    "run_python",
+    "search_docs"
+   ],
+   "skills": [],
+   "code_runs": [
+    "error"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"- **Administrative units**: The 2011 census covered **50 districts** (up from 45 in 2001), 342 sub\u2011districts (tahsil), 476 towns (364 statutory + 112 census) and 54\u202f903 villages.\u202f[S2]\u202f[S5]\": 54, 903 is not in S2, S5.\n- \"- **Population**: Total population was **72\u202f626\u202f809** persons, with 72.4\u202f% rural and 27.6\u202f% urban.\u202f[S5]\": 626, 809 is not in S5.\n- \"- **Sex ratio**: **931 females per 1\u202f000 males** (total population).\u202f[S8]\": 1, 000 is not in S8.\n- \"- **Literacy rate**: **69.3\u202f%** of the population aged\u202f7\u202fand above were literate (overall).\u202f[S9]\": 7 is not in S9.\n- \"These figures summarise the main demographic and administrative highlights presented in the Madhya\u202fPradesh 2011 District Report.\": This claim has no reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support.",
+    "The citation check rejected this answer:\n- \"- Administrative units: 50 districts, 342 sub\u2011districts (tahsil), 476 towns (364 statutory + 112 census) and 54\u202f903 villages\u202f[S2].\": 54, 903 is not in S2.\n- \"- Total population: 72\u202f626\u202f809 persons, 72.4\u202f% rural and 27.6\u202f% urban\u202f[S5].\": 626, 809 is not in S5.\n- \"- Sex ratio: 931 females per 1\u202f000 males\u202f[S8].\": 1, 000 is not in S8.\n- \"- Literacy rate: 69.3\u202f% of the population aged\u202f7\u202fand above\u202f[S9].\": 7 is not in S9.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 78.0,
+   "usage": {
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "model_calls": 7,
+    "tool_calls": 4,
+    "input_tokens": 49470,
+    "cached_tokens": 31680,
+    "output_tokens": 5193,
+    "cost_usd": null
+   }
+  }
+ ]
+}

@@ -24,7 +24,7 @@ Each point of the assignment, the questions that test it, and what is still not 
 ## Not covered
 
 - **Independent answers for v4.** Claude read them from the PDF pages. Three fresh agents checked v1 to v3.
-- **Claims without numbers.** The scorer can't tell if a description is true. An LLM judge is planned for phase 6.
+- **Claims without numbers.** The scorer can't tell if a description is true. An LLM judge is built (`evals/judge/`), but not used until it agrees with hand labels.
 - **How good a chart looks.** Only its type and values are checked.
 - **Summaries beyond their listed facts.** A summary with the right figures and a poor choice of emphasis passes.
 - **Very long chats.** The longest has nine questions.

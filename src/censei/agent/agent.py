@@ -16,7 +16,9 @@ from censei.verify import citations
 ANSWER_RETRIES = 2
 CENSUS_WORDS = re.compile(
     r"\b(?:litera\w+|population|sex ratio|gender ratio|decadal|densit\w+|scheduled|castes?|tribes?|"
-    r"tribal|workers?|cultivators?|labourers?|households?|districts?|villages?|towns?|urban|rural)\b",
+    r"tribal|workers?|cultivators?|labourers?|households?|districts?|villages?|towns?|urban|rural|"
+    r"india|inhabitants?|residents?|(?:people|persons|women|men|children)\s+(?:are|live|living|in)|"
+    r"how many (?:people|persons|women|men|children))\b",
     re.I,
 )
 NOT_AN_ANSWER = (
@@ -41,6 +43,8 @@ SEARCH_FIRST = (
     "search_docs. For years before 2001, or a trend, set include_charts."
 )
 WHICH_ONE = "Which figure do you mean, and for which district or state?"
+NOT_SHOWN = "The drafted answer was held back because no source backed it up."
+PARTLY_SHOWN = "Part of this answer was removed because no source backed it up."
 NOTHING_LEFT = (
     "I found related material, but I couldn't back up an answer with the text of the reports, "
     "so I'd rather not give one."
@@ -152,6 +156,7 @@ async def check_answer(ctx: RunContext[Deps], draft: Draft) -> Draft:
     )
     if is_plan or not draft.text.strip():
         if ctx.last_attempt:
+            deps.warnings.append(NOT_SHOWN)
             return Draft(status=AnswerStatus.REFUSED, text=NOTHING_LEFT)
         deps.rejections.append(NOT_AN_ANSWER)
         raise ModelRetry(NOT_AN_ANSWER)
@@ -176,22 +181,28 @@ async def check_answer(ctx: RunContext[Deps], draft: Draft) -> Draft:
     if not ctx.last_attempt:
         raise ModelRetry(message.strip())
 
+    shown = [a for a in draft.artifacts if a in artifacts]
+    if not problems:  # every line has its source, and only a chart or table it named is missing
+        deps.warnings.append("A chart or table that this answer mentions wasn't made.")
+        return draft.model_copy(update={"artifacts": shown})
     kept = citations.keep_supported(
         draft.text, draft.status, evidence, deps.question, said, pages=pages
     )
-    return _last_resort(deps, draft, kept, [a for a in draft.artifacts if a in artifacts])
+    return _last_resort(deps, draft, kept, shown)
 
 
 def _last_resort(deps: Deps, draft: Draft, kept: str, shown: list[str]) -> Draft:
     """No tries left: what to say with only the lines that passed."""
     if draft.status == AnswerStatus.NEEDS_CLARIFICATION:
-        return Draft(status=draft.status, text=kept or WHICH_ONE)
-    if draft.status == AnswerStatus.NO_CLAIM and kept:
-        return Draft(status=AnswerStatus.NO_CLAIM, text=kept, artifacts=shown)
-    if not citations.refs_in(kept) and not shown:
-        return Draft(status=AnswerStatus.REFUSED, text=NOTHING_LEFT)
-    deps.warnings.append("Part of this answer was removed because no source backed it up.")
-    return Draft(status=AnswerStatus.PARTIAL, text=kept, artifacts=shown)
+        left = Draft(status=draft.status, text=kept or WHICH_ONE)
+    elif draft.status == AnswerStatus.NO_CLAIM and kept:
+        left = Draft(status=draft.status, text=kept, artifacts=shown)
+    elif citations.refs_in(kept) or shown:
+        left = Draft(status=AnswerStatus.PARTIAL, text=kept, artifacts=shown)
+    else:
+        left = Draft(status=AnswerStatus.REFUSED, text=NOTHING_LEFT)
+    deps.warnings.append(NOT_SHOWN if left.text in {WHICH_ONE, NOTHING_LEFT} else PARTLY_SHOWN)
+    return left
 
 
 def _said(deps: Deps, draft: Draft) -> str:

@@ -3,6 +3,7 @@
 uvicorn --factory censei.api.app:create_app
 """
 
+import asyncio
 import contextlib
 import uuid
 from collections.abc import AsyncIterator, Awaitable, Callable
@@ -11,7 +12,7 @@ import structlog
 from fastapi import FastAPI, Request, Response
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
-from censei import auth
+from censei import auth, telemetry
 from censei.agent.models import NoProviderKeyError, build_model
 from censei.agent.run import CensusAgent
 from censei.api.routes import router
@@ -33,6 +34,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(title="Censei", lifespan=lambda app: lifespan(app, chosen))
     app.include_router(router)
     app.middleware("http")(add_request_id)
+    app.state.traces = telemetry.start(app)
     return app
 
 
@@ -41,6 +43,7 @@ async def lifespan(app: FastAPI, settings: Settings) -> AsyncIterator[None]:
     structlog.configure(
         processors=[
             structlog.contextvars.merge_contextvars,
+            telemetry.add_trace_id,
             structlog.processors.add_log_level,
             structlog.processors.TimeStamper(fmt="iso"),
             structlog.processors.format_exc_info,
@@ -60,17 +63,17 @@ async def lifespan(app: FastAPI, settings: Settings) -> AsyncIterator[None]:
         pages=PageImages(settings.data_dir / "pages"),
         demo_email=settings.demo_email if settings.demo_user else None,
     )
-    if settings.demo_user:
-        with contextlib.suppress(auth.EmailTakenError):
-            async with sessions.begin() as db:
-                password = settings.demo_password.get_secret_value()
-                await auth.register(db, settings.demo_email, password)
+    password = settings.demo_password.get_secret_value() if settings.demo_user else None
+    async with sessions.begin() as db:
+        await auth.set_demo(db, settings.demo_email, password)
     try:
         yield
     finally:
         await runs.stop_all()
         await sandbox.close()
         await engine.dispose()
+        if app.state.traces:
+            await asyncio.to_thread(app.state.traces.shutdown)  # sends what is still waiting
 
 
 def build_chat(
@@ -91,6 +94,7 @@ def build_chat(
         sandbox=sandbox,
         skills=settings.skills_dir,
         workspaces=settings.workspace_dir,
+        questions_per_minute=settings.questions_per_minute,
     )
 
 

@@ -25,6 +25,7 @@ from censei.chat import (
     NEW_TITLE,
     SessionBusyError,
     SessionNotFoundError,
+    TooManyQuestionsError,
     delete_session,
     steps_of,
 )
@@ -35,6 +36,9 @@ from censei.verify.citations import claims_in, refs_in
 from censei.workspace import Workspace
 
 router = APIRouter()
+
+# Not `restart`: that keeps the old settings.
+SET_A_KEY = "Put ANTHROPIC_API_KEY in .env, then run: docker compose up -d api"
 
 
 # --- Accounts
@@ -190,7 +194,7 @@ async def accepted(
 ) -> AsyncIterator[Step]:
     """Runs before the stream starts, so that a problem is a proper HTTP error."""
     if shared.chat is None:
-        raise HTTPException(503, "No model key is set. Set ANTHROPIC_API_KEY and restart.")
+        raise HTTPException(503, f"No model key is set. {SET_A_KEY}")
     try:
         asked = await shared.chat.ask(
             user.id, session_id, body.question, idempotency_key or str(uuid.uuid4())
@@ -199,6 +203,10 @@ async def accepted(
         raise HTTPException(404, "There is no such conversation.") from None
     except SessionBusyError:
         raise HTTPException(409, "Still answering your last question.") from None
+    except TooManyQuestionsError:
+        raise HTTPException(
+            429, "That's a lot of questions. Please wait a minute.", headers={"Retry-After": "60"}
+        ) from None
     if asked.is_new:
         shared.runs.start(shared.chat, asked)
     return shared.chat.follow(asked.turn_id)
@@ -299,7 +307,7 @@ async def ready(shared: Shared, response: Response) -> schemas.Readiness:
         ("Database", connected, "docker compose up -d db"),
         ("Reports loaded", loaded > 0, "docker compose up migrate"),
         ("Code sandbox", sandbox, "docker compose up -d sandbox"),
-        ("Model key", shared.chat is not None, "Set ANTHROPIC_API_KEY, then restart the api"),
+        ("Model key", shared.chat is not None, SET_A_KEY),
     ]
     checks = [schemas.Check(name=n, ok=ok, fix=None if ok else fix) for n, ok, fix in results]
     all_ok = all(check.ok for check in checks)

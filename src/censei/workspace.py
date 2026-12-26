@@ -5,7 +5,6 @@
     runs/01.py, 01.out   code it ran, and what came out
     artifacts/A1/        a chart or table, the code behind it, and where its numbers came from
     history.md           the conversation so far, rewritten after each turn
-    traces/turn_01.jsonl every step taken to answer a question
 
 Postgres stays the permanent record of messages, evidence and ownership.
 """
@@ -87,7 +86,7 @@ class Workspace:
         return str((folder / file_name).relative_to(self.folder))
 
     def write(self, name: str, text: str) -> None:
-        """For files the system keeps for the agent: the history and the traces."""
+        """For files the system keeps for the agent, such as the history."""
         path = self.path(name)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text)

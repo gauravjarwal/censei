@@ -14,6 +14,11 @@ from censei.config import Settings
 
 MAX_OUTPUT_TOKENS = 8_000
 REQUEST_TIMEOUT_SECONDS = 60.0
+# The SDK would try a silent Claude three times. At 60 seconds each, that is all the time a question
+# gets, so the backup would never be asked. The slowest calls in the evals took about 13 seconds.
+CLAUDE_TIMEOUT_SECONDS = 30.0
+CLAUDE_RETRIES = 1
+LONGEST_WAIT_SECONDS = 5.0
 
 
 class NoProviderKeyError(RuntimeError):
@@ -26,14 +31,32 @@ class NoProviderKeyError(RuntimeError):
 APPEND_ONLY = ModelProfile(supports_inline_system_prompts=True, needs_sealed_system_blocks=False)
 
 
+async def no_long_waits(response: httpx2.Response) -> None:
+    """The providers' SDKs wait as long as a rate limit tells them to, even minutes, and more than
+    once. Past a few seconds, the backup or a clear error is better."""
+    asked = response.headers.get("retry-after", "0")
+    if not asked.isdigit() or int(asked) > LONGEST_WAIT_SECONDS:  # it can also be a date
+        response.headers["x-should-retry"] = "false"
+
+
+def http(transport: httpx2.AsyncBaseTransport | None = None) -> httpx2.AsyncClient:
+    return httpx2.AsyncClient(
+        transport=transport,
+        timeout=REQUEST_TIMEOUT_SECONDS,
+        event_hooks={"response": [no_long_waits]},
+    )
+
+
 def claude(name: str, api_key: str, http_client: httpx2.AsyncClient | None = None) -> Model:
+    provider = AnthropicProvider(api_key=api_key, http_client=http_client or http())
+    provider.client.max_retries = CLAUDE_RETRIES
     return AnthropicModel(
         name,
-        provider=AnthropicProvider(api_key=api_key, http_client=http_client),
+        provider=provider,
         profile=APPEND_ONLY,
         settings=AnthropicModelSettings(
             max_tokens=MAX_OUTPUT_TOKENS,
-            timeout=REQUEST_TIMEOUT_SECONDS,
+            timeout=CLAUDE_TIMEOUT_SECONDS,
             anthropic_effort="medium",
             # Readable summaries of the model's reasoning, for the trace viewer.
             anthropic_thinking_display="summarized",
@@ -44,11 +67,14 @@ def claude(name: str, api_key: str, http_client: httpx2.AsyncClient | None = Non
     )
 
 
-def nvidia(name: str, api_key: str) -> Model:
+def nvidia(name: str, api_key: str, http_client: httpx2.AsyncClient | None = None) -> Model:
     return OpenAIChatModel(
         name,
         provider=OpenAICompatibleProvider(
-            "nvidia", base_url="https://integrate.api.nvidia.com/v1", api_key=api_key
+            "nvidia",
+            base_url="https://integrate.api.nvidia.com/v1",
+            api_key=api_key,
+            http_client=http_client or http(),
         ),
         settings=ModelSettings(max_tokens=MAX_OUTPUT_TOKENS, timeout=REQUEST_TIMEOUT_SECONDS),
     )

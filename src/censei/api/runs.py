@@ -12,6 +12,7 @@ import uuid
 import structlog
 
 from censei.chat import Asked, Chat
+from censei.telemetry import tracer
 
 HEARTBEAT_SECONDS = 1.0
 
@@ -49,7 +50,11 @@ async def _run(chat: Chat, asked: Asked) -> None:
 
 
 async def _answer(chat: Chat, asked: Asked) -> None:
-    with contextlib.suppress(asyncio.CancelledError):  # it has saved itself as cancelled
+    ids = {"censei.turn_id": str(asked.turn_id), "censei.session_id": str(asked.session_id)}
+    with (
+        tracer.start_as_current_span("answer a question", attributes=ids),
+        contextlib.suppress(asyncio.CancelledError),  # it has saved itself as cancelled
+    ):
         async for _ in chat.answer(asked):
             pass
 

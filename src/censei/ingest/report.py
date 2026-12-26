@@ -127,14 +127,25 @@ def is_header(row: list[str]) -> bool:
     return not any(re.search(r"\d", re.sub(r"\b(19|20)\d\d\b", "", cell)) for cell in row[1:])
 
 
+def fills(row: list[str], header: str) -> bool:
+    """Has a value for each kind of column, such as Total, Rural and Urban."""
+    kinds = {name for name in header.split(" | ")[1:] if name.strip()}
+    return sum(bool(cell.strip()) for cell in row[1:]) >= len(kinds)
+
+
 def table_chunks(rows: list[list[str]], caption: str) -> list[str]:
     """A table as text, in pieces that each start with the caption and the headers that apply.
 
     Some tables change their headers partway down. Repeating the first one on every piece would
     put values under the wrong column, such as a rural figure under "2011".
+
+    A row between sections that doesn't fill the section's columns goes back to the ones the table
+    began with. Madhya Pradesh prints "Child Sex Ratio | 932 | 918" below Total, Rural and Urban,
+    but means 2001 and 2011. Karnataka gives three values there, and means the section's columns.
     """
     pieces: list[list[str]] = [[]]
     header: list[str] = []
+    first_header: list[str] = []
     after_values = True
     for row in rows:
         line = " | ".join(row)
@@ -142,6 +153,9 @@ def table_chunks(rows: list[list[str]], caption: str) -> list[str]:
             header = [line] if after_values else [*header, line]
             after_values = False
             continue
+        first_header = first_header or header
+        if after_values and row[0] and header != first_header and not fills(row, header[-1]):
+            header, after_values = first_header, False
         starts_section = not after_values
         after_values = True
         if len(pieces[-1]) + (len(header) if starts_section else 0) >= MAX_CHUNK_ROWS:

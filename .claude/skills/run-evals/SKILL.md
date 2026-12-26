@@ -5,7 +5,7 @@ description: Run the evals and compare with the baseline. Use after changing a p
 
 # Run evals
 
-The commands arrive in phases 2 and 4. If one doesn't exist yet, say so. Don't invent a result.
+If a command fails, say so. Don't invent a result.
 
 1. `make eval-fast` first. It is free. Stop and fix if it fails.
 2. `make eval-smoke` for a quick check with the real model.

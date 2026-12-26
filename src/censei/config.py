@@ -3,7 +3,7 @@
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import SecretStr, field_validator
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import URL
 
@@ -26,6 +26,9 @@ class Settings(BaseSettings):
     """A shared account, so that anyone can try the system without registering."""
     demo_email: str = "demo@example.com"
     demo_password: SecretStr = SecretStr("census-demo")
+
+    questions_per_minute: int = Field(default=20, ge=1)
+    """For each user. The demo account counts as one user."""
 
     postgres_host: str = "localhost"
     postgres_port: int = 5433
