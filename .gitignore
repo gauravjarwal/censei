@@ -25,3 +25,6 @@ __pycache__/
 dist/
 
 .DS_Store
+
+# What real users wrote
+evals/private/

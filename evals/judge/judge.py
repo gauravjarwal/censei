@@ -119,14 +119,14 @@ async def run(records: list[dict[str, Any]], name: str) -> dict[str, Any]:
     verdicts, cost = await judge([c for _, c in claims], model_named(name))
     judged = [(r, c, v) for (r, c), v in zip(claims, verdicts, strict=True)]
     out: dict[str, Any] = {"model": name, "cost_usd": round(cost, 4)}
-    for split in ("dev", "test"):
+    for split in dict.fromkeys(r["split"] for r, _, _ in judged):
         good = [v.verdict == "supported" for r, _, v in judged if r["split"] == split]
         if good:
             out[split] = {"supported": round(statistics.mean(good), 3), "claims": len(good)}
     out["unsupported"] = [
         {"id": c.id, "claim": c.text, "reason": v.reason}
         for r, c, v in judged
-        if v.verdict == "unsupported" and r["split"] == "dev"
+        if v.verdict == "unsupported" and r["split"] != "test"
     ]
     return out
 
