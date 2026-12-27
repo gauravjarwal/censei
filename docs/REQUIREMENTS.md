@@ -23,15 +23,15 @@ Everything the assignment asks for, where it is met, and what proves it.
 | R11 | Handle queries, summaries and artifacts differently | `skills/` | test | done |
 | R12 | Declarative markdown instructions the agent discovers at runtime | `skills/` | test | done |
 | R13 | Local filesystem as working memory: notes, artifacts, history, intermediate state | `agent/` | test | done |
-| R14 | Clear hand-offs between tools, agent and LLM | `contracts.py` | file:DESIGN.md | open |
+| R14 | Clear hand-offs between tools, agent and LLM | `contracts.py` | file:DESIGN.md | done |
 | R15 | Tests for code execution, retrieval, citations and tools | `tests/` | test | done |
 | R16 | Typed contracts between components | `contracts.py` | test | done |
 | R17 | Modular structure that is easy to navigate | `src/censei/` | test | done |
 | R18 | `docker compose up` starts the full system | `docker-compose.yml` | file:docs/proof/clean_clone.md | open |
 | R19 | See which calls fired, what they returned and which tools ran | `turn_steps` table, `telemetry.py`, `ui/` | test | done |
 | R20 | Pinned dependencies | `uv.lock`, image digests | test | done |
-| R21 | README, and a DESIGN.md that explains decisions and corners cut | | file:README.md + file:DESIGN.md | open |
-| R22 | Failure analysis: 3 inputs, root cause, proposed fix | | file:FAILURE_ANALYSIS.md | open |
+| R21 | README, and a DESIGN.md that explains decisions and corners cut | | file:README.md + file:DESIGN.md | done |
+| R22 | Failure analysis: 3 inputs, root cause, proposed fix | | file:FAILURE_ANALYSIS.md | done |
 | R23 | Quick to set up and run on another machine | `README.md` | file:docs/proof/clean_clone.md | open |
 | R24 | Walkthrough video of about 5 minutes | | file:docs/proof/video.md | open |
 | R25 | All six example questions from the assignment work | | eval:brief_examples | done |

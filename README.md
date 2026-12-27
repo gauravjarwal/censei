@@ -48,6 +48,8 @@ You also need [uv](https://docs.astral.sh/uv/) and `make`.
 
 | File | Holds |
 |---|---|
+| [DESIGN.md](DESIGN.md) | Why it is built this way, how well it works, and the corners we cut |
+| [FAILURE_ANALYSIS.md](FAILURE_ANALYSIS.md) | Three questions where it breaks, why, and how to fix it |
 | [docs/TECH_SPEC.md](docs/TECH_SPEC.md) | How it is built |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | What was chosen, why, and what was rejected |
 | [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) | Each requirement and its proof |
