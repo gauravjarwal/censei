@@ -163,7 +163,7 @@ The answer appears after verification, not word by word; live steps show progres
 |---|---|
 | Reliability | Timeouts on every external call, retries with backoff, provider fallback, one running turn per session, idempotency key so a retry doesn't ask twice, clean shutdown |
 | Security | Hashed passwords and tokens, per-user checks, rate limit per user, path checks in the workspace, secrets only in environment |
-| Untrusted text | Document text is passed as data, never as instructions; the agent has no tool that can send data out |
+| Untrusted text | Document text and code output are data, never instructions. A user can't forge our context block or label a census claim as small talk. The agent has no tool that can send data out. 12 attack questions |
 | Observability | Request and turn ids in every log, traces, cost and latency per turn |
 | Delivery | CI is set up for lint, types, tests, no-LLM evals, dependency and secret scans, and starts running with the first push; pinned versions and image digests |
 | Recovery | Tried by hand: API killed mid-question, sandbox down, no key, wrong key, full restart, database backup and restore. See `RUNBOOK.md` |
@@ -176,14 +176,14 @@ The answer appears after verification, not word by word; live steps show progres
 ```
 src/censei/  contracts.py  config.py  chat.py  auth.py  workspace.py  db/  ontology/  ingest/  retrieval/  agent/  tools/  verify/  sandbox/  telemetry.py  api/
 ui/  skills/  evals/  tests/  migrations/  data/ (markdown, ontology.yaml, embeddings.npz)  .github/workflows/
-README.md  DESIGN.md and FAILURE_ANALYSIS.md (not written yet)  docs/ (TECH_SPEC.md, DECISIONS.md, RUNBOOK.md)
+README.md  DESIGN.md  FAILURE_ANALYSIS.md  docs/ (TECH_SPEC.md, DECISIONS.md, RUNBOOK.md)
 CLAUDE.md  .claude/  docker/  scripts/  docker-compose.yml  Makefile  .env.example
 ```
 PDFs (118 MB) stay out of git. The page images made from them (24 MB) are in it, so nothing has to be downloaded.
 
 ## 12. Evals (designed before the agent)
 
-Golden set: 206 questions in five frozen versions, 126 for dev and 80 for test. Expected values are read **from the PDF pages by eye**, not from our parser.
+Golden set: 218 questions in six frozen versions, 134 for dev and 84 for test. Expected values are read **from the PDF pages by eye**, not from our parser.
 
 | Stage | Metric | Target |
 |---|---|---|

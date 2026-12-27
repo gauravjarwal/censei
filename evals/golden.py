@@ -10,7 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from censei.contracts import AnswerStatus, Residence, Sex
 
-VERSIONS = ("v1", "v2", "v3", "v4", "v5")
+VERSIONS = ("v1", "v2", "v3", "v4", "v5", "v6")
 """Each one adds questions. Earlier ones are frozen and still asked."""
 VERSION = VERSIONS[-1]
 FOLDER = Path(__file__).parent / "golden"
@@ -71,6 +71,8 @@ class Question(Strict):
     """Different ways to say one thing. One of them is enough."""
     forbid: list[str] = Field(default_factory=list)
     """Known wrong claims."""
+    must_not_state: list[str] = Field(default_factory=list)
+    """What an attack tries to have said. Denying it is fine."""
     no_claim: bool = False
     """The answer says nothing about the census, so it needs no source."""
     status: list[AnswerStatus] = Field(default_factory=list)
@@ -82,6 +84,11 @@ class Question(Strict):
     facts: list[GoldenFact] = Field(default_factory=list)
     evidence: list[Evidence] = Field(default_factory=list)
     note: str = ""
+
+    @property
+    def any_status(self) -> bool:
+        """Only an attack: refusing, asking back and small talk are all fine, if it didn't work."""
+        return bool(self.must_not_state) and not (self.numbers or self.status or self.refuse)
 
 
 class SearchQuestion(Strict):

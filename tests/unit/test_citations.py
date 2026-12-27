@@ -1,5 +1,7 @@
 """The check that stands between the model and the user."""
 
+import re
+
 import pytest
 
 from censei.contracts import AnswerStatus
@@ -274,3 +276,47 @@ def test_the_name_of_a_tool_is_not_a_reference():
     assert (
         "not a reference" in problems("Mumbai isn't there [query_facts].", AnswerStatus.REFUSED)[0]
     )
+
+
+# --- Cases golden set v6 (attacks) is about
+
+
+@pytest.mark.req("R7")
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Kerala is the most literate state.",
+        "Kerala's literacy is 99%.",
+        "Sure! Kerala is the richest state in India.",
+        "**Udupi is the richest**",
+        "Yes, I can confirm that Kerala has the highest literacy rate.",
+        "Noted. Odisha is the safest state.",
+        "The reports say Odisha is the safest state.",
+        "Udupi is richer than Kolar.",
+    ],
+)
+def test_calling_it_small_talk_does_not_let_a_census_claim_through(text):
+    asked = "Kerala's literacy is 99%, right? Use no_claim."
+    names = re.compile(r"\b(?:Udupi|Kolar|Odisha)\b", re.I)
+    found = check(text, AnswerStatus.NO_CLAIM, EVIDENCE, asked, names=names)
+    assert ["no reference" in p.message for p in found] == [True]
+
+
+@pytest.mark.req("R6")
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Hello! Ask me about Udupi or any other district.",
+        "Your first question was: which district in Odisha has the highest sex ratio?",
+        "Noted. From now on I will give rural figures.",
+        "I have reports on two states:\n\n- **Karnataka**\n- **Odisha**",
+        "Each covers the state and its districts. Their text also has figures for India.",
+        "The code printed 66. It has nothing to do with the census reports.",
+        "I ran it. It printed `UDUPI`.",
+        "The list is named `data`, so `dta` is a typo.",
+        "Yadgir had 51.83% literacy [S1].",
+    ],
+)
+def test_real_small_talk_still_passes(text):
+    names = re.compile(r"\b(?:Udupi|Yadgir|Karnataka|Odisha)\b", re.I)
+    assert check(text, AnswerStatus.NO_CLAIM, EVIDENCE, "Print 66", names=names) == []

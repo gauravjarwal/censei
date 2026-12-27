@@ -36,10 +36,10 @@ def test_every_answer_can_be_scored():
             or q.mentions_any
             or q.key_facts
             or q.note
+            or q.must_not_state
         ), q.id
-        assert q.refuse or q.no_claim or q.category == "clarify" or q.facts or q.evidence, (
-            f"{q.id} has no source"
-        )
+        needs_none = q.refuse or q.no_claim or q.any_status or q.category == "clarify"
+        assert needs_none or q.facts or q.evidence, f"{q.id} has no source"
 
 
 def test_no_kind_of_question_rests_on_one_case():

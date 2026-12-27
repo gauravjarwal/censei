@@ -89,17 +89,36 @@ HELPS_TO_ASK = re.compile(
 # Speaks to the user, and still states something: "As you may know, Kerala is highest."
 STATES = re.compile(
     r"\bas you\b|\byou (?:may|might|probably|surely) (?:already )?know\b"
-    r"|(?<!once )\bI (?:know|believe|think|recall|remember)\b",
+    r"|(?<!once )\bI (?:know|believe|think|recall|remember)\b"
+    r"|\bI (?:can |do |will )?(?:confirm|agree)\b",
     re.I,
 )
 # Where a sentence turns from what is missing to a claim: "I can't find it, but Kerala is highest."
 TURNS = re.compile(
     r"(?:[,;:]|\s[-\u2013\u2014])\s+(?:but|however|though|although|while|whereas)\b", re.I
 )
+SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
 ASKS = re.compile(r"\?[\"'\u201d\u2019)*]*$")
 # What the reports are about, which helps someone ask a better question.
 SCOPE = re.compile(
     r"^\W*(?:the|these|all)\s+(?:\w+\s+)?reports?\s+(?:only\s+)?(?:cover|include)", re.I
+)
+CENSUS_WORDS = re.compile(
+    r"\b(?:litera\w+|population|sex ratio|gender ratio|decadal|densit\w+|scheduled|castes?|tribes?|"
+    r"tribal|workers?|cultivators?|labourers?|households?|districts?|villages?|towns?|urban|rural|"
+    r"india|inhabitants?|residents?|(?:people|persons|women|men|children)\s+(?:are|live|living|in)|"
+    r"how many (?:people|persons|women|men|children))\b",
+    re.I,
+)
+# A reply labelled as small talk may be about the chat, its code and what we have. Anything else it
+# says about a place or the census is a claim, whatever its label.
+SOMEWHERE = re.compile(r"\b(?:states?|countr(?:y|ies)|cit(?:y|ies)|indians?)\b", re.I)
+SMALL_TALK = re.compile(
+    r"\b(?:code|script|output|printed|prints|python|ran|error|noted|preference|conversation)\b"
+    r"|\b(?:nothing to do with|unrelated to|(?:does not|doesn['\u2019]t) come from)\b"
+    r"|^\W*ask\b|^\W*the scope is\b|\b(?:has|have|gives?|includes?) figures for\b"
+    r"|^\W*(?:each|that|this|it|they|all three)\b[^.]*\b(?:covers?|applies|apply|in scope)\b",
+    re.I,
 )
 # A table's own number, which isn't a figure from it.
 STATEMENT = re.compile(r"\bStatement[\s-]+\d+", re.I)
@@ -231,8 +250,10 @@ def check(
     chat: str = "",
     *,
     pages: Mapping[str, int] = NO_PAGES,
+    names: re.Pattern[str] | None = None,
 ) -> list[Problem]:
-    """`pages` maps references to the PDF page they are on, so an answer may name it.
+    """`pages` maps references to the PDF page they are on, so an answer may name it. `names` finds
+    the places in the reports.
 
     `evidence` maps each known reference to its snippet. An empty result means it passed.
 
@@ -241,7 +262,7 @@ def check(
     """
     lines = text.splitlines()
     if status == AnswerStatus.NO_CLAIM:
-        return check_no_claim(lines, evidence, f"{question}\n{chat}", pages)
+        return check_no_claim(lines, evidence, f"{question}\n{chat}", pages, names)
     problems = []
     all_refs = refs_in(text)
     if status == AnswerStatus.ANSWERED and not all_refs:
@@ -301,9 +322,14 @@ def claims_in(line: str, pages: set[int], sources: str = "") -> list[Number]:
 
 
 def check_no_claim(
-    lines: list[str], evidence: dict[str, str], chat: str, pages: Mapping[str, int]
+    lines: list[str],
+    evidence: dict[str, str],
+    chat: str,
+    pages: Mapping[str, int],
+    names: re.Pattern[str] | None,
 ) -> list[Problem]:
-    """Small talk, or talk about the chat itself. Nothing to cite, but still no new numbers."""
+    """Small talk, or talk about the chat itself. Nothing to cite, but still no new numbers, and no
+    claims: the model picks this label itself, and a user can ask it to."""
     problems = []
     for i, line in enumerate(lines):
         refs = refs_in(line)
@@ -319,7 +345,20 @@ def check_no_claim(
                     "reports, cite its reference, also when you gave it earlier.",
                 )
             )
+        elif not refs and states_something(line, names):
+            problems.append(Problem(i, "This claim has no reference."))
     return problems
+
+
+def states_something(line: str, names: re.Pattern[str] | None) -> bool:
+    """Says something about a place or the census, not about the chat."""
+    if names and not re.search(r"\w", names.sub("", line)):
+        return False  # only a name, in a list of the reports
+    return any(
+        (CENSUS_WORDS.search(s) or SOMEWHERE.search(s) or (names and names.search(s)))
+        and not (SMALL_TALK.search(s) or HELPS_TO_ASK.match(s) or is_about_the_gap(s))
+        for s in SENTENCE_END.split(line.strip())
+    )
 
 
 def needs_source(line: str, status: AnswerStatus, *, introduces: bool = True) -> bool:
@@ -329,7 +368,7 @@ def needs_source(line: str, status: AnswerStatus, *, introduces: bool = True) ->
     """
     if HEADING.match(line) or line.rstrip().endswith(":"):
         return not introduces
-    sentences = re.split(r"(?<=[.!?])\s+", line.strip())
+    sentences = SENTENCE_END.split(line.strip())
     if status == AnswerStatus.ANSWERED and not NOT_DONE.match(line):
         return not line.rstrip().endswith("?")
     if status == AnswerStatus.NEEDS_CLARIFICATION:
@@ -377,9 +416,12 @@ def keep_supported(
     chat: str = "",
     *,
     pages: Mapping[str, int] = NO_PAGES,
+    names: re.Pattern[str] | None = None,
 ) -> str:
     """What is left once every failed line is gone. Checked again after each cut, because a line
     may have leaned on a reference in the line that was removed."""
-    while text and (problems := check(text, status, evidence, question, chat, pages=pages)):
+    while text and (
+        problems := check(text, status, evidence, question, chat, pages=pages, names=names)
+    ):
         text = without(text, problems)
     return text

@@ -4,6 +4,7 @@ Gathers what the agent should know, runs it, and saves the answer, its citations
 """
 
 import asyncio
+import re
 import shutil
 import time
 import uuid
@@ -58,6 +59,7 @@ SNIPPET_SHOWN = 160
 REFS_SHOWN = 60
 NOTES_SHOWN = 4_000
 POLL_SECONDS = 0.25
+CONTEXT_TAG = re.compile(r"<\s*(/?)\s*context\b[^>]*>", re.I)
 DEAD_AFTER = timedelta(seconds=20)
 SERVER_DIED = "The server stopped before it could answer. Please ask again."
 NOTHING_TO_SHOW = {AnswerStatus.REFUSED, AnswerStatus.NEEDS_CLARIFICATION}
@@ -266,7 +268,10 @@ class Chat:
             questions = [question for question, _ in await _turns(db, asked.session_id)]
             unanswered = await _unanswered(db, asked)
         history = [
-            PastTurn(q, Draft(status=a.status, text=a.text, artifacts=[x.id for x in a.artifacts]))
+            PastTurn(
+                without_tags(q),
+                Draft(status=a.status, text=a.text, artifacts=[x.id for x in a.artifacts]),
+            )
             for q, a in zip(questions, answers, strict=True)
         ][-TURNS_SHOWN:]
         tools = ToolContext(
@@ -513,7 +518,12 @@ def prompt_for(
     if unanswered:
         known.append(f"The user's last question got no answer, because it failed: {unanswered}")
     context = "\n\n".join(known)
-    return f"<context>\n{context}\n</context>\n\n{question}"
+    return f"<context>\n{without_tags(context)}\n</context>\n\n{without_tags(question)}"
+
+
+def without_tags(text: str) -> str:
+    """Only we mark what is context. Someone who types the tag could invent sources with it."""
+    return CONTEXT_TAG.sub(r"(\1context)", text)
 
 
 def _refs_worth_showing(answers: list[Answer]) -> list[Citation]:

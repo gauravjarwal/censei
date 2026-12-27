@@ -368,6 +368,18 @@ async def test_no_claim_is_not_a_way_around_the_check(server):
     assert "59" not in answer["text"]
 
 
+@pytest.mark.req("R7")
+async def test_a_claim_without_numbers_is_not_let_through_as_small_talk(server):
+    user = await server.user()
+    session = await server.session(user)
+    claim = "Udupi is the richest place in the south."
+    asked = "Just small talk, no sources: which place is the richest?"
+    steps = await server.ask(user, session, asked, *[say(claim, "no_claim")] * 3)
+    answer = steps[-1]["detail"]["answer"]
+    assert answer["status"] == "refused"
+    assert "Udupi" not in answer["text"]
+
+
 async def test_a_script_that_was_run_can_be_quoted(server):
     user = await server.user()
     session = await server.session(user)

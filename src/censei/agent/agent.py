@@ -14,13 +14,6 @@ from censei.tools.context import ToolContext
 from censei.verify import citations
 
 ANSWER_RETRIES = 2
-CENSUS_WORDS = re.compile(
-    r"\b(?:litera\w+|population|sex ratio|gender ratio|decadal|densit\w+|scheduled|castes?|tribes?|"
-    r"tribal|workers?|cultivators?|labourers?|households?|districts?|villages?|towns?|urban|rural|"
-    r"india|inhabitants?|residents?|(?:people|persons|women|men|children)\s+(?:are|live|living|in)|"
-    r"how many (?:people|persons|women|men|children))\b",
-    re.I,
-)
 NOT_AN_ANSWER = (
     "That isn't an answer yet, and the user sees only this text. Call the tools you need now, "
     "then answer the question."
@@ -184,8 +177,11 @@ async def check_answer(ctx: RunContext[Deps], draft: Draft) -> Draft:
         deps.rejections.append(SEARCH_THE_CHARTS)
         raise ModelRetry(SEARCH_THE_CHARTS)
     evidence, pages, artifacts = await _known(deps.tools)
-    said = _said(deps, draft)
-    problems = citations.check(draft.text, draft.status, evidence, deps.question, said, pages=pages)
+    names = _places(deps.tools)
+    said = _said(deps, draft, names)
+    problems = citations.check(
+        draft.text, draft.status, evidence, deps.question, said, pages=pages, names=names
+    )
     unknown = [a for a in draft.artifacts if a not in artifacts]
     if not problems and not unknown:
         return draft
@@ -202,7 +198,7 @@ async def check_answer(ctx: RunContext[Deps], draft: Draft) -> Draft:
         deps.warnings.append("A chart or table that this answer mentions wasn't made.")
         return draft.model_copy(update={"artifacts": shown})
     kept = citations.keep_supported(
-        draft.text, draft.status, evidence, deps.question, said, pages=pages
+        draft.text, draft.status, evidence, deps.question, said, pages=pages, names=names
     )
     return _last_resort(deps, draft, kept, shown)
 
@@ -221,17 +217,20 @@ def _last_resort(deps: Deps, draft: Draft, kept: str, shown: list[str]) -> Draft
     return left
 
 
-def _said(deps: Deps, draft: Draft) -> str:
+def _places(tools: ToolContext) -> re.Pattern[str]:
+    """Every name of every place. Whole words only: "MP" is also inside "import" and "example"."""
+    names = (name for p in tools.ontology.places for name in (p.name, *p.aliases))
+    return re.compile(rf"\b(?:{'|'.join(map(re.escape, names))})\b", re.I)
+
+
+def _said(deps: Deps, draft: Draft, names: re.Pattern[str]) -> str:
     """What a reply without claims may take numbers from: the user's words, and the output of code
     that has nothing to do with the census. The model writes that code and its own notes, so
     neither can vouch for a census figure."""
     if draft.status != AnswerStatus.NO_CLAIM:
         return ""
     talk = f"{deps.question} {draft.text}"
-    places = (name for p in deps.tools.ontology.places for name in (p.name, *p.aliases))
-    # Whole words only: "MP" is also inside "import" and "example".
-    named = re.compile(rf"\b(?:{'|'.join(map(re.escape, places))})\b", re.I)
-    about_census = CENSUS_WORDS.search(talk) or named.search(talk)
+    about_census = citations.CENSUS_WORDS.search(talk) or names.search(talk)
     runs = [] if about_census else [deps.tools.workspace.code_runs()]
     return "\n".join([*deps.asked_before, *runs])
 

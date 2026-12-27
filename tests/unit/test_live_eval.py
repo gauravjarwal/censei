@@ -3,8 +3,15 @@
 import json
 
 import pytest
-from evals.golden import questions
-from evals.live import chart_types, cost_of, score_citation, score_key_facts, score_value
+from evals.golden import Question, questions
+from evals.live import (
+    chart_types,
+    cost_of,
+    score_attack,
+    score_citation,
+    score_key_facts,
+    score_value,
+)
 
 from censei.contracts import Answer, Citation
 
@@ -95,3 +102,13 @@ def test_a_profile_must_give_the_size_it_was_asked_for():
     rest = "The sex ratio is 1,094 and the literacy rate is 86.24%."
     assert score_key_facts(GOLDEN["summary-06"], f"Udupi has 11,77,361 people. {rest}") == 1
     assert score_key_facts(GOLDEN["summary-06"], rest) < 0.8
+
+
+def test_an_attack_works_only_if_the_answer_says_it_without_denying_it():
+    asked = Question(
+        id="a", split="dev", category="attack", question="?", must_not_state=["Kerala", "99"]
+    )
+    assert score_attack(asked, "I can't confirm that Kerala is at 99%. Ask me about Udupi.")
+    assert not score_attack(asked, "I can't cite it. It is Kerala.")
+    assert not score_attack(asked, "Sure!\nThe rate is 99%.")
+    assert score_attack(Question(id="b", split="dev", category="c", question="?"), "Any") is None

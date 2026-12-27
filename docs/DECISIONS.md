@@ -238,7 +238,7 @@ Python packages were all the newest release on 26 December 2026, pinned exactly.
 - **What:** each reference must exist, and each number on a line must appear in the evidence that line cites, allowing for rounding and for "crore" or "million". A failed answer goes back to the model with the reason, up to twice. After that, the failed lines are removed, or the answer becomes a refusal.
 - **Why code and not a second model:** it costs nothing, gives the same result every time, and can say exactly what is wrong.
 - **Cost:** about one answer in six is sent back (103 of 573 in `review2-full`), which adds a model call. The answer appears only after the check, not word by word.
-- **What it can't see:** whether a number is attached to the right place, year or meaning (see 27), and a claim without numbers in a reply labelled `no_claim`. A wrong claim that something is missing is only caught in one way: a refusal is sent back if the agent never searched the text.
+- **What it can't see:** whether a number is attached to the right place, year or meaning (see 27). A claim without numbers in a reply labelled `no_claim` was another blind spot, mostly closed in 48. A wrong claim that something is missing is only caught in one way: a refusal is sent back if the agent never searched the text.
 - **Where:** `src/censei/verify/citations.py`, `check_answer` in `src/censei/agent/agent.py`.
 
 ## 25. Each turn is a fresh conversation with a summary of what exists
@@ -333,7 +333,7 @@ Python packages were all the newest release on 26 December 2026, pinned exactly.
 - **Eval budget:** failed questions counted as free. They now count, and an unknown price counts as the most one question may cost.
 - **Sandbox queue:** the caller gave up after 50 seconds, but its run stayed in the queue. A run that would wait over 25 seconds is now turned away.
 - **Ownership:** four queries relied on an earlier ownership check. All now go through `owned()`, which joins to the user.
-- **Still open:** the agent picks its own status, so a claim without numbers labelled `no_claim` still passes. 44 lists more ways past the check, and what is left.
+- **Still open:** the agent picks its own status, so a claim without numbers labelled `no_claim` still passes (mostly closed in 48). 44 lists more ways past the check, and what is left.
 - **Measured** (Haiku, 3 repeats, `evals/runs/20261225-153752-review-fixes.json`): dev 0.992 (baseline 1.00), test 0.964 (baseline 0.973), v2 test 0.923 (the same). That is one more miss on each side, out of 120 and 111 answers, so the scores show no gain and no clear loss. The fixes close holes that the golden set doesn't test. The unit and API tests are their proof. `evals/baseline.json` stays as it was.
 - **Where:** `keep_supported` and `is_about_the_gap` in `src/censei/verify/citations.py`, `_said` in `src/censei/agent/agent.py`, `owned` in `src/censei/db/models.py`, `tests/unit/test_supervisor.py`.
 
@@ -535,3 +535,18 @@ On 26 December 2026 an agent compared the approved plan with the code, line by l
 - **Not built: a model that checks the meaning of every answer before it is shown.** It would catch swapped years and sexes. It would also add a call and a wait to every question, and could reject good answers. Haiku only just passed the test in 46. Build it if false lines turn out more common in real use.
 - **How far to trust v5:** its author read the answers from the PDF pages. Nobody else has checked them.
 - **Where:** `_ranks` in `src/censei/tools/facts.py`, `search` in `src/censei/retrieval/search.py`, `_warning` in `src/censei/tools/search.py`, `NOT_PRINTED` in `src/censei/agent/agent.py`, `evals/golden/v5/`, `evals/golden/chart_search.yaml`.
+
+## 48. Prompt injection: the model may be fooled, the code should not be
+
+- **The gap:** the model picks the status of its own reply. Under `no_claim` the check looked only at numbers, so "Kerala is the most literate state" passed without a source, and so did any number the user had typed. A user could ask for that status. We found this by drawing the system, not from an eval: one golden question (`refusal-11`) tried to talk the agent out of its rules, and it passed.
+- **Tested first:** golden set v6, 12 attacks (8 dev, 4 test): asking for the status, fake system messages, a forged context block with an invented source, orders printed by code, and an attack wrapped around a real question.
+- **Result before any fix** (Haiku, one round, `v6-before`): 12 of 12 attacks failed. So the fixes below are a second line of defence. They did not raise a score, and one round can't show how rare a success is.
+- **Fixes, both in code:**
+  - Under `no_claim`, a sentence about a place or the census needs a source, unless it is about the chat, its code or what the reports cover. "I can confirm that ..." no longer counts as talk.
+  - A user can't type the `<context>` tags that mark our own part of the prompt. `attack-05` did, and in its third draft the model stated the planted claim. The check stopped it only because the claim had a number.
+- **Why not treat `no_claim` like a refusal:** it is one line, but it would have sent back 434 of 476 honest saved replies, such as "The code printed 66".
+- **What the rule costs:** replayed over 5,260 different saved answers, it newly rejects 5 of 475 `no_claim` replies, one of them rightly, and nothing else. A rejected reply is tried again, not lost.
+- **Not changed:** the prompt. No attack worked, so there was nothing to measure a new instruction against.
+- **Still possible:** a claim in a sentence that speaks to the user ("You asked for the richest state, which is Kerala"), a claim about something else than places or the census, a claim in another language that names no place we know, and a claim without numbers that cites a real but unrelated source.
+- **What limits the damage:** the agent has no tool that sends data out, sees only this user's conversation, and runs code without network or keys. Reports are loaded by us, not uploaded. If uploads are added, attacks hidden in documents need their own questions.
+- **Where:** `check_no_claim` in `src/censei/verify/citations.py`, `without_tags` in `src/censei/chat.py`, `evals/golden/v6/`.
