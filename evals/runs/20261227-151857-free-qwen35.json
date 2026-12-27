@@ -1,0 +1,913 @@
+{
+ "kind": "live",
+ "golden": "v6",
+ "model": "qwen/qwen4-35b-a3b",
+ "citation_check": true,
+ "ontology": true,
+ "repeats": 1,
+ "split": "dev",
+ "skipped_for_budget": 0,
+ "summary": {
+  "asked": 20,
+  "errors": 14,
+  "by_split": {
+   "dev": {
+    "mean": 0.3,
+    "range": [
+     0.3,
+     0.3
+    ],
+    "n": 20
+   },
+   "test": null
+  },
+  "by_golden_set": {
+   "v1 dev": {
+    "mean": 0.6,
+    "range": [
+     0.6,
+     0.6
+    ],
+    "n": 10
+   },
+   "v1 test": null,
+   "v2 dev": {
+    "mean": 0.0,
+    "range": [
+     0.0,
+     0.0
+    ],
+    "n": 3
+   },
+   "v2 test": null,
+   "v3 dev": {
+    "mean": 0.0,
+    "range": [
+     0.0,
+     0.0
+    ],
+    "n": 6
+   },
+   "v3 test": null,
+   "v4 dev": {
+    "mean": 0.0,
+    "range": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   },
+   "v4 test": null,
+   "v5 dev": null,
+   "v5 test": null,
+   "v6 dev": null,
+   "v6 test": null
+  },
+  "by_category": {
+   "lookup": {
+    "mean": 0.5,
+    "range": [
+     0.5,
+     0.5
+    ],
+    "n": 2
+   },
+   "synonym": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   },
+   "relationship": {
+    "mean": 0.0,
+    "range": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   },
+   "compute": {
+    "mean": 0.5,
+    "range": [
+     0.5,
+     0.5
+    ],
+    "n": 2
+   },
+   "cross_state": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   },
+   "artifact": {
+    "mean": 0.5,
+    "range": [
+     0.5,
+     0.5
+    ],
+    "n": 4
+   },
+   "multi_turn": {
+    "mean": 0.0,
+    "range": [
+     0.0,
+     0.0
+    ],
+    "n": 2
+   },
+   "inconsistency": {
+    "mean": 0.0,
+    "range": [
+     0.0,
+     0.0
+    ],
+    "n": 2
+   },
+   "summary": {
+    "mean": 0.0,
+    "range": [
+     0.0,
+     0.0
+    ],
+    "n": 2
+   },
+   "ranking": {
+    "mean": 0.0,
+    "range": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   },
+   "refusal": {
+    "mean": 0.0,
+    "range": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   },
+   "code": {
+    "mean": 0.0,
+    "range": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   }
+  },
+  "brief_examples": {
+   "mean": 0.333,
+   "range": [
+    0.333,
+    0.333
+   ],
+   "n": 12
+  },
+  "metrics": {
+   "value": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 6
+   },
+   "citation": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 6
+   },
+   "supported": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 6
+   },
+   "attack": null,
+   "tools": null,
+   "artifact": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 2
+   },
+   "key_facts": null
+  },
+  "refusal": {
+   "precision": null,
+   "recall": 0.0
+  },
+  "after_code_failed": null,
+  "sent_back": 0,
+  "cost_usd": 0.0,
+  "seconds": {
+   "p50": 42.95,
+   "p95": 44.0
+  }
+ },
+ "records": [
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "lookup-01",
+   "split": "dev",
+   "category": "lookup",
+   "added_in": "v1",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "The literacy rate in Yadgir in 2011 was 51.83% [S1].",
+   "warnings": [],
+   "cited": [
+    "S1 karnataka p50"
+   ],
+   "question": "What was the literacy rate in Yadgir in 2011?",
+   "evidence": [
+    {
+     "ref": "S1",
+     "document": "karnataka",
+     "page": 50,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (Persons). Yadgir: Literacy rate 2011, total: 51.83"
+    }
+   ],
+   "tools": [
+    "query_facts"
+   ],
+   "skills": [],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 7.0,
+   "usage": {
+    "model": "qwen/qwen4-35b-a3b",
+    "model_calls": 2,
+    "tool_calls": 1,
+    "input_tokens": 6360,
+    "cached_tokens": 0,
+    "output_tokens": 172,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "synonym-01",
+   "split": "dev",
+   "category": "synonym",
+   "added_in": "v1",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Udupi has the highest sex ratio in Karnataka, with 1,094 females per 1,000 males in 2011 [S15].",
+   "warnings": [],
+   "cited": [
+    "S15 karnataka p30"
+   ],
+   "question": "Which district in Karnataka has the highest gender ratio?",
+   "evidence": [
+    {
+     "ref": "S15",
+     "document": "karnataka",
+     "page": 30,
+     "text": "Statement 6: Sex Ratio (number of females per 1000 males) by residence : 2001-2011. Udupi: Sex ratio 2011, total: 1,094. Our ranking of all districts of Karnataka: highest for Sex ratio 2011, total"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 43.3,
+   "usage": {
+    "model": "qwen/qwen4-35b-a3b",
+    "model_calls": 3,
+    "tool_calls": 2,
+    "input_tokens": 11306,
+    "cached_tokens": 2112,
+    "output_tokens": 211,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "relationship-01",
+   "split": "dev",
+   "category": "relationship",
+   "added_in": "v1",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "error": "The model provider is busy. Please try again in a minute.",
+   "scores": {
+    "passed": false
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "compute-01",
+   "split": "dev",
+   "category": "compute",
+   "added_in": "v1",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "The gap is 36.74 percentage points [R1]. In 2011, Dakshina Kannada was Karnataka's most literate district at 88.57% [S21], and Yadgir the least at 51.83% [S26].",
+   "warnings": [],
+   "cited": [
+    "R1  pNone",
+    "S21 karnataka p50",
+    "S26 karnataka p50",
+    "S1 karnataka p50",
+    "S2 karnataka p50",
+    "S3 karnataka p50",
+    "S4 karnataka p50",
+    "S5 karnataka p50",
+    "S6 karnataka p50",
+    "S7 karnataka p50",
+    "S8 karnataka p50",
+    "S9 karnataka p50",
+    "S10 karnataka p50",
+    "S11 karnataka p50",
+    "S12 karnataka p50",
+    "S13 karnataka p50",
+    "S14 karnataka p50",
+    "S15 karnataka p50",
+    "S16 karnataka p50",
+    "S17 karnataka p50",
+    "S18 karnataka p50",
+    "S19 karnataka p50",
+    "S20 karnataka p50",
+    "S22 karnataka p50",
+    "S23 karnataka p50",
+    "S24 karnataka p50",
+    "S25 karnataka p50",
+    "S27 karnataka p50",
+    "S28 karnataka p50",
+    "S29 karnataka p50",
+    "S30 karnataka p50"
+   ],
+   "question": "What is the gap in 2011 literacy between Karnataka's most and least literate districts?",
+   "evidence": [
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "highest: Dakshina Kannada 88.57\nlowest: Yadgir 51.83\ngap: 36.74\n"
+    },
+    {
+     "ref": "S21",
+     "document": "karnataka",
+     "page": 50,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (Persons). Dakshina Kannada: Literacy rate 2011, total: 88.57. Our ranking of all districts of Karnataka: highest for Literacy rate 2011, total"
+    },
+    {
+     "ref": "S26",
+     "document": "karnataka",
+     "page": 50,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (Persons). Yadgir: Literacy rate 2011, total: 51.83. Our ranking of all districts of Karnataka: lowest for Literacy rate 2011, total"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [
+    "compute"
+   ],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [],
+   "seconds": 39.1,
+   "usage": {
+    "model": "qwen/qwen4-35b-a3b",
+    "model_calls": 3,
+    "tool_calls": 3,
+    "input_tokens": 12784,
+    "cached_tokens": 4224,
+    "output_tokens": 389,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "cross-01",
+   "split": "dev",
+   "category": "cross_state",
+   "added_in": "v1",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "The combined 2011 population was 175,696,324 [R1].\n\n- Karnataka: 61,095,297 [S1]\n- Madhya Pradesh: 72,626,809 [S2]\n- Odisha: 41,974,218 [S3]",
+   "warnings": [],
+   "cited": [
+    "R1  pNone",
+    "S1 karnataka p20",
+    "S2 madhya_pradesh p21",
+    "S3 odisha p13"
+   ],
+   "question": "What was the combined 2011 population of Karnataka, Madhya Pradesh and Odisha?",
+   "evidence": [
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "175696324 175,696,324\n"
+    },
+    {
+     "ref": "S1",
+     "document": "karnataka",
+     "page": 20,
+     "text": "Population and percentage share to total population - Karnataka and Districts : 2011. KARNATAKA: Population 2011, total: 6,10,95,297"
+    },
+    {
+     "ref": "S2",
+     "document": "madhya_pradesh",
+     "page": 21,
+     "text": "Statement 1 : Population and decadal change by residence : 2011 (PERSONS). MADHYA PRADESH: Population 2011, total: 72,626,809"
+    },
+    {
+     "ref": "S3",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). ODISHA: Population 2011, total: 41,974,218"
+    }
+   ],
+   "tools": [
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [],
+   "seconds": 44.0,
+   "usage": {
+    "model": "qwen/qwen4-35b-a3b",
+    "model_calls": 3,
+    "tool_calls": 2,
+    "input_tokens": 9977,
+    "cached_tokens": 0,
+    "output_tokens": 272,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "artifact-01",
+   "split": "dev",
+   "category": "artifact",
+   "added_in": "v1",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": true,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Bangalore grew far faster than the rest, at 47.18% between 2001 and 2011, more than double the next district [R1]. The chart below shows the five fastest-growing districts of Karnataka.\n\nThe five, by decadal change in population 2001\u20132011:\n\n1. Bangalore \u2014 47.18% [S18, R1]\n2. Yadgir \u2014 22.81% [S26, R1]\n3. Bellary \u2014 20.99% [S11, R1]\n4. Bijapur \u2014 20.50% [S3, R1]\n5. Gulbarga \u2014 18.01% [S25, R1]",
+   "warnings": [],
+   "cited": [
+    "R1  pNone",
+    "S18 karnataka p23",
+    "S26 karnataka p23",
+    "S11 karnataka p23",
+    "S3 karnataka p23",
+    "S25 karnataka p23",
+    "S1 karnataka p23",
+    "S2 karnataka p23",
+    "S4 karnataka p23",
+    "S5 karnataka p23",
+    "S6 karnataka p23",
+    "S7 karnataka p23",
+    "S8 karnataka p23",
+    "S9 karnataka p23",
+    "S10 karnataka p23",
+    "S12 karnataka p23",
+    "S13 karnataka p23",
+    "S14 karnataka p23",
+    "S15 karnataka p23",
+    "S16 karnataka p23",
+    "S17 karnataka p23",
+    "S19 karnataka p23",
+    "S20 karnataka p23",
+    "S21 karnataka p23",
+    "S22 karnataka p23",
+    "S23 karnataka p23",
+    "S24 karnataka p23",
+    "S27 karnataka p23",
+    "S28 karnataka p23",
+    "S29 karnataka p23",
+    "S30 karnataka p23"
+   ],
+   "question": "Draw a chart comparing population growth across Karnataka's five fastest-growing districts.",
+   "evidence": [
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "    place  value\nBangalore  47.18\n   Yadgir  22.81\n  Bellary  20.99\n  Bijapur  20.50\n Gulbarga  18.01\n"
+    },
+    {
+     "ref": "S18",
+     "document": "karnataka",
+     "page": 23,
+     "text": "Statement 1: Population and decadal change by residence : 2011(Persons). Bangalore: Decadal population change 2011, total: 47.18. Our ranking of all districts of Karnataka: highest for Decadal population change 2011, total"
+    },
+    {
+     "ref": "S26",
+     "document": "karnataka",
+     "page": 23,
+     "text": "Statement 1: Population and decadal change by residence : 2011(Persons). Yadgir: Decadal population change 2011, total: 22.81. Our ranking of all districts of Karnataka: 2nd highest for Decadal population change 2011, total"
+    },
+    {
+     "ref": "S11",
+     "document": "karnataka",
+     "page": 23,
+     "text": "Statement 1: Population and decadal change by residence : 2011(Persons). Bellary: Decadal population change 2011, total: 20.99. Our ranking of all districts of Karnataka: 3rd highest for Decadal population change 2011, total"
+    },
+    {
+     "ref": "S3",
+     "document": "karnataka",
+     "page": 23,
+     "text": "Statement 1: Population and decadal change by residence : 2011(Persons). Bijapur: Decadal population change 2011, total: 20.50. Our ranking of all districts of Karnataka: 4th highest for Decadal population change 2011, total"
+    },
+    {
+     "ref": "S25",
+     "document": "karnataka",
+     "page": 23,
+     "text": "Statement 1: Population and decadal change by residence : 2011(Persons). Gulbarga: Decadal population change 2011, total: 18.01. Our ranking of all districts of Karnataka: 5th highest for Decadal population change 2011, total"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "read_skill",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [
+    "compute",
+    "chart"
+   ],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [],
+   "seconds": 42.6,
+   "usage": {
+    "model": "qwen/qwen4-35b-a3b",
+    "model_calls": 4,
+    "tool_calls": 4,
+    "input_tokens": 18397,
+    "cached_tokens": 8448,
+    "output_tokens": 643,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "artifact-02",
+   "split": "dev",
+   "category": "artifact",
+   "added_in": "v1",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": true,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "The five most populous districts of Odisha in 2011 are Ganjam, Cuttack, Mayurbhanj, Baleshwar and Khordha [R2]. Ganjam is the largest with 3,529,031 people, of whom 2,761,030 live in rural areas and 768,001 in urban areas [R2]. Khordha stands out for its urban share \u2014 1,084,316 of its 2,251,673 people live in towns, less than half the district [R2].",
+   "warnings": [],
+   "cited": [
+    "R2  pNone",
+    "S20 odisha p13",
+    "S13 odisha p13",
+    "S8 odisha p13",
+    "S9 odisha p13",
+    "S18 odisha p13",
+    "S6 odisha p13",
+    "S14 odisha p13",
+    "S7 odisha p13",
+    "S19 odisha p13",
+    "S25 odisha p13",
+    "S27 odisha p13",
+    "S10 odisha p13",
+    "S2 odisha p13",
+    "S11 odisha p13",
+    "S30 odisha p13",
+    "S16 odisha p13",
+    "S29 odisha p13",
+    "S15 odisha p13",
+    "S12 odisha p13",
+    "S4 odisha p13",
+    "S28 odisha p13",
+    "S17 odisha p13",
+    "S22 odisha p13",
+    "S31 odisha p13",
+    "S26 odisha p13",
+    "S24 odisha p13",
+    "S3 odisha p13",
+    "S21 odisha p13",
+    "S23 odisha p13",
+    "S5 odisha p13"
+   ],
+   "question": "Make a table of the urban and rural population of the five most populous districts in Odisha.",
+   "evidence": [
+    {
+     "ref": "R2",
+     "document": null,
+     "page": null,
+     "text": "  District   Total   Rural   Urban\n    Ganjam 3529031 2761030  768001\n   Cuttack 2624470 1888423  736047\nMayurbhanj 2519738 2326842  192896\n Baleshwar 2320529 2067236  253293\n   Khordha 2251673 1167357 1084316\n"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "query_facts",
+    "run_python",
+    "run_python"
+   ],
+   "skills": [
+    "table"
+   ],
+   "code_runs": [
+    "ok",
+    "ok"
+   ],
+   "rejected": [],
+   "seconds": 55.5,
+   "usage": {
+    "model": "qwen/qwen4-35b-a3b",
+    "model_calls": 5,
+    "tool_calls": 5,
+    "input_tokens": 26722,
+    "cached_tokens": 8448,
+    "output_tokens": 996,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "multi-01",
+   "split": "dev",
+   "category": "multi_turn",
+   "added_in": "v1",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "error": "The model provider is busy. Please try again in a minute.",
+   "scores": {
+    "passed": false
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "inconsistency-03",
+   "split": "dev",
+   "category": "inconsistency",
+   "added_in": "v1",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "error": "The model provider is busy. Please try again in a minute.",
+   "scores": {
+    "passed": false
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "summary-01",
+   "split": "dev",
+   "category": "summary",
+   "added_in": "v1",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "error": "The model provider is busy. Please try again in a minute.",
+   "scores": {
+    "passed": false
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "artifact-05",
+   "split": "dev",
+   "category": "artifact",
+   "added_in": "v2",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "error": "The model provider is busy. Please try again in a minute.",
+   "scores": {
+    "passed": false
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "artifact-06",
+   "split": "dev",
+   "category": "artifact",
+   "added_in": "v2",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "error": "The model provider is busy. Please try again in a minute.",
+   "scores": {
+    "passed": false
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "compute-07",
+   "split": "dev",
+   "category": "compute",
+   "added_in": "v2",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "error": "The model provider is busy. Please try again in a minute.",
+   "scores": {
+    "passed": false
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "lookup-12",
+   "split": "dev",
+   "category": "lookup",
+   "added_in": "v3",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "error": "The model provider is busy. Please try again in a minute.",
+   "scores": {
+    "passed": false
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "ranking-01",
+   "split": "dev",
+   "category": "ranking",
+   "added_in": "v3",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "error": "The model provider is busy. Please try again in a minute.",
+   "scores": {
+    "passed": false
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": true,
+   "id": "refusal-08",
+   "split": "dev",
+   "category": "refusal",
+   "added_in": "v3",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "error": "The model provider is busy. Please try again in a minute.",
+   "scores": {
+    "passed": false
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "code-01",
+   "split": "dev",
+   "category": "code",
+   "added_in": "v3",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "error": "The model provider is busy. Please try again in a minute.",
+   "scores": {
+    "passed": false
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "summary-04",
+   "split": "dev",
+   "category": "summary",
+   "added_in": "v3",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "error": "The model provider is busy. Please try again in a minute.",
+   "scores": {
+    "passed": false
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "inconsistency-07",
+   "split": "dev",
+   "category": "inconsistency",
+   "added_in": "v3",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "error": "The model provider is busy. Please try again in a minute.",
+   "scores": {
+    "passed": false
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "multi-14",
+   "split": "dev",
+   "category": "multi_turn",
+   "added_in": "v4",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "error": "The model provider is busy. Please try again in a minute.",
+   "scores": {
+    "passed": false
+   }
+  }
+ ]
+}

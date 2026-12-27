@@ -6,6 +6,7 @@ from pydantic_ai.models.anthropic import AnthropicModel, AnthropicModelSettings
 from pydantic_ai.models.fallback import FallbackModel
 from pydantic_ai.models.openai import OpenAIChatModel
 from pydantic_ai.profiles import ModelProfile
+from pydantic_ai.profiles.openai import OpenAIJsonSchemaTransformer
 from pydantic_ai.providers.anthropic import AnthropicProvider
 from pydantic_ai.providers.openai_compatible import OpenAICompatibleProvider
 from pydantic_ai.settings import ModelSettings
@@ -67,6 +68,10 @@ def claude(name: str, api_key: str, http_client: httpx2.AsyncClient | None = Non
     )
 
 
+# Qwen on NVIDIA needs the stricter way of writing tool inputs. Only the free models see this.
+STRICT_TOOLS = ModelProfile(json_schema_transformer=OpenAIJsonSchemaTransformer)
+
+
 def nvidia(name: str, api_key: str, http_client: httpx2.AsyncClient | None = None) -> Model:
     return OpenAIChatModel(
         name,
@@ -76,6 +81,7 @@ def nvidia(name: str, api_key: str, http_client: httpx2.AsyncClient | None = Non
             api_key=api_key,
             http_client=http_client or http(),
         ),
+        profile=STRICT_TOOLS if name.startswith("qwen/") else None,
         settings=ModelSettings(max_tokens=MAX_OUTPUT_TOKENS, timeout=REQUEST_TIMEOUT_SECONDS),
     )
 

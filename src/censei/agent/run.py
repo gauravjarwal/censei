@@ -26,6 +26,7 @@ from pydantic_ai.models.instrumented import InstrumentationSettings
 from pydantic_ai.usage import RunUsage
 
 from censei.agent.agent import Deps, Draft, build_agent
+from censei.config import Settings
 from censei.contracts import Step, StepKind, Usage
 from censei.tools.python import PythonResult
 
@@ -39,6 +40,15 @@ class Limits:
     model_calls: int = 12
     cost_usd: Decimal = Decimal("0.50")
     seconds: float = 180
+
+
+FREE_MODEL = Limits(seconds=360)
+"""Free models are several times slower. In the evals, their long questions ran out of time."""
+
+
+def limits_for(settings: Settings) -> Limits:
+    """More time if a free model answers everything. Nothing changes when Claude does."""
+    return Limits() if settings.anthropic_api_key else FREE_MODEL
 
 
 class AgentFailedError(Exception):

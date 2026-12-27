@@ -9,9 +9,10 @@ import pytest
 from pydantic import BaseModel
 from pydantic_ai import Agent, ModelRetry
 from pydantic_ai.models.fallback import FallbackModel
+from pydantic_ai.profiles.openai import OpenAIJsonSchemaTransformer
 
 from censei.agent.models import NoProviderKeyError, build_model, claude, http, nvidia
-from censei.agent.run import Limits
+from censei.agent.run import Limits, limits_for
 from censei.config import Settings
 
 
@@ -34,6 +35,17 @@ def test_one_key_of_either_kind_is_enough():
 def test_no_key_gives_a_clear_error():
     with pytest.raises(NoProviderKeyError, match="ANTHROPIC_API_KEY"):
         build_model(settings())
+
+
+def test_a_free_model_gets_more_time_and_claude_keeps_its_own_limits():
+    assert limits_for(settings(anthropic_api_key="a", nvidia_api_key="b")) == Limits()
+    assert limits_for(settings(nvidia_api_key="b")).seconds > Limits().seconds
+
+
+def test_only_qwen_gets_the_stricter_tool_format():
+    qwen = nvidia("qwen/some-model", "k").profile["json_schema_transformer"]
+    assert qwen is OpenAIJsonSchemaTransformer
+    assert claude("claude-haiku-5-5", "k").profile["json_schema_transformer"] is not qwen
 
 
 class Reply(BaseModel):

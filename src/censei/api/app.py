@@ -14,7 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from censei import auth, telemetry
 from censei.agent.models import NoProviderKeyError, build_model
-from censei.agent.run import CensusAgent
+from censei.agent.run import CensusAgent, limits_for
 from censei.api.routes import router
 from censei.api.runs import Runs
 from censei.api.services import Services
@@ -88,7 +88,7 @@ def build_chat(
     embedder.query("load the model now, not on the first question")
     return Chat(
         sessions=sessions,
-        agent=CensusAgent(model, settings.skills_dir),
+        agent=CensusAgent(model, settings.skills_dir, limits_for(settings)),
         ontology=load_ontology(settings.data_dir / "ontology.yaml"),
         embedder=embedder,
         sandbox=sandbox,

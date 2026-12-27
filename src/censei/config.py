@@ -40,7 +40,7 @@ class Settings(BaseSettings):
     nvidia_api_key: SecretStr | None = None
 
     claude_model: str = "claude-haiku-5-5"
-    nvidia_model: str = "nvidia/nemotron-3.5-lightning-30b-a3b"
+    nvidia_model: str = "qwen/qwen4-35b-a3b"
 
     @field_validator("anthropic_api_key", "nvidia_api_key")
     @classmethod

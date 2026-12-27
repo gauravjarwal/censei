@@ -31,7 +31,7 @@ import structlog
 from sqlalchemy import delete, select
 
 from censei.agent.models import build_model
-from censei.agent.run import CensusAgent, Limits
+from censei.agent.run import CensusAgent, Limits, limits_for
 from censei.chat import Chat
 from censei.config import get_settings
 from censei.contracts import Answer, AnswerStatus, ArtifactKind, Citation, EvidenceKind, StepKind
@@ -427,7 +427,8 @@ async def run(args: argparse.Namespace) -> dict[str, Any]:
     model = args.model or settings.claude_model
     only = {"nvidia_model": model, "anthropic_api_key": None} if "/" in model else {}
     only = only or {"claude_model": model, "nvidia_api_key": None}
-    language_model = build_model(settings.model_copy(update=only))
+    settings = settings.model_copy(update=only)
+    language_model = build_model(settings)
     chosen = [
         q
         for q in questions()
@@ -438,7 +439,9 @@ async def run(args: argparse.Namespace) -> dict[str, Any]:
     ]
     engine = create_engine(settings.database_url)
     sessions = create_session_factory(engine)
-    budget, slots = Budget(float(os.environ.get("MAX_USD", "3"))), asyncio.Semaphore(AT_ONCE)
+    budget = Budget(float(os.environ.get("MAX_USD", "3")))
+    # Six at once goes over the rate limit of the free models.
+    slots = asyncio.Semaphore(1 if "/" in model else AT_ONCE)
     embedder = Embedder(settings.model_dir)
     embedder.query("warm up")
     user = User(email=f"eval-{uuid.uuid4()}@example.com", password_hash="none")  # noqa: S106
@@ -464,7 +467,7 @@ async def run(args: argparse.Namespace) -> dict[str, Any]:
         with tempfile.TemporaryDirectory() as folder:
             chat = Chat(
                 sessions=sessions,
-                agent=CensusAgent(language_model, settings.skills_dir),
+                agent=CensusAgent(language_model, settings.skills_dir, limits_for(settings)),
                 ontology=without_ontology(ontology) if args.no_ontology else ontology,
                 embedder=embedder,
                 sandbox=ComposeSandbox(),

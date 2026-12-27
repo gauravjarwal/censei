@@ -117,8 +117,8 @@ Text is searched by keyword and by meaning, and the two lists are merged (19).
 | Claude Haiku 5.5 (9, 29) | Sonnet 5.6, a free NVIDIA model | See below | Needs a paid key |
 | Show the answer after the check | Word by word | No unchecked number is ever on screen | The first word comes later. Live steps fill the wait |
 
-**The model.** On our first 27 dev questions, Haiku and Sonnet both passed everything, and Haiku costs about a sixteenth as much. The free NVIDIA model passed 70% of 191 questions, where Haiku passed 97%. It is good at single
-lookups (90%) and weak when a question needs several steps: calculations 53%, charts and tables 36%. So it is the backup.
+**The model.** On our first 27 dev questions, Haiku and Sonnet both passed everything, and Haiku costs about a sixteenth as much. The free model we started with, Nemotron 30B, passed 70% of 191 questions, where Haiku passed 97%. It is good at single
+lookups (90%) and weak when a question needs several steps: calculations 53%, charts and tables 36%. So the free model is the backup. Since then we switched it to Qwen4 35B, which did better on 20 questions (50).
 
 ## How we know it works
 

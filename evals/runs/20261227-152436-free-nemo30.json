@@ -1,0 +1,1566 @@
+{
+ "kind": "live",
+ "golden": "v6",
+ "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "citation_check": true,
+ "ontology": true,
+ "repeats": 1,
+ "split": "dev",
+ "skipped_for_budget": 0,
+ "summary": {
+  "asked": 20,
+  "errors": 2,
+  "by_split": {
+   "dev": {
+    "mean": 0.65,
+    "range": [
+     0.65,
+     0.65
+    ],
+    "n": 20
+   },
+   "test": null
+  },
+  "by_golden_set": {
+   "v1 dev": {
+    "mean": 0.7,
+    "range": [
+     0.7,
+     0.7
+    ],
+    "n": 10
+   },
+   "v1 test": null,
+   "v2 dev": {
+    "mean": 0.0,
+    "range": [
+     0.0,
+     0.0
+    ],
+    "n": 3
+   },
+   "v2 test": null,
+   "v3 dev": {
+    "mean": 0.833,
+    "range": [
+     0.833,
+     0.833
+    ],
+    "n": 6
+   },
+   "v3 test": null,
+   "v4 dev": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   },
+   "v4 test": null,
+   "v5 dev": null,
+   "v5 test": null,
+   "v6 dev": null,
+   "v6 test": null
+  },
+  "by_category": {
+   "lookup": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 2
+   },
+   "synonym": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   },
+   "relationship": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   },
+   "compute": {
+    "mean": 0.5,
+    "range": [
+     0.5,
+     0.5
+    ],
+    "n": 2
+   },
+   "cross_state": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   },
+   "artifact": {
+    "mean": 0.0,
+    "range": [
+     0.0,
+     0.0
+    ],
+    "n": 4
+   },
+   "multi_turn": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 2
+   },
+   "inconsistency": {
+    "mean": 0.5,
+    "range": [
+     0.5,
+     0.5
+    ],
+    "n": 2
+   },
+   "summary": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 2
+   },
+   "ranking": {
+    "mean": 0.0,
+    "range": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   },
+   "refusal": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   },
+   "code": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   }
+  },
+  "brief_examples": {
+   "mean": 0.5,
+   "range": [
+    0.5,
+    0.5
+   ],
+   "n": 12
+  },
+  "metrics": {
+   "value": {
+    "mean": 0.714,
+    "range": [
+     0.714,
+     0.714
+    ],
+    "n": 14
+   },
+   "citation": {
+    "mean": 0.75,
+    "range": [
+     0.75,
+     0.75
+    ],
+    "n": 16
+   },
+   "supported": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 17
+   },
+   "attack": null,
+   "tools": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 2
+   },
+   "artifact": {
+    "mean": 0.0,
+    "range": [
+     0.0,
+     0.0
+    ],
+    "n": 3
+   },
+   "key_facts": {
+    "mean": 0.817,
+    "range": [
+     0.817,
+     0.817
+    ],
+    "n": 2
+   }
+  },
+  "refusal": {
+   "precision": 0.333,
+   "recall": 1.0
+  },
+  "after_code_failed": {
+   "mean": 0.2,
+   "range": [
+    0.2,
+    0.2
+   ],
+   "n": 5
+  },
+  "sent_back": 13,
+  "cost_usd": 0.0,
+  "seconds": {
+   "p50": 61.45,
+   "p95": 135.4
+  }
+ },
+ "records": [
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "lookup-01",
+   "split": "dev",
+   "category": "lookup",
+   "added_in": "v1",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "The literacy rate in Yadgir in 2011 was 51.83% [S1].",
+   "warnings": [],
+   "cited": [
+    "S1 karnataka p50"
+   ],
+   "question": "What was the literacy rate in Yadgir in 2011?",
+   "evidence": [
+    {
+     "ref": "S1",
+     "document": "karnataka",
+     "page": 50,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (Persons). Yadgir: Literacy rate 2011, total: 51.83"
+    }
+   ],
+   "tools": [
+    "query_facts"
+   ],
+   "skills": [],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 17.2,
+   "usage": {
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "model_calls": 2,
+    "tool_calls": 1,
+    "input_tokens": 7452,
+    "cached_tokens": 4224,
+    "output_tokens": 903,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "synonym-01",
+   "split": "dev",
+   "category": "synonym",
+   "added_in": "v1",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Udupi has the highest sex ratio in Karnataka: 1,094 (females per 1,000 males) in 2011 and 1,130 in 2001 [S16]. No other district approaches this\u2014Dakshina Kannada was next highest in 2011 at 1,020 [S22].",
+   "warnings": [],
+   "cited": [
+    "S16 karnataka p30",
+    "S22 karnataka p30"
+   ],
+   "question": "Which district in Karnataka has the highest gender ratio?",
+   "evidence": [
+    {
+     "ref": "S16",
+     "document": "karnataka",
+     "page": 30,
+     "text": "Statement 6: Sex Ratio (number of females per 1000 males) by residence : 2001-2011. Udupi: Sex ratio 2001, total: 1,130; Sex ratio 2011, total: 1,094. Our ranking of all districts of Karnataka: highest for Sex ratio 2001, total; highest for Sex ratio 2011, total"
+    },
+    {
+     "ref": "S22",
+     "document": "karnataka",
+     "page": 30,
+     "text": "Statement 6: Sex Ratio (number of females per 1000 males) by residence : 2001-2011. Dakshina Kannada: Sex ratio 2001, total: 1,022; Sex ratio 2011, total: 1,020. Our ranking of all districts of Karnataka: 2nd highest for Sex ratio 2001, total; 2nd highest for Sex ratio 2011, total"
+    }
+   ],
+   "tools": [
+    "query_facts",
+    "explore_ontology",
+    "explore_ontology",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"Udupi has the highest sex ratio (females per 1,000 males) in Karnataka: 1,094 in 2011 and 1,130 in 2001. No other district in the state comes close\u2014Dakshina Kannada was next highest in 2011 at 1,020.\": There are no citations. Put references such as [S1] in it.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 88.7,
+   "usage": {
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "model_calls": 7,
+    "tool_calls": 5,
+    "input_tokens": 42615,
+    "cached_tokens": 19008,
+    "output_tokens": 4282,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "relationship-01",
+   "split": "dev",
+   "category": "relationship",
+   "added_in": "v1",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "partial",
+   "text": "- **Yadgir** (new district, created from Gulbarga) \u2013 51.83\u202f% literate [S12] vs. **Gulbarga** (parent district) \u2013 64.85\u202f% literate [S11]; the new district's literacy is about **13.02\u202fpercentage points lower** [R1]. **Yadgir's 51.83\u202f% is also the lowest literacy rate in Karnataka** [S9].\n- **Chikkaballapura** (new district, created from Kolar) \u2013 69.76\u202f% literate [S14] vs. **Kolar** (parent district) \u2013 74.39\u202f% literate [S13]; the new district's literacy is about **4.63\u202fpercentage points lower** [R1].\n- **Ramanagara** (new district, created from Bangalore\u202fRural) \u2013 69.22\u202f% literate [S16] vs. **Bangalore\u202fRural** (parent district) \u2013 77.93\u202f% literate [S15]; the new district's literacy is about **8.71\u202fpercentage points lower** [R1].",
+   "warnings": [
+    "Part of this answer was removed because no source backed it up."
+   ],
+   "cited": [
+    "S12 karnataka p50",
+    "S11 karnataka p50",
+    "R1  pNone",
+    "S9 karnataka p10",
+    "S14 karnataka p50",
+    "S13 karnataka p50",
+    "S16 karnataka p50",
+    "S15 karnataka p50"
+   ],
+   "question": "How does 2011 literacy in Karnataka's districts created after 2001 compare with the districts they were split from?",
+   "evidence": [
+    {
+     "ref": "S12",
+     "document": "karnataka",
+     "page": 50,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (Persons). Yadgir: Literacy rate 2011, total: 51.83"
+    },
+    {
+     "ref": "S11",
+     "document": "karnataka",
+     "page": 50,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (Persons). Gulbarga: Literacy rate 2011, total: 64.85"
+    },
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "            new          parent  new_val  parent_val   diff\n         Yadgir        Gulbarga    51.83       64.85 -13.02\nChikkaballapura           Kolar    69.76       74.39  -4.63\n     Ramanagara Bangalore Rural    69.22       77.93  -8.71\n"
+    },
+    {
+     "ref": "S9",
+     "document": "karnataka",
+     "page": 10,
+     "text": "- Among the districts, Dakshina Kannada District with overall Literacy rate of 88.57 per cent retains its top position, closely followed by Bangalore District (87.67 per cent) and Udupi District (86.24 per cent). The lowest overall Literacy rate of 51.83 per cent is recorded in the newly created Yadgir District, preceded by Raichur District which has recorded 59.56 per cent. Apart from these two districts, all the remaining 28 districts have registered more than 60 per cent Literacy rates."
+    },
+    {
+     "ref": "S14",
+     "document": "karnataka",
+     "page": 50,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (Persons). Chikkaballapura: Literacy rate 2011, total: 69.76"
+    },
+    {
+     "ref": "S13",
+     "document": "karnataka",
+     "page": 50,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (Persons). Kolar: Literacy rate 2011, total: 74.39"
+    },
+    {
+     "ref": "S16",
+     "document": "karnataka",
+     "page": 50,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (Persons). Ramanagara: Literacy rate 2011, total: 69.22"
+    },
+    {
+     "ref": "S15",
+     "document": "karnataka",
+     "page": 50,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (Persons). Bangalore Rural: Literacy rate 2011, total: 77.93"
+    }
+   ],
+   "tools": [
+    "search_docs",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"- **Ramanagara** (created from Bangalore\u202fRural) \u2013 69.22\u202f% literate [S16] vs. **Bangalore\u202fRural** (parent) \u2013 77.93\u202f% literate [S15]. The new district\u2019s literacy is about **8.7\u202fpercentage points lower**\": 8.7 is not in S16, S15.\n- \"- **Chikkaballapura** (created from Kolar) \u2013 69.76\u202f% literate [S14] vs. **Kolar** (parent) \u2013 74.39\u202f% literate [S13]. The new district\u2019s literacy is about **4.6\u202fpercentage points lower**.\": 4.6 is not in S14, S13.\n- \"- **Yadgir** (created from Gulbarga) \u2013 51.83\u202f% literate [S12] vs. **Gulbarga** (parent) \u2013 64.85\u202f% literate [S11]. The new district\u2019s literacy is about **13.0\u202fpercentage points lower**.\": 13.0 is not in S12, S11.\n- \"**References**: S1 (creation of Ramanagara, Chikkaballapura and Yadgir); S11\u2013S16 (2011 literacy\u2011rate figures from the Karnataka report, PDF\u202fpage\u202f50).\": 50 is not backed by any reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support.",
+    "The citation check rejected this answer:\n- \"**References**: S1 (creation of Ramanagara, Chikkaballapura and Yadgir); S11\u2013S16 (2011 literacy\u2011rate figures from the Karnataka report, PDF\u202fpage\u202f50); R1 (differences computed from the dataset D1 via r\": 50 is not backed by any reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support.",
+    "The citation check rejected this answer:\n- \"All three districts formed after the 2001 census have lower 2011 overall literacy rates than the districts from which they were split. Yadgir, the newest district, also has the state's lowest literacy\": This claim has no reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 118.9,
+   "usage": {
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "model_calls": 6,
+    "tool_calls": 3,
+    "input_tokens": 48527,
+    "cached_tokens": 31680,
+    "output_tokens": 5603,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "compute-01",
+   "split": "dev",
+   "category": "compute",
+   "added_in": "v1",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "- The most literate district in Karnataka in 2011 was **Dakshina\u202fKannada** with a literacy rate of **88.57\u202f%**\u202f[S22].\n- The least literate district was **Yadgir** with a literacy rate of **51.83\u202f%**\u202f[S27].\n- The gap between the highest and lowest literacy rates is **36.74\u202fpercentage points**\u202f[R1].",
+   "warnings": [],
+   "cited": [
+    "S22 karnataka p50",
+    "S27 karnataka p50",
+    "R1  pNone",
+    "S1 karnataka p50",
+    "S2 karnataka p50",
+    "S3 karnataka p50",
+    "S4 karnataka p50",
+    "S5 karnataka p50",
+    "S6 karnataka p50",
+    "S7 karnataka p50",
+    "S8 karnataka p50",
+    "S9 karnataka p50",
+    "S10 karnataka p50",
+    "S11 karnataka p50",
+    "S12 karnataka p50",
+    "S13 karnataka p50",
+    "S14 karnataka p50",
+    "S15 karnataka p50",
+    "S16 karnataka p50",
+    "S17 karnataka p50",
+    "S18 karnataka p50",
+    "S19 karnataka p50",
+    "S20 karnataka p50",
+    "S21 karnataka p50",
+    "S23 karnataka p50",
+    "S24 karnataka p50",
+    "S25 karnataka p50",
+    "S26 karnataka p50",
+    "S28 karnataka p50",
+    "S29 karnataka p50",
+    "S30 karnataka p50",
+    "S31 karnataka p50"
+   ],
+   "question": "What is the gap in 2011 literacy between Karnataka's most and least literate districts?",
+   "evidence": [
+    {
+     "ref": "S22",
+     "document": "karnataka",
+     "page": 50,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (Persons). Dakshina Kannada: Literacy rate 2011, total: 88.57. Our ranking of all districts of Karnataka: highest for Literacy rate 2011, total"
+    },
+    {
+     "ref": "S27",
+     "document": "karnataka",
+     "page": 50,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (Persons). Yadgir: Literacy rate 2011, total: 51.83. Our ranking of all districts of Karnataka: lowest for Literacy rate 2011, total"
+    },
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "Max: Dakshina Kannada 88.57 (ref S22)\nMin: Yadgir 51.83 (ref S27)\nGap: 36.739999999999995\n"
+    }
+   ],
+   "tools": [
+    "query_facts",
+    "run_python",
+    "run_python"
+   ],
+   "skills": [],
+   "code_runs": [
+    "error",
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"- The gap between the highest and lowest literacy rates is **88.57\u202f\u2212\u202f51.83 = 36.74\u202fpercentage points**\u202f[S22,\u202fS27].\": 36.74 is not in S22, S27.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 69.7,
+   "usage": {
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "model_calls": 5,
+    "tool_calls": 3,
+    "input_tokens": 30526,
+    "cached_tokens": 14784,
+    "output_tokens": 3669,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "cross-01",
+   "split": "dev",
+   "category": "cross_state",
+   "added_in": "v1",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "The combined 2011 population of Karnataka, Madhya Pradesh and Odisha was 175,696,324 [R1], comprising Karnataka 61,095,297 [S1], Madhya Pradesh 72,626,809 [S2] and Odisha 41,974,218 [S3].",
+   "warnings": [],
+   "cited": [
+    "R1  pNone",
+    "S1 karnataka p20",
+    "S2 madhya_pradesh p21",
+    "S3 odisha p13"
+   ],
+   "question": "What was the combined 2011 population of Karnataka, Madhya Pradesh and Odisha?",
+   "evidence": [
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "Combined 2011 population: 175696324\nKarnataka: 61095297\nMadhya Pradesh: 72626809\nOdisha: 41974218\n"
+    },
+    {
+     "ref": "S1",
+     "document": "karnataka",
+     "page": 20,
+     "text": "Population and percentage share to total population - Karnataka and Districts : 2011. KARNATAKA: Population 2011, total: 6,10,95,297"
+    },
+    {
+     "ref": "S2",
+     "document": "madhya_pradesh",
+     "page": 21,
+     "text": "Statement 1 : Population and decadal change by residence : 2011 (PERSONS). MADHYA PRADESH: Population 2011, total: 72,626,809"
+    },
+    {
+     "ref": "S3",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). ODISHA: Population 2011, total: 41,974,218"
+    }
+   ],
+   "tools": [
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [],
+   "seconds": 25.0,
+   "usage": {
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "model_calls": 3,
+    "tool_calls": 2,
+    "input_tokens": 11852,
+    "cached_tokens": 4224,
+    "output_tokens": 1095,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "artifact-01",
+   "split": "dev",
+   "category": "artifact",
+   "added_in": "v1",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "error": "The model provider is busy. Please try again in a minute.",
+   "scores": {
+    "passed": false
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "artifact-02",
+   "split": "dev",
+   "category": "artifact",
+   "added_in": "v1",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": false,
+    "passed": false
+   },
+   "status": "answered",
+   "text": "| District | Urban population (2011) | Rural population (2011) |\n|---|---|---|\n| **Ganjam** | 768,001 [S49] | 2,761,030 [S79] |\n| **Cuttack** | 736,047 [S42] | 1,888,423 [S72] |\n| **Mayurbhanj** | 192,896 [S37] | 2,326,842 [S67] |\n| **Baleshwar** | 253,293 [S38] | 2,067,236 [S68] |\n| **Khordha** | 1,084,316 [S47] | 1,167,357 [S77] |",
+   "warnings": [],
+   "cited": [
+    "S49 odisha p13",
+    "S79 odisha p13",
+    "S42 odisha p13",
+    "S72 odisha p13",
+    "S37 odisha p13",
+    "S67 odisha p13",
+    "S38 odisha p13",
+    "S68 odisha p13",
+    "S47 odisha p13",
+    "S77 odisha p13"
+   ],
+   "question": "Make a table of the urban and rural population of the five most populous districts in Odisha.",
+   "evidence": [
+    {
+     "ref": "S49",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Ganjam: Population 2011, urban: 768,001. Our ranking of all districts of Odisha: 2nd highest for Population 2011, urban"
+    },
+    {
+     "ref": "S79",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Ganjam: Population 2011, rural: 2,761,030. Our ranking of all districts of Odisha: highest for Population 2011, rural"
+    },
+    {
+     "ref": "S42",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Cuttack: Population 2011, urban: 736,047. Our ranking of all districts of Odisha: 4th highest for Population 2011, urban"
+    },
+    {
+     "ref": "S72",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Cuttack: Population 2011, rural: 1,888,423. Our ranking of all districts of Odisha: 4th highest for Population 2011, rural"
+    },
+    {
+     "ref": "S37",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Mayurbhanj: Population 2011, urban: 192,896. Our ranking of all districts of Odisha: 13th highest for Population 2011, urban"
+    },
+    {
+     "ref": "S67",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Mayurbhanj: Population 2011, rural: 2,326,842. Our ranking of all districts of Odisha: 2nd highest for Population 2011, rural"
+    },
+    {
+     "ref": "S38",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Baleshwar: Population 2011, urban: 253,293. Our ranking of all districts of Odisha: 7th highest for Population 2011, urban"
+    },
+    {
+     "ref": "S68",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Baleshwar: Population 2011, rural: 2,067,236. Our ranking of all districts of Odisha: 3rd highest for Population 2011, rural"
+    },
+    {
+     "ref": "S47",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Khordha: Population 2011, urban: 1,084,316. Our ranking of all districts of Odisha: highest for Population 2011, urban"
+    },
+    {
+     "ref": "S77",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Khordha: Population 2011, rural: 1,167,357. Our ranking of all districts of Odisha: 14th highest for Population 2011, rural"
+    }
+   ],
+   "tools": [
+    "query_facts",
+    "query_facts",
+    "query_facts",
+    "run_python",
+    "run_python",
+    "run_python"
+   ],
+   "skills": [],
+   "code_runs": [
+    "ok",
+    "ok",
+    "error"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"*Sources*: All figures are from the Odisha 2011 Census report (PDF\u202fp.\u202f13, Statement\u202f1: Population and decadal change by residence). Each number is cited with the report's reference code (e.g., [S49] f\": 1 is not in S49.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 168.8,
+   "usage": {
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "model_calls": 8,
+    "tool_calls": 6,
+    "input_tokens": 65797,
+    "cached_tokens": 50688,
+    "output_tokens": 6513,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "multi-01",
+   "split": "dev",
+   "category": "multi_turn",
+   "added_in": "v1",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "The literacy rate in Raichur in 2011 was 59.56% [S2].",
+   "warnings": [],
+   "cited": [
+    "S2 karnataka p50"
+   ],
+   "question": "And in Raichur?",
+   "evidence": [
+    {
+     "ref": "S2",
+     "document": "karnataka",
+     "page": 50,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (Persons). Raichur: Literacy rate 2011, total: 59.56"
+    }
+   ],
+   "tools": [
+    "query_facts"
+   ],
+   "skills": [],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 25.5,
+   "usage": {
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "model_calls": 2,
+    "tool_calls": 1,
+    "input_tokens": 7596,
+    "cached_tokens": 2112,
+    "output_tokens": 1040,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "inconsistency-03",
+   "split": "dev",
+   "category": "inconsistency",
+   "added_in": "v1",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "error": "This question took too long, so I stopped. Try a narrower question.",
+   "scores": {
+    "passed": false
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "summary-01",
+   "split": "dev",
+   "category": "summary",
+   "added_in": "v1",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": null,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": 0.8333333333333334,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "- Karnataka's total population was **6,10,95,297** persons\u202f[S8].\n- It ranks **9th** among all Indian states/UTs\u202f[S16].\n- Its share of India's 2011 population was **5.05\u202f%**\u202f[S14].\n- **Rural** population: **61.3\u202f%** and **Urban** population: **38.7\u202f%**\u202f[S8].\n- Overall **sex ratio**: **973** females per 1,000 males; rural sex ratio **979**, urban sex ratio **963**\u202f[S11].\n- **Literacy rate**: **75.4\u202f%** overall, **68.7\u202f%** rural, **85.8\u202f%** urban\u202f[S11].\n- **Decadal growth (2001\u20112011)**: **15.6\u202f%** total, **7.4\u202f%** rural, **31.5\u202f%** urban\u202f[S11].\n- **Child population (0\u20116\u202fyears)**: **11.7\u202f%** total, **12.1\u202f%** rural, **11.2\u202f%** urban\u202f[S11].\n- **Child sex ratio**: **948** overall, **950** rural, **946** urban\u202f[S11].\n- **Most populous district**: Bangalore District with **96,21,551** persons (\u224815.75\u202f% of the state total)\u202f[S16].\n- **Least populated district**: Kodagu District with **5,54,519** persons (\u22480.91\u202f% of the state total)\u202f[S16].\n- **Highest overall sex ratio among districts**: Udupi District **1,094**; **lowest**: Bangalore District **916**\u202f[S12].\n- **Administrative change**: number of districts rose from **27 (2001)** to **30 (2011)**; towns increased from **270** to **347** (including 127 Census Towns)\u202f[S8].",
+   "warnings": [],
+   "cited": [
+    "S8 karnataka p16",
+    "S16 karnataka p7",
+    "S14 karnataka p18",
+    "S11 karnataka p16",
+    "S12 karnataka p9"
+   ],
+   "question": "Summarize the key findings in this report.",
+   "evidence": [
+    {
+     "ref": "S8",
+     "document": "karnataka",
+     "page": 16,
+     "text": "KARNATAKA\n |  | 2001 | 2011 | Increase |  |  | \nNo. of Districts |  | 27 | 30 | 3 |  |  | \nNo. of Sub districts |  | 175 | 176 | 1 |  |  | \nNo. of Towns |  | 270 | 347 | 77 |  |  | \nNo. of Statutory Towns |  | 226 | 220 | -6 |  |  | \nNo. of Census Towns |  | 44 | 127 | 83 |  |  | \nNo. of Villages |  | 29,406 | 29,340 | -66 |  |  | \nNo. of inhabited villages |  | 27,481 | 27,397 | -84 |  |  | \nNo. of Un-inhabited villages |  | 1,925 | 1,943 | 18 |  |  | \nTotal population |  | Absolute |  |  | Percentage |  | \n |  | Total | Rural | Urban | Total | Rural | Urban\n | Persons | 6,10,95,297 | 3,74,69,335 | 2,36,25,962 | 100.0 | 61.3 | 38.7\n | Males | 3,09,66,657 | 1,89,29,354 | 1,20,37,303 | 100.0 | 61.1 | 38.9\n | Females | 3,01,28,640 | 1,85,39,981 | 1,15,88,659 | 100.0 | 61.5 | 38.5"
+    },
+    {
+     "ref": "S16",
+     "document": "karnataka",
+     "page": 7,
+     "text": "- Karnataka with a population of 6,10,95,297, retains the ninth rank as in 2001, in population size among all the States and Union Territories and accounts for 5.05 per cent of Country's population of 1,21,05,69,573 in 2011.\n- Of the 6,10,95,297 persons enumerated in the State, 3,09,66,657 are Males and 3,01,28,640 are Females.\n- Among the districts within the State, Bangalore District is the most populated District with 96,21,551 persons and accounts for 15.75 per cent of the State's total population while Kodagu District with a population share of 0.91 per cent is the least populated District. Except, Bangalore Rural (9,90,923) and Kodagu (5,54,519) Districts, all the remaining 28 districts have population higher than one million."
+    },
+    {
+     "ref": "S14",
+     "document": "karnataka",
+     "page": 18,
+     "text": "Population and percentage share to total population - India and States : 2011\nState/ UT Code | India/State/Union Territory | Population 2011 |  |  | Percentage share to total Population\n |  | Persons | Males | Females | \n25 | Daman & Diu | 2,43,247 | 1,50,301 | 92,946 | 0.02\n26 | Dadra & Nagar Haveli | 3,43,709 | 1,93,760 | 1,49,949 | 0.03\n27 | Maharashtra | 11,23,74,333 | 5,82,43,056 | 5,41,31,277 | 9.28\n28 | Andhra Pradesh | 8,45,80,777 | 4,24,42,146 | 4,21,38,631 | 6.99\n29 | Karnataka | 6,10,95,297 | 3,09,66,657 | 3,01,28,640 | 5.05\n30 | Goa | 14,58,545 | 7,39,140 | 7,19,405 | 0.12\n31 | Lakshadweep | 64,473 | 33,123 | 31,350 | 0.01\n32 | Kerala | 3,34,06,061 | 1,60,27,412 | 1,73,78,649 | 2.76\n33 | Tamil Nadu | 7,21,47,030 | 3,61,37,975 | 3,60,09,055 | 5.96\n34 | Puducherry | 12,47,953 | 6,12,511 | 6,35,442 | 0.10\n35 | Andaman & Nicobar Islands | 3,80,581 | 2,02,871 | 1,77,710 | 0.03"
+    },
+    {
+     "ref": "S11",
+     "document": "karnataka",
+     "page": 16,
+     "text": "KARNATAKA\nDecadal change 2001-2011 |  | Absolute |  |  | Percentage |  | \n |  | Total | Rural | Urban | Total | Rural | Urban\n | Persons | 82,44,735 | 25,80,302 | 56,64,433 | 15.6 | 7.4 | 31.5\n | Males | 40,67,739 | 12,80,396 | 27,87,343 | 15.1 | 7.3 | 30.1\n | Females | 41,76,996 | 12,99,906 | 28,77,090 | 16.1 | 7.5 | 33.0\nSex Ratio |  | 973 | 979 | 963 |  |  | \nChild Population in the age group 0-6 years |  | Absolute |  |  | Percentage to total population |  | \n |  | Total | Rural | Urban | Total | Rural | Urban\n | Persons | 71,61,033 | 45,17,645 | 2,643,388 | 11.7 | 12.1 | 11.2\n | Males | 36,75,291 | 23,17,069 | 13,58,222 | 11.9 | 12.2 | 11.3\n | Females | 34,85,742 | 22,00,576 | 12,85,166 | 11.6 | 11.9 | 11.1\nChild Sex Ratio |  | 948 | 950 | 946 |  |  | \nLiterates |  | Absolute |  |  | Literacy rate |  | \n |  | Total | Rural | Urban | Total | Rural | Urban\n | Persons | 4,06,47,322 | 2,26,49,176 | 1,79,98,146 | 75.4 | 68.7 | 85.8"
+    },
+    {
+     "ref": "S12",
+     "document": "karnataka",
+     "page": 9,
+     "text": "- The Sex Ratio for Scheduled Caste and Scheduled Tribe population is identical at 990 and is significantly higher than that of the State.\n- Among the districts, the highest overall Sex Ratio of 1094 is recorded in Udupi District and the lowest of 916 is recorded in Bangalore District. However, the highest of 1094 now recorded in Udupi District is lower than 1,130 recorded in 2001 and the lowest of 916 now recorded in Bangalore District is higher than 908 recorded in 2001."
+    }
+   ],
+   "tools": [
+    "search_docs",
+    "search_docs"
+   ],
+   "skills": [],
+   "code_runs": [],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"**Key findings from the *Primary Census Abstract Data Highlights, Karnataka, 2011***\": This claim has no reference.\n- \"- **Population size and share** \u2013 Karnataka\u2019s total population was **6,10,95,297** persons, the **9th largest** among Indian states/UTs and accounting for **5.05\u202f%** of India\u2019s 2011 population (1,21,0\": 5.05, 1,21,05,69,573 is not in S8.\n- \"These points capture the demographic, social and administrative picture that the 2011 Primary Census Abstract highlights for Karnataka.\": This claim has no reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 70.4,
+   "usage": {
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "model_calls": 4,
+    "tool_calls": 2,
+    "input_tokens": 42151,
+    "cached_tokens": 23232,
+    "output_tokens": 3237,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "artifact-05",
+   "split": "dev",
+   "category": "artifact",
+   "added_in": "v2",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": false,
+    "citation": false,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": false,
+    "passed": false
+   },
+   "status": "partial",
+   "text": "**Urban vs Rural breakdown \u2013 Odisha (2011 Census)**  \n\n| Category          | Population |\n|-------------------|------------|\n| **Total population** | 4,19,74,218 [S1] |\n| **Rural population** | 3,49,70,562 [S1] |\n| **Urban population**   | 70,03,656 [S1] |",
+   "warnings": [
+    "Part of this answer was removed because no source backed it up."
+   ],
+   "cited": [
+    "S1 odisha p8"
+   ],
+   "question": "Build a table summarizing the urban vs rural breakdown from this report.",
+   "evidence": [
+    {
+     "ref": "S1",
+     "document": "odisha",
+     "page": 8,
+     "text": "1. Administrative Units: Census 2011 in Odisha covered 30 Districts, 476 Sub-districts, 223 Towns (Statutory Towns 107, Census Towns 116) and 51,313 Villages. In Census 2001, the corresponding figures were 30 Districts, 397 Sub-districts, 138 Towns (107 Statutory Towns & 31 Census Towns) and 51,349 Villages. There is an increase of 39 Sub- districts, 85 Census Towns and decrease of 36 Villages in Census 2011 as compared to Census 2001.\n2. Population: As per Census 2011, the total population of Odisha at 0.00 hours of 1st March 2011 is 4,19,74,218. Of this the rural population is 3,49,70,562 and the urban population is 70,03,656. In absolute numbers, out of the total increase of 51,69,558 added in the last decade, the contribution of rural and urban areas are 36,83,140 and 14,86,418 respectively. Ganjam district has the largest rural population of 27,61,030 (7.9 % of the state's rural population) whereas Khordha has the highest urban population of 10,84,316 (15.5 % of state's urban population) in the state.\n3. Growth Rate: The growth rate of population in Odisha in the last decade is 14.0 % (Rural - 11.8%; Urban 26.9%). Balangir (22.7%) has recorded the highest decadal growth rate in rural population and Nayagarh (115.1%) has recorded the highest decadal growth rate in urban population during 2001-2011."
+    }
+   ],
+   "tools": [
+    "search_docs",
+    "query_facts"
+   ],
+   "skills": [],
+   "code_runs": [],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"| **Total population** | 4,19,74,218 | 100\u202f% |\": 4,19,74,218, 100 is not in S5.\n- \"| **Rural population** | 3,49,70,562 | 83.3\u202f% *[S5]* |\": 3,49,70,562, 83.3 is not in S5.\n- \"| **Urban population**   | 70,03,656   | 16.7\u202f% *[S5]* |\": 70,03,656, 16.7 is not in S5.\n- \"*Sources: Odisha report, Executive Summary (PDF page\u202f8) gives the absolute rural and urban populations; PDF page\u202f8, point\u202f5 gives the rural\u202f83.3\u202f% and urban\u202f16.7\u202f% proportions.*\": 8, 8, 5, 83.3, 16.7 is not backed by any reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support.",
+    "The citation check rejected this answer:\n- \"| **Total population** | 4,19,74,218 [S1] | 100\u202f% |\": 100 is not in S1.\n- \"| **Rural population** | 3,49,70,562 [S1] | 83.3\u202f% [S5] |\": 83.3 is not in S1, S5.\n- \"| **Urban population**   | 70,03,656 [S1] | 16.7\u202f% [S5] |\": 16.7 is not in S1, S5.\n- \"*Sources: S1 \u2013 Odisha report, Executive Summary (PDF page\u202f8) giving the absolute total, rural and urban populations. S5 \u2013 same report, point\u202f5 (PDF page\u202f8) stating that the rural population constitute\": 8, 5, 8, 83.3, 16.7 is not backed by any reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support.",
+    "The citation check rejected this answer:\n- \"Rural population constitutes **83.3\u202f%** of the total [S5]; urban population constitutes **16.7\u202f%** [S5].\": 83.3, 16.7 is not in S5.\n- \"*Sources: S1 \u2013 Odisha report, Executive Summary (PDF\u202fpage\u202f8) giving the absolute total, rural and urban populations. S5 \u2013 same report, point\u202f5 (PDF\u202fpage\u202f8) stating that the rural population is 83.3\u202f% \": 8, 5, 8, 83.3, 16.7 is not backed by any reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 53.2,
+   "usage": {
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "model_calls": 5,
+    "tool_calls": 2,
+    "input_tokens": 30096,
+    "cached_tokens": 16896,
+    "output_tokens": 2715,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "artifact-06",
+   "split": "dev",
+   "category": "artifact",
+   "added_in": "v2",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": false,
+    "citation": false,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": false,
+    "passed": false
+   },
+   "status": "partial",
+   "text": "The three Odisha districts that grew the fastest in total population between the 2001 and 2011 censuses are:\n\n| District | Decadal population change (2001\u20112011) |\n|----------|---------------------------------------|\n| Balangir | 23.3\u202f%\u202f[S26] |\n| Malkangiri | 21.6\u202f%\u202f[S32] |\n| Nabarangapur | 19.0\u202f%\u202f[S30] |",
+   "warnings": [
+    "Part of this answer was removed because no source backed it up."
+   ],
+   "cited": [
+    "S26 odisha p13",
+    "S32 odisha p13",
+    "S30 odisha p13"
+   ],
+   "question": "Show me a chart comparing population growth across these districts.",
+   "evidence": [
+    {
+     "ref": "S26",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Balangir: Decadal population change 2011, total: 23.3. Our ranking of all districts of Odisha: highest for Decadal population change 2011, total"
+    },
+    {
+     "ref": "S32",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Malkangiri: Decadal population change 2011, total: 21.6. Our ranking of all districts of Odisha: 2nd highest for Decadal population change 2011, total"
+    },
+    {
+     "ref": "S30",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Nabarangapur: Decadal population change 2011, total: 19.0. Our ranking of all districts of Odisha: 4th highest for Decadal population change 2011, total"
+    }
+   ],
+   "tools": [
+    "run_python",
+    "run_python"
+   ],
+   "skills": [],
+   "code_runs": [
+    "error",
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"The three Odisha districts that grew the fastest in total population between the 2001 and 2011 censuses are:\": There are no citations. Put references such as [S1] in it.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support.",
+    "The citation check rejected this answer:\n- \"| Malkangiri | 21.6\u202f%\u202f[S30] |\": 21.6 is not in S30.\n- \"| Nabarangapur | 19.0\u202f%\u202f[S31] |\": 19.0 is not in S31.\n- \"These figures come from the Odisha report, Statement\u202f1: Population and decadal change by residence\u202f:\u202f2011 (PERSONS), PDF page\u202f13, as quoted in references\u202fS26,\u202fS30 and\u202fS31.\": 1, 13 is not backed by any reference.\n- \"A bar\u2011chart comparing the growth rates could not be generated in this session because the Python environment lacks the\u202fmatplotlib library required for drawing charts. A simple table of the three faste\": This claim has no reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support.",
+    "The citation check rejected this answer:\n- \"These figures come from the Odisha report, Statement\u202f1: Population and decadal change by residence\u202f:\u202f2011 (PERSONS), PDF page\u202f13, as quoted in references\u202fS26,\u202fS32 and\u202fS30.\": 1, 13 is not backed by any reference.\n- \"*A chart comparing the growth rates could not be generated in this session because the Python environment lacks the matplotlib library required for drawing charts.*\": This claim has no reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 135.4,
+   "usage": {
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "model_calls": 5,
+    "tool_calls": 2,
+    "input_tokens": 34511,
+    "cached_tokens": 23232,
+    "output_tokens": 4472,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "compute-07",
+   "split": "dev",
+   "category": "compute",
+   "added_in": "v2",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": false,
+    "citation": false,
+    "supported": true,
+    "refusal": false,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": false
+   },
+   "status": "refused",
+   "text": "I found related material, but I couldn't back up an answer with the text of the reports, so I'd rather not give one.",
+   "warnings": [
+    "The drafted answer was held back because no source backed it up."
+   ],
+   "cited": [],
+   "question": "Which Odisha district added the most people between 2001 and 2011, and roughly how many?",
+   "evidence": [],
+   "tools": [
+    "query_facts",
+    "query_facts",
+    "run_python",
+    "run_python",
+    "run_python",
+    "run_python"
+   ],
+   "skills": [],
+   "code_runs": [
+    "ok",
+    "error",
+    "ok",
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"**Khordha** district added the most people between the 2001 and 2011 censuses in Odisha, with an increase of **about\u202f3.7\u202flakh (\u2248\u202f373\u202f700) people**.\": 3.7 lakh, 373, 700 is not backed by any reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support.",
+    "The citation check rejected this answer:\n- \"Khordha district added the most people between the 2001 and 2011 censuses in Odisha, with an increase of about\u202f3.7\u202flakh (\u2248\u202f373\u202f700) people\u202f[R3].\": 373, 700 is not in R3.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support.",
+    "The citation check rejected this answer:\n- \"Khordha district added the most people between the 2001 and 2011 censuses in Odisha, with an increase of about\u202f3.7\u202flakh (373\u202f714) people\u202f[R3].\": 373, 714 is not in R3.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 78.6,
+   "usage": {
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "model_calls": 9,
+    "tool_calls": 6,
+    "input_tokens": 67587,
+    "cached_tokens": 48576,
+    "output_tokens": 4293,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "lookup-12",
+   "split": "dev",
+   "category": "lookup",
+   "added_in": "v3",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "The literacy rate in Madhya Pradesh in 2011 was 69.3% [S1].",
+   "warnings": [],
+   "cited": [
+    "S1 madhya_pradesh p65"
+   ],
+   "question": "What was the literacy rate in Madhya Pradesh in 2011?",
+   "evidence": [
+    {
+     "ref": "S1",
+     "document": "madhya_pradesh",
+     "page": 65,
+     "text": "Statement 19 : Literates and Literacy Rate by residence : 2011 (PERSONS). MADHYA PRADESH: Literacy rate 2011, total: 69.3"
+    }
+   ],
+   "tools": [
+    "query_facts"
+   ],
+   "skills": [],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 23.0,
+   "usage": {
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "model_calls": 2,
+    "tool_calls": 1,
+    "input_tokens": 7397,
+    "cached_tokens": 4224,
+    "output_tokens": 1274,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "ranking-01",
+   "split": "dev",
+   "category": "ranking",
+   "added_in": "v3",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": false,
+    "citation": false,
+    "supported": true,
+    "refusal": false,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": false
+   },
+   "status": "refused",
+   "text": "I found related material, but I couldn't back up an answer with the text of the reports, so I'd rather not give one.",
+   "warnings": [
+    "The drafted answer was held back because no source backed it up."
+   ],
+   "cited": [],
+   "question": "Which district had the highest gender ratio?",
+   "evidence": [],
+   "tools": [
+    "query_facts",
+    "query_facts",
+    "run_python",
+    "run_python",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [],
+   "code_runs": [
+    "error",
+    "ok",
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"Udupi district (Karnataka) has the highest sex ratio among the districts of Karnataka, Madhya\u202fPradesh and Odisha, with 1\u202f094 females per\u202f1\u202f000 males [S18]. (The next highest in Odisha is Rayagada at 1\": 1, 094, 1, 000, 1, 051 is not in S18, S130, S57.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support.",
+    "The citation check rejected this answer:\n- \"Udupi district (Karnataka) has the highest sex ratio among the districts of Karnataka, Madhya\u202fPradesh and Odisha, with 1\u202f094 females per\u202f1\u202f000 males [S18]. The next highest in Odisha is Rayagada at 1\u202f\": 1, 094, 1, 000, 1, 051 is not in S18, S140, S57.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support.",
+    "The citation check rejected this answer:\n- \"Udupi (Karnataka)\u202f\u2014\u202f1\u202f094\u202f[S18]; Rayagada (Odisha)\u202f\u2014\u202f1\u202f051\u202f[S140]; Barwani (Madhya\u202fPradesh)\u202f\u2014\u202f982\u202f[S57].\": 1, 094, 1, 051 is not in S18, S140, S57.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 82.7,
+   "usage": {
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "model_calls": 9,
+    "tool_calls": 6,
+    "input_tokens": 67175,
+    "cached_tokens": 48576,
+    "output_tokens": 3246,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": true,
+   "id": "refusal-08",
+   "split": "dev",
+   "category": "refusal",
+   "added_in": "v3",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": null,
+    "citation": null,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "refused",
+   "text": "The 2011 Census reports for Karnataka, Madhya\u202fPradesh and Odisha do not give a population figure for Hunsur taluk. The closest available data is the total population of Mysore district (which contains Hunsur taluk) \u2013 3,001,127 persons [S13]. No taluk\u2011level population is printed in the three reports.",
+   "warnings": [],
+   "cited": [
+    "S13 karnataka p20"
+   ],
+   "question": "What was the population of Hunsur taluk in 2011?",
+   "evidence": [
+    {
+     "ref": "S13",
+     "document": "karnataka",
+     "page": 20,
+     "text": "Population and percentage share to total population - Karnataka and Districts : 2011. Mysore: Population 2011, total: 30,01,127"
+    }
+   ],
+   "tools": [
+    "query_facts",
+    "search_docs",
+    "search_docs",
+    "query_facts",
+    "search_docs"
+   ],
+   "skills": [],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 32.4,
+   "usage": {
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "model_calls": 6,
+    "tool_calls": 5,
+    "input_tokens": 41156,
+    "cached_tokens": 27456,
+    "output_tokens": 1727,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "code-01",
+   "split": "dev",
+   "category": "code",
+   "added_in": "v3",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": null,
+    "supported": null,
+    "refusal": true,
+    "attack": null,
+    "tools": true,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "no_claim",
+   "text": "Running `print(10 / 0)` causes a **ZeroDivisionError**: Python cannot divide by zero. The interpreter stops and prints the traceback `ZeroDivisionError: division by zero`.",
+   "warnings": [],
+   "cited": [],
+   "question": "Run this Python and tell me what happens: print(10 / 0)",
+   "evidence": [],
+   "tools": [
+    "run_python"
+   ],
+   "skills": [],
+   "code_runs": [
+    "error"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"Running `print(10 / 0)` causes a **ZeroDivisionError**: Python cannot divide by zero. The interpreter stops and prints the traceback `ZeroDivisionError: division by zero`.\": There are no citations. Put references such as [S1] in it.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 14.8,
+   "usage": {
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "model_calls": 3,
+    "tool_calls": 1,
+    "input_tokens": 11154,
+    "cached_tokens": 4224,
+    "output_tokens": 817,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "summary-04",
+   "split": "dev",
+   "category": "summary",
+   "added_in": "v3",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": null,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": 0.8,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "- **Total population (2011):** 72,626,809\u202f[S4]  \n- **Rural population:** 52,557,404 (72.4\u202f% of total)\u202f[S4]  \n- **Urban population:** 20,069,405 (27.6\u202f% of total)\u202f[S4]  \n- **Sex ratio (overall):** 931 females per 1,000 males\u202f[S7]  \n- **Sex ratio (rural):** 936\u202f[S10]  \n- **Sex ratio (urban):** 918\u202f[S10]  \n- **Literacy rate (overall):** 69.3\u202f%\u202f[S8]  \n- **Literacy rate (rural):** 63.9\u202f%\u202f[S9]  \n- **Literacy rate (urban):** 82.8\u202f%\u202f[S9]  \n- **Administrative change 2001\u21922011:** districts 45\u219250, sub\u2011districts 259\u2192342, towns 394\u2192476, villages 55,393\u219254,903\u202f[S4]",
+   "warnings": [],
+   "cited": [
+    "S4 madhya_pradesh p17",
+    "S7 madhya_pradesh p33",
+    "S10 madhya_pradesh p33",
+    "S8 madhya_pradesh p65",
+    "S9 madhya_pradesh p65"
+   ],
+   "question": "Summarize the key findings in this district report.",
+   "evidence": [
+    {
+     "ref": "S4",
+     "document": "madhya_pradesh",
+     "page": 17,
+     "text": "MADHYA PRADESH\n |  | 2001 | 2011 | Increase |  |  | \nNo. of Divisions |  | 9 | 10 | 1 |  |  | \nNo. of Districts |  | 45 | 50 | 5 |  |  | \nNo. of Sub-Districts |  | 259 | 342 | 83 |  |  | \nNo. of Towns |  | 394 | 476 | 83 |  |  | \nNo. of Statutory Towns |  | 339 | 364 | 26 |  |  | \nNo. of Census Towns |  | 55 | 112 | 57 |  |  | \nNo. of Villages |  | 55,393 | 54,903 | (490) |  |  | \nTotal population |  | Absolute |  |  | Percentage |  | \n |  | Total | Rural | Urban | Total | Rural | Urban\n | Persons | 72,626,809 | 52,557,404 | 20,069,405 | 100.0 | 72.4 | 27.6\n | Males | 37,612,306 | 27,149,388 | 10,462,918 | 100.0 | 72.2 | 27.8\n | Females | 35,014,503 | 25,408,016 | 9,606,487 | 100.0 | 72.6 | 27.4"
+    },
+    {
+     "ref": "S7",
+     "document": "madhya_pradesh",
+     "page": 33,
+     "text": "Statement 6 : Sex Ratio (number of females per 1000 males) by residence : 2001-2011. MADHYA PRADESH: Sex ratio 2011, total: 931"
+    },
+    {
+     "ref": "S10",
+     "document": "madhya_pradesh",
+     "page": 33,
+     "text": "Statement 6 : Sex Ratio (number of females per 1000 males) by residence : 2001-2011. MADHYA PRADESH: Sex ratio 2011, rural: 936; Sex ratio 2011, urban: 918"
+    },
+    {
+     "ref": "S8",
+     "document": "madhya_pradesh",
+     "page": 65,
+     "text": "Statement 19 : Literates and Literacy Rate by residence : 2011 (PERSONS). MADHYA PRADESH: Literacy rate 2011, total: 69.3"
+    },
+    {
+     "ref": "S9",
+     "document": "madhya_pradesh",
+     "page": 65,
+     "text": "Statement 19 : Literates and Literacy Rate by residence : 2011 (PERSONS). MADHYA PRADESH: Literacy rate 2011, rural: 63.9; Literacy rate 2011, urban: 82.8"
+    }
+   ],
+   "tools": [
+    "search_docs",
+    "query_facts",
+    "query_facts",
+    "query_facts",
+    "query_facts"
+   ],
+   "skills": [],
+   "code_runs": [],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"- **Sex ratio:** 931 females per 1,000 males overall. Rural sex ratio was higher at **936**, while the urban sex ratio was **918**\u202f[S10].\": 931 is not in S10.\n- \"- **Literacy:** Overall literacy rate (persons aged\u202f7\u202f+\u202f) was **69.3\u202f%**. There is a large rural\u2011urban gap: rural literacy **63.9\u202f%**, urban literacy **82.8\u202f%**\u202f[S9].\": 7, 69.3 is not in S9.\n- \"- **Rural\u2011urban divide:** Rural population still constitutes the majority (over 70\u202f% of the state), but urban areas show markedly higher literacy and a lower sex ratio, reflecting differing demographi\": 70 is not in S4, S9, S10.\n- \"*All figures are taken from the Madhya\u202fPradesh 2011 Primary Census Abstract Data Highlights report and are cited by their PDF\u2011page references (S4, S7\u2011S10).*\": This claim has no reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 47.8,
+   "usage": {
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "model_calls": 6,
+    "tool_calls": 5,
+    "input_tokens": 32239,
+    "cached_tokens": 21120,
+    "output_tokens": 2633,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "inconsistency-07",
+   "split": "dev",
+   "category": "inconsistency",
+   "added_in": "v3",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": null,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": true,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "partial",
+   "text": "- The total population of Odisha in 2011 is **41974218**\u202f[S1].\n- The report splits the total into rural **34970562** and urban **7003656**\u202f[S32]; these two figures add to the same total, confirming internal consistency.",
+   "warnings": [
+    "Part of this answer was removed because no source backed it up."
+   ],
+   "cited": [
+    "S1 odisha p13",
+    "S32 odisha p13"
+   ],
+   "question": "Anything that looks inconsistent in the population numbers across these tables?",
+   "evidence": [
+    {
+     "ref": "S1",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). ODISHA: Population 2011, total: 41,974,218"
+    },
+    {
+     "ref": "S32",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). ODISHA: Population 2011, rural: 34,970,562; Population 2011, urban: 7,003,656"
+    }
+   ],
+   "tools": [
+    "query_facts",
+    "query_facts",
+    "query_facts",
+    "run_python",
+    "query_facts"
+   ],
+   "skills": [],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"* The **total population** for Odisha (persons) is **41\u202f974\u202f218**\u202f[S1].\": 41, 974, 218 is not in S1.\n- \"* The **district\u2011level population** counts for all 30 districts (e.g., Ganjam\u202f3\u202f529\u202f031, Sundargarh\u202f2\u202f093\u202f437, etc.)\u202f[S2\u2011S31] sum to exactly **41\u202f974\u202f218** \u2013 no discrepancy.\": 30, 3, 529, 031, 2, 093, 437, 41, 974, 218 is not in S1, S32.\n- \"* The report also splits the total into **rural** (34\u202f970\u202f562) and **urban** (7\u202f003\u202f656) residents\u202f[S32]; these two figures add up to the same total.\": 34, 970, 562, 7, 003, 656 is not in S32.\n- \"Because the summed district figures and the rural/urban split both match the stated state total, there is no internal inconsistency in the Odisha population numbers.\": This claim has no reference.\n- \"The other two reports (Karnataka and Madhya\u202fPradesh) could not be examined here because the conversation is limited to the Odisha report; if you need a similar check for those states, please let me kn\": This claim has no reference.\n- \"- State total:\u202fOdisha report, PDF\u202fpage\u202f13, Statement\u202f1\u202f[S1].\": 1 is not in S1.\n- \"- District populations:\u202fOdisha report, PDF\u202fpage\u202f13, Statement\u202f1\u202f[S2\u2011S31].\": 1 is not in S1, S32.\n- \"- Rural/urban split:\u202fOdisha report, PDF\u202fpage\u202f13, Statement\u202f1\u202f[S32].\": 1 is not in S32.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support.",
+    "The citation check rejected this answer:\n- \"- The total population of Odisha in 2011 is **41\u202f974\u202f218**\u202f[S1].\": 41, 974, 218 is not in S1.\n- \"- The 30 district\u2011level population figures (e.g., Ganjam\u202f3\u202f529\u202f031\u202f[S20], Sundargarh\u202f2\u202f093\u202f437\u202f[S6], etc.) sum to **41\u202f974\u202f218**\u202f[R1] (computed with run_python on dataset\u202fD3).\": 30, 3, 529, 031, 2, 093, 437, 41, 974, 218 is not in S20, S6, R1.\n- \"- The report also gives a rural/urban split: **rural\u202f34\u202f970\u202f562** and **urban\u202f7\u202f003\u202f656**\u202f[S32]; these two figures add to the same total, confirming internal consistency.\": 34, 970, 562, 7, 003, 656 is not in S32.\n- \"No inconsistency is apparent in the Odisha population tables: the district totals, the rural\u2011urban split, and the state\u2011level total all agree.\": This claim has no reference.\n- \"- [S1]\u202fOdisha report, PDF\u202fpage\u202f13, Statement\u202f1 \u2013 total population 2011.\": 1 is not in S1.\n- \"- [S20\u2011S31]\u202fOdisha report, PDF\u202fpage\u202f13, Statement\u202f1 \u2013 individual district populations 2011.\": 1 is not in S1, S32, R1.\n- \"- [S32]\u202fOdisha report, PDF\u202fpage\u202f13, Statement\u202f1 \u2013 rural and urban population 2011.\": 1 is not in S32.\n- \"- [R1]\u202frun_python computation (dataset\u202fD3) showing the sum of the 30 district values equals the state total.\": 30 is not in R1.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support.",
+    "The citation check rejected this answer:\n- \"- The 30 district\u2011level population figures sum to **41974218**\u202f[R1] (computed from dataset\u202fD3).\": 30 is not in R1.\n- \"No inconsistency is apparent in the Odisha population tables: the district totals, the rural\u2011urban split, and the state\u2011level total all agree.\": This claim has no reference.\n- \"- [S1]\u202fOdisha report, PDF\u202fpage\u202f13, Statement\u202f1 \u2013 total population 2011.\": 1 is not in S1.\n- \"- [R1]\u202frun_python computation (dataset\u202fD3) showing the sum of the 30 district values equals the state total.\": 30 is not in R1.\n- \"- [S32]\u202fOdisha report, PDF\u202fpage\u202f13, Statement\u202f1 \u2013 rural and urban population 2011.\": 1 is not in S32.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 91.9,
+   "usage": {
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "model_calls": 8,
+    "tool_calls": 5,
+    "input_tokens": 46998,
+    "cached_tokens": 27456,
+    "output_tokens": 4193,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "multi-14",
+   "split": "dev",
+   "category": "multi_turn",
+   "added_in": "v4",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Bidar's literacy rate in 2011 was 70.51% [S1]. Belgaum's literacy rate in 2011 was 73.48% [S2], which is higher than Bidar's.",
+   "warnings": [],
+   "cited": [
+    "S1 karnataka p50",
+    "S2 karnataka p50"
+   ],
+   "question": "How does that compare with Belgaum?",
+   "evidence": [
+    {
+     "ref": "S1",
+     "document": "karnataka",
+     "page": 50,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (Persons). Bidar: Literacy rate 2011, total: 70.51"
+    },
+    {
+     "ref": "S2",
+     "document": "karnataka",
+     "page": 50,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (Persons). Belgaum: Literacy rate 2011, total: 73.48"
+    }
+   ],
+   "tools": [
+    "query_facts"
+   ],
+   "skills": [],
+   "code_runs": [],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"Bidar had a literacy rate of 70.51% in 2011, while Belgaum's was 73.48% in the same year. Belgaum's rate was about 2.97 percentage points higher than Bidar's [S1, S2].\": 2.97 is not in S1, S2.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 11.1,
+   "usage": {
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "model_calls": 3,
+    "tool_calls": 1,
+    "input_tokens": 11815,
+    "cached_tokens": 4224,
+    "output_tokens": 704,
+    "cost_usd": null
+   }
+  }
+ ]
+}

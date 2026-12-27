@@ -19,6 +19,8 @@ You need [Docker](https://docs.docker.com/get-started/get-docker/) with Compose,
 "Passed" means that the expected figure and its page were right. It doesn't mean that every sentence is true: code checks
 the numbers, not the words around them. [What we found when we checked the words](docs/DECISIONS.md#47-we-check-numbers-not-sentences)
 
+The free model is now Qwen4 35B. On 20 of our questions it passed 18, where Nemotron 30B passed 13. A full run is still to come.
+
 With both keys, NVIDIA only answers when Claude can't be reached. [Why Claude](docs/DECISIONS.md#29-haiku-55-answers-the-questions)
 
 ```sh

@@ -556,3 +556,20 @@ On 26 December 2026 an agent compared the approved plan with the code, line by l
 - **What:** `make deps-audit` skips GHSA-rr9w-vmjp-9cg9 with `--ignore-until-fixed`. Any other finding still fails CI, and so does this one once a fixed version exists.
 - **Why:** integer division in Pillow's `ImageMath` can crash the process. Pillow 13.0.0 is the newest version and has no fix. Neither our code nor any installed package uses `ImageMath`.
 - **Where:** `Makefile`.
+
+## 50. Qwen4 35B is the free model
+
+- **What:** `qwen/qwen4-35b-a3b` on NVIDIA's free tier replaces Nemotron 30B, as the backup for Claude and as the only model without a Claude key.
+- **Why it matters:** the assignment suggests providers with free credits, so a reviewer may well run it with a free key.
+- **Measured** on the same 20 dev questions, one round, 27 December 2026:
+
+| Model | Passed | Median time | Asked |
+|---|---|---|---|
+| Nemotron 3.5 Super 120B | 19 | 43 s | one at a time |
+| **Qwen4 35B** | 18 | 27 s | one at a time |
+| Nemotron 3.5 Lightning 30B, the old choice | 13 | 61 s | six at a time |
+
+- **Why Qwen and not the 120B model:** one question more is within the noise, and Qwen is faster. The 30B result is not quite comparable: six at a time goes over the rate limit, which cost it at least one question.
+- **What is different for a free model:** it gets 360 seconds for a question instead of 180, because both of Qwen's misses ran out of time, and Qwen gets a stricter tool format. Nothing changes when Claude answers.
+- **Still open:** 20 questions is a small sample. The full dev run comes next.
+- **Where:** `nvidia` in `src/censei/agent/models.py`, `limits_for` in `src/censei/agent/run.py`, `src/censei/config.py`, `evals/runs/20261227-*-free-*.json`.

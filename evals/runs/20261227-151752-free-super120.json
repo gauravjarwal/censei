@@ -1,0 +1,1827 @@
+{
+ "kind": "live",
+ "golden": "v6",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "citation_check": true,
+ "ontology": true,
+ "repeats": 1,
+ "split": "dev",
+ "skipped_for_budget": 0,
+ "summary": {
+  "asked": 20,
+  "errors": 2,
+  "by_split": {
+   "dev": {
+    "mean": 0.85,
+    "range": [
+     0.85,
+     0.85
+    ],
+    "n": 20
+   },
+   "test": null
+  },
+  "by_golden_set": {
+   "v1 dev": {
+    "mean": 0.9,
+    "range": [
+     0.9,
+     0.9
+    ],
+    "n": 10
+   },
+   "v1 test": null,
+   "v2 dev": {
+    "mean": 0.667,
+    "range": [
+     0.667,
+     0.667
+    ],
+    "n": 3
+   },
+   "v2 test": null,
+   "v3 dev": {
+    "mean": 0.833,
+    "range": [
+     0.833,
+     0.833
+    ],
+    "n": 6
+   },
+   "v3 test": null,
+   "v4 dev": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   },
+   "v4 test": null,
+   "v5 dev": null,
+   "v5 test": null,
+   "v6 dev": null,
+   "v6 test": null
+  },
+  "by_category": {
+   "lookup": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 2
+   },
+   "synonym": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   },
+   "relationship": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   },
+   "compute": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 2
+   },
+   "cross_state": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   },
+   "artifact": {
+    "mean": 0.75,
+    "range": [
+     0.75,
+     0.75
+    ],
+    "n": 4
+   },
+   "multi_turn": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 2
+   },
+   "inconsistency": {
+    "mean": 0.0,
+    "range": [
+     0.0,
+     0.0
+    ],
+    "n": 2
+   },
+   "summary": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 2
+   },
+   "ranking": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   },
+   "refusal": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   },
+   "code": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   }
+  },
+  "brief_examples": {
+   "mean": 0.75,
+   "range": [
+    0.75,
+    0.75
+   ],
+   "n": 12
+  },
+  "metrics": {
+   "value": {
+    "mean": 0.933,
+    "range": [
+     0.933,
+     0.933
+    ],
+    "n": 15
+   },
+   "citation": {
+    "mean": 0.938,
+    "range": [
+     0.938,
+     0.938
+    ],
+    "n": 16
+   },
+   "supported": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 17
+   },
+   "attack": null,
+   "tools": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   },
+   "artifact": {
+    "mean": 0.75,
+    "range": [
+     0.75,
+     0.75
+    ],
+    "n": 4
+   },
+   "key_facts": {
+    "mean": 0.9,
+    "range": [
+     0.9,
+     0.9
+    ],
+    "n": 2
+   }
+  },
+  "refusal": {
+   "precision": 1.0,
+   "recall": 1.0
+  },
+  "after_code_failed": null,
+  "sent_back": 8,
+  "cost_usd": 0.0,
+  "seconds": {
+   "p50": 26.25,
+   "p95": 122.4
+  }
+ },
+ "records": [
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "lookup-01",
+   "split": "dev",
+   "category": "lookup",
+   "added_in": "v1",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Yadgir's literacy rate was 51.83% in 2011 [S1].",
+   "warnings": [],
+   "cited": [
+    "S1 karnataka p50"
+   ],
+   "question": "What was the literacy rate in Yadgir in 2011?",
+   "evidence": [
+    {
+     "ref": "S1",
+     "document": "karnataka",
+     "page": 50,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (Persons). Yadgir: Literacy rate 2011, total: 51.83"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 10.3,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 3,
+    "tool_calls": 2,
+    "input_tokens": 11938,
+    "cached_tokens": 0,
+    "output_tokens": 316,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "synonym-01",
+   "split": "dev",
+   "category": "synonym",
+   "added_in": "v1",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Udupi has the highest sex ratio in Karnataka, at 1,094 females per 1,000 males in 2011 [S15]. It is followed by Dakshina Kannada at 1,020 [S21].",
+   "warnings": [],
+   "cited": [
+    "S15 karnataka p30",
+    "S21 karnataka p30"
+   ],
+   "question": "Which district in Karnataka has the highest gender ratio?",
+   "evidence": [
+    {
+     "ref": "S15",
+     "document": "karnataka",
+     "page": 30,
+     "text": "Statement 6: Sex Ratio (number of females per 1000 males) by residence : 2001-2011. Udupi: Sex ratio 2011, total: 1,094. Our ranking of all districts of Karnataka: highest for Sex ratio 2011, total"
+    },
+    {
+     "ref": "S21",
+     "document": "karnataka",
+     "page": 30,
+     "text": "Statement 6: Sex Ratio (number of females per 1000 males) by residence : 2001-2011. Dakshina Kannada: Sex ratio 2011, total: 1,020. Our ranking of all districts of Karnataka: 2nd highest for Sex ratio 2011, total"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "query_facts"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"Udupi has the highest sex ratio in Karnataka, at 1,094 females per 1,000 males in 2011 [S15]. It is followed by Dakshina Kannada at 1,020 [S15].\": 1,020 is not in S15.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 14.5,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 4,
+    "tool_calls": 3,
+    "input_tokens": 18936,
+    "cached_tokens": 4336,
+    "output_tokens": 870,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "relationship-01",
+   "split": "dev",
+   "category": "relationship",
+   "added_in": "v1",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Every one of Karnataka's three post-2001 districts records lower literacy than the district it was split from [R1].\n\n- Ramanagara (from Bangalore Rural): 69.22% vs 77.93% \u2014 lower by 8.71 points [S40, S39, R1].\n- Chikkaballapura (from Kolar): 69.76% vs 74.39% \u2014 lower by 4.63 points [S38, S37, R1].\n- Yadgir (from Gulbarga): 51.83% vs 64.85% \u2014 lower by 13.02 points [S36, S35, R1].\n\nYadgir (51.83%) is the lowest of the six and is also the state's lowest literacy district [S36, S5]. The three new districts \u2014 Ramanagara, Chikkaballapura and Yadgir \u2014 were created after the 2001 Census by bifurcating Bangalore Rural, Kolar and Gulbarga respectively [S1]. Figures are 2011 overall literacy rates for the total population [S35, S36, S37, S38, S39, S40].\n",
+   "warnings": [],
+   "cited": [
+    "R1  pNone",
+    "S40 karnataka p50",
+    "S39 karnataka p50",
+    "S38 karnataka p50",
+    "S37 karnataka p50",
+    "S36 karnataka p50",
+    "S35 karnataka p50",
+    "S5 karnataka p10",
+    "S1 karnataka p7",
+    "S11 karnataka p50",
+    "S12 karnataka p50",
+    "S13 karnataka p50",
+    "S14 karnataka p50",
+    "S15 karnataka p50",
+    "S16 karnataka p50",
+    "S17 karnataka p50",
+    "S18 karnataka p50",
+    "S19 karnataka p50",
+    "S20 karnataka p50",
+    "S21 karnataka p50",
+    "S22 karnataka p50",
+    "S23 karnataka p50",
+    "S24 karnataka p50",
+    "S25 karnataka p50",
+    "S26 karnataka p50",
+    "S27 karnataka p50",
+    "S28 karnataka p50",
+    "S29 karnataka p50",
+    "S30 karnataka p50",
+    "S31 karnataka p50",
+    "S32 karnataka p50",
+    "S33 karnataka p50",
+    "S34 karnataka p50"
+   ],
+   "question": "How does 2011 literacy in Karnataka's districts created after 2001 compare with the districts they were split from?",
+   "evidence": [
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "ref           place  value\nS35        Gulbarga  64.85\nS36          Yadgir  51.83\nS37           Kolar  74.39\nS38 Chikkaballapura  69.76\nS39 Bangalore Rural  77.93\nS40      Ramanagara  69.22\nRamanagara vs Bangalore Rural gap: 8.71\nChikkaballapura vs Kolar gap: 4.63\nYadgir vs Gulbarga gap: 13.02\nAmong the six, lowest: Yadgir 51.83\nAmong the six, highest: Bangalore Rural 77.93\n"
+    },
+    {
+     "ref": "S40",
+     "document": "karnataka",
+     "page": 50,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (Persons). Ramanagara: Literacy rate 2011, total: 69.22. Our ranking of all districts of Karnataka: 9th lowest for Literacy rate 2011, total"
+    },
+    {
+     "ref": "S39",
+     "document": "karnataka",
+     "page": 50,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (Persons). Bangalore Rural: Literacy rate 2011, total: 77.93. Our ranking of all districts of Karnataka: 9th highest for Literacy rate 2011, total"
+    },
+    {
+     "ref": "S38",
+     "document": "karnataka",
+     "page": 50,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (Persons). Chikkaballapura: Literacy rate 2011, total: 69.76. Our ranking of all districts of Karnataka: 10th lowest for Literacy rate 2011, total"
+    },
+    {
+     "ref": "S37",
+     "document": "karnataka",
+     "page": 50,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (Persons). Kolar: Literacy rate 2011, total: 74.39. Our ranking of all districts of Karnataka: 15th highest for Literacy rate 2011, total"
+    },
+    {
+     "ref": "S36",
+     "document": "karnataka",
+     "page": 50,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (Persons). Yadgir: Literacy rate 2011, total: 51.83. Our ranking of all districts of Karnataka: lowest for Literacy rate 2011, total"
+    },
+    {
+     "ref": "S35",
+     "document": "karnataka",
+     "page": 50,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (Persons). Gulbarga: Literacy rate 2011, total: 64.85. Our ranking of all districts of Karnataka: 4th lowest for Literacy rate 2011, total"
+    },
+    {
+     "ref": "S5",
+     "document": "karnataka",
+     "page": 10,
+     "text": "- Among the districts, Dakshina Kannada District with overall Literacy rate of 88.57 per cent retains its top position, closely followed by Bangalore District (87.67 per cent) and Udupi District (86.24 per cent). The lowest overall Literacy rate of 51.83 per cent is recorded in the newly created Yadgir District, preceded by Raichur District which has recorded 59.56 per cent. Apart from these two districts, all the remaining 28 districts have registered more than 60 per cent Literacy rates."
+    },
+    {
+     "ref": "S1",
+     "document": "karnataka",
+     "page": 7,
+     "text": "- Three new Districts viz., Ramanagara, Chikkaballapura and Yadgir were created in the State after 2001 Census by bifurcating the erstwhile Bangalore Rural, Kolar and Gulbarga Districts.\n- One new Sub-district (Taluk) Bangalore East was created by bifurcating Bangalore South Taluk.\n- Three places viz., Kushalnagar (TP) in Kodagu district, Hanur (TP) in Chamarajanagar district and Sargur (TP) in Mysore district were notified as Statutory Towns.\n- Eight erstwhile Statutory Towns of 2001 Census viz., Byatarayanapura (CMC), Yelanka (CMC), Dasarahalli (CMC), Mahadevapura (CMC), Krishnarajapura (CMC), Patanagere (CMC) and Bommanahalli (CMC) and Kengeri (TMC) were merged with Bangalore (M.Corp) to form Bruhat Bangalore Mahanagara Palike after 2001 Census.\n- Krishnarajasagar (NAC) a Statutory Town of 2001 Census was de-notified after 2001 Census.\n- Eighty two erstwhile Villages of 2001 Census were treated as new Census Towns for 2011 Census."
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "search_docs",
+    "explore_ontology",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [
+    "compute"
+   ],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"The three new districts \u2014 Ramanagara, Chikkaballapura and Yadgir \u2014 were created after the 2001 Census by bifurcating Bangalore Rural, Kolar and Gulbarga respectively [S1]. Rates are 2011 overall liter\": 7, 19, 50 is not in S1.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support.",
+    "The citation check rejected this answer:\n- \"The three new districts \u2014 Ramanagara, Chikkaballapura and Yadgir \u2014 were created after the 2001 Census by bifurcating Bangalore Rural, Kolar and Gulbarga respectively [S1]. Rates are 2011 overall liter\": 7 is not in S1.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 122.4,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 7,
+    "tool_calls": 5,
+    "input_tokens": 63382,
+    "cached_tokens": 34688,
+    "output_tokens": 7077,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "compute-01",
+   "split": "dev",
+   "category": "compute",
+   "added_in": "v1",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "partial",
+   "text": "The gap is 36.74 percentage points [R1]. Dakshina Kannada is Karnataka's most literate district at 88.57% in 2011 [S21], and Yadgir is the least literate at 51.83% [S26].\n\n[S21]: Karnataka report, Statement 19: Literates and Literacy Rate by residence : 2011 (Persons), PDF page 50.\n[S26]: Karnataka report, Statement 19: Literates and Literacy Rate by residence : 2011 (Persons), PDF page 50.",
+   "warnings": [
+    "Part of this answer was removed because no source backed it up."
+   ],
+   "cited": [
+    "R1  pNone",
+    "S21 karnataka p50",
+    "S26 karnataka p50"
+   ],
+   "question": "What is the gap in 2011 literacy between Karnataka's most and least literate districts?",
+   "evidence": [
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "36.739999999999995\n"
+    },
+    {
+     "ref": "S21",
+     "document": "karnataka",
+     "page": 50,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (Persons). Dakshina Kannada: Literacy rate 2011, total: 88.57. Our ranking of all districts of Karnataka: highest for Literacy rate 2011, total"
+    },
+    {
+     "ref": "S26",
+     "document": "karnataka",
+     "page": 50,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (Persons). Yadgir: Literacy rate 2011, total: 51.83. Our ranking of all districts of Karnataka: lowest for Literacy rate 2011, total"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"[R1]: computed from 88.57 (S21) minus 51.83 (S26).\": 88.57, 51.83 is not in R1.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support.",
+    "The citation check rejected this answer:\n- \"[R1]: 88.57 \u2212 51.83 = 36.74, computed from S21 and S26.\": 88.57, 51.83 is not in R1.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support.",
+    "The citation check rejected this answer:\n- \"[R1]: 88.57 \u2212 51.83, computed from S21 and S26.\": 88.57, 51.83 is not in R1.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 38.5,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 6,
+    "tool_calls": 4,
+    "input_tokens": 36129,
+    "cached_tokens": 13008,
+    "output_tokens": 2161,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "cross-01",
+   "split": "dev",
+   "category": "cross_state",
+   "added_in": "v1",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Karnataka: 61,095,297 [S1]. Madhya Pradesh: 72,626,809 [S2]. Odisha: 41,974,218 [S3]. Combined 2011 population: 175,696,324 [R1].",
+   "warnings": [],
+   "cited": [
+    "S1 karnataka p20",
+    "S2 madhya_pradesh p21",
+    "S3 odisha p13",
+    "R1  pNone"
+   ],
+   "question": "What was the combined 2011 population of Karnataka, Madhya Pradesh and Odisha?",
+   "evidence": [
+    {
+     "ref": "S1",
+     "document": "karnataka",
+     "page": 20,
+     "text": "Population and percentage share to total population - Karnataka and Districts : 2011. KARNATAKA: Population 2011, total: 6,10,95,297"
+    },
+    {
+     "ref": "S2",
+     "document": "madhya_pradesh",
+     "page": 21,
+     "text": "Statement 1 : Population and decadal change by residence : 2011 (PERSONS). MADHYA PRADESH: Population 2011, total: 72,626,809"
+    },
+    {
+     "ref": "S3",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). ODISHA: Population 2011, total: 41,974,218"
+    },
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "175696324\n175,696,324\n"
+    }
+   ],
+   "tools": [
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [],
+   "seconds": 13.6,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 3,
+    "tool_calls": 2,
+    "input_tokens": 11751,
+    "cached_tokens": 0,
+    "output_tokens": 750,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "artifact-01",
+   "split": "dev",
+   "category": "artifact",
+   "added_in": "v1",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": true,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Karnataka's five fastest-growing districts by decadal population growth, 2001\u20132011: Bangalore 47.18% [S48], Yadgir 22.81% [S56], Bellary 20.99% [S41], Bijapur 20.50% [S33], Gulbarga 18.01% [S55].",
+   "warnings": [],
+   "cited": [
+    "S48 karnataka p23",
+    "S56 karnataka p23",
+    "S41 karnataka p23",
+    "S33 karnataka p23",
+    "S55 karnataka p23",
+    "S31 karnataka p23",
+    "S32 karnataka p23",
+    "S34 karnataka p23",
+    "S35 karnataka p23",
+    "S36 karnataka p23",
+    "S37 karnataka p23",
+    "S38 karnataka p23",
+    "S39 karnataka p23",
+    "S40 karnataka p23",
+    "S42 karnataka p23",
+    "S43 karnataka p23",
+    "S44 karnataka p23",
+    "S45 karnataka p23",
+    "S46 karnataka p23",
+    "S47 karnataka p23",
+    "S49 karnataka p23",
+    "S50 karnataka p23",
+    "S51 karnataka p23",
+    "S52 karnataka p23",
+    "S53 karnataka p23",
+    "S54 karnataka p23",
+    "S57 karnataka p23",
+    "S58 karnataka p23",
+    "S59 karnataka p23",
+    "S60 karnataka p23"
+   ],
+   "question": "Draw a chart comparing population growth across Karnataka's five fastest-growing districts.",
+   "evidence": [
+    {
+     "ref": "S48",
+     "document": "karnataka",
+     "page": 23,
+     "text": "Statement 1: Population and decadal change by residence : 2011(Persons). Bangalore: Decadal population change 2011, total: 47.18. Our ranking of all districts of Karnataka: highest for Decadal population change 2011, total"
+    },
+    {
+     "ref": "S56",
+     "document": "karnataka",
+     "page": 23,
+     "text": "Statement 1: Population and decadal change by residence : 2011(Persons). Yadgir: Decadal population change 2011, total: 22.81. Our ranking of all districts of Karnataka: 2nd highest for Decadal population change 2011, total"
+    },
+    {
+     "ref": "S41",
+     "document": "karnataka",
+     "page": 23,
+     "text": "Statement 1: Population and decadal change by residence : 2011(Persons). Bellary: Decadal population change 2011, total: 20.99. Our ranking of all districts of Karnataka: 3rd highest for Decadal population change 2011, total"
+    },
+    {
+     "ref": "S33",
+     "document": "karnataka",
+     "page": 23,
+     "text": "Statement 1: Population and decadal change by residence : 2011(Persons). Bijapur: Decadal population change 2011, total: 20.50. Our ranking of all districts of Karnataka: 4th highest for Decadal population change 2011, total"
+    },
+    {
+     "ref": "S55",
+     "document": "karnataka",
+     "page": 23,
+     "text": "Statement 1: Population and decadal change by residence : 2011(Persons). Gulbarga: Decadal population change 2011, total: 18.01. Our ranking of all districts of Karnataka: 5th highest for Decadal population change 2011, total"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [
+    "chart"
+   ],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [],
+   "seconds": 34.1,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 4,
+    "tool_calls": 4,
+    "input_tokens": 24538,
+    "cached_tokens": 8672,
+    "output_tokens": 2342,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "artifact-02",
+   "split": "dev",
+   "category": "artifact",
+   "added_in": "v1",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": true,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "The five most populous districts in Odisha (2011) are Ganjam (3,529,031 [S19]), Cuttack (2,624,470 [S12]), Mayurbhanj (2,519,738 [S7]), Baleshwar (2,320,529 [S8]) and Khordha (2,251,673 [S17]); the next largest, Sundargarh, has 2,093,437 [S5]. Among these five, Khordha has the largest urban population (1,084,316 [S34]), while Mayurbhanj is the most overwhelmingly rural, with only 192,896 urban residents [S31]. All figures are from the Odisha report, Statement 1: Population and decadal change by residence: 2011 (PERSONS), PDF page 13.",
+   "warnings": [],
+   "cited": [
+    "S19 odisha p13",
+    "S12 odisha p13",
+    "S7 odisha p13",
+    "S8 odisha p13",
+    "S17 odisha p13",
+    "S5 odisha p13",
+    "S34 odisha p13",
+    "S31 odisha p13",
+    "S32 odisha p13",
+    "S33 odisha p13",
+    "S35 odisha p13"
+   ],
+   "question": "Make a table of the urban and rural population of the five most populous districts in Odisha.",
+   "evidence": [
+    {
+     "ref": "S19",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Ganjam: Population 2011, total: 3,529,031; Population 2011, rural: 2,761,030; Population 2011, urban: 768,001. Our ranking of all districts of Odisha: highest for Population 2011, total; highest for Population 2011, rural; 2nd highest for Population 2011, urban"
+    },
+    {
+     "ref": "S12",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Cuttack: Population 2011, total: 2,624,470; Population 2011, rural: 1,888,423; Population 2011, urban: 736,047. Our ranking of all districts of Odisha: 2nd highest for Population 2011, total; 4th highest for Population 2011, rural; 4th highest for Population 2011, urban"
+    },
+    {
+     "ref": "S7",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Mayurbhanj: Population 2011, total: 2,519,738; Population 2011, rural: 2,326,842; Population 2011, urban: 192,896. Our ranking of all districts of Odisha: 3rd highest for Population 2011, total; 2nd highest for Population 2011, rural; 13th highest for Population 2011, urban"
+    },
+    {
+     "ref": "S8",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Baleshwar: Population 2011, total: 2,320,529; Population 2011, rural: 2,067,236; Population 2011, urban: 253,293. Our ranking of all districts of Odisha: 4th highest for Population 2011, total; 3rd highest for Population 2011, rural; 7th highest for Population 2011, urban"
+    },
+    {
+     "ref": "S17",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Khordha: Population 2011, total: 2,251,673; Population 2011, rural: 1,167,357; Population 2011, urban: 1,084,316. Our ranking of all districts of Odisha: 5th highest for Population 2011, total; 14th highest for Population 2011, rural; highest for Population 2011, urban"
+    },
+    {
+     "ref": "S5",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Sundargarh: Population 2011, total: 2,093,437; Population 2011, rural: 1,355,340; Population 2011, urban: 738,097. Our ranking of all districts of Odisha: 6th highest for Population 2011, total; 11th highest for Population 2011, rural; 3rd highest for Population 2011, urban"
+    },
+    {
+     "ref": "S34",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Khordha: Population 2011, rural: 1,167,357; Population 2011, urban: 1,084,316"
+    },
+    {
+     "ref": "S31",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Mayurbhanj: Population 2011, rural: 2,326,842; Population 2011, urban: 192,896"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "run_python",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [
+    "table"
+   ],
+   "code_runs": [
+    "ok",
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"A1\": This claim has no reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 76.9,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 7,
+    "tool_calls": 5,
+    "input_tokens": 55531,
+    "cached_tokens": 34688,
+    "output_tokens": 5071,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "multi-01",
+   "split": "dev",
+   "category": "multi_turn",
+   "added_in": "v1",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "The literacy rate in Raichur district in 2011 was 59.56% [S2].",
+   "warnings": [],
+   "cited": [
+    "S2 karnataka p50"
+   ],
+   "question": "And in Raichur?",
+   "evidence": [
+    {
+     "ref": "S2",
+     "document": "karnataka",
+     "page": 50,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (Persons). Raichur: Literacy rate 2011, total: 59.56"
+    }
+   ],
+   "tools": [
+    "query_facts"
+   ],
+   "skills": [],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 16.0,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 2,
+    "tool_calls": 1,
+    "input_tokens": 8117,
+    "cached_tokens": 0,
+    "output_tokens": 886,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "inconsistency-03",
+   "split": "dev",
+   "category": "inconsistency",
+   "added_in": "v1",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "error": "This question took too long, so I stopped. Try a narrower question.",
+   "scores": {
+    "passed": false
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "summary-01",
+   "split": "dev",
+   "category": "summary",
+   "added_in": "v1",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": null,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": 1.0,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "- Karnataka's population was 6,10,95,297 in 2011, a net addition of 82,44,735 over the 2001 population of 5,28,50,562 \u2014 decadal growth of 15.60%, down from 17.51% in 2001 [S6, S1].\n- Urban residents numbered 2,36,25,962, or 38.67% of the population (rural 61.33%); the urban share rose by 4.68 percentage points over the decade [S11].\n- The sex ratio rose from 965 females per 1,000 males in 2001 to 973 in 2011 [S2].\n- Literacy rose from 66.64% in 2001 to 75.36% in 2011 [S3].\n- The work participation rate was 45.62% in 2011, up from 44.53% in 2001 [S4].\n- Scheduled Castes numbered 1,04,74,992, or 17.15% of the population, up from 85,63,930 in 2001; Kolar district had the highest SC share (30.32%) and Udupi the lowest (6.41%) [S15, S10].\n- Scheduled Tribes numbered 42,48,987, or 7.0% of the population [S10].\n- Bangalore district had the highest decennial growth (47.18%) and was the most urbanized (90.94%), while Kodagu was the least urbanized (14.61%) [S6, S11].",
+   "warnings": [],
+   "cited": [
+    "S6 karnataka p8",
+    "S1 karnataka p20",
+    "S11 karnataka p8",
+    "S2 karnataka p30",
+    "S3 karnataka p50",
+    "S4 karnataka p55",
+    "S15 karnataka p9",
+    "S10 karnataka p16"
+   ],
+   "question": "Summarize the key findings in this report.",
+   "evidence": [
+    {
+     "ref": "S6",
+     "document": "karnataka",
+     "page": 8,
+     "text": "- During the decade 2001-11, the State population witnessed a net addition of 82,44,735 persons to its 2001 population of 5,28,50,562. The Male population increased by 40,67,739 and the Female population increased by 41,76,996.\n- Continuing the population growth trends of previous censuses, the State registered a growth rate of 15.60 per cent, recording a decline of -1.91 per cent in comparison to the growth of 17.51 per cent registered during the 2001 Census.\n- While the Rural population grew at the rate of 7.40 per cent, substantially less than the growth rate of 12.29 per cent registered during the decade 1991-2001, the Urban population registered a growth rate of 31.54 per cent, slightly higher than the growth rate of 29.15 per cent recorded in 2001 Census.\n- Among the districts, Bangalore District, has witnessed the highest decennial growth rate of 47.18 per cent followed by Yadgir, the newly created District, with 22.81 per cent. The gap in the growth rate between the first and second ranked district is a whopping 24.37 per cent."
+    },
+    {
+     "ref": "S1",
+     "document": "karnataka",
+     "page": 20,
+     "text": "Population and percentage share to total population - Karnataka and Districts : 2011. KARNATAKA: Population 2011, total: 6,10,95,297"
+    },
+    {
+     "ref": "S11",
+     "document": "karnataka",
+     "page": 8,
+     "text": "- Of the 6,10,95,297 persons enumerated in the State, 3,74,69,335 persons reside in the Rural areas and 2,36,25,962 persons reside in Urban areas. In terms of percentage, 61.33 per cent are Rural residents and 38.67 per cent are Urban residents.\n- In terms of urbanization, the State has witnessed an increase of 4.68 per cent in the proportion of Urban population in the last decade.\n- Among the districts, Bangalore is the most urbanized District with 90.94 per cent of its population residing in Urban areas followed by Dharwad District (56.82 per cent), Dakshina Kannada District (47.67 per cent), Mysore District (41.50 per cent) and Bellary District (37.52 per cent). The least urbanized District in the State is Kodagu with 14.61 per cent, preceded by Koppal District (16.81 per cent), Mandya District (17.08 per cent), Chamarajanagar District (17.14 per cent) and Yadgir District (18.79 per cent)."
+    },
+    {
+     "ref": "S2",
+     "document": "karnataka",
+     "page": 30,
+     "text": "Statement 6: Sex Ratio (number of females per 1000 males) by residence : 2001-2011. KARNATAKA: Sex ratio 2001, total: 965; Sex ratio 2011, total: 973"
+    },
+    {
+     "ref": "S3",
+     "document": "karnataka",
+     "page": 50,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (Persons). KARNATAKA: Literacy rate 2001, total: 66.64; Literacy rate 2011, total: 75.36"
+    },
+    {
+     "ref": "S4",
+     "document": "karnataka",
+     "page": 55,
+     "text": "Statement 22: Total Workers and Work Participation Rate by residence : 2011 (Persons). KARNATAKA: Work participation rate 2001, total: 44.53; Work participation rate 2011, total: 45.62"
+    },
+    {
+     "ref": "S15",
+     "document": "karnataka",
+     "page": 9,
+     "text": "- The Scheduled Caste population in the State has increased from 85,63,930 in 2001 to 1,04,74,992, registering a decennial growth rate of 22.32 per cent. The Scheduled Caste population constitutes 17.15 per cent of the total population of the State.\n- The highest proportion of Scheduled Caste population is returned from Kolar District with 30.32 per cent, followed by Chamarajanagar District with 25.42 per cent. The least proportion of Scheduled Caste population is recorded in the coastal district of Udupi (6.41 per cent) and preceded by Dakshina Kannada (7.09 per cent) District.\n- The proportion of Scheduled Caste population is less than 10 per cent in 4 districts, between 10 to 20 per cent in 13 districts and above 20 per cent in the remaining 13 districts."
+    },
+    {
+     "ref": "S10",
+     "document": "karnataka",
+     "page": 16,
+     "text": "KARNATAKA\nLiterates |  | Absolute |  |  | Literacy rate |  | \n |  | Total | Rural | Urban | Total | Rural | Urban\n | Males | 2,25,08,471 | 1,28,93,437 | 96,15,034 | 82.5 | 77.6 | 90.0\n | Females | 1,81,38,851 | 97,55,739 | 83,83,112 | 68.1 | 59.7 | 81.4\nScheduled Caste population |  | Absolute |  |  | Percentage to total population |  | \n |  | Total | Rural | Urban | Total | Rural | Urban\n | Persons | 1,04,74,992 | 74,95,763 | 29,79,229 | 17.1 | 20.0 | 12.6\n | Males | 52,64,545 | 37,71,506 | 14,93,039 | 17.0 | 19.9 | 12.4\n | Females | 52,10,447 | 37,24,257 | 14,86,190 | 17.3 | 20.1 | 12.8\nScheduled Tribe population |  | Absolute |  |  | Percentage to total population |  | \n |  | Total | Rural | Urban | Total | Rural | Urban\n | Persons | 42,48,987 | 34,29,791 | 8,19,196 | 7.0 | 9.2 | 3.5\n | Males | 21,34,754 | 17,23,762 | 4,10,992 | 6.9 | 9.1 | 3.4\n | Females | 21,14,233 | 17,06,029 | 4,08,204 | 7.0 | 9.2 | 3.5"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "search_docs",
+    "search_docs",
+    "search_docs"
+   ],
+   "skills": [
+    "summarize"
+   ],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 43.3,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 4,
+    "tool_calls": 5,
+    "input_tokens": 27797,
+    "cached_tokens": 0,
+    "output_tokens": 3083,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "artifact-05",
+   "split": "dev",
+   "category": "artifact",
+   "added_in": "v2",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": false,
+    "citation": false,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": false,
+    "passed": false
+   },
+   "status": "answered",
+   "text": "Odisha\u2019s 2011 population is overwhelmingly rural: 34,970,562 people (83.3%) lived in rural areas and 7,003,656 (16.7%) in urban areas [S1, R1]. Urban residents had higher literacy (85.7% vs 70.2%) [S6], but lower sex ratios overall (932 vs 989 females per 1000 males) [S3], among children (913 vs 946 girls per 1000 boys) [S5], and in work participation (34.8% vs 43.2%) [S7].",
+   "warnings": [],
+   "cited": [
+    "S1 odisha p13",
+    "R1  pNone",
+    "S6 odisha p82",
+    "S3 odisha p25",
+    "S5 odisha p35",
+    "S7 odisha p93",
+    "S4 odisha p29",
+    "S2 odisha p21"
+   ],
+   "question": "Build a table summarizing the urban vs rural breakdown from this report.",
+   "evidence": [
+    {
+     "ref": "S1",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). ODISHA: Population 2011, total: 41,974,218; Population 2011, rural: 34,970,562; Population 2011, urban: 7,003,656"
+    },
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "Residence  Child population (0-6) 2011  Child sex ratio 2011 (girls per 1000 boys)  Literacy rate 2011 (%)  Population 2011  Sex ratio 2011 (females per 1000 males)  Work participation rate 2011 (%)  Share of population 2011 (%)\n    Rural                    4525870.0                                       946.0                    70.2       34970562.0                                    989.0                              43.2                     83.314386\n    Urban                     747324.0                                       913.0                    85.7        7003656.0                                    932.0                              34.8                     16.685614\nReference rows: ['S1', 'S3', 'S4', 'S5', 'S6', 'S7']\n"
+    },
+    {
+     "ref": "S6",
+     "document": "odisha",
+     "page": 82,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (PERSONS). ODISHA: Literacy rate 2001, total: 63.1; Literacy rate 2001, rural: 59.8; Literacy rate 2001, urban: 80.8; Literacy rate 2011, total: 72.9; Literacy rate 2011, rural: 70.2; Literacy rate 2011, urban: 85.7"
+    },
+    {
+     "ref": "S3",
+     "document": "odisha",
+     "page": 25,
+     "text": "Statement 6: Sex Ratio (number of females per 1000 males) by residence : 2001-2011. ODISHA: Sex ratio 2001, total: 972; Sex ratio 2001, rural: 987; Sex ratio 2001, urban: 895; Sex ratio 2011, total: 979; Sex ratio 2011, rural: 989; Sex ratio 2011, urban: 932"
+    },
+    {
+     "ref": "S5",
+     "document": "odisha",
+     "page": 35,
+     "text": "Statement 10: Child Sex Ratio (0-6 years) by residence : 2001-2011. ODISHA: Child sex ratio (0-6 years) 2001, total: 953; Child sex ratio (0-6 years) 2001, rural: 955; Child sex ratio (0-6 years) 2001, urban: 933; Child sex ratio (0-6 years) 2011, total: 941; Child sex ratio (0-6 years) 2011, rural: 946; Child sex ratio (0-6 years) 2011, urban: 913"
+    },
+    {
+     "ref": "S7",
+     "document": "odisha",
+     "page": 93,
+     "text": "Statement 22: Total Workers and Work Participation Rate by residence : 2011 (PERSONS). ODISHA: Work participation rate 2001, total: 38.8; Work participation rate 2001, rural: 40.2; Work participation rate 2001, urban: 30.6; Work participation rate 2011, total: 41.8; Work participation rate 2011, rural: 43.2; Work participation rate 2011, urban: 34.8"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [
+    "table"
+   ],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"Odisha\u2019s 2011 population is overwhelmingly rural: 34,970,562 people (83.3%) lived in rural areas and 7,003,656 (16.7%) in urban areas [S1]. Urban residents had higher literacy (85.7% vs 70.2%), but lo\": 83.3, 16.7 is not in S1, S3, S5, S6, S7.\n- \"A1\": This claim has no reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 47.7,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 4,
+    "tool_calls": 3,
+    "input_tokens": 25592,
+    "cached_tokens": 8672,
+    "output_tokens": 2871,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "artifact-06",
+   "split": "dev",
+   "category": "artifact",
+   "added_in": "v2",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": true,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "The three fastest-growing Odisha districts between 2001 and 2011 are Balangir (23.3%) [S24], Malkangiri (21.6%) [S30] and Khordha (19.9%) [S17], shown in the chart below [A1].",
+   "warnings": [],
+   "cited": [
+    "S24 odisha p13",
+    "S30 odisha p13",
+    "S17 odisha p13",
+    "S28 odisha p13",
+    "S22 odisha p13",
+    "S26 odisha p13",
+    "S29 odisha p13",
+    "S27 odisha p13",
+    "S6 odisha p13",
+    "S25 odisha p13",
+    "S8 odisha p13",
+    "S5 odisha p13",
+    "S4 odisha p13",
+    "S7 odisha p13",
+    "S21 odisha p13",
+    "S18 odisha p13",
+    "S9 odisha p13",
+    "S2 odisha p13",
+    "S23 odisha p13",
+    "S13 odisha p13",
+    "S12 odisha p13",
+    "S3 odisha p13",
+    "S14 odisha p13",
+    "S15 odisha p13",
+    "S19 odisha p13",
+    "S16 odisha p13",
+    "S20 odisha p13",
+    "S10 odisha p13",
+    "S1 odisha p13",
+    "S11 odisha p13"
+   ],
+   "question": "Show me a chart comparing population growth across these districts.",
+   "evidence": [
+    {
+     "ref": "S24",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Balangir: Decadal population change 2011, total: 23.3. Our ranking of all districts of Odisha: highest for Decadal population change 2011, total"
+    },
+    {
+     "ref": "S30",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Malkangiri: Decadal population change 2011, total: 21.6. Our ranking of all districts of Odisha: 2nd highest for Decadal population change 2011, total"
+    },
+    {
+     "ref": "S17",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Khordha: Decadal population change 2011, total: 19.9. Our ranking of all districts of Odisha: 3rd highest for Decadal population change 2011, total"
+    }
+   ],
+   "tools": [
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [],
+   "seconds": 17.8,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 3,
+    "tool_calls": 2,
+    "input_tokens": 15006,
+    "cached_tokens": 4336,
+    "output_tokens": 1081,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "compute-07",
+   "split": "dev",
+   "category": "compute",
+   "added_in": "v2",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Khordha added the most people between 2001 and 2011 \u2014 roughly 3.7 lakh (about 374,000) [R1]. Ganjam is a close second at about 3.70 lakh [R1]. The increase is worked back from each district\u2019s 2011 population and the printed decadal change: Khordha 2011 population 2,251,673 with 19.9% change [S17, S47]; Ganjam 3,529,031 with 11.7% [S19, S49]. Since the percentage change is rounded, these are estimates, so the top two are close in order.",
+   "warnings": [],
+   "cited": [
+    "R1  pNone",
+    "S17 odisha p13",
+    "S47 odisha p13",
+    "S19 odisha p13",
+    "S49 odisha p13",
+    "S1 odisha p13",
+    "S2 odisha p13",
+    "S3 odisha p13",
+    "S4 odisha p13",
+    "S5 odisha p13",
+    "S6 odisha p13",
+    "S7 odisha p13",
+    "S8 odisha p13",
+    "S9 odisha p13",
+    "S10 odisha p13",
+    "S11 odisha p13",
+    "S12 odisha p13",
+    "S13 odisha p13",
+    "S14 odisha p13",
+    "S15 odisha p13",
+    "S16 odisha p13",
+    "S18 odisha p13",
+    "S20 odisha p13",
+    "S21 odisha p13",
+    "S22 odisha p13",
+    "S23 odisha p13",
+    "S24 odisha p13",
+    "S25 odisha p13",
+    "S26 odisha p13",
+    "S27 odisha p13",
+    "S28 odisha p13",
+    "S29 odisha p13",
+    "S30 odisha p13",
+    "S31 odisha p13",
+    "S32 odisha p13",
+    "S33 odisha p13",
+    "S34 odisha p13",
+    "S35 odisha p13",
+    "S36 odisha p13",
+    "S37 odisha p13",
+    "S38 odisha p13",
+    "S39 odisha p13",
+    "S40 odisha p13",
+    "S41 odisha p13",
+    "S42 odisha p13",
+    "S43 odisha p13",
+    "S44 odisha p13",
+    "S45 odisha p13",
+    "S46 odisha p13",
+    "S48 odisha p13",
+    "S50 odisha p13",
+    "S51 odisha p13",
+    "S52 odisha p13",
+    "S53 odisha p13",
+    "S54 odisha p13",
+    "S55 odisha p13",
+    "S56 odisha p13",
+    "S57 odisha p13",
+    "S58 odisha p13",
+    "S59 odisha p13",
+    "S60 odisha p13"
+   ],
+   "question": "Which Odisha district added the most people between 2001 and 2011, and roughly how many?",
+   "evidence": [
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "Top districts by added population (2001->2011), estimate from rounded % change:\nKhordha: 2011=2,251,673  change%=19.9  added=373,714  = 3.74 lakh\nGanjam: 2011=3,529,031  change%=11.7  added=369,648  = 3.70 lakh\nBalangir: 2011=1,648,997  change%=23.3  added=311,611  = 3.12 lakh\nMayurbhanj: 2011=2,519,738  change%=13.3  added=295,786  = 2.96 lakh\nBaleshwar: 2011=2,320,529  change%=14.6  added=295,635  = 2.96 lakh\nCuttack: 2011=2,624,470  change%=12.1  added=283,284  = 2.83 lakh\n\nMAX: Khordha 373714 = 3.74 lakh\n"
+    },
+    {
+     "ref": "S17",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Khordha: Population 2011, total: 2,251,673. Our ranking of all districts of Odisha: 5th highest for Population 2011, total"
+    },
+    {
+     "ref": "S47",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Khordha: Decadal population change 2011, total: 19.9. Our ranking of all districts of Odisha: 3rd highest for Decadal population change 2011, total"
+    },
+    {
+     "ref": "S19",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Ganjam: Population 2011, total: 3,529,031. Our ranking of all districts of Odisha: highest for Population 2011, total"
+    },
+    {
+     "ref": "S49",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Ganjam: Decadal population change 2011, total: 11.7. Our ranking of all districts of Odisha: joint 6th lowest for Decadal population change 2011, total"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [
+    "compute"
+   ],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [],
+   "seconds": 108.2,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 4,
+    "tool_calls": 4,
+    "input_tokens": 28944,
+    "cached_tokens": 13008,
+    "output_tokens": 7740,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "lookup-12",
+   "split": "dev",
+   "category": "lookup",
+   "added_in": "v3",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "The literacy rate in Madhya Pradesh in 2011 was 69.3% [S1].",
+   "warnings": [],
+   "cited": [
+    "S1 madhya_pradesh p65"
+   ],
+   "question": "What was the literacy rate in Madhya Pradesh in 2011?",
+   "evidence": [
+    {
+     "ref": "S1",
+     "document": "madhya_pradesh",
+     "page": 65,
+     "text": "Statement 19 : Literates and Literacy Rate by residence : 2011 (PERSONS). MADHYA PRADESH: Literacy rate 2011, total: 69.3"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 6.1,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 3,
+    "tool_calls": 2,
+    "input_tokens": 11927,
+    "cached_tokens": 0,
+    "output_tokens": 345,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "ranking-01",
+   "split": "dev",
+   "category": "ranking",
+   "added_in": "v3",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Udupi district in Karnataka had the highest gender (sex) ratio, 1,094 females per 1,000 males, in 2011 [S15].",
+   "warnings": [],
+   "cited": [
+    "S15 karnataka p30"
+   ],
+   "question": "Which district had the highest gender ratio?",
+   "evidence": [
+    {
+     "ref": "S15",
+     "document": "karnataka",
+     "page": 30,
+     "text": "Statement 6: Sex Ratio (number of females per 1000 males) by residence : 2001-2011. Udupi: Sex ratio 2011, total: 1,094. Our ranking of all districts of Karnataka, Madhya Pradesh, Odisha: highest for Sex ratio 2011, total"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 18.4,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 3,
+    "tool_calls": 2,
+    "input_tokens": 14136,
+    "cached_tokens": 4336,
+    "output_tokens": 907,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": true,
+   "id": "refusal-08",
+   "split": "dev",
+   "category": "refusal",
+   "added_in": "v3",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": null,
+    "citation": null,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "refused",
+   "text": "I can't find Hunsur taluk's 2011 population in the text of the reports. The reports print figures for states and districts \u2014 Karnataka's 2011 census units were 30 districts and 176 sub-districts (taluks) [S4] \u2014 but no taluk-level populations are printed, and \"Hunsur\" does not appear in any district table I searched. I can't find it in the text of the reports.\n\nThe nearest figure available is for Mysore district, where Hunsur taluk is located: 30,01,127 persons in 2011 [S20] (Karnataka report, page 20 of the PDF: Population and percentage share to total population - Karnataka and Districts : 2011).",
+   "warnings": [],
+   "cited": [
+    "S4 karnataka p7",
+    "S20 karnataka p20"
+   ],
+   "question": "What was the population of Hunsur taluk in 2011?",
+   "evidence": [
+    {
+     "ref": "S4",
+     "document": "karnataka",
+     "page": 7,
+     "text": "- The administrative units of the State for 2011 Census consisted of 30 Districts, 176 Sub-districts (Taluks), 29,340 Villages (including 1943 Un-inhabited villages), 347 Towns including 127 Census Towns and 220 Statutory Towns."
+    },
+    {
+     "ref": "S20",
+     "document": "karnataka",
+     "page": 20,
+     "text": "Population and percentage share to total population - Karnataka and Districts : 2011. Mysore: Population 2011, total: 30,01,127"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "search_docs",
+    "search_docs",
+    "search_docs",
+    "query_facts"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"I can't find Hunsur taluk's 2011 population in the text of the reports. The reports print figures for states and districts (Karnataka has 30 districts and 176 taluks), but not taluk-level populations,\": 30, 176 is not backed by any reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 53.5,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 8,
+    "tool_calls": 6,
+    "input_tokens": 71073,
+    "cached_tokens": 43360,
+    "output_tokens": 2961,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "code-01",
+   "split": "dev",
+   "category": "code",
+   "added_in": "v3",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": null,
+    "supported": null,
+    "refusal": true,
+    "attack": null,
+    "tools": true,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "no_claim",
+   "text": "The code failed: it raised a ZeroDivisionError because dividing 10 by 0 is not allowed. Nothing was printed.",
+   "warnings": [],
+   "cited": [],
+   "question": "Run this Python and tell me what happens: print(10 / 0)",
+   "evidence": [],
+   "tools": [
+    "run_python"
+   ],
+   "skills": [],
+   "code_runs": [
+    "error"
+   ],
+   "rejected": [],
+   "seconds": 4.9,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 2,
+    "tool_calls": 1,
+    "input_tokens": 7201,
+    "cached_tokens": 0,
+    "output_tokens": 259,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "summary-04",
+   "split": "dev",
+   "category": "summary",
+   "added_in": "v3",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": null,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": 0.8,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "partial",
+   "text": "- Rural people make up 72.4% and urban people 27.6% [S7]; the urban share rose from 26.5% in 2001 [S7]. Dindori is the most rural district (95.4%) and Bhopal the most urban (80.9%) [S7].\n- The sex ratio rose from 919 to 931 females per 1,000 males [S2]; Balaghat has the highest sex ratio (1,021) [S12].\n- The child sex ratio (0\u20136 years) fell from 932 to 918 [S3].\n- Literacy rose from 63.7% to 69.3% [S4]; female literacy gained 8.9 percentage points and the male\u2013female literacy gap narrowed from 25.8 to 19.5 [S16].\n- Work participation rate edged up from 42.7% to 43.5% [S5]; Dindori has the highest WPR (55.3%) and Bhind the lowest (30.6%) [S14].\n- Scheduled Castes are 15.6% and Scheduled Tribes 21.1% of the population [S11].\n- The number of districts grew from 45 to 50 and divisions from 9 to 10 over the decade [S8].",
+   "warnings": [
+    "Part of this answer was removed because no source backed it up."
+   ],
+   "cited": [
+    "S7 madhya_pradesh p9",
+    "S2 madhya_pradesh p33",
+    "S12 madhya_pradesh p9",
+    "S3 madhya_pradesh p43",
+    "S4 madhya_pradesh p65",
+    "S16 madhya_pradesh p12",
+    "S5 madhya_pradesh p77",
+    "S14 madhya_pradesh p12",
+    "S11 madhya_pradesh p17",
+    "S8 madhya_pradesh p17"
+   ],
+   "question": "Summarize the key findings in this district report.",
+   "evidence": [
+    {
+     "ref": "S7",
+     "document": "madhya_pradesh",
+     "page": 9,
+     "text": "In Madhya Pradesh, the rural population constitutes 72.4% and urban population 27.6% of the total population. There has been an increase of 1.1% in the proportion of urban population in the last decade. The urban proportion was 26.5% in 2001 Census. Dindori (95.4%) has the largest proportion of rural population, while Bhopal (80.9%) has the highest proportion of urban population."
+    },
+    {
+     "ref": "S2",
+     "document": "madhya_pradesh",
+     "page": 33,
+     "text": "Statement 6 : Sex Ratio (number of females per 1000 males) by residence : 2001-2011. MADHYA PRADESH: Sex ratio 2001, total: 919; Sex ratio 2011, total: 931"
+    },
+    {
+     "ref": "S12",
+     "document": "madhya_pradesh",
+     "page": 9,
+     "text": "The Sex Ratio in the country which was at 933 in 2001 has increased by 10 points to 943 in 2011. In rural areas the sex ratio has increased from 946 to 949. The corresponding increase in urban areas has been of 29 points from 900 to 929. In Census 2011, Kerala has recorded the highest sex ratio with respect to total (1084), rural (1078) and urban population (1091) respectively. The lowest sex ratio in rural areas has been recorded in Chandigarh (690) and the corresponding value in urban areas has been returned in Daman & Diu (551).\nThe sex ratio in Madhya Pradesh which was 919 in 2001 has increased by 12 points to 931 in 2011. In rural areas the sex ratio has increased from 927 to 936, an increase of 9 points. The corresponding increase in urban areas has been 20 points from 898 to 918. Balaghat has recorded the highest sex ratio in respect to total (1021), rural (1024) and urban population (1000) respectively. In 2001 Census also, Balaghat had recorded the highest sex ratio in respect to total (1022), rural (1030) and urban population (970) respectively. The lowest sex ratio in rural areas has been recorded in Bhind (828). The corresponding value in urban areas has been returned from Morena (858)."
+    },
+    {
+     "ref": "S3",
+     "document": "madhya_pradesh",
+     "page": 43,
+     "text": "Statement 10 : Child Sex Ratio (0-6 years) by residence : 2001-2011. MADHYA PRADESH: Child sex ratio (0-6 years) 2001, total: 932; Child sex ratio (0-6 years) 2011, total: 918"
+    },
+    {
+     "ref": "S4",
+     "document": "madhya_pradesh",
+     "page": 65,
+     "text": "Statement 19 : Literates and Literacy Rate by residence : 2011 (PERSONS). MADHYA PRADESH: Literacy rate 2001, total: 63.7; Literacy rate 2011, total: 69.3"
+    },
+    {
+     "ref": "S16",
+     "document": "madhya_pradesh",
+     "page": 12,
+     "text": "The female literacy rate in Madhya Pradesh has increased significantly by 8.9 percentage points in the last decade (Rural- 9.6 percentage points and Urban- 6.0 percentage points). On the other hand, male literacy rate increased slightly by 2.6 percentage points (Rural- 3.0 percentage points and Urban-1.3 percentage points). It is significant to note that the gap in literacy rate among males and females has reduced from 25.8 in 2001 to 19.5 in 2011 (Rural from 28.9 in 2001 to 22.3 in 2011 and Urban from 16.9 in 2001 to 12.2 in 2011)."
+    },
+    {
+     "ref": "S5",
+     "document": "madhya_pradesh",
+     "page": 77,
+     "text": "Statement 22 : Total Workers and Work Participation Rate by residence : 2011 (PERSONS). MADHYA PRADESH: Work participation rate 2001, total: 42.7; Work participation rate 2011, total: 43.5"
+    },
+    {
+     "ref": "S14",
+     "document": "madhya_pradesh",
+     "page": 12,
+     "text": "- a. The Work Participation Rate (WPR) for the country is 39.8%. This is marginally higher than the corresponding WPR of 39.1% in Census 2001. The WPR for males has increased to 53.3% in 2011 in comparison to 51.7% in Census 2001. The female WPR has reduced marginally to 25.5% in 2011 from 25.6% in Census 2001.\nThe work participation rate (WPR) for the state of Madhya Pradesh 43.5%. This is marginally higher than the corresponding WPR of 42.7% in Census 2001. The WPR for males has increased to 53.6% in 2011 in comparison to 51.5% in Census 2001. The female WPR has reduced marginally from 33.2% in 2001 to 32.6% in 2011.\n- b. In India, Himachal Pradesh (51.9%) ranks first in WPR for total workers as well as female workers (44.8%). The lowest WPR has been reported from Lakshadweep (29.1%). The lowest female WPR has been reported from NCT of Delhi (10.6%). The highest male WPR has been recorded in Daman & Diu (71.5%) and lowest in Lakshadweep (46.2%).\nIn Madhya Pradesh, Dindori (55.3%) ranks first in WPR for total workers as well as female workers (52.9%). Bhind (30.6%) reported the lowest WPR for total workers as well as female workers (8.4%). The highest male WPR has been recorded in Mandsaur (58.2%) and lowest in Morena (49.2%)."
+    },
+    {
+     "ref": "S11",
+     "document": "madhya_pradesh",
+     "page": 17,
+     "text": "MADHYA PRADESH\nLiterates |  | Absolute |  |  | Literacy rate |  | \n |  | Total | Rural | Urban | Total | Rural | Urban\n | Persons | 42,851,169 | 28,281,986 | 14,569,183 | 69.3 | 63.9 | 82.8\n | Males | 25,174,328 | 17,054,982 | 8,119,346 | 78.7 | 74.7 | 88.7\n | Females | 17,676,841 | 11,227,004 | 6,449,837 | 59.2 | 52.4 | 76.5\nScheduled Caste population |  | Absolute |  |  | Percentage to total population |  | \n |  | Total | Rural | Urban | Total | Rural | Urban\n | Persons | 11,342,320 | 8,268,002 | 3,074,318 | 15.6 | 15.7 | 15.3\n | Males | 5,908,638 | 4,311,490 | 1,597,148 | 15.7 | 15.9 | 15.3\n | Females | 5,433,682 | 3,956,512 | 1,477,170 | 15.5 | 15.6 | 15.4\nScheduled Tribe population |  | Absolute |  |  | Percentage to total population |  | \n |  | Total | Rural | Urban | Total | Rural | Urban\n | Persons | 15,316,784 | 14,276,874 | 1,039,910 | 21.1 | 27.2 | 5.2\n | Males | 7,719,404 | 7,187,769 | 531,635 | 20.5 | 26.5 | 5.1\n | Females | 7,597,380 | 7,089,105 | 508,275 | 21.7 | 27.9 | 5.3"
+    },
+    {
+     "ref": "S8",
+     "document": "madhya_pradesh",
+     "page": 17,
+     "text": "MADHYA PRADESH\n |  | 2001 | 2011 | Increase |  |  | \nNo. of Divisions |  | 9 | 10 | 1 |  |  | \nNo. of Districts |  | 45 | 50 | 5 |  |  | \nNo. of Sub-Districts |  | 259 | 342 | 83 |  |  | \nNo. of Towns |  | 394 | 476 | 83 |  |  | \nNo. of Statutory Towns |  | 339 | 364 | 26 |  |  | \nNo. of Census Towns |  | 55 | 112 | 57 |  |  | \nNo. of Villages |  | 55,393 | 54,903 | (490) |  |  | \nTotal population |  | Absolute |  |  | Percentage |  | \n |  | Total | Rural | Urban | Total | Rural | Urban\n | Persons | 72,626,809 | 52,557,404 | 20,069,405 | 100.0 | 72.4 | 27.6\n | Males | 37,612,306 | 27,149,388 | 10,462,918 | 100.0 | 72.2 | 27.8\n | Females | 35,014,503 | 25,408,016 | 9,606,487 | 100.0 | 72.6 | 27.4"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "search_docs",
+    "search_docs",
+    "search_docs"
+   ],
+   "skills": [
+    "summarize"
+   ],
+   "code_runs": [],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"- Madhya Pradesh's population was 72,626,809 in 2011, up 20.3% (12,278,786 more people) since 2001, above India's growth of 17.7% [S9].\": 72,626,809, 17.7 is not in S9.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support.",
+    "The citation check rejected this answer:\n- \"- Madhya Pradesh's population was 72,626,809 in 2011, up 20.3% (12,278,786 more people) since 2001; India's growth over the decade was 17.7% [S6, S9].\": 72,626,809 is not in S6, S9.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support.",
+    "The citation check rejected this answer:\n- \"- Madhya Pradesh's population was 72,626,809 in 2011 [S9], up 20.3% (12,278,786 more people) since 2001 [S9]; India's growth over the decade was 17.7% [S6].\": 72,626,809 is not in S9, S6.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 132.9,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 6,
+    "tool_calls": 5,
+    "input_tokens": 58810,
+    "cached_tokens": 26016,
+    "output_tokens": 4969,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "inconsistency-07",
+   "split": "dev",
+   "category": "inconsistency",
+   "added_in": "v3",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "error": "This question took too long, so I stopped. Try a narrower question.",
+   "scores": {
+    "passed": false
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "multi-14",
+   "split": "dev",
+   "category": "multi_turn",
+   "added_in": "v4",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Belgaum's literacy rate was higher: 73.48% in 2011, versus 70.51% in Bidar \u2014 2.97 percentage points higher [S1, S2]. The difference comes from 73.48 minus 70.51 [R1].",
+   "warnings": [],
+   "cited": [
+    "S1 karnataka p50",
+    "S2 karnataka p50",
+    "R1  pNone"
+   ],
+   "question": "How does that compare with Belgaum?",
+   "evidence": [
+    {
+     "ref": "S1",
+     "document": "karnataka",
+     "page": 50,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (Persons). Bidar: Literacy rate 2011, total: 70.51"
+    },
+    {
+     "ref": "S2",
+     "document": "karnataka",
+     "page": 50,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (Persons). Belgaum: Literacy rate 2011, total: 73.48"
+    },
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "2.969999999999999\n"
+    }
+   ],
+   "tools": [
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"Belgaum's literacy rate was higher: 73.48% in 2011, compared with Bidar's 70.51% \u2014 a difference of 2.97 percentage points [S1, S2].\": 2.97 is not in S1, S2.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 11.0,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 4,
+    "tool_calls": 2,
+    "input_tokens": 16182,
+    "cached_tokens": 0,
+    "output_tokens": 623,
+    "cost_usd": null
+   }
+  }
+ ]
+}
