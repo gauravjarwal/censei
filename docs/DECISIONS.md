@@ -550,3 +550,9 @@ On 26 December 2026 an agent compared the approved plan with the code, line by l
 - **Still possible:** a claim in a sentence that speaks to the user ("You asked for the richest state, which is Kerala"), a claim about something else than places or the census, a claim in another language that names no place we know, and a claim without numbers that cites a real but unrelated source.
 - **What limits the damage:** the agent has no tool that sends data out, sees only this user's conversation, and runs code without network or keys. Reports are loaded by us, not uploaded. If uploads are added, attacks hidden in documents need their own questions.
 - **Where:** `check_no_claim` in `src/censei/verify/citations.py`, `without_tags` in `src/censei/chat.py`, `evals/golden/v6/`.
+
+## 49. One known vulnerability is ignored until it is fixed
+
+- **What:** `make deps-audit` skips GHSA-rr9w-vmjp-9cg9 with `--ignore-until-fixed`. Any other finding still fails CI, and so does this one once a fixed version exists.
+- **Why:** integer division in Pillow's `ImageMath` can crash the process. Pillow 13.0.0 is the newest version and has no fix. Neither our code nor any installed package uses `ImageMath`.
+- **Where:** `Makefile`.

@@ -154,7 +154,7 @@ Apart from 12 attack questions added later (below), there are 206 questions with
 | A stronger wall around the sandbox | gVisor can be switched on, but we never tested it | Test it |
 | Cleaning up unused columns | `box` and `printed_page` are in the database and always empty | Remove them |
 
-**Not tried:** Linux and Windows, and many users at once. The CI workflow is written, but runs for the first time with the first push.
+**Not tried:** Windows, the full app on Linux, and many users at once. CI runs the tests, the free evals and the scans on Linux.
 
 **Left out on purpose:** Kubernetes, object storage and a vector index. Nothing at this size would test them.
 With 738 passages, comparing against all of them is fast and never misses one.

@@ -165,7 +165,7 @@ The answer appears after verification, not word by word; live steps show progres
 | Security | Hashed passwords and tokens, per-user checks, rate limit per user, path checks in the workspace, secrets only in environment |
 | Untrusted text | Document text and code output are data, never instructions. A user can't forge our context block or label a census claim as small talk. The agent has no tool that can send data out. 12 attack questions |
 | Observability | Request and turn ids in every log, traces, cost and latency per turn |
-| Delivery | CI is set up for lint, types, tests, no-LLM evals, dependency and secret scans, and starts running with the first push; pinned versions and image digests |
+| Delivery | CI runs lint, types, tests, no-LLM evals, dependency and secret scans on every push; pinned versions and image digests |
 | Recovery | Tried by hand: API killed mid-question, sandbox down, no key, wrong key, full restart, database backup and restore. See `RUNBOOK.md` |
 | Scaling | `api` and `sandbox` replicate separately. Runs are shared through Postgres, so any `api` server can show or stop one. The workspace is a shared volume, or a network volume across machines |
 

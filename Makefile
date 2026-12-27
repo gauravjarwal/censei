@@ -65,6 +65,6 @@ secrets:         ## Scan git history for keys
 	docker run --rm -v "$(CURDIR):/repo:ro" zricethezav/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f git --redact --no-banner /repo
 
 deps-audit:      ## Check dependencies for known vulnerabilities
-	uv audit --locked --preview-features audit-command
+	uv audit --locked --preview-features audit-command --ignore-until-fixed GHSA-rr9w-vmjp-9cg9
 
 check: lint types audit  ## Everything CI checks, except the scans
