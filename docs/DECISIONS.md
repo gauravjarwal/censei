@@ -54,6 +54,8 @@ where it lives, and what would make us change it. Reversed and rejected ideas st
 | 45 | [Where we left the plan without saying so](#45-where-we-left-the-plan-without-saying-so) | Recorded late |
 | 46 | [An LLM judge, tested before it was trusted](#46-an-llm-judge-tested-before-it-was-trusted) | Accepted |
 | 47 | [We check numbers, not sentences](#47-we-check-numbers-not-sentences) | Accepted |
+| 54 | [Search reranks, and no longer loses paragraphs](#54-search-reranks-and-no-longer-loses-paragraphs) | Accepted |
+| 55 | [The chatbot, measured again with the new search](#55-the-chatbot-measured-again-with-the-new-search) | Accepted |
 
 ## 1. Pydantic AI runs the agent
 
@@ -626,5 +628,29 @@ On 26 December 2026 an agent compared the approved plan with the code, line by l
 - **Why MiniLM and not Nomic:** the same score on test, the right passage higher up, the same vectors as before, and a much smaller download.
 - **Tried and not used:** six other embedding models, two larger rerankers, BM25 with our own vectors, and passages of 120 words or one paragraph.
 - **What it costs:** about 0.7 s for each search on four CPU cores.
-- **How sure are we:** the change is far larger than chance, but the likely range for the 93% is 88% to 96%. Claude wrote v2 and v3 as well as the change, so this is not an independent check. The full answers were **not** measured again.
+- **How sure are we:** the change is far larger than chance, but the likely range for the 93% is 88% to 96%. Claude wrote v2 and v3 as well as the change, so this is not an independent check. The full answers are measured in 55.
 - **Where:** `src/censei/ingest/report.py`, `src/censei/retrieval/`, `evals/trials/search_strategies.py`.
+
+## 55. The chatbot, measured again with the new search
+
+- **What:** every dev and test question, asked once on 29 December with Nemotron 120B, after the search change in 54. Scored by our code only; no LLM judge.
+
+| | Passed | Ended in an error |
+|---|---|---|
+| Dev, before the search change (28 December) | 131 of 143 (91.6%) | 2 |
+| **Dev, after** | **132 of 143 (92.3%)** | 3 |
+| **Test, after** | **82 of 88 (93.2%)** | 1 |
+
+- **Did better search give better answers?** We can't say. One dev question more is within the noise: 7 were fixed and 6 broke. Only a third of the answers use `search_docs`. This model was not asked the test questions before the change.
+- **Left out:** `multi-12`, the 89th test question. It has eight messages in a row, and NVIDIA refused one of them with a 429 in every try we could see, so its last question was never scored. Counted as a failure, test is 82 of 89 (92.1%).
+- **Not quite one try each:** NVIDIA refused many calls, and a refused question is asked again. Some batches ran out of time and were asked again too, their answers unsaved. We saw one of those results: `multi-11` passed, then failed, then passed, and the last one counts.
+- **Beside Claude Haiku** (three rounds on 26 December, `truth-full`, with the **old** search), on the questions both were asked:
+
+| | Haiku, mean of 3 | Nemotron 120B, once |
+|---|---|---|
+| Test, 79 | 94.9% | 93.7% |
+| Dev, 126 | 98.7% | 93.7% |
+
+- **What still fails:** twice it said that the reports lack a figure that they print (`printed-04`, `printed-06`). Twice it refused to run code that the sandbox would have stopped safely (`code-02`, `code-06`).
+- **Not measured:** Haiku with the new search.
+- **Where:** `evals/runs/20261229-*-rerank-120b-*.json`, one file for each batch, with `test` in the name of the test ones.

@@ -19,7 +19,7 @@ You need [Docker](https://docs.docker.com/get-started/get-docker/) with Compose,
 "Passed" means that the expected figure and its page were right. It doesn't mean that every sentence is true: code checks
 the numbers, not the words around them. [What we found when we checked the words](docs/DECISIONS.md#47-we-check-numbers-not-sentences)
 
-The free model is now Nemotron 3.5 Super 120B. It passed 131 of our 143 dev questions (92%). On the 126 that Claude was asked too, it passed 93% and Claude 99%. The test questions are still to come.
+The free model is now Nemotron 3.5 Super 120B. On 29 December it passed 82 of the 88 test questions it could be asked (93%) and 132 of 143 dev questions (92%), each asked once. On the 79 test questions that Claude was asked too, it passed 94% and Claude 95%, but Claude's run was before the last search change. [Details](docs/DECISIONS.md#55-the-chatbot-measured-again-with-the-new-search)
 If NVIDIA refuses it because its limit is used up, Qwen4 35B answers instead.
 
 With both keys, NVIDIA only answers when Claude can't be reached. [Why Claude](docs/DECISIONS.md#29-haiku-55-answers-the-questions)

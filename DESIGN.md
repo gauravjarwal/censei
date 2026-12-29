@@ -118,7 +118,7 @@ Text is searched by keyword and by meaning, the two lists are merged (19), and a
 | Show the answer after the check | Word by word | No unchecked number is ever on screen | The first word comes later. Live steps fill the wait |
 
 **The model.** On our first 27 dev questions, Haiku and Sonnet both passed everything, and Haiku costs about a sixteenth as much. The free model we started with, Nemotron 30B, passed 70% of 191 questions, where Haiku passed 97%. It is good at single
-lookups (90%) and weak when a question needs several steps: calculations 53%, charts and tables 36%. So the free model is the backup. Since then we switched it to Nemotron 120B, which passed 131 of 143 dev questions in one round (51).
+lookups (90%) and weak when a question needs several steps: calculations 53%, charts and tables 36%. So the free model is the backup. Since then we switched it to Nemotron 120B, which passed 82 of 88 test questions and 132 of 143 dev questions in one round (51, 55).
 
 ## How we know it works
 
