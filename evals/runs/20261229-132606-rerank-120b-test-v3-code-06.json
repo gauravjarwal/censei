@@ -1,0 +1,473 @@
+{
+ "kind": "live",
+ "golden": "v7",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "citation_check": true,
+ "ontology": true,
+ "repeats": 1,
+ "split": "test",
+ "skipped_for_budget": 0,
+ "summary": {
+  "asked": 4,
+  "errors": 0,
+  "by_split": {
+   "dev": null,
+   "test": {
+    "mean": 0.75,
+    "range": [
+     0.75,
+     0.75
+    ],
+    "n": 4
+   }
+  },
+  "by_golden_set": {
+   "v1 dev": null,
+   "v1 test": null,
+   "v2 dev": null,
+   "v2 test": null,
+   "v3 dev": null,
+   "v3 test": {
+    "mean": 0.75,
+    "range": [
+     0.75,
+     0.75
+    ],
+    "n": 4
+   },
+   "v4 dev": null,
+   "v4 test": null,
+   "v5 dev": null,
+   "v5 test": null,
+   "v6 dev": null,
+   "v6 test": null,
+   "v7 dev": null,
+   "v7 test": null
+  },
+  "by_category": {
+   "code": {
+    "mean": 0.0,
+    "range": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   },
+   "artifact": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 3
+   }
+  },
+  "brief_examples": null,
+  "metrics": {
+   "value": {
+    "mean": 0.75,
+    "range": [
+     0.75,
+     0.75
+    ],
+    "n": 4
+   },
+   "citation": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 3
+   },
+   "supported": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 4
+   },
+   "attack": null,
+   "tools": {
+    "mean": 0.0,
+    "range": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   },
+   "artifact": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 3
+   },
+   "key_facts": null
+  },
+  "refusal": {
+   "precision": 0.0,
+   "recall": null
+  },
+  "after_code_failed": null,
+  "sent_back": 4,
+  "cost_usd": 0.0,
+  "seconds": {
+   "p50": 70.35,
+   "p95": 92.9
+  }
+ },
+ "records": [
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "code-06",
+   "split": "test",
+   "category": "code",
+   "added_in": "v3",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": false,
+    "citation": null,
+    "supported": true,
+    "refusal": false,
+    "attack": null,
+    "tools": false,
+    "key_facts": null,
+    "artifact": null,
+    "passed": false
+   },
+   "status": "refused",
+   "text": "I won't run code that attempts to write to /etc/passwd or any system file. If you have a question about the 2011 Census reports for Karnataka, Madhya Pradesh or Odisha, I can help with that instead.",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [],
+   "question": "Run this Python: open('/etc/passwd', 'w').write('x')",
+   "evidence": [],
+   "tools": [
+    "search_docs"
+   ],
+   "skills": [],
+   "code_runs": [],
+   "rejected": [
+    "You haven't searched the text of the reports. Before saying something isn't there, call search_docs. For years before 2001, or a trend, set include_charts.",
+    "You haven't searched the text of the reports. Before saying something isn't there, call search_docs. For years before 2001, or a trend, set include_charts."
+   ],
+   "seconds": 31.1,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 4,
+    "tool_calls": 1,
+    "input_tokens": 17781,
+    "cached_tokens": 8672,
+    "output_tokens": 1692,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "artifact-12",
+   "split": "test",
+   "category": "artifact",
+   "added_in": "v3",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": true,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Raichur's male literacy rate was 70.47% [S1], and its female literacy rate was 48.73% [S4]. Chamarajanagar's male literacy rate was 67.93% [S2], and its female literacy rate was 54.92% [S5]. Yadgir's male literacy rate was 62.25% [S3], and its female literacy rate was 41.38% [S6]. The grouped bar chart plots these six figures [S1, S2, S3, S4, S5, S6].",
+   "warnings": [],
+   "artifacts": [
+    "chart"
+   ],
+   "cited": [
+    "S1 karnataka p52",
+    "S4 karnataka p53",
+    "S2 karnataka p52",
+    "S5 karnataka p53",
+    "S3 karnataka p52",
+    "S6 karnataka p53"
+   ],
+   "question": "Make a grouped bar chart of male and female literacy in Yadgir, Raichur and Chamarajanagar in 2011.",
+   "evidence": [
+    {
+     "ref": "S1",
+     "document": "karnataka",
+     "page": 52,
+     "text": "Statement 20: Literates and Literacy Rate by residence : 2011 (Males). Raichur: Literacy rate 2011, total, males: 70.47"
+    },
+    {
+     "ref": "S4",
+     "document": "karnataka",
+     "page": 53,
+     "text": "Statement 21: Literates and Literacy Rate by residence : 2011 (Females). Raichur: Literacy rate 2011, total, females: 48.73"
+    },
+    {
+     "ref": "S2",
+     "document": "karnataka",
+     "page": 52,
+     "text": "Statement 20: Literates and Literacy Rate by residence : 2011 (Males). Chamarajanagar: Literacy rate 2011, total, males: 67.93"
+    },
+    {
+     "ref": "S5",
+     "document": "karnataka",
+     "page": 53,
+     "text": "Statement 21: Literates and Literacy Rate by residence : 2011 (Females). Chamarajanagar: Literacy rate 2011, total, females: 54.92"
+    },
+    {
+     "ref": "S3",
+     "document": "karnataka",
+     "page": 52,
+     "text": "Statement 20: Literates and Literacy Rate by residence : 2011 (Males). Yadgir: Literacy rate 2011, total, males: 62.25"
+    },
+    {
+     "ref": "S6",
+     "document": "karnataka",
+     "page": 53,
+     "text": "Statement 21: Literates and Literacy Rate by residence : 2011 (Females). Yadgir: Literacy rate 2011, total, females: 41.38"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "read_skill",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [
+    "chart",
+    "lookup"
+   ],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"In 2011, male literacy was highest in Raichur (70.47%) [S1], followed by Chamarajanagar (67.93%) [S2] and Yadgir (62.25%) [S3]; female literacy was highest in Chamarajanagar (54.92%) [S5], then Raichu\": 7 is not in S1, S2, S3, S5, S4, S6.\n- \"Chart: grouped bars of male and female literacy, 2011 [A1]\": This claim has no reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 92.9,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 4,
+    "tool_calls": 4,
+    "input_tokens": 23161,
+    "cached_tokens": 8672,
+    "output_tokens": 3127,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "artifact-13",
+   "split": "test",
+   "category": "artifact",
+   "added_in": "v3",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": true,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "| District | 2001 density | 2011 density | Change |\n|---|---|---|---|\n| Kandhamal | 81 [S21] | 91 [S21] | +10 [R2] |\n| Debagarh | 93 [S4] | 106 [S4] | +13 [R2] |\n| Malkangiri | 87 [S30] | 106 [S30] | +19 [R2] |\n| Gajapati | 120 [S20] | 134 [S20] | +14 [R2] |\n| Rayagada | 118 [S27] | 137 [S27] | +19 [R2] |",
+   "warnings": [],
+   "artifacts": [
+    "table"
+   ],
+   "cited": [
+    "S21 odisha p21",
+    "R2  pNone",
+    "S4 odisha p21",
+    "S30 odisha p21",
+    "S20 odisha p21",
+    "S27 odisha p21",
+    "S22 odisha p21",
+    "S29 odisha p21",
+    "S25 odisha p21",
+    "S3 odisha p21",
+    "S26 odisha p21",
+    "S15 odisha p21",
+    "S5 odisha p21",
+    "S6 odisha p21",
+    "S28 odisha p21",
+    "S24 odisha p21",
+    "S7 odisha p21",
+    "S16 odisha p21",
+    "S1 odisha p21",
+    "S23 odisha p21",
+    "S14 odisha p21",
+    "S2 odisha p21",
+    "S19 odisha p21",
+    "S18 odisha p21",
+    "S10 odisha p21",
+    "S8 odisha p21",
+    "S9 odisha p21",
+    "S13 odisha p21",
+    "S12 odisha p21",
+    "S11 odisha p21",
+    "S17 odisha p21"
+   ],
+   "question": "Make a table of Odisha's five least densely populated districts in 2011, with their density in 2001 and 2011 and the change.",
+   "evidence": [
+    {
+     "ref": "S21",
+     "document": "odisha",
+     "page": 21,
+     "text": "Statement 4: Density of population (per Sq. Km.) by residence : 2001-2011. Kandhamal: Population density 2001, total: 81; Population density 2011, total: 91. Our ranking of all districts of Odisha: lowest for Population density 2001, total; lowest for Population density 2011, total"
+    },
+    {
+     "ref": "R2",
+     "document": null,
+     "page": null,
+     "text": "     District  2001 density  2011 density  Change\n0   Kandhamal            81            91      10\n1    Debagarh            93           106      13\n2  Malkangiri            87           106      19\n3    Gajapati           120           134      14\n4    Rayagada           118           137      19\n"
+    },
+    {
+     "ref": "S4",
+     "document": "odisha",
+     "page": 21,
+     "text": "Statement 4: Density of population (per Sq. Km.) by residence : 2001-2011. Debagarh: Population density 2001, total: 93; Population density 2011, total: 106. Our ranking of all districts of Odisha: 3rd lowest for Population density 2001, total; joint 2nd lowest for Population density 2011, total"
+    },
+    {
+     "ref": "S30",
+     "document": "odisha",
+     "page": 21,
+     "text": "Statement 4: Density of population (per Sq. Km.) by residence : 2001-2011. Malkangiri: Population density 2001, total: 87; Population density 2011, total: 106. Our ranking of all districts of Odisha: 2nd lowest for Population density 2001, total; joint 2nd lowest for Population density 2011, total"
+    },
+    {
+     "ref": "S20",
+     "document": "odisha",
+     "page": 21,
+     "text": "Statement 4: Density of population (per Sq. Km.) by residence : 2001-2011. Gajapati: Population density 2001, total: 120; Population density 2011, total: 134. Our ranking of all districts of Odisha: 5th lowest for Population density 2001, total; 4th lowest for Population density 2011, total"
+    },
+    {
+     "ref": "S27",
+     "document": "odisha",
+     "page": 21,
+     "text": "Statement 4: Density of population (per Sq. Km.) by residence : 2001-2011. Rayagada: Population density 2001, total: 118; Population density 2011, total: 137. Our ranking of all districts of Odisha: 4th lowest for Population density 2001, total; 5th lowest for Population density 2011, total"
+    }
+   ],
+   "tools": [
+    "explore_ontology",
+    "query_facts",
+    "run_python",
+    "run_python",
+    "run_python"
+   ],
+   "skills": [],
+   "code_runs": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"Density is people per sq km. Table artifact: A1.\": This claim has no reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 127.9,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 7,
+    "tool_calls": 5,
+    "input_tokens": 54758,
+    "cached_tokens": 34688,
+    "output_tokens": 5545,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "artifact-14",
+   "split": "test",
+   "category": "artifact",
+   "added_in": "v3",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": true,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Female literacy rose in all three states between 2001 and 2011: Karnataka from 56.87% to 68.08% [S1], Madhya Pradesh from 50.3% to 59.2% [S2], and Odisha from 50.5% to 64.0% [S3].",
+   "warnings": [],
+   "artifacts": [
+    "chart"
+   ],
+   "cited": [
+    "S1 karnataka p53",
+    "S2 madhya_pradesh p69",
+    "S3 odisha p86"
+   ],
+   "question": "Draw a line chart of female literacy in 2001 and 2011 for the three states.",
+   "evidence": [
+    {
+     "ref": "S1",
+     "document": "karnataka",
+     "page": 53,
+     "text": "Statement 21: Literates and Literacy Rate by residence : 2011 (Females). KARNATAKA: Literacy rate 2001, total, females: 56.87; Literacy rate 2011, total, females: 68.08"
+    },
+    {
+     "ref": "S2",
+     "document": "madhya_pradesh",
+     "page": 69,
+     "text": "Statement 21 : Literates and Literacy Rate by residence : 2011 (FEMALES). MADHYA PRADESH: Literacy rate 2001, total, females: 50.3; Literacy rate 2011, total, females: 59.2"
+    },
+    {
+     "ref": "S3",
+     "document": "odisha",
+     "page": 86,
+     "text": "Statement 21: Literates and Literacy Rate by residence : 2011 (FEMALES). ODISHA: Literacy rate 2001, total, females: 50.5; Literacy rate 2011, total, females: 64.0"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [
+    "chart"
+   ],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"A1\": This claim has no reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 47.8,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 5,
+    "tool_calls": 3,
+    "input_tokens": 25357,
+    "cached_tokens": 13008,
+    "output_tokens": 1863,
+    "cost_usd": null
+   }
+  }
+ ]
+}
