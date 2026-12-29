@@ -26,10 +26,12 @@ from censei.contracts import Answer, AnswerStatus, EvidenceKind, Role, StepKind,
 from censei.db.engine import create_engine, create_session_factory
 from censei.db.models import ChatSession, Document, Message, Page, Turn
 from censei.verify.citations import check, refs_in
-from evals.judge import judge
+from evals.judge import judge, relevancy
 from evals.judge.claims import claims_of
 from evals.live import Pages, on_page
 
+EARLIER = 3_000
+"""Characters of the conversation that the relevancy judge sees."""
 FOLDER = Path(__file__).parent / "private"
 
 
@@ -44,6 +46,7 @@ async def turns_since(db: AsyncSession, since: datetime, until: datetime) -> lis
         .order_by(ChatSession.created_at, Turn.number)
     )
     chats: dict[Any, int] = {}
+    said: dict[Any, str] = {}
     records = []
     for session, turn in rows.all():
         chat = chats.setdefault(session.id, len(chats) + 1)
@@ -53,13 +56,18 @@ async def turns_since(db: AsyncSession, since: datetime, until: datetime) -> lis
         reply = messages.get(Role.ASSISTANT)
         answer = Answer.model_validate(reply.answer) if reply else None
         steps = await steps_of(db, turn.id)
+        asked = messages[Role.USER].content
+        before = said.get(session.id, "")
+        said[session.id] = f"{before}\nUser: {asked}\nApp: {answer.text if answer else ''}"[
+            -EARLIER:
+        ]
         records.append(
             {"id": f"{chat}-{turn.number}", "repeat": 0, "split": "chats", "session": session.id}
-            | {"question": messages[Role.USER].content, "outcome": turn.status.value}
+            | {"question": asked, "before": before, "outcome": turn.status.value}
             | {"seconds": (turn.latency_ms or 0) / 1000, "cost_usd": float(turn.cost_usd or 0)}
             | {"tools": [s.name for s in steps if s.kind == StepKind.TOOL_CALL]}
             | {"sent_back": [s.detail["message"] for s in steps if s.kind == StepKind.REJECTED]}
-            | (checked(messages[Role.USER].content, answer, pages) if answer else {})
+            | (checked(asked, answer, pages) if answer else {})
         )
     return records
 
@@ -127,6 +135,7 @@ async def run(args: argparse.Namespace) -> dict[str, Any]:
     result: dict[str, Any] = {"since": args.since, "summary": summarize(records)}
     if args.judge:
         result["judge"] = await judge.run(records, judge.MODEL)
+        result["relevancy"] = await relevancy.run(records, judge.MODEL)
     return result | {"records": records}
 
 

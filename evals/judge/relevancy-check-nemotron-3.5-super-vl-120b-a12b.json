@@ -1,0 +1,17 @@
+{
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "cost_usd": 0.0,
+ "labelled": 24,
+ "agree": 23,
+ "caught": "10 of 11 wrong claims",
+ "flagged_wrongly": "0 of 13 right claims",
+ "can_be_trusted": true,
+ "differ": [
+  {
+   "id": "r18",
+   "question": "Does the Madhya Pradesh report show the state's population in 2001 anywhere? Where?",
+   "complete": false,
+   "missed": []
+  }
+ ]
+}

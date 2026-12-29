@@ -24,12 +24,35 @@ def settings(**keys: str) -> Settings:
 def test_claude_is_preferred_and_nvidia_is_the_backup():
     model = build_model(settings(anthropic_api_key="a", nvidia_api_key="b"))
     assert isinstance(model, FallbackModel)
-    assert [m.system for m in model.models] == ["anthropic", "nvidia"]
+    assert [m.system for m in model.models] == ["anthropic", "nvidia", "nvidia"]
 
 
 def test_one_key_of_either_kind_is_enough():
     assert build_model(settings(anthropic_api_key="a")).system == "anthropic"
-    assert build_model(settings(nvidia_api_key="b")).system == "nvidia"
+    free = build_model(settings(nvidia_api_key="b"))
+    assert isinstance(free, FallbackModel)
+    assert [m.model_name.split("/")[0] for m in free.models] == ["nvidia", "qwen"]
+
+
+async def test_a_refused_free_model_hands_over_to_the_next_one():
+    """NVIDIA answers 429 for one model while another still works with the same key."""
+    asked = []
+
+    def respond(request: httpx2.Request) -> httpx2.Response:
+        name = json.loads(request.content)["model"]
+        asked.append(name)
+        if name == "first":
+            return httpx2.Response(429, json={"title": "Too Many Requests"})
+        message = {"role": "assistant", "content": "Hello"}
+        return httpx2.Response(200, json={
+            "id": "1", "object": "chat.completion", "created": 1, "model": name,
+            "choices": [{"index": 0, "message": message, "finish_reason": "stop"}],
+        })  # fmt: skip
+
+    client = http(httpx2.MockTransport(respond))
+    models = FallbackModel(nvidia("first", "k", client), nvidia("second", "k", client))
+    assert (await Agent(models).run("Hi")).output == "Hello"
+    assert asked[-1] == "second"
 
 
 def test_no_key_gives_a_clear_error():

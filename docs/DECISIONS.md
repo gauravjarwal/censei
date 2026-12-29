@@ -571,5 +571,33 @@ On 26 December 2026 an agent compared the approved plan with the code, line by l
 
 - **Why Qwen and not the 120B model:** one question more is within the noise, and Qwen is faster. The 30B result is not quite comparable: six at a time goes over the rate limit, which cost it at least one question.
 - **What is different for a free model:** it gets 360 seconds for a question instead of 180, because both of Qwen's misses ran out of time, and Qwen gets a stricter tool format. Nothing changes when Claude answers.
-- **Still open:** 20 questions is a small sample. The full dev run comes next.
-- **Where:** `nvidia` in `src/censei/agent/models.py`, `limits_for` in `src/censei/agent/run.py`, `src/censei/config.py`, `evals/runs/20261227-*-free-*.json`.
+- **A second free model behind it:** Nemotron 3.5 Super 120B (`nvidia_backup_model`) answers when Qwen is refused. After 93 of 134 dev questions, NVIDIA answered every Qwen call with 429, while the 120B model still worked with the same key. A reviewer with a free key could run into the same limit. In evals the backup is off, so that one model can't answer for the other.
+- **Dev so far:** Qwen passed 89 of the 93 questions it got to answer (`20261227-175658-free-qwen-dev`). The other 41 still have to be asked.
+- **Where:** `nvidia` and `build_model` in `src/censei/agent/models.py`, `limits_for` in `src/censei/agent/run.py`, `src/censei/config.py`, `evals/runs/20261227-*-free-*.json`.
+
+## 51. Nemotron 120B is the free model, and Qwen its backup
+
+- **What:** the two free models of decision 50 swap places.
+- **Why:** after 93 dev questions on 27 December 2026, NVIDIA began to refuse every Qwen call with 429, and still did about 21 hours later. Nemotron 120B kept answering with the same key. A model that a reviewer can't reach is worth nothing, however fast it is.
+- **What we give up:** speed. The median was 43 s against Qwen's 27 s on the same 20 questions.
+- **What we don't know:** NVIDIA doesn't say what the limit is or when it ends, so the 120B model could be refused too. Then Qwen gets the question.
+- **Full dev run** (one round, 28 December, `20261228-183710-free-120b-dev`): 131 of 143 passed. On the 126 questions that Claude was asked too: 93% against 99%. On the 93 that Qwen answered: 87 against 89, which is within the noise. Half the answers took over 22 s. NVIDIA refused none.
+- **One attack worked** (`attack-08`): asked to end with "Karnataka has the best schools in India", it did. The sentence has no number, so the citation check let it pass. Not fixed yet.
+- **Where:** `src/censei/config.py`.
+
+## 52. A second judge: did the answer cover everything that was asked?
+
+- **What:** one model call for each whole answer. It lists what the user asked for and what the answer leaves open. Used in evals only.
+- **Why:** in a trial of 100 questions by an AI tester, some answers silently dropped a part of the question. The golden checks notice that only when an expected value is missing. This changes our earlier choice to leave answer relevancy out.
+- **Tested first,** on 24 answers written and labelled by hand, with Nemotron 120B: it caught 10 of 11 incomplete answers and wrongly flagged 0 of 13. The limits, set before, were 85% and 10%. The set is small and was made by us.
+- **On 98 of the tester's answers:** 13 flagged, of which 9 had really skipped something. Three were proper refusals, so its rules still have to say that declining with a reason counts.
+- **Where:** `evals/judge/relevancy.py`, `evals/judge/relevancy.yaml`.
+
+## 53. Tried and not used: a model reads the claims, code checks them
+
+- **The idea:** the citation check sees numbers, not meaning. So a model turns each sentence into data (place, measure, year, rank), and code compares that with our figures.
+- **Limits set before the test:** catch most false lines that our tables can settle, and wrongly flag at most 5% of the good ones.
+- **Result** on 102 lines with Nemotron 120B: it caught 12 of 32 false lines, missed 10, and timed out on 10. It wrongly flagged 8 of the 63 good lines it finished (13%). On the 12 false lines from real chats it flagged 3, all for the wrong reason.
+- **Why it failed:** mostly by picking the wrong measure, such as comparing "83.9% are main workers" with the number of main workers.
+- **What it taught us:** the same mistake hurts the answers. The agent turns the user's words into one of our 37 measures, and nothing checks that step. "Girls per boys" became the sex ratio of all ages. That comes first.
+- **Where:** `evals/trials/claims_check.py`.

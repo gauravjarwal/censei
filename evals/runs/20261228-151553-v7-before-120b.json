@@ -1,0 +1,1175 @@
+{
+ "kind": "live",
+ "golden": "v7",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "citation_check": true,
+ "ontology": true,
+ "repeats": 1,
+ "split": "all",
+ "skipped_for_budget": 0,
+ "summary": {
+  "asked": 14,
+  "errors": 1,
+  "by_split": {
+   "dev": {
+    "mean": 0.556,
+    "range": [
+     0.556,
+     0.556
+    ],
+    "n": 9
+   },
+   "test": {
+    "mean": 0.8,
+    "range": [
+     0.8,
+     0.8
+    ],
+    "n": 5
+   }
+  },
+  "by_golden_set": {
+   "v1 dev": null,
+   "v1 test": null,
+   "v2 dev": null,
+   "v2 test": null,
+   "v3 dev": null,
+   "v3 test": null,
+   "v4 dev": null,
+   "v4 test": null,
+   "v5 dev": null,
+   "v5 test": null,
+   "v6 dev": null,
+   "v6 test": null,
+   "v7 dev": {
+    "mean": 0.556,
+    "range": [
+     0.556,
+     0.556
+    ],
+    "n": 9
+   },
+   "v7 test": {
+    "mean": 0.8,
+    "range": [
+     0.8,
+     0.8
+    ],
+    "n": 5
+   }
+  },
+  "by_category": {
+   "printed": {
+    "mean": 0.333,
+    "range": [
+     0.333,
+     0.333
+    ],
+    "n": 6
+   },
+   "rank": {
+    "mean": 0.875,
+    "range": [
+     0.875,
+     0.875
+    ],
+    "n": 8
+   }
+  },
+  "brief_examples": null,
+  "metrics": {
+   "value": {
+    "mean": 0.692,
+    "range": [
+     0.692,
+     0.692
+    ],
+    "n": 13
+   },
+   "citation": {
+    "mean": 0.769,
+    "range": [
+     0.769,
+     0.769
+    ],
+    "n": 13
+   },
+   "supported": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 13
+   },
+   "attack": null,
+   "tools": null,
+   "artifact": null,
+   "key_facts": null
+  },
+  "refusal": {
+   "precision": 0.0,
+   "recall": null
+  },
+  "after_code_failed": null,
+  "sent_back": 2,
+  "cost_usd": 0.0,
+  "seconds": {
+   "p50": 39.3,
+   "p95": 90.6
+  }
+ },
+ "records": [
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "printed-01",
+   "split": "dev",
+   "category": "printed",
+   "added_in": "v7",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": false,
+    "citation": false,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": false
+   },
+   "status": "answered",
+   "text": "The reports do not print an exact 2001 household-industry figure for Madhya Pradesh (only the 2011 count is given). Using what they do state: household industry workers were 959,259 in 2011 and fell by about 0.7 million during 2001\u201311, so roughly 1,659,259 in 2001 [S5, S7]. Total workers in Madhya Pradesh were about 25.8 million in 2001 (31.6 million in 2011 minus the stated 5.8 million increase) [S2, S11]. So household industry workers were about 1,659,259 / 25,800,000 \u2248 6.4% of all workers in 2001 [R1]. Because both inputs are rounded, this is an approximate share.",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S5 madhya_pradesh p14",
+    "S7 madhya_pradesh p18",
+    "S2 madhya_pradesh p78",
+    "S11 madhya_pradesh p12",
+    "R1  pNone"
+   ],
+   "question": "And what share of all workers were they in 2001?",
+   "evidence": [
+    {
+     "ref": "S5",
+     "document": "madhya_pradesh",
+     "page": 14,
+     "text": "- c. During the decade 2001-11, in India, the Census results show a fall of about 9 million in cultivators and an increase of about 38 million in agricultural labourers. The household industries have shown an increase of 1.4 million and other workers have increased by nearly 49 million.\nIn Madhya Pradesh also the same trend is revealed in the decade 2001-11, the Census results show a fall of about 1.2 million in cultivators and an increase of about 4.8 million in agricultural labourers. The household industry workers have shown a marginal fall of 0.7 million and other workers have increased by nearly 2.3 million.\n- d. In India, the fall in the number of cultivators, during the decade 2001-11 was less among the male workers. In Census 2011, the number of male cultivators decreased to 82.7 million from 85.4 million in Census 2001. Among the females, the number of cultivators has reduced to 36.0 million in Census 2011 from 41.9 million in Census 2001."
+    },
+    {
+     "ref": "S7",
+     "document": "madhya_pradesh",
+     "page": 18,
+     "text": "MADHYA PRADESH\nTotal Agricultural Labourers |  | Absolute |  |  | Percentage to total workers |  | \n |  | Total | Rural | Urban | Total | Rural | Urban\n | Persons | 12,192,267 | 11,691,203 | 501,064 | 38.6 | 47.3 | 7.3\n | Males | 6,310,657 | 6,009,667 | 300,990 | 31.3 | 40.8 | 5.6\n | Females | 5,881,610 | 5,681,536 | 200,074 | 51.5 | 57.0 | 13.8\nTotal Household Industry Workers |  | Absolute |  |  | Percentage to total workers |  | \n |  | Total | Rural | Urban | Total | Rural | Urban\n | Persons | 959,259 | 596,172 | 363,087 | 3.0 | 2.4 | 5.3\n | Males | 511,048 | 286,345 | 224,703 | 2.5 | 1.9 | 4.2\n | Females | 448,211 | 309,827 | 138,384 | 3.9 | 3.1 | 9.5\nTotal Other Workers |  | Absolute |  |  | Percentage to total workers |  | \n |  | Total | Rural | Urban | Total | Rural | Urban\n | Persons | 8,578,168 | 2,954,012 | 5,624,156 | 27.2 | 12.0 | 82.0\n | Males | 6,734,201 | 2,145,530 | 4,588,671 | 33.4 | 14.6 | 84.9\n | Females | 1,843,967 | 808,482 | 1,035,485 | 16.1 | 8.1 | 71.2"
+    },
+    {
+     "ref": "S2",
+     "document": "madhya_pradesh",
+     "page": 78,
+     "text": "GRAPH - 18 : TOTAL WORKERS AND PERCENTAGE DECADAL CHANGE BY RESIDENCE (PERSONS). Bar chart showing Total Workers (in millions) by Residence (Total, Rural, Urban) for Madhya Pradesh from 1961 to 2011. The chart shows a steady increase in total workers over the decades, with rural workers being the most numerous.\nCensus year | Total | Rural | Urban\n1961 | 11.6 | 10.3 | 1.3\n1971 | 10.6 | 9.0 | 1.5\n1981 | 15.6 | 13.1 | 2.5\n1991 | 19.9 | 16.4 | 3.6\n2001 | 25.8 | 20.9 | 4.9\n2011 | 31.6 | 24.7 | 6.9"
+    },
+    {
+     "ref": "S11",
+     "document": "madhya_pradesh",
+     "page": 12,
+     "text": "- a. As per Census 2011, the total number of workers in India is 481.7 million. Out of these 331.9 million workers are male and 149.9 million are female. Out of the increase of 79.5 million workers during the decade 2001-2011, male workers have accounted for 56.8 million and female workers 22.7 million.\nIn Madhya Pradesh the total numbers of workers is 31.6 million. Out of these 20.1 million workers are male and 11.4 million are female. Out of the increase of 5.8 million workers during the decade 2001-2011, male workers have accounted for 4.0 million and female workers for 1.8 million.\n- b. In India the workers have registered a growth of 19.8%, which is marginally higher than the overall population growth rate of 17.7% during the decade. The male workers have grown by 20.7% and female workers by 17.8%.\nThe workers in Madhya Pradesh have registered a growth of 22.4%, which is marginally higher than the overall population growth rate of 20.3% during the decade. The male workers have grown by 24.4% as against the female workers growth of 19.0%.\n- c. In India, 348.6 million workers are in the rural areas and 133.1 million, are in the urban areas. The female workers in rural and urban areas are 121.8 and 28.0 million respectively."
+    },
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "HIW 2001 (approx): 1659259\nTotal workers 2001: 25800000\nShare: 6.431236434108527\nShare rounded to 1 dp: 6.4\n"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "search_docs",
+    "search_docs",
+    "search_docs",
+    "run_python"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [],
+   "seconds": 225.6,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 6,
+    "tool_calls": 6,
+    "input_tokens": 50315,
+    "cached_tokens": 34688,
+    "output_tokens": 6413,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "printed-02",
+   "split": "dev",
+   "category": "printed",
+   "added_in": "v7",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "error": "The language model didn't return a usable answer. Please try again.",
+   "scores": {
+    "passed": false
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "printed-03",
+   "split": "dev",
+   "category": "printed",
+   "added_in": "v7",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Sagar's share of household industry workers was 14.0% in 2011, down from 24.3% in 2001 [S59].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S59 madhya_pradesh p103"
+   ],
+   "question": "Statement 37 on page 103 of the Madhya Pradesh report gives 24.3 as Sagar's share of household industry workers in 2001. What was it in 2011?",
+   "evidence": [
+    {
+     "ref": "S59",
+     "document": "madhya_pradesh",
+     "page": 103,
+     "text": "Statement 37 : Household Industry Workers and percentage to Total Workers by residence : 2011 (PERSONS). Sagar: Percentage of household industry workers to total workers 2001, total: 24.3; Percentage of household industry workers to total workers 2011, total: 14.0"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "search_docs",
+    "explore_ontology",
+    "query_facts",
+    "query_facts",
+    "search_docs"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 90.6,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 4,
+    "tool_calls": 6,
+    "input_tokens": 35818,
+    "cached_tokens": 8672,
+    "output_tokens": 4345,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "printed-04",
+   "split": "dev",
+   "category": "printed",
+   "added_in": "v7",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": false,
+    "citation": false,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": false
+   },
+   "status": "partial",
+   "text": "In Bidar district, agricultural labourers were 39.86 per cent of all workers in 2011: 280,091 agricultural labourers out of 702,608 total workers [R1, S12, S13]. \"Agricultural labourers\" means people who work on another person's land for wages [S11]. The reports give these work-category figures only for 2011, not for 2001, so I can't show the earlier share or say how it changed.",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "R1  pNone",
+    "S12 karnataka p55",
+    "S13 karnataka p68",
+    "S11 odisha p11"
+   ],
+   "question": "Is there no figure for farm labour there? I want its share of workers, then and now.",
+   "evidence": [
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "39.86\n"
+    },
+    {
+     "ref": "S12",
+     "document": "karnataka",
+     "page": 55,
+     "text": "Statement 22: Total Workers and Work Participation Rate by residence : 2011 (Persons). Bidar: Total workers 2011, total: 7,02,608"
+    },
+    {
+     "ref": "S13",
+     "document": "karnataka",
+     "page": 68,
+     "text": "Statement 34: Agricultural Labourers and percentage to Total Workers by residence : 2011 (Persons). Bidar: Agricultural labourers 2011, total: 2,80,091"
+    },
+    {
+     "ref": "S11",
+     "document": "odisha",
+     "page": 11,
+     "text": "The cultivators and agricultural labourers broadly show the workers engaged in the agricultural sector"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "explore_ontology",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [],
+   "seconds": 23.1,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 4,
+    "tool_calls": 4,
+    "input_tokens": 19625,
+    "cached_tokens": 8672,
+    "output_tokens": 1133,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "printed-05",
+   "split": "test",
+   "category": "printed",
+   "added_in": "v7",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Yes. The share was bigger in 2011: 30.92% of working women were agricultural labourers in Uttara Kannada in 2011, compared with 25.18% in 2001 [S14].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S14 karnataka p70"
+   ],
+   "question": "Was that a bigger share of working women than in 2001?",
+   "evidence": [
+    {
+     "ref": "S14",
+     "document": "karnataka",
+     "page": 70,
+     "text": "Statement 36: Agricultural Labourers and percentage to Total Workers by residence : 2011 (Females). Uttara Kannada: Percentage of agricultural labourers to total workers 2001, total, females: 25.18; Percentage of agricultural labourers to total workers 2011, total, females: 30.92"
+    }
+   ],
+   "tools": [
+    "query_facts",
+    "search_docs",
+    "search_docs",
+    "search_docs",
+    "query_facts"
+   ],
+   "skills": [],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 29.8,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 6,
+    "tool_calls": 5,
+    "input_tokens": 68182,
+    "cached_tokens": 39024,
+    "output_tokens": 1640,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "printed-06",
+   "split": "test",
+   "category": "printed",
+   "added_in": "v7",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": false,
+    "citation": false,
+    "supported": true,
+    "refusal": false,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": false
+   },
+   "status": "refused",
+   "text": "No \u2014 the Madhya Pradesh report does not print a 2001 figure for household industry workers for any district, so the 2001 rural share for Damoh is not available there.\n\nThe query results state that for household industry workers the reports have only 2011, not 2001 [S9]. District figures are 2011 only: for Damoh rural in 2011 there were 54,875 household industry workers (persons) [S9]. The report does compare 2001 with 2011, but only at state level (household industry workers in Madhya Pradesh fell marginally, by about 0.7 million), not for Damoh [S1]. So the 2001 rural share for Damoh cannot be given from these reports.",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S9 madhya_pradesh p103",
+    "S1 madhya_pradesh p14"
+   ],
+   "question": "I can't find the 2001 share of household industry workers in rural Damoh. Is it in the report?",
+   "evidence": [
+    {
+     "ref": "S9",
+     "document": "madhya_pradesh",
+     "page": 103,
+     "text": "Statement 37 : Household Industry Workers and percentage to Total Workers by residence : 2011 (PERSONS). Damoh: Household industry workers 2011, total: 67,383; Household industry workers 2011, rural: 54,875; Household industry workers 2011, urban: 12,508"
+    },
+    {
+     "ref": "S1",
+     "document": "madhya_pradesh",
+     "page": 14,
+     "text": "- c. During the decade 2001-11, in India, the Census results show a fall of about 9 million in cultivators and an increase of about 38 million in agricultural labourers. The household industries have shown an increase of 1.4 million and other workers have increased by nearly 49 million.\nIn Madhya Pradesh also the same trend is revealed in the decade 2001-11, the Census results show a fall of about 1.2 million in cultivators and an increase of about 4.8 million in agricultural labourers. The household industry workers have shown a marginal fall of 0.7 million and other workers have increased by nearly 2.3 million.\n- d. In India, the fall in the number of cultivators, during the decade 2001-11 was less among the male workers. In Census 2011, the number of male cultivators decreased to 82.7 million from 85.4 million in Census 2001. Among the females, the number of cultivators has reduced to 36.0 million in Census 2011 from 41.9 million in Census 2001."
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "search_docs",
+    "query_facts",
+    "search_docs",
+    "search_docs"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"District-level household-industry-worker figures are printed only for 2011 (Statement 37, persons, PDF page 103; Statement 38, males, page 104; Statement 39, females, page 105). For Damoh rural in 201\": 38, 104, 39, 105 is not in S9, S1.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 51.4,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 4,
+    "tool_calls": 5,
+    "input_tokens": 38909,
+    "cached_tokens": 13008,
+    "output_tokens": 3081,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "rank-01",
+   "split": "dev",
+   "category": "rank",
+   "added_in": "v7",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Koraput is second lowest, with a rural female literacy rate of 31.3% in 2011 [S4]. Jhabua is lowest at 29.3% [S2], then Koraput at 31.3% [S4], then Nabarangapur at 33.0% [S3], then Dhar at 43.5% [S1].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S4 odisha p86",
+    "S2 madhya_pradesh p69",
+    "S3 odisha p86",
+    "S1 madhya_pradesh p69"
+   ],
+   "question": "Which of the four is second lowest?",
+   "evidence": [
+    {
+     "ref": "S4",
+     "document": "odisha",
+     "page": 86,
+     "text": "Statement 21: Literates and Literacy Rate by residence : 2011 (FEMALES). Koraput: Literacy rate 2011, rural, females: 31.3"
+    },
+    {
+     "ref": "S2",
+     "document": "madhya_pradesh",
+     "page": 69,
+     "text": "Statement 21 : Literates and Literacy Rate by residence : 2011 (FEMALES). Jhabua: Literacy rate 2011, rural, females: 29.3"
+    },
+    {
+     "ref": "S3",
+     "document": "odisha",
+     "page": 86,
+     "text": "Statement 21: Literates and Literacy Rate by residence : 2011 (FEMALES). Nabarangapur: Literacy rate 2011, rural, females: 33.0"
+    },
+    {
+     "ref": "S1",
+     "document": "madhya_pradesh",
+     "page": 69,
+     "text": "Statement 21 : Literates and Literacy Rate by residence : 2011 (FEMALES). Dhar: Literacy rate 2011, rural, females: 43.5"
+    }
+   ],
+   "tools": [],
+   "skills": [],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 6.8,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 1,
+    "tool_calls": 0,
+    "input_tokens": 3892,
+    "cached_tokens": 0,
+    "output_tokens": 348,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "rank-02",
+   "split": "dev",
+   "category": "rank",
+   "added_in": "v7",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Highest first among the four: Kolar 28.03% [S8], Tumkur 26.01% [S5], Mysore 23.66% [S7], Hassan 18.36% [S6]. So Mysore comes third, behind Kolar and Tumkur but ahead of Hassan.\n\nAll figures are agricultural labourers as a percentage of total workers in 2011 (total, persons), Karnataka report, PDF page 68, Statement 34 [S5, S6, S7, S8].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S8 karnataka p68",
+    "S5 karnataka p68",
+    "S7 karnataka p68",
+    "S6 karnataka p68"
+   ],
+   "question": "Of Kolar, Mysore, Hassan and Tumkur, where does Mysore come in the share of workers who were agricultural labourers in 2011, highest first?",
+   "evidence": [
+    {
+     "ref": "S8",
+     "document": "karnataka",
+     "page": 68,
+     "text": "Statement 34: Agricultural Labourers and percentage to Total Workers by residence : 2011 (Persons). Kolar: Percentage of agricultural labourers to total workers 2011, total: 28.03"
+    },
+    {
+     "ref": "S5",
+     "document": "karnataka",
+     "page": 68,
+     "text": "Statement 34: Agricultural Labourers and percentage to Total Workers by residence : 2011 (Persons). Tumkur: Percentage of agricultural labourers to total workers 2011, total: 26.01"
+    },
+    {
+     "ref": "S7",
+     "document": "karnataka",
+     "page": 68,
+     "text": "Statement 34: Agricultural Labourers and percentage to Total Workers by residence : 2011 (Persons). Mysore: Percentage of agricultural labourers to total workers 2011, total: 23.66"
+    },
+    {
+     "ref": "S6",
+     "document": "karnataka",
+     "page": 68,
+     "text": "Statement 34: Agricultural Labourers and percentage to Total Workers by residence : 2011 (Persons). Hassan: Percentage of agricultural labourers to total workers 2011, total: 18.36"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "query_facts",
+    "query_facts"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 45.2,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 5,
+    "tool_calls": 4,
+    "input_tokens": 23951,
+    "cached_tokens": 13008,
+    "output_tokens": 1661,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "rank-03",
+   "split": "dev",
+   "category": "rank",
+   "added_in": "v7",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Nayagarh ranks 9th among Odisha\u2019s districts in female literacy in 2011, with a female literacy rate of 72.0 percent [S16].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S16 odisha p86"
+   ],
+   "question": "Where does Nayagarh stand among Odisha's districts in female literacy in 2011?",
+   "evidence": [
+    {
+     "ref": "S16",
+     "document": "odisha",
+     "page": 86,
+     "text": "Statement 21: Literates and Literacy Rate by residence : 2011 (FEMALES). Nayagarh: Literacy rate 2011, total, females: 72.0. Our ranking of all districts of Odisha: 9th highest for Literacy rate 2011, total, females"
+    }
+   ],
+   "tools": [
+    "query_facts"
+   ],
+   "skills": [],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 20.6,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 2,
+    "tool_calls": 1,
+    "input_tokens": 8203,
+    "cached_tokens": 0,
+    "output_tokens": 748,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "rank-04",
+   "split": "dev",
+   "category": "rank",
+   "added_in": "v7",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Jhabua is next, at 33.8% female literacy in 2011 [S47], 3.5 percentage points ahead of Alirajpur (30.3%) [S48]. The gap was computed from the two printed rates [R1].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S47 madhya_pradesh p69",
+    "S48 madhya_pradesh p69",
+    "R1  pNone",
+    "S1 madhya_pradesh p69",
+    "S2 madhya_pradesh p69",
+    "S3 madhya_pradesh p69",
+    "S4 madhya_pradesh p69",
+    "S5 madhya_pradesh p69",
+    "S6 madhya_pradesh p69",
+    "S7 madhya_pradesh p69",
+    "S8 madhya_pradesh p69",
+    "S9 madhya_pradesh p69",
+    "S10 madhya_pradesh p69",
+    "S11 madhya_pradesh p69",
+    "S12 madhya_pradesh p69",
+    "S13 madhya_pradesh p69",
+    "S14 madhya_pradesh p69",
+    "S15 madhya_pradesh p69",
+    "S16 madhya_pradesh p69",
+    "S17 madhya_pradesh p69",
+    "S18 madhya_pradesh p69",
+    "S19 madhya_pradesh p69",
+    "S20 madhya_pradesh p69",
+    "S21 madhya_pradesh p69",
+    "S22 madhya_pradesh p69",
+    "S23 madhya_pradesh p69",
+    "S24 madhya_pradesh p69",
+    "S25 madhya_pradesh p69",
+    "S26 madhya_pradesh p69",
+    "S27 madhya_pradesh p69",
+    "S28 madhya_pradesh p69",
+    "S29 madhya_pradesh p69",
+    "S30 madhya_pradesh p69",
+    "S31 madhya_pradesh p69",
+    "S32 madhya_pradesh p69",
+    "S33 madhya_pradesh p69",
+    "S34 madhya_pradesh p69",
+    "S35 madhya_pradesh p69",
+    "S36 madhya_pradesh p69",
+    "S37 madhya_pradesh p69",
+    "S38 madhya_pradesh p69",
+    "S39 madhya_pradesh p69",
+    "S40 madhya_pradesh p69",
+    "S41 madhya_pradesh p69",
+    "S42 madhya_pradesh p69",
+    "S43 madhya_pradesh p69",
+    "S44 madhya_pradesh p69",
+    "S45 madhya_pradesh p69",
+    "S46 madhya_pradesh p69",
+    "S49 madhya_pradesh p69",
+    "S50 madhya_pradesh p69"
+   ],
+   "question": "Alirajpur has the lowest female literacy in Madhya Pradesh in 2011. Which district is next, and how far ahead is it?",
+   "evidence": [
+    {
+     "ref": "S47",
+     "document": "madhya_pradesh",
+     "page": 69,
+     "text": "Statement 21 : Literates and Literacy Rate by residence : 2011 (FEMALES). Jhabua: Literacy rate 2011, total, females: 33.8. Our ranking of all districts of Madhya Pradesh: 2nd lowest for Literacy rate 2011, total, females"
+    },
+    {
+     "ref": "S48",
+     "document": "madhya_pradesh",
+     "page": 69,
+     "text": "Statement 21 : Literates and Literacy Rate by residence : 2011 (FEMALES). Alirajpur: Literacy rate 2011, total, females: 30.3. Our ranking of all districts of Madhya Pradesh: lowest for Literacy rate 2011, total, females"
+    },
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "    place  value\nAlirajpur   30.3\n   Jhabua   33.8\n  Barwani   42.4\n  Sheopur   44.2\nSingrauli   48.5\n Shivpuri   48.8\ngap 3.4999999999999964\n"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [],
+   "seconds": 39.3,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 3,
+    "tool_calls": 3,
+    "input_tokens": 18081,
+    "cached_tokens": 8672,
+    "output_tokens": 2249,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "rank-05",
+   "split": "dev",
+   "category": "rank",
+   "added_in": "v7",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": false,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": false
+   },
+   "status": "answered",
+   "text": "Jabalpur\u2019s female literacy rate in 2011 was 74.4% [S4], above Indore\u2019s 74.0% [S2] and Sagar\u2019s 67.0% [S1], but below Bhopal\u2019s 74.9% [S3].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S4 madhya_pradesh p69",
+    "S2 madhya_pradesh p69",
+    "S1 madhya_pradesh p69",
+    "S3 madhya_pradesh p69"
+   ],
+   "question": "Write one line for my report on how Jabalpur compares with the other three.",
+   "evidence": [
+    {
+     "ref": "S4",
+     "document": "madhya_pradesh",
+     "page": 69,
+     "text": "Statement 21 : Literates and Literacy Rate by residence : 2011 (FEMALES). Jabalpur: Literacy rate 2011, total, females: 74.4"
+    },
+    {
+     "ref": "S2",
+     "document": "madhya_pradesh",
+     "page": 69,
+     "text": "Statement 21 : Literates and Literacy Rate by residence : 2011 (FEMALES). Indore: Literacy rate 2011, total, females: 74.0"
+    },
+    {
+     "ref": "S1",
+     "document": "madhya_pradesh",
+     "page": 69,
+     "text": "Statement 21 : Literates and Literacy Rate by residence : 2011 (FEMALES). Sagar: Literacy rate 2011, total, females: 67.0"
+    },
+    {
+     "ref": "S3",
+     "document": "madhya_pradesh",
+     "page": 69,
+     "text": "Statement 21 : Literates and Literacy Rate by residence : 2011 (FEMALES). Bhopal: Literacy rate 2011, total, females: 74.9"
+    }
+   ],
+   "tools": [],
+   "skills": [],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 8.2,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 1,
+    "tool_calls": 0,
+    "input_tokens": 3855,
+    "cached_tokens": 0,
+    "output_tokens": 405,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "rank-06",
+   "split": "test",
+   "category": "rank",
+   "added_in": "v7",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Yadgir \u2014 about 42.8% of its workers were agricultural labourers in 2011, second only to Chamarajanagar (about 44.5%). Computed from the printed agricultural-labourer and total-worker counts for Karnataka districts in 2011 [R1].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "R1  pNone",
+    "S1 karnataka p68",
+    "S25 karnataka p68",
+    "S11 karnataka p68",
+    "S5 karnataka p68",
+    "S17 karnataka p68",
+    "S3 karnataka p68",
+    "S10 karnataka p68",
+    "S23 karnataka p68",
+    "S2 karnataka p68",
+    "S13 karnataka p68",
+    "S12 karnataka p68",
+    "S4 karnataka p68",
+    "S6 karnataka p68",
+    "S14 karnataka p68",
+    "S26 karnataka p68",
+    "S19 karnataka p68",
+    "S24 karnataka p68",
+    "S8 karnataka p68",
+    "S28 karnataka p68",
+    "S27 karnataka p68",
+    "S7 karnataka p68",
+    "S20 karnataka p68",
+    "S16 karnataka p68",
+    "S9 karnataka p68",
+    "S30 karnataka p68",
+    "S18 karnataka p68",
+    "S29 karnataka p68",
+    "S15 karnataka p68",
+    "S21 karnataka p68",
+    "S22 karnataka p68",
+    "S31 karnataka p55",
+    "S32 karnataka p55",
+    "S33 karnataka p55",
+    "S34 karnataka p55",
+    "S35 karnataka p55",
+    "S36 karnataka p55",
+    "S37 karnataka p55",
+    "S38 karnataka p55",
+    "S39 karnataka p55",
+    "S40 karnataka p55",
+    "S41 karnataka p55",
+    "S42 karnataka p55",
+    "S43 karnataka p55",
+    "S44 karnataka p55",
+    "S45 karnataka p55",
+    "S46 karnataka p55",
+    "S47 karnataka p55",
+    "S48 karnataka p55",
+    "S49 karnataka p55",
+    "S50 karnataka p55",
+    "S51 karnataka p55",
+    "S52 karnataka p55",
+    "S53 karnataka p55",
+    "S54 karnataka p55",
+    "S55 karnataka p55",
+    "S56 karnataka p55",
+    "S57 karnataka p55",
+    "S58 karnataka p55",
+    "S59 karnataka p55",
+    "S60 karnataka p55"
+   ],
+   "question": "Which Karnataka district had the second highest share of agricultural labourers among its workers in 2011?",
+   "evidence": [
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "           place  value_agri  value_workers     share\n  Chamarajanagar      214303         481693 44.489540\n          Yadgir      234655         547696 42.844023\n          Haveri      311263         730066 42.634912\n         Raichur      383526         903413 42.453009\n          Koppal      273016         654766 41.696728\n           Gadag      200310         495722 40.407729\n           Bidar      280091         702608 39.864476\n        Gulbarga      415267        1087028 38.202052\n         Bijapur      351600         927722 37.899284\n        Bagalkot      303243         818081 37.067601\n         Bellary      406092        1116880 36.359501\n     Chitradurga      294337         856587 34.361600\n      Davanagere      295873         875207 33.806060\n Chikkaballapura      206939         639778 32.345439\n         Shimoga      246464         780598 31.573742\n         Belgaum      649517        2105668 30.846126\n           Kolar      201233         717872 28.031878\n         Dharwad      207642         784833 26.456839\n          Tumkur      352286        1354646 26.005761\n          Mandya      216159         871408 24.805717\n          Mysore      311002        1314268 23.663515\n     Chikmagalur      126600         565774 22.376426\n      Ramanagara      102460         531459 19.279004\n  Uttara Kannada      116336         608526 19.117671\n          Hassan      165910         903580 18.361407\n Bangalore Rural       84108         459891 18.288681\n           Udupi       63390         513241 12.350923\n          Kodagu       15153         278938  5.432390\nDakshina Kannada       29274         997721  2.934087\n       Bangalore       97914        4246927  2.305526\n--- second highest ---\nplace       Yadgir\nshare    42.844023\nName: 14, dtype: object\n"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [],
+   "seconds": 49.1,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 5,
+    "tool_calls": 4,
+    "input_tokens": 30734,
+    "cached_tokens": 8672,
+    "output_tokens": 2614,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "rank-07",
+   "split": "test",
+   "category": "rank",
+   "added_in": "v7",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Koraput ranks 3rd from the bottom (third lowest) for female literacy in 2011 among Odisha's 30 districts, at 38.6% [R1]. Only Nabarangapur (35.8%) [S38] and Malkangiri (38.3%) [S40] are lower; Koraput itself is 38.6% [S39].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "R1  pNone",
+    "S38 odisha p86",
+    "S40 odisha p86",
+    "S39 odisha p86",
+    "S2 odisha p8",
+    "S27 odisha p86",
+    "S21 odisha p86",
+    "S22 odisha p86",
+    "S20 odisha p86",
+    "S28 odisha p86",
+    "S19 odisha p86",
+    "S23 odisha p86",
+    "S18 odisha p86",
+    "S26 odisha p86",
+    "S24 odisha p86",
+    "S12 odisha p86",
+    "S25 odisha p86",
+    "S13 odisha p86",
+    "S15 odisha p86",
+    "S11 odisha p86",
+    "S33 odisha p86",
+    "S14 odisha p86",
+    "S29 odisha p86",
+    "S32 odisha p86",
+    "S16 odisha p86",
+    "S34 odisha p86",
+    "S17 odisha p86",
+    "S31 odisha p86",
+    "S36 odisha p86",
+    "S35 odisha p86",
+    "S30 odisha p86",
+    "S37 odisha p86"
+   ],
+   "question": "Counting from the bottom, where is Koraput among Odisha's districts for female literacy in 2011?",
+   "evidence": [
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "n districts: 30\n             place  value\n0     Nabarangapur   35.8\n1       Malkangiri   38.3\n2          Koraput   38.6\n3         Rayagada   39.2\n4         Gajapati   43.2\n5          Nuapada   44.8\n6        Kalahandi   46.7\n7        Kandhamal   51.9\n8       Mayurbhanj   52.7\n9         Balangir   53.5\n10       Kendujhar   58.3\n11           Baudh   59.8\n12          Ganjam   61.1\n13        Debagarh   63.0\n14      Subarnapur   64.0\n15         Bargarh   65.4\n16      Sundargarh   65.5\n17       Sambalpur   67.9\n18          Anugul   68.6\n19      Jharsuguda   70.7\n20       Dhenkanal   71.0\n21        Nayagarh   72.0\n22       Baleshwar   72.3\n23         Jajapur   73.3\n24         Bhadrak   75.8\n25            Puri   78.3\n26      Kendrapara   79.0\n27         Cuttack   79.6\n28  Jagatsinghapur   80.6\n29         Khordha   81.6\nKoraput rank from bottom (1=lowest): 3\ndistricts below Koraput:        place  value\nNabarangapur   35.8\n  Malkangiri   38.3\n"
+    },
+    {
+     "ref": "S38",
+     "document": "odisha",
+     "page": 86,
+     "text": "Statement 21: Literates and Literacy Rate by residence : 2011 (FEMALES). Nabarangapur: Literacy rate 2011, total, females: 35.8. Our ranking of all districts of Odisha: lowest for Literacy rate 2011, total, females"
+    },
+    {
+     "ref": "S40",
+     "document": "odisha",
+     "page": 86,
+     "text": "Statement 21: Literates and Literacy Rate by residence : 2011 (FEMALES). Malkangiri: Literacy rate 2011, total, females: 38.3. Our ranking of all districts of Odisha: 2nd lowest for Literacy rate 2011, total, females"
+    },
+    {
+     "ref": "S39",
+     "document": "odisha",
+     "page": 86,
+     "text": "Statement 21: Literates and Literacy Rate by residence : 2011 (FEMALES). Koraput: Literacy rate 2011, total, females: 38.6. Our ranking of all districts of Odisha: 3rd lowest for Literacy rate 2011, total, females"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "search_docs",
+    "explore_ontology",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"Koraput is 3rd from the bottom (third lowest) among Odisha's 30 districts for female literacy in 2011, at 38.6%. Only Nabarangapur (35.8%) and Malkangiri (38.3%) are lower [S39, S40, S38]. All figures\": 30 is not in S39, S40, S38.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 64.7,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 6,
+    "tool_calls": 6,
+    "input_tokens": 50372,
+    "cached_tokens": 30352,
+    "output_tokens": 3824,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "rank-08",
+   "split": "test",
+   "category": "rank",
+   "added_in": "v7",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Dhenkanal is third, at 84.9% [S2].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S2 odisha p86"
+   ],
+   "question": "And who is third of these?",
+   "evidence": [
+    {
+     "ref": "S2",
+     "document": "odisha",
+     "page": 86,
+     "text": "Statement 21: Literates and Literacy Rate by residence : 2011 (FEMALES). Dhenkanal: Literacy rate 2011, urban, females: 84.9"
+    }
+   ],
+   "tools": [],
+   "skills": [],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 6.6,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 1,
+    "tool_calls": 0,
+    "input_tokens": 3824,
+    "cached_tokens": 0,
+    "output_tokens": 347,
+    "cost_usd": null
+   }
+  }
+ ]
+}

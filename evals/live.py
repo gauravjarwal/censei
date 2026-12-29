@@ -51,6 +51,8 @@ SMOKE = {
     "artifact-01", "multi-01", "refusal-01", "inconsistency-01",
 }  # fmt: skip
 AT_ONCE = 6
+BUSY_TRIES, BUSY_SECONDS = 60, 300
+"""A free model can be shut for hours once its limit is used up. That says nothing about answers."""
 CLOSE = Decimal("0.02")
 """How near an amount must be when the question asks for it roughly."""
 WORDS = "zero one two three four five six seven eight nine ten eleven twelve".split()  # noqa: SIM905
@@ -321,6 +323,7 @@ async def ask(
         "status": answer.status.value,
         "text": answer.text,
         "warnings": answer.warnings,
+        "artifacts": [a.kind.value for a in answer.artifacts],
         "cited": [f"{c.ref} {c.document or ''} p{c.page}" for c in answer.citations],
         "question": question.question,
         # Only what the text cites, for the judge. A chart can have hundreds more behind it.
@@ -425,7 +428,15 @@ async def run(args: argparse.Namespace) -> dict[str, Any]:
     settings = get_settings()
     # One provider only, so that a backup can't quietly answer for the model being measured.
     model = args.model or settings.claude_model
-    only = {"nvidia_model": model, "anthropic_api_key": None} if "/" in model else {}
+    only = (
+        {
+            "nvidia_model": model,
+            "nvidia_backup_model": None,
+            "anthropic_api_key": None,
+        }
+        if "/" in model
+        else {}
+    )
     only = only or {"claude_model": model, "nvidia_api_key": None}
     settings = settings.model_copy(update=only)
     language_model = build_model(settings)
@@ -458,6 +469,11 @@ async def run(args: argparse.Namespace) -> dict[str, Any]:
             if budget.is_gone:
                 return base | {"id": question.id, "skipped": "budget"}
             record = base | await ask(chat, user.id, documents, pages, question)
+            for _ in range(BUSY_TRIES if "/" in model else 0):
+                if "provider is busy" not in record.get("error", ""):
+                    break
+                await asyncio.sleep(BUSY_SECONDS)
+                record = base | await ask(chat, user.id, documents, pages, question)
             budget.spent += record["cost_usd"]
             print("." if record["scores"]["passed"] else "x", end="", flush=True, file=sys.stderr)
             return record

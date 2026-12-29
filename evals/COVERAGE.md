@@ -1,7 +1,7 @@
 # What the golden set covers
 
-Each point of the assignment, the questions that test it, and what is still not tested. There are 218 questions
-(v1 51, v2 26, v3 85, v4 29, v5 15, v6 12), split between `dev`, used for tuning, and `test`, used only for reporting. Numbers in brackets are counts of questions.
+Each point of the assignment, the questions that test it, and what is still not tested. There are 232 questions
+(v1 51, v2 26, v3 85, v4 29, v5 15, v6 12, v7 14), split between `dev`, used for tuning, and `test`, used only for reporting. Numbers in brackets are counts of questions.
 
 | Point in the assignment | Questions | How the cases differ | Also proven by |
 |---|---|---|---|
@@ -25,7 +25,7 @@ Each point of the assignment, the questions that test it, and what is still not 
 ## Not covered
 
 - **Attacks hidden in a report.** The reports are fixed, so only code output carries one (`attack-06`).
-- **Independent answers for v4 to v6.** Claude read them from the PDF pages. Three fresh agents checked v1 to v3.
+- **Independent answers for v4 to v7.** Claude read them from the PDF pages. Three fresh agents checked v1 to v3.
 - **Claims without numbers.** The scorer can't tell if a description is true. An LLM judge can (`evals/judge/`, decision 46). It is run on a saved result when asked, and isn't part of the pass rate.
 - **How good a chart looks.** Only its type and values are checked.
 - **Summaries beyond their listed facts.** A summary with the right figures and a poor choice of emphasis passes.

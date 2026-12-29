@@ -92,7 +92,9 @@ def build_model(settings: Settings) -> Model:
     if settings.anthropic_api_key:
         models.append(claude(settings.claude_model, settings.anthropic_api_key.get_secret_value()))
     if settings.nvidia_api_key:
-        models.append(nvidia(settings.nvidia_model, settings.nvidia_api_key.get_secret_value()))
+        key = settings.nvidia_api_key.get_secret_value()
+        free = [settings.nvidia_model, settings.nvidia_backup_model]
+        models += [nvidia(name, key) for name in free if name]
     if not models:
         raise NoProviderKeyError("Set ANTHROPIC_API_KEY or NVIDIA_API_KEY.")
     return models[0] if len(models) == 1 else FallbackModel(models[0], *models[1:])

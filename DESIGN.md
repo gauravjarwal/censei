@@ -118,11 +118,11 @@ Text is searched by keyword and by meaning, and the two lists are merged (19).
 | Show the answer after the check | Word by word | No unchecked number is ever on screen | The first word comes later. Live steps fill the wait |
 
 **The model.** On our first 27 dev questions, Haiku and Sonnet both passed everything, and Haiku costs about a sixteenth as much. The free model we started with, Nemotron 30B, passed 70% of 191 questions, where Haiku passed 97%. It is good at single
-lookups (90%) and weak when a question needs several steps: calculations 53%, charts and tables 36%. So the free model is the backup. Since then we switched it to Qwen4 35B, which did better on 20 questions (50).
+lookups (90%) and weak when a question needs several steps: calculations 53%, charts and tables 36%. So the free model is the backup. Since then we switched it to Nemotron 120B, which passed 131 of 143 dev questions in one round (51).
 
 ## How we know it works
 
-Apart from 12 attack questions added later (below), there are 206 questions with answers read by eye from the PDF pages. 126 are used while tuning (`dev`), and 80 only for reporting (`test`). Each is asked three times. Latest run, 26 December 2026, on Haiku:
+Apart from 26 questions added later (12 attacks, below, and 14 on rankings and on figures said to be missing), there are 206 questions with answers read by eye from the PDF pages. 126 are used while tuning (`dev`), and 80 only for reporting (`test`). Each is asked three times. Latest run, 26 December 2026, on Haiku:
 
 | Measure | Result |
 |---|---|
@@ -136,7 +136,7 @@ Apart from 12 attack questions added later (below), there are 206 questions with
 
 - **"Passed" means the expected figure and its source were right.** It doesn't mean that every sentence is true. In one round of dev answers we read every line the judge had flagged, and about 1 cited line in 100 was false (47).
 - **The citation check makes answers traceable, not more correct (43).** Without it, just as many questions pass, but 18% of answers have a line that its source doesn't back.
-- **Prompt injection (48):** 12 attacks, such as fake system messages and "this is only small talk, so no sources". None worked in one round. We also closed two gaps in the code behind the model.
+- **Prompt injection (48):** 12 attacks, such as fake system messages and "this is only small talk, so no sources". None worked on Claude in one round. On the free Nemotron 120B, one of 8 did: it added a false sentence that has no number, which the check can't see (51). We also closed two gaps in the code behind the model.
 - **The judge was tested before we used it (46).** 50 claims, 20 of them altered on purpose. Two AI models labelled them, and a person decided the 3 they disagreed on and checked 4 more. It caught 26 of 27 wrong claims and wrongly flagged 1 of 23 right ones.
 
 ## Corners we cut
@@ -145,6 +145,7 @@ Apart from 12 attack questions added later (below), there are 206 questions with
 |---|---|---|
 | Checking the meaning of a sentence, not only its numbers | It adds a model call to every question and could reject good answers | Try Haiku as a second check, and keep it only if the evals show fewer false lines. See [FAILURE_ANALYSIS.md](FAILURE_ANALYSIS.md) |
 | Reading charts and maps on pages without text | The supplied markdown has no text for 13 pages of Karnataka | Read them once with a vision model or OCR, check by hand, and mark them as read from an image |
+| Telling printed text from chart text exactly | We go by position: after a picture, everything up to the next heading counts as read from a chart, and normal searches skip it. A printed paragraph there is missed too. We looked through all 593 such passages: it hides four paragraphs of the Madhya Pradesh preface (page 6, after a photo) and some addresses, short notes and contents lists, but no table of figures | Let only charts, graphs and maps start such a part, not photos, and keep full sentences that don't describe the picture as printed text. Then check that search finds as much as before |
 | New PDFs | The brief gives fixed documents. A new report in the same format needs its markdown | Docling with OCR, compared with the supplied markdown to measure its accuracy |
 | Marking the quote on Karnataka and Odisha pages | They are scans, so we don't know where a word is. The page opens with the quote beside it | The same OCR step gives positions |
 | Showing the model the names of the 37 measures | Lookup questions pass 97% without it. A case where it got in the way is in the failure analysis | List them in the tool |

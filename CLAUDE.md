@@ -47,6 +47,7 @@ Python 3.12, FastAPI, Pydantic AI, Postgres with pgvector, Streamlit.
 | `evals/golden/`, `evals/fast.py`, `evals/live.py` | Expected answers read by eye from the PDFs, the checks that need no LLM, and the ones that do |
 | `evals/golden/corrections.yaml` | Fixes to frozen questions, each with its reason. The frozen files never change |
 | `evals/judge/` | The LLM judge, and the labels (Opus and Codex, 7 checked by a person) that decide whether it can be trusted |
+| `evals/judge/relevancy.py` | A second judge: did the answer deal with everything that was asked? `--check` compares it with `relevancy.yaml` |
 | `evals/chats.py` | Checks real chats after they happened: `uv run python -m evals.chats --since <UTC time>`, with `--judge` for the LLM judge. Results go to `evals/private/`, never into git |
 | `evals/trials/` | One-off experiments behind a decision, with their results |
 | `migrations/` | Database changes |

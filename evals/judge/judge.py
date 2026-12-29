@@ -144,7 +144,9 @@ def main() -> None:
         result, name = asyncio.run(run(records, args.model)), f"{args.run.stem}-judged.json"
     else:
         parser.error("name a run, or use --check")
-    (HERE / name).write_text(json.dumps(result, indent=1) + "\n")
+    # What real users wrote stays in the private folder, out of git.
+    private = args.run and args.run.parent.name == "private"
+    ((args.run.parent if private else HERE) / name).write_text(json.dumps(result, indent=1) + "\n")
     print(json.dumps(result, indent=1))
 
 

@@ -2,6 +2,8 @@
 
 import random
 
+import yaml
+from evals.judge import relevancy
 from evals.judge.claims import ALTERED, REAL, Claim, alter, claims_of, pick
 from evals.judge.judge import compare, prompt_for
 
@@ -69,3 +71,24 @@ def test_the_judge_is_trusted_only_if_it_catches_enough_and_flags_little():
     result = compare(labels, says_yes_to_everything)
     assert (result["caught"], result["can_be_trusted"]) == ("0 of 10 wrong claims", False)
     assert not compare(labels, dict.fromkeys(labels, "unsupported"))["can_be_trusted"]
+
+
+def test_the_relevancy_judge_never_sees_the_label_and_knows_what_came_before():
+    records = [
+        {"id": "multi-01", "repeat": 0, "split": "dev", "question": "And Raichur?", "text": "59%"},
+        {"id": "x", "repeat": 0, "split": "dev", "question": "?", "error": "busy"},
+    ]
+    [reply] = relevancy.replies_of(records)
+    assert "Udupi" in reply.before
+    labelled = reply.model_copy(update={"complete": False, "made": ["chart"]})
+    shown = relevancy.prompt_for(labelled)
+    assert "chart" in shown
+    assert "complete" not in shown
+    assert "False" not in shown
+
+
+def test_the_relevancy_judge_is_tested_on_both_kinds():
+    items = yaml.safe_load((relevancy.HERE / "relevancy.yaml").read_text())
+    labels = [relevancy.Reply.model_validate(item).complete for item in items]
+    assert labels.count(True) >= 10
+    assert labels.count(False) >= 10
