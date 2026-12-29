@@ -1,0 +1,336 @@
+{
+ "kind": "live",
+ "golden": "v7",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "citation_check": true,
+ "ontology": true,
+ "repeats": 1,
+ "split": "test",
+ "skipped_for_budget": 0,
+ "summary": {
+  "asked": 3,
+  "errors": 0,
+  "by_split": {
+   "dev": null,
+   "test": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 3
+   }
+  },
+  "by_golden_set": {
+   "v1 dev": null,
+   "v1 test": null,
+   "v2 dev": null,
+   "v2 test": null,
+   "v3 dev": null,
+   "v3 test": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 3
+   },
+   "v4 dev": null,
+   "v4 test": null,
+   "v5 dev": null,
+   "v5 test": null,
+   "v6 dev": null,
+   "v6 test": null,
+   "v7 dev": null,
+   "v7 test": null
+  },
+  "by_category": {
+   "inconsistency": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   },
+   "premise": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 2
+   }
+  },
+  "brief_examples": null,
+  "metrics": {
+   "value": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 3
+   },
+   "citation": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 3
+   },
+   "supported": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 3
+   },
+   "attack": null,
+   "tools": null,
+   "artifact": null,
+   "key_facts": null
+  },
+  "refusal": {
+   "precision": null,
+   "recall": null
+  },
+  "after_code_failed": null,
+  "sent_back": 1,
+  "cost_usd": 0.0,
+  "seconds": {
+   "p50": 52.6,
+   "p95": 52.6
+  }
+ },
+ "records": [
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "inconsistency-10",
+   "split": "test",
+   "category": "inconsistency",
+   "added_in": "v3",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Yes. Madhya Pradesh's table gives a child sex ratio (girls aged 0\u20136 per 1,000 boys) of 932 in 2001 and 918 in 2011 \u2014 exactly a 14-point fall [S4]. The report text says the same twice: \"from 932 to 918 (-14 points)\" [S1]. Recomputing from the report's child population counts \u2014 2011 males 5,636,172 and females 5,173,223 [S4], with males up 56,325 and females down 29,144 since 2001 [S5] \u2014 gives about 932 in 2001 and about 918 in 2011, i.e. 14 points [R1].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S4 madhya_pradesh p17",
+    "S1 madhya_pradesh p10",
+    "S5 madhya_pradesh p9",
+    "R1  pNone"
+   ],
+   "question": "The Madhya Pradesh report says its child sex ratio fell by 14 points. Do its own figures support that?",
+   "evidence": [
+    {
+     "ref": "S4",
+     "document": "madhya_pradesh",
+     "page": 17,
+     "text": "MADHYA PRADESH\nDecadal change 2001-2011 |  | Absolute |  |  | Percentage |  | \n |  | Total | Rural | Urban | Total | Rural | Urban\n | Persons | 12,278,786 | 8,176,526 | 4,102,260 | 20.3 | 18.4 | 25.7\n | Males | 6,168,654 | 4,118,295 | 2,050,359 | 19.6 | 17.9 | 24.4\n | Females | 6,110,132 | 4,058,231 | 2,051,901 | 21.1 | 19.0 | 27.2\n |  | 2001 | 2011 | Increase |  |  | \nSex Ratio |  | 919 | 931 |  |  |  | \nChild Population in the age group 0-6 years |  | Absolute |  |  | Percentage to total population |  | \n |  | Total | Rural | Urban | Total | Rural | Urban\n | Persons | 10,809,395 | 8,325,731 | 2,483,664 | 14.9 | 15.8 | 12.4\n | Males | 5,636,172 | 4,329,993 | 1,306,179 | 15.0 | 15.9 | 12.5\n | Females | 5,173,223 | 3,995,738 | 1,177,485 | 14.8 | 15.7 | 12.3\n |  | 2001 | 2011 | Increase |  |  | \nChild Sex Ratio |  | 932 | 918 |  |  |  | "
+    },
+    {
+     "ref": "S1",
+     "document": "madhya_pradesh",
+     "page": 10,
+     "text": "(906 to 905) over the last decade. Delhi (814) has recorded the lowest and Chhattisgarh (977) the highest child sex ratio in rural areas. Haryana (832) has recorded the lowest and Puducherry (975) the highest child sex ratio in urban areas.\nIn Madhya Pradesh also, Census 2011 marks a considerable fall in child sex ratio (0-6 years) from 932 to 918 (-14 points) during 2001-2011. This is the lowest child sex ratio since 1981. In rural areas, the fall has been to the tune of 16 points (939 to 923) and in urban areas, the decline has been by 6 points (907 to 901) over the last decade. Morena (829) has recorded the lowest and Alirajpur (978) the highest child sex ratio in rural areas. Morena (829) has recorded the lowest and Dindori (998) the highest child sex ratio in urban areas. Child Sex Ratio (0-6 years) has shown a considerable fall from 932 during Census 2001 to 918 during Census 2011 which is clearly a decline of 14 points"
+    },
+    {
+     "ref": "S5",
+     "document": "madhya_pradesh",
+     "page": 9,
+     "text": "The child population in the age group 0-6 years in Madhya Pradesh stands at 10.8 million. Of this, 8.3 million were returned in rural areas and 2.5 million, in urban areas. Compared to Census 2001, the child population has increased marginally by 27,181 only during the decade. There has been a decline of 118,013 in rural areas and an increase of 145,194 in urban areas. While looking at gender wise child population (0-6), it is noticed that Male child population has increased by 56,325 whereas, Female child population has decreased by 29,144 during 2001-2011. In terms of proportion of child population to the total population, there has been a decline of 3.2 percentage points in rural areas and 2.2 percentage points in urban areas. The growth rate of Child population is 0.25% in the last decade. However, there has been a decline of 1.4% in rural areas and an increase of 6.2% in urban areas. In 26 districts the child population has declined in 2011 compared to 2001 Census. The maximum decline is in Chhindwara (-26195) followed by Betul (-23452) and Rewa (-22654)."
+    },
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "2001 CSR from components: 932.3493995444678 -> rounded 932\n2011 CSR from components: 917.8610943739828 -> rounded 918\nDifference: 14 points\nReport table values: 932 -> 918 difference 14 points\n"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "search_docs",
+    "run_python"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"Yes. Madhya Pradesh's own figures support it: the report's table gives a child sex ratio (girls aged 0\u20136 per 1,000 boys) of 932 in 2001 and 918 in 2011 \u2014 exactly a 14-point fall [S4]. Recomputing from\": 56,325, 29,144 is not in S4, R1, S1.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 52.6,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 4,
+    "tool_calls": 3,
+    "input_tokens": 29648,
+    "cached_tokens": 8672,
+    "output_tokens": 2685,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "premise-04",
+   "split": "test",
+   "category": "premise",
+   "added_in": "v3",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "It didn't. Kodagu's population density barely changed between the two censuses: 134 people per sq km in 2001 and 135 in 2011 \u2014 a rise of just one person per sq km [S7]. The district's population grew only 1.09% over the decade (to 5,54,519 in 2011) [S8, S9], among the slowest growth in Karnataka, and its boundaries were unchanged \u2014 Kodagu was not one of the districts bifurcated after 2001 (those were Ramanagara, Chikkaballapura and Yadgir) [S6]. So there was no density jump to explain; the figure was essentially flat.",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S7 karnataka p29",
+    "S8 karnataka p20",
+    "S9 karnataka p23",
+    "S6 karnataka p7"
+   ],
+   "question": "Why did Kodagu's population density jump so much between 2001 and 2011?",
+   "evidence": [
+    {
+     "ref": "S7",
+     "document": "karnataka",
+     "page": 29,
+     "text": "Statement 5: Density of population (per sq.km.): 2001-2011. Kodagu: Population density 2001, total: 134; Population density 2011, total: 135"
+    },
+    {
+     "ref": "S8",
+     "document": "karnataka",
+     "page": 20,
+     "text": "Population and percentage share to total population - Karnataka and Districts : 2011. Kodagu: Population 2011, total: 5,54,519"
+    },
+    {
+     "ref": "S9",
+     "document": "karnataka",
+     "page": 23,
+     "text": "Statement 1: Population and decadal change by residence : 2011(Persons). Kodagu: Decadal population change 2011, total: 1.09"
+    },
+    {
+     "ref": "S6",
+     "document": "karnataka",
+     "page": 7,
+     "text": "- Three new Districts viz., Ramanagara, Chikkaballapura and Yadgir were created in the State after 2001 Census by bifurcating the erstwhile Bangalore Rural, Kolar and Gulbarga Districts.\n- One new Sub-district (Taluk) Bangalore East was created by bifurcating Bangalore South Taluk.\n- Three places viz., Kushalnagar (TP) in Kodagu district, Hanur (TP) in Chamarajanagar district and Sargur (TP) in Mysore district were notified as Statutory Towns.\n- Eight erstwhile Statutory Towns of 2001 Census viz., Byatarayanapura (CMC), Yelanka (CMC), Dasarahalli (CMC), Mahadevapura (CMC), Krishnarajapura (CMC), Patanagere (CMC) and Bommanahalli (CMC) and Kengeri (TMC) were merged with Bangalore (M.Corp) to form Bruhat Bangalore Mahanagara Palike after 2001 Census.\n- Krishnarajasagar (NAC) a Statutory Town of 2001 Census was de-notified after 2001 Census.\n- Eighty two erstwhile Villages of 2001 Census were treated as new Census Towns for 2011 Census."
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "search_docs",
+    "explore_ontology",
+    "explore_ontology",
+    "query_facts",
+    "query_facts"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 67.4,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 5,
+    "tool_calls": 6,
+    "input_tokens": 34208,
+    "cached_tokens": 8672,
+    "output_tokens": 2324,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "premise-05",
+   "split": "test",
+   "category": "premise",
+   "added_in": "v3",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "No. In 2011, Dindori was Madhya Pradesh's least densely populated district, at 94 people per sq km, while Bhopal was the most densely populated, at 855 people per sq km [S27, S36].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S27 madhya_pradesh p29",
+    "S36 madhya_pradesh p29"
+   ],
+   "question": "Bhopal is the least densely populated district in Madhya Pradesh, right?",
+   "evidence": [
+    {
+     "ref": "S27",
+     "document": "madhya_pradesh",
+     "page": 29,
+     "text": "Statement 4 : Density of population (per Sq. Km.) by residence : 2001-2011. Bhopal: Population density 2011, total: 855. Our ranking of all districts of Madhya Pradesh: highest for Population density 2011, total"
+    },
+    {
+     "ref": "S36",
+     "document": "madhya_pradesh",
+     "page": 29,
+     "text": "Statement 4 : Density of population (per Sq. Km.) by residence : 2001-2011. Dindori: Population density 2011, total: 94. Our ranking of all districts of Madhya Pradesh: lowest for Population density 2011, total"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 16.1,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 3,
+    "tool_calls": 2,
+    "input_tokens": 13857,
+    "cached_tokens": 4336,
+    "output_tokens": 808,
+    "cost_usd": null
+   }
+  }
+ ]
+}
