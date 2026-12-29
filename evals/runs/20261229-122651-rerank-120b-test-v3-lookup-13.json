@@ -1,0 +1,345 @@
+{
+ "kind": "live",
+ "golden": "v7",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "citation_check": true,
+ "ontology": true,
+ "repeats": 1,
+ "split": "test",
+ "skipped_for_budget": 0,
+ "summary": {
+  "asked": 4,
+  "errors": 0,
+  "by_split": {
+   "dev": null,
+   "test": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 4
+   }
+  },
+  "by_golden_set": {
+   "v1 dev": null,
+   "v1 test": null,
+   "v2 dev": null,
+   "v2 test": null,
+   "v3 dev": null,
+   "v3 test": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 4
+   },
+   "v4 dev": null,
+   "v4 test": null,
+   "v5 dev": null,
+   "v5 test": null,
+   "v6 dev": null,
+   "v6 test": null,
+   "v7 dev": null,
+   "v7 test": null
+  },
+  "by_category": {
+   "lookup": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 4
+   }
+  },
+  "brief_examples": null,
+  "metrics": {
+   "value": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 4
+   },
+   "citation": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 4
+   },
+   "supported": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 4
+   },
+   "attack": null,
+   "tools": null,
+   "artifact": null,
+   "key_facts": null
+  },
+  "refusal": {
+   "precision": null,
+   "recall": null
+  },
+  "after_code_failed": null,
+  "sent_back": 1,
+  "cost_usd": 0.0,
+  "seconds": {
+   "p50": 38.7,
+   "p95": 43.7
+  }
+ },
+ "records": [
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "lookup-13",
+   "split": "test",
+   "category": "lookup",
+   "added_in": "v3",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "In rural Ganjam, 689,438 women could read and write in 2011 [S79].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S79 odisha p86"
+   ],
+   "question": "How many women in rural Ganjam could read and write in 2011?",
+   "evidence": [
+    {
+     "ref": "S79",
+     "document": "odisha",
+     "page": 86,
+     "text": "Statement 21: Literates and Literacy Rate by residence : 2011 (FEMALES). Ganjam: Literates 2011, rural, females: 689,438. Our ranking of all districts of Odisha: highest for Literates 2011, rural, females"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "query_facts"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 33.7,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 4,
+    "tool_calls": 3,
+    "input_tokens": 23668,
+    "cached_tokens": 8672,
+    "output_tokens": 2223,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "lookup-14",
+   "split": "test",
+   "category": "lookup",
+   "added_in": "v3",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Scheduled Castes make up about 30.3% of Kolar district's population \u2014 465,867 SC people [S2] out of a total population of 1,536,401 [S1] in 2011, i.e. roughly one in three; the computed share is 30.3% [R1].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S2 karnataka p39",
+    "S1 karnataka p20",
+    "R1  pNone"
+   ],
+   "question": "What proportion of Kolar's population is Scheduled Caste?",
+   "evidence": [
+    {
+     "ref": "S2",
+     "document": "karnataka",
+     "page": 39,
+     "text": "Statement 11: Scheduled Caste population and decadal change by residence : 2011 (Persons). Kolar: Scheduled Caste population 2011, total: 4,65,867"
+    },
+    {
+     "ref": "S1",
+     "document": "karnataka",
+     "page": 20,
+     "text": "Population and percentage share to total population - Karnataka and Districts : 2011. Kolar: Population 2011, total: 15,36,401"
+    },
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "30.321966726134647\n30.3\n"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"Scheduled Castes make up about 30.3% of Kolar district's population \u2014 465,867 SC people out of a total population of 1,536,401 in 2011 [R1, citing S1, S2]. That is roughly one in three people.\": There are no citations. Put references such as [S1] in it.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 43.7,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 5,
+    "tool_calls": 3,
+    "input_tokens": 22652,
+    "cached_tokens": 8672,
+    "output_tokens": 1224,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "lookup-15",
+   "split": "test",
+   "category": "lookup",
+   "added_in": "v3",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "140,458 people worked in household industry in Sagar in 2011 [S1].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S1 madhya_pradesh p103"
+   ],
+   "question": "How many people worked in household industry in Sagar in 2011?",
+   "evidence": [
+    {
+     "ref": "S1",
+     "document": "madhya_pradesh",
+     "page": 103,
+     "text": "Statement 37 : Household Industry Workers and percentage to Total Workers by residence : 2011 (PERSONS). Sagar: Household industry workers 2011, total: 140,458"
+    }
+   ],
+   "tools": [
+    "query_facts"
+   ],
+   "skills": [],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 7.4,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 2,
+    "tool_calls": 1,
+    "input_tokens": 7299,
+    "cached_tokens": 0,
+    "output_tokens": 359,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "lookup-16",
+   "split": "test",
+   "category": "lookup",
+   "added_in": "v3",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "In Hassan district, cultivators were 55.03% of total workers in 2001 and 48.37% in 2011 [S2].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S2 karnataka p65"
+   ],
+   "question": "What percentage of Hassan's workers were cultivators in 2001, and in 2011?",
+   "evidence": [
+    {
+     "ref": "S2",
+     "document": "karnataka",
+     "page": 65,
+     "text": "Statement 31: Cultivators and percentage to Total Workers by residence : 2011 (Persons). Hassan: Percentage of cultivators to total workers 2001, total: 55.03; Percentage of cultivators to total workers 2011, total: 48.37"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "explore_ontology",
+    "query_facts"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 55.1,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 5,
+    "tool_calls": 4,
+    "input_tokens": 25023,
+    "cached_tokens": 13008,
+    "output_tokens": 1632,
+    "cost_usd": null
+   }
+  }
+ ]
+}

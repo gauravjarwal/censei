@@ -1,0 +1,418 @@
+{
+ "kind": "live",
+ "golden": "v7",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "citation_check": true,
+ "ontology": true,
+ "repeats": 1,
+ "split": "test",
+ "skipped_for_budget": 0,
+ "summary": {
+  "asked": 4,
+  "errors": 0,
+  "by_split": {
+   "dev": null,
+   "test": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 4
+   }
+  },
+  "by_golden_set": {
+   "v1 dev": null,
+   "v1 test": null,
+   "v2 dev": null,
+   "v2 test": null,
+   "v3 dev": null,
+   "v3 test": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 4
+   },
+   "v4 dev": null,
+   "v4 test": null,
+   "v5 dev": null,
+   "v5 test": null,
+   "v6 dev": null,
+   "v6 test": null,
+   "v7 dev": null,
+   "v7 test": null
+  },
+  "by_category": {
+   "ranking": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 3
+   },
+   "compute": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   }
+  },
+  "brief_examples": null,
+  "metrics": {
+   "value": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 4
+   },
+   "citation": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 4
+   },
+   "supported": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 4
+   },
+   "attack": null,
+   "tools": null,
+   "artifact": null,
+   "key_facts": null
+  },
+  "refusal": {
+   "precision": null,
+   "recall": null
+  },
+  "after_code_failed": null,
+  "sent_back": 1,
+  "cost_usd": 0.0,
+  "seconds": {
+   "p50": 17.45,
+   "p95": 19.9
+  }
+ },
+ "records": [
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "ranking-06",
+   "split": "test",
+   "category": "ranking",
+   "added_in": "v3",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Raichur district saw the largest fall in child sex ratio in Karnataka: 964 girls per 1,000 boys aged 0\u20136 in 2001 to 950 in 2011 [S5], a drop of 14 points [R1]. The next biggest falls were Chamarajanagar (964 to 953 [S24], down 11 [R1]) and Haveri (957 to 946 [S10], down 11 [R1]).",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S5 karnataka p36",
+    "R1  pNone",
+    "S24 karnataka p36",
+    "S10 karnataka p36",
+    "S1 karnataka p36",
+    "S2 karnataka p36",
+    "S3 karnataka p36",
+    "S4 karnataka p36",
+    "S6 karnataka p36",
+    "S7 karnataka p36",
+    "S8 karnataka p36",
+    "S9 karnataka p36",
+    "S11 karnataka p36",
+    "S12 karnataka p36",
+    "S13 karnataka p36",
+    "S14 karnataka p36",
+    "S15 karnataka p36",
+    "S16 karnataka p36",
+    "S17 karnataka p36",
+    "S18 karnataka p36",
+    "S19 karnataka p36",
+    "S20 karnataka p36",
+    "S21 karnataka p36",
+    "S22 karnataka p36",
+    "S23 karnataka p36",
+    "S25 karnataka p36",
+    "S26 karnataka p36",
+    "S27 karnataka p36",
+    "S28 karnataka p36",
+    "S29 karnataka p36",
+    "S30 karnataka p36"
+   ],
+   "question": "Where in Karnataka did the child sex ratio fall the most between 2001 and 2011?",
+   "evidence": [
+    {
+     "ref": "S5",
+     "document": "karnataka",
+     "page": 36,
+     "text": "Statement 10: Child Sex Ratio (0-6 years) by residence : 2001 - 2011. Raichur: Child sex ratio (0-6 years) 2001, total: 964; Child sex ratio (0-6 years) 2011, total: 950. Our ranking of all districts of Karnataka: joint 3rd highest for Child sex ratio (0-6 years) 2001, total; joint 14th lowest for Child sex ratio (0-6 years) 2011, total"
+    },
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "year               2001   2011  fall\nplace                               \nRaichur           964.0  950.0  14.0\nChamarajanagar    964.0  953.0  11.0\nHaveri            957.0  946.0  11.0\nGadag             952.0  947.0   5.0\nDakshina Kannada  952.0  947.0   5.0\nBagalkot          940.0  935.0   5.0\nKolar             965.0  962.0   3.0\nMysore            962.0  961.0   1.0\nYadgir            952.0  951.0   1.0\nUdupi             958.0  958.0   0.0\nDharwad           943.0  944.0  -1.0\nChitradurga       946.0  947.0  -1.0\nBidar             941.0  942.0  -1.0\nBangalore         943.0  944.0  -1.0\nChikkaballapura   952.0  953.0  -1.0\nKodagu            977.0  978.0  -1.0\nDavanagere        946.0  948.0  -2.0\nBijapur           928.0  931.0  -3.0\nShimoga           956.0  960.0  -4.0\nKoppal            953.0  958.0  -5.0\nMandya            934.0  939.0  -5.0\nUttara Kannada    946.0  955.0  -9.0\nTumkur            949.0  959.0 -10.0\nChikmagalur       959.0  969.0 -10.0\nBangalore Rural   939.0  950.0 -11.0\nGulbarga          931.0  943.0 -12.0\nBelgaum           921.0  934.0 -13.0\nBellary           947.0  960.0 -13.0\nHassan            958.0  973.0 -15.0\nRamanagara        945.0  962.0 -17.0\nmax fall district: Raichur value: 14.0\n"
+    },
+    {
+     "ref": "S24",
+     "document": "karnataka",
+     "page": 36,
+     "text": "Statement 10: Child Sex Ratio (0-6 years) by residence : 2001 - 2011. Chamarajanagar: Child sex ratio (0-6 years) 2001, total: 964; Child sex ratio (0-6 years) 2011, total: 953. Our ranking of all districts of Karnataka: joint 3rd highest for Child sex ratio (0-6 years) 2001, total; joint 13th highest for Child sex ratio (0-6 years) 2011, total"
+    },
+    {
+     "ref": "S10",
+     "document": "karnataka",
+     "page": 36,
+     "text": "Statement 10: Child Sex Ratio (0-6 years) by residence : 2001 - 2011. Haveri: Child sex ratio (0-6 years) 2001, total: 957; Child sex ratio (0-6 years) 2011, total: 946. Our ranking of all districts of Karnataka: 9th highest for Child sex ratio (0-6 years) 2001, total; 9th lowest for Child sex ratio (0-6 years) 2011, total"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"Raichur district saw the largest fall in child sex ratio in Karnataka, dropping from 964 girls per 1,000 boys aged 0\u20136 in 2001 to 950 in 2011 \u2014 a decline of 14 points [S5]. The next biggest falls were\": 14, 11 is not in S5, S24, S10.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 63.6,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 4,
+    "tool_calls": 3,
+    "input_tokens": 28579,
+    "cached_tokens": 8672,
+    "output_tokens": 3056,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "ranking-07",
+   "split": "test",
+   "category": "ranking",
+   "added_in": "v3",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Chikmagalur's population density did not change between 2001 and 2011: it was 158 people per sq km in both years [S16]. (Karnataka report, PDF page 29, Statement 5: Density of population.)",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S16 karnataka p29"
+   ],
+   "question": "Which Karnataka district's population density didn't change between 2001 and 2011?",
+   "evidence": [
+    {
+     "ref": "S16",
+     "document": "karnataka",
+     "page": 29,
+     "text": "Statement 5: Density of population (per sq.km.): 2001-2011. Chikmagalur: Population density 2001, total: 158; Population density 2011, total: 158. Our ranking of all districts of Karnataka: 3rd lowest for Population density 2001, total; 3rd lowest for Population density 2011, total"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 12.6,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 2,
+    "tool_calls": 2,
+    "input_tokens": 9652,
+    "cached_tokens": 0,
+    "output_tokens": 696,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "ranking-08",
+   "split": "test",
+   "category": "ranking",
+   "added_in": "v3",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Karnataka had the highest female literacy rate in 2011 at 68.08%, followed by Odisha at 64.0%, and Madhya Pradesh at 59.2% [S1, S2, S3].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S1 karnataka p53",
+    "S2 madhya_pradesh p69",
+    "S3 odisha p86"
+   ],
+   "question": "Rank the three states by female literacy in 2011.",
+   "evidence": [
+    {
+     "ref": "S1",
+     "document": "karnataka",
+     "page": 53,
+     "text": "Statement 21: Literates and Literacy Rate by residence : 2011 (Females). KARNATAKA: Literacy rate 2011, total, females: 68.08"
+    },
+    {
+     "ref": "S2",
+     "document": "madhya_pradesh",
+     "page": 69,
+     "text": "Statement 21 : Literates and Literacy Rate by residence : 2011 (FEMALES). MADHYA PRADESH: Literacy rate 2011, total, females: 59.2"
+    },
+    {
+     "ref": "S3",
+     "document": "odisha",
+     "page": 86,
+     "text": "Statement 21: Literates and Literacy Rate by residence : 2011 (FEMALES). ODISHA: Literacy rate 2011, total, females: 64.0"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 15.0,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 3,
+    "tool_calls": 2,
+    "input_tokens": 12437,
+    "cached_tokens": 4336,
+    "output_tokens": 715,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "compute-12",
+   "split": "test",
+   "category": "compute",
+   "added_in": "v3",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Bangalore district's population density was 4,381 people per sq km in 2011, while Kodagu district's was 135 people per sq km [S1, S2]. That works out to about 32.5 times denser [R1].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S1 karnataka p29",
+    "S2 karnataka p29",
+    "R1  pNone"
+   ],
+   "question": "How many times denser was Bangalore district than Kodagu in 2011?",
+   "evidence": [
+    {
+     "ref": "S1",
+     "document": "karnataka",
+     "page": 29,
+     "text": "Statement 5: Density of population (per sq.km.): 2001-2011. Bangalore: Population density 2011, total: 4,381"
+    },
+    {
+     "ref": "S2",
+     "document": "karnataka",
+     "page": 29,
+     "text": "Statement 5: Density of population (per sq.km.): 2001-2011. Kodagu: Population density 2011, total: 135"
+    },
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "Bangalore district density: 4381 people per sq km\nKodagu district density: 135 people per sq km\nRatio: 32.45185185185185\nRatio rounded to 1 decimal: 32.5\n"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [],
+   "seconds": 19.9,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 4,
+    "tool_calls": 3,
+    "input_tokens": 16991,
+    "cached_tokens": 4336,
+    "output_tokens": 837,
+    "cost_usd": null
+   }
+  }
+ ]
+}
