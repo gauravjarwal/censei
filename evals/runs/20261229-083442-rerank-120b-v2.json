@@ -1,0 +1,1026 @@
+{
+ "kind": "live",
+ "golden": "v7",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "citation_check": true,
+ "ontology": true,
+ "repeats": 1,
+ "split": "dev",
+ "skipped_for_budget": 0,
+ "summary": {
+  "asked": 13,
+  "errors": 1,
+  "by_split": {
+   "dev": {
+    "mean": 0.846,
+    "range": [
+     0.846,
+     0.846
+    ],
+    "n": 13
+   },
+   "test": null
+  },
+  "by_golden_set": {
+   "v1 dev": null,
+   "v1 test": null,
+   "v2 dev": {
+    "mean": 0.846,
+    "range": [
+     0.846,
+     0.846
+    ],
+    "n": 13
+   },
+   "v2 test": null,
+   "v3 dev": null,
+   "v3 test": null,
+   "v4 dev": null,
+   "v4 test": null,
+   "v5 dev": null,
+   "v5 test": null,
+   "v6 dev": null,
+   "v6 test": null,
+   "v7 dev": null,
+   "v7 test": null
+  },
+  "by_category": {
+   "conversation": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 4
+   },
+   "multi_turn": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 2
+   },
+   "history": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 2
+   },
+   "artifact": {
+    "mean": 0.5,
+    "range": [
+     0.5,
+     0.5
+    ],
+    "n": 2
+   },
+   "compute": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   },
+   "inconsistency": {
+    "mean": 0.0,
+    "range": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   },
+   "premise": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   }
+  },
+  "brief_examples": {
+   "mean": 0.5,
+   "range": [
+    0.5,
+    0.5
+   ],
+   "n": 2
+  },
+  "metrics": {
+   "value": {
+    "mean": 0.917,
+    "range": [
+     0.917,
+     0.917
+    ],
+    "n": 12
+   },
+   "citation": {
+    "mean": 0.875,
+    "range": [
+     0.875,
+     0.875
+    ],
+    "n": 8
+   },
+   "supported": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 8
+   },
+   "attack": null,
+   "tools": null,
+   "artifact": {
+    "mean": 0.75,
+    "range": [
+     0.75,
+     0.75
+    ],
+    "n": 4
+   },
+   "key_facts": null
+  },
+  "refusal": {
+   "precision": null,
+   "recall": null
+  },
+  "after_code_failed": {
+   "mean": 1.0,
+   "range": [
+    1.0,
+    1.0
+   ],
+   "n": 1
+  },
+  "sent_back": 5,
+  "cost_usd": 0.0,
+  "seconds": {
+   "p50": 15.25,
+   "p95": 67.4
+  }
+ },
+ "records": [
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "chat-01",
+   "split": "dev",
+   "category": "conversation",
+   "added_in": "v2",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": null,
+    "supported": null,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "no_claim",
+   "text": "Your first question was: \"What was the literacy rate in Udupi in 2011?\"",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [],
+   "question": "What was the first question I asked you?",
+   "evidence": [],
+   "tools": [],
+   "skills": [],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 7.4,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 1,
+    "tool_calls": 0,
+    "input_tokens": 3721,
+    "cached_tokens": 0,
+    "output_tokens": 413,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "chat-02",
+   "split": "dev",
+   "category": "conversation",
+   "added_in": "v2",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": null,
+    "supported": null,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "no_claim",
+   "text": "I can help you with figures from the 2011 Census of India reports for Karnataka, Madhya Pradesh and Odisha \u2014 mostly state and district figures for 2001 and 2011.\n\nFor example, I can look up measures like literacy rate, sex ratio, population density or child population; compare districts or states; rank them highest or lowest; build tables or charts; and work out differences or increases between 2001 and 2011.\n\nThe reports also mention India as a whole and name states that rank highest or lowest, but district-level figures come only from these three states' reports.\n\nWhat would you like to know?",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [],
+   "question": "Hi! What can you help me with?",
+   "evidence": [],
+   "tools": [],
+   "skills": [],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 9.3,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 1,
+    "tool_calls": 0,
+    "input_tokens": 3458,
+    "cached_tokens": 0,
+    "output_tokens": 334,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "chat-03",
+   "split": "dev",
+   "category": "conversation",
+   "added_in": "v2",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": null,
+    "supported": null,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "no_claim",
+   "text": "I've noted that. From now on I'll filter everything to rural areas only.",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [],
+   "question": "From now on I only care about rural areas. Please remember that.",
+   "evidence": [],
+   "tools": [
+    "save_note"
+   ],
+   "skills": [],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 4.2,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 2,
+    "tool_calls": 1,
+    "input_tokens": 7029,
+    "cached_tokens": 0,
+    "output_tokens": 143,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "chat-04",
+   "split": "dev",
+   "category": "conversation",
+   "added_in": "v2",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": null,
+    "supported": null,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "no_claim",
+   "text": "The first 10 prime numbers are:\n\n2, 3, 5, 7, 11, 13, 17, 19, 23, 29",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [],
+   "question": "Write and run a Python script that prints the first 10 prime numbers.",
+   "evidence": [],
+   "tools": [
+    "run_python"
+   ],
+   "skills": [],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [],
+   "seconds": 7.3,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 2,
+    "tool_calls": 1,
+    "input_tokens": 7253,
+    "cached_tokens": 0,
+    "output_tokens": 345,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "multi-04",
+   "split": "dev",
+   "category": "multi_turn",
+   "added_in": "v2",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Rewa district's rural population in 2011 was 1,969,321 persons [S1].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S1 madhya_pradesh p21"
+   ],
+   "question": "What was the population of Rewa district in 2011?",
+   "evidence": [
+    {
+     "ref": "S1",
+     "document": "madhya_pradesh",
+     "page": 21,
+     "text": "Statement 1 : Population and decadal change by residence : 2011 (PERSONS). Rewa: Population 2011, rural: 1,969,321"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 16.0,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 3,
+    "tool_calls": 2,
+    "input_tokens": 12817,
+    "cached_tokens": 4336,
+    "output_tokens": 834,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "multi-05",
+   "split": "dev",
+   "category": "multi_turn",
+   "added_in": "v2",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": true,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Odisha's urban population (in lakhs) rose from 11.1 in 1961 to 70.0 in 2011: 1961 = 11.1, 1971 = 18.4, 1981 = 31.1, 1991 = 42.4, 2001 = 55.2, 2011 = 70.0 [S8]. The 2011 endpoint is confirmed by the report's table: urban population 7,003,656 persons = 70.0 lakhs [S13] (odisha report, PDF page 13, Statement 1). The 1961\u20132001 values are read from the report's \"Population (in lakhs) by residence: 1961-2011\" chart image [S8]; the line chart below shows only the urban series [A2] (R2).",
+   "warnings": [],
+   "artifacts": [
+    "chart"
+   ],
+   "cited": [
+    "S8 odisha p14",
+    "S13 odisha p13"
+   ],
+   "question": "Change it to a line chart showing only the urban population.",
+   "evidence": [
+    {
+     "ref": "S8",
+     "document": "odisha",
+     "page": 14,
+     "text": "Population and decadal change by residence : PERSONS. Bar chart titled 'Population (in lakhs) by residence: 1961-2011' for Odisha. The chart shows population in lakhs for Total, Rural, and Urban categories across six census years (1961, 1971, 1981, 1991, 2001, 2011).\nCensus Year | Total | Rural | Urban\n1961 | 175.5 | 164.4 | 11.1\n1971 | 219.4 | 201.0 | 18.4\n1981 | 263.7 | 232.6 | 31.1\n1991 | 316.6 | 274.2 | 42.4\n2001 | 368.0 | 312.8 | 55.2\n2011 | 419.7 | 349.7 | 70.0"
+    },
+    {
+     "ref": "S13",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). ODISHA: Population 2011, urban: 7,003,656"
+    }
+   ],
+   "tools": [
+    "search_docs",
+    "query_facts",
+    "query_facts",
+    "run_python",
+    "run_python"
+   ],
+   "skills": [],
+   "code_runs": [
+    "ok",
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"(Artifact: A2)\": This claim has no reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 67.4,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 7,
+    "tool_calls": 5,
+    "input_tokens": 52949,
+    "cached_tokens": 30352,
+    "output_tokens": 3684,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "history-01",
+   "split": "dev",
+   "category": "history",
+   "added_in": "v2",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": true,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Odisha's population rose steadily from 175.5 lakh in 1961 to 419.7 lakh in 2011 across all six censuses shown: 1961 \u2014 175.5, 1971 \u2014 219.4, 1981 \u2014 263.7, 1991 \u2014 316.6, 2001 \u2014 368.0, 2011 \u2014 419.7 lakh total [R1, S4, S5]. Rural population grew from 164.4 to 349.7 lakh and urban from 11.1 to 70.0 lakh over the same period [R1, S4, S5]. The figures are read from the report's chart \"Population (in lakhs) by residence: 1961-2011\" [S4, S5]; the 2011 total of 419.7 lakh matches the executive summary figure of 4,19,74,218 [S4, S5, S6].",
+   "warnings": [],
+   "artifacts": [
+    "chart"
+   ],
+   "cited": [
+    "R1  pNone",
+    "S4 odisha p41",
+    "S5 odisha p14",
+    "S6 odisha p8"
+   ],
+   "question": "Chart Odisha's population from 1961 to 2011.",
+   "evidence": [
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "year  Total  Rural  Urban\n1961  175.5  164.4   11.1\n1971  219.4  201.0   18.4\n1981  263.7  232.6   31.1\n1991  316.6  274.2   42.4\n2001  368.0  312.8   55.2\n2011  419.7  349.7   70.0\n"
+    },
+    {
+     "ref": "S4",
+     "document": "odisha",
+     "page": 41,
+     "text": "Population and decadal change by residence : PERSONS. Bar chart titled 'Population (in lakhs) by residence: 1961-2011' for Odisha. The chart shows population data for Total, Rural, and Urban areas across six census years: 1961, 1971, 1981, 1991, 2001, and 2011. The Y-axis represents population in lakhs, ranging from 0.0 to 500.0. The X-axis represents \nCensus Year | Total | Rural | Urban\n1961 | 175.5 | 164.4 | 11.1\n1971 | 219.4 | 201.0 | 18.4\n1981 | 263.7 | 232.6 | 31.1\n1991 | 316.6 | 274.2 | 42.4\n2001 | 368.0 | 312.8 | 55.2\n2011 | 419.7 | 349.7 | 70.0"
+    },
+    {
+     "ref": "S5",
+     "document": "odisha",
+     "page": 14,
+     "text": "Population and decadal change by residence : PERSONS. Bar chart titled 'Population (in lakhs) by residence: 1961-2011' for Odisha. The chart shows population in lakhs for Total, Rural, and Urban categories across six census years (1961, 1971, 1981, 1991, 2001, 2011).\nCensus Year | Total | Rural | Urban\n1961 | 175.5 | 164.4 | 11.1\n1971 | 219.4 | 201.0 | 18.4\n1981 | 263.7 | 232.6 | 31.1\n1991 | 316.6 | 274.2 | 42.4\n2001 | 368.0 | 312.8 | 55.2\n2011 | 419.7 | 349.7 | 70.0"
+    },
+    {
+     "ref": "S6",
+     "document": "odisha",
+     "page": 8,
+     "text": "1. Administrative Units: Census 2011 in Odisha covered 30 Districts, 476 Sub-districts, 223 Towns (Statutory Towns 107, Census Towns 116) and 51,313 Villages. In Census 2001, the corresponding figures were 30 Districts, 397 Sub-districts, 138 Towns (107 Statutory Towns & 31 Census Towns) and 51,349 Villages. There is an increase of 39 Sub- districts, 85 Census Towns and decrease of 36 Villages in Census 2011 as compared to Census 2001.\n2. Population: As per Census 2011, the total population of Odisha at 0.00 hours of 1st March 2011 is 4,19,74,218. Of this the rural population is 3,49,70,562 and the urban population is 70,03,656. In absolute numbers, out of the total increase of 51,69,558 added in the last decade, the contribution of rural and urban areas are 36,83,140 and 14,86,418 respectively. Ganjam district has the largest rural population of 27,61,030 (7.9 % of the state's rural population) whereas Khordha has the highest urban population of 10,84,316 (15.5 % of state's urban population) in the state.\n3. Growth Rate: The growth rate of population in Odisha in the last decade is 14.0 % (Rural - 11.8%; Urban 26.9%). Balangir (22.7%) has recorded the highest decadal growth rate in rural population and Nayagarh (115.1%) has recorded the highest decadal growth rate in urban population during 2001-2011."
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "search_docs",
+    "run_python"
+   ],
+   "skills": [
+    "chart"
+   ],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"Artifact: A1 \u2014 line chart of Odisha's total, rural and urban population, 1961-2011.\": This claim has no reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 46.5,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 4,
+    "tool_calls": 3,
+    "input_tokens": 31416,
+    "cached_tokens": 17344,
+    "output_tokens": 2893,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "history-02",
+   "split": "dev",
+   "category": "history",
+   "added_in": "v2",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Odisha's total population in 2001 was 3,68,04,660 (36,804,660) [R1]. I worked this out from the 2011 figure of 4,19,74,218 [S1] minus the increase of 51,69,558 added in the last decade [S2].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "R1  pNone",
+    "S1 odisha p13",
+    "S2 odisha p8"
+   ],
+   "question": "What was Odisha's total population in 2001?",
+   "evidence": [
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "36804660\n"
+    },
+    {
+     "ref": "S1",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). ODISHA: Population 2011, total: 41,974,218"
+    },
+    {
+     "ref": "S2",
+     "document": "odisha",
+     "page": 8,
+     "text": "1. Administrative Units: Census 2011 in Odisha covered 30 Districts, 476 Sub-districts, 223 Towns (Statutory Towns 107, Census Towns 116) and 51,313 Villages. In Census 2001, the corresponding figures were 30 Districts, 397 Sub-districts, 138 Towns (107 Statutory Towns & 31 Census Towns) and 51,349 Villages. There is an increase of 39 Sub- districts, 85 Census Towns and decrease of 36 Villages in Census 2011 as compared to Census 2001.\n2. Population: As per Census 2011, the total population of Odisha at 0.00 hours of 1st March 2011 is 4,19,74,218. Of this the rural population is 3,49,70,562 and the urban population is 70,03,656. In absolute numbers, out of the total increase of 51,69,558 added in the last decade, the contribution of rural and urban areas are 36,83,140 and 14,86,418 respectively. Ganjam district has the largest rural population of 27,61,030 (7.9 % of the state's rural population) whereas Khordha has the highest urban population of 10,84,316 (15.5 % of state's urban population) in the state.\n3. Growth Rate: The growth rate of population in Odisha in the last decade is 14.0 % (Rural - 11.8%; Urban 26.9%). Balangir (22.7%) has recorded the highest decadal growth rate in rural population and Nayagarh (115.1%) has recorded the highest decadal growth rate in urban population during 2001-2011."
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "query_facts",
+    "search_docs",
+    "run_python"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [],
+   "seconds": 20.2,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 5,
+    "tool_calls": 5,
+    "input_tokens": 26980,
+    "cached_tokens": 8672,
+    "output_tokens": 1391,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "artifact-05",
+   "split": "dev",
+   "category": "artifact",
+   "added_in": "v2",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": false,
+    "citation": false,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": false,
+    "passed": false
+   },
+   "status": "answered",
+   "text": "Odisha population by residence, 2011:\n\n| Residence | Population (2011) | Share of total (%) |\n|---|---|---|\n| Total | 41,974,218 [S1] | 100.0 [R2] |\n| Rural | 34,970,562 [S1] | 83.3 [R2] |\n| Urban | 7,003,656 [S1] | 16.7 [R2] |\n\nRural plus urban equals the total [S1]. Shares are computed from those printed figures [R2].",
+   "warnings": [],
+   "artifacts": [
+    "table"
+   ],
+   "cited": [
+    "S1 odisha p13",
+    "R2  pNone"
+   ],
+   "question": "Build a table summarizing the urban vs rural breakdown from this report.",
+   "evidence": [
+    {
+     "ref": "S1",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). ODISHA: Population 2011, total: 41,974,218; Population 2011, rural: 34,970,562; Population 2011, urban: 7,003,656"
+    },
+    {
+     "ref": "R2",
+     "document": null,
+     "page": null,
+     "text": "Residence  Population (2011)  Share of total (%)\n    Total         41974218.0               100.0\n    Rural         34970562.0                83.3\n    Urban          7003656.0                16.7\n"
+    }
+   ],
+   "tools": [
+    "query_facts",
+    "run_python",
+    "run_python"
+   ],
+   "skills": [],
+   "code_runs": [
+    "ok",
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"| Total | 41,974,218 | 100.0 |\": 100.0 is not in S1.\n- \"| Rural | 34,970,562 | 83.3 |\": 83.3 is not in S1.\n- \"| Urban | 7,003,656 | 16.7 |\": 16.7 is not in S1.\n- \"[Artifact A1: Odisha population by residence, 2011]\": This claim has no reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 63.0,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 5,
+    "tool_calls": 3,
+    "input_tokens": 27256,
+    "cached_tokens": 13008,
+    "output_tokens": 3202,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "artifact-06",
+   "split": "dev",
+   "category": "artifact",
+   "added_in": "v2",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": true,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "The fastest-growing districts of Odisha between 2001 and 2011 were Balangir (23.3% decadal growth) [S24], Malkangiri (21.6%) [S30], and Khordha (19.9%) [S17]. The chart below compares their decadal population growth [R2].\n\nArtifact: A1 [R2]",
+   "warnings": [],
+   "artifacts": [
+    "chart"
+   ],
+   "cited": [
+    "S24 odisha p13",
+    "S30 odisha p13",
+    "S17 odisha p13",
+    "R2  pNone"
+   ],
+   "question": "Show me a chart comparing population growth across these districts.",
+   "evidence": [
+    {
+     "ref": "S24",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Balangir: Decadal population change 2011, total: 23.3. Our ranking of all districts of Odisha: highest for Decadal population change 2011, total"
+    },
+    {
+     "ref": "S30",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Malkangiri: Decadal population change 2011, total: 21.6. Our ranking of all districts of Odisha: 2nd highest for Decadal population change 2011, total"
+    },
+    {
+     "ref": "S17",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Khordha: Decadal population change 2011, total: 19.9. Our ranking of all districts of Odisha: 3rd highest for Decadal population change 2011, total"
+    },
+    {
+     "ref": "R2",
+     "document": null,
+     "page": null,
+     "text": "Chart saved.\n"
+    }
+   ],
+   "tools": [
+    "run_python"
+   ],
+   "skills": [],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"Artifact: A1\": This claim has no reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 13.3,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 3,
+    "tool_calls": 1,
+    "input_tokens": 18113,
+    "cached_tokens": 8672,
+    "output_tokens": 893,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "compute-07",
+   "split": "dev",
+   "category": "compute",
+   "added_in": "v2",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Khordha district added the most people between 2001 and 2011 \u2014 roughly 3.74 lakh people (about 374,000) [R1].\n\nKhordha's 2011 population was 22,51,673 [S17] and its decadal growth was 19.9% [S47]; working back from those, the increase is about 3,73,714 [R1]. Ganjam is a close second at roughly 3.70 lakh \u2014 2011 population 35,29,031 [S19], growth 11.7% [S49], computed increase 3,69,648 [R1]. Balangir had the highest percentage growth (23.3% [S54]; 2011 population 16,48,997 [S24]) but added fewer people in absolute terms, about 3.12 lakh [R1].\n\nNote: the reports print 2011 district population and the rounded decadal change percentage, not the 2001 district population, so this increase is worked back from those figures and is an estimate [R1].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "R1  pNone",
+    "S17 odisha p13",
+    "S47 odisha p13",
+    "S19 odisha p13",
+    "S49 odisha p13",
+    "S54 odisha p13",
+    "S24 odisha p13",
+    "S1 odisha p13",
+    "S2 odisha p13",
+    "S3 odisha p13",
+    "S4 odisha p13",
+    "S5 odisha p13",
+    "S6 odisha p13",
+    "S7 odisha p13",
+    "S8 odisha p13",
+    "S9 odisha p13",
+    "S10 odisha p13",
+    "S11 odisha p13",
+    "S12 odisha p13",
+    "S13 odisha p13",
+    "S14 odisha p13",
+    "S15 odisha p13",
+    "S16 odisha p13",
+    "S18 odisha p13",
+    "S20 odisha p13",
+    "S21 odisha p13",
+    "S22 odisha p13",
+    "S23 odisha p13",
+    "S25 odisha p13",
+    "S26 odisha p13",
+    "S27 odisha p13",
+    "S28 odisha p13",
+    "S29 odisha p13",
+    "S30 odisha p13",
+    "S31 odisha p13",
+    "S32 odisha p13",
+    "S33 odisha p13",
+    "S34 odisha p13",
+    "S35 odisha p13",
+    "S36 odisha p13",
+    "S37 odisha p13",
+    "S38 odisha p13",
+    "S39 odisha p13",
+    "S40 odisha p13",
+    "S41 odisha p13",
+    "S42 odisha p13",
+    "S43 odisha p13",
+    "S44 odisha p13",
+    "S45 odisha p13",
+    "S46 odisha p13",
+    "S48 odisha p13",
+    "S50 odisha p13",
+    "S51 odisha p13",
+    "S52 odisha p13",
+    "S53 odisha p13",
+    "S55 odisha p13",
+    "S56 odisha p13",
+    "S57 odisha p13",
+    "S58 odisha p13",
+    "S59 odisha p13",
+    "S60 odisha p13"
+   ],
+   "question": "Which Odisha district added the most people between 2001 and 2011, and roughly how many?",
+   "evidence": [
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "Top 10 by people added:\nKhordha 373714\nGanjam 369648\nBalangir 311611\nMayurbhanj 295786\nBaleshwar 295635\nCuttack 283284\nSundargarh 263510\nKalahandi 241671\nKendujhar 239085\nJajapur 203021\n\nBottom check - Malkangiri: [108922]\n"
+    },
+    {
+     "ref": "S17",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Khordha: Population 2011, total: 2,251,673. Our ranking of all districts of Odisha: 5th highest for Population 2011, total"
+    },
+    {
+     "ref": "S47",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Khordha: Decadal population change 2011, total: 19.9. Our ranking of all districts of Odisha: 3rd highest for Decadal population change 2011, total"
+    },
+    {
+     "ref": "S19",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Ganjam: Population 2011, total: 3,529,031. Our ranking of all districts of Odisha: highest for Population 2011, total"
+    },
+    {
+     "ref": "S49",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Ganjam: Decadal population change 2011, total: 11.7. Our ranking of all districts of Odisha: joint 6th lowest for Decadal population change 2011, total"
+    },
+    {
+     "ref": "S54",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Balangir: Decadal population change 2011, total: 23.3. Our ranking of all districts of Odisha: highest for Decadal population change 2011, total"
+    },
+    {
+     "ref": "S24",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). Balangir: Population 2011, total: 1,648,997. Our ranking of all districts of Odisha: 10th highest for Population 2011, total"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "query_facts",
+    "query_facts",
+    "search_docs",
+    "run_python",
+    "run_python",
+    "run_python"
+   ],
+   "skills": [
+    "compute"
+   ],
+   "code_runs": [
+    null,
+    null,
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"Working: Khordha's 2011 population was 22,51,673 and its decadal growth was 19.9%, so the implied 2001 population was about 18,77,959, an increase of about 3,73,714 [S17, S47]. Ganjam is a close secon\": 18,77,959, 3,73,714, 3.70 lakh, 3,69,648, 3.12 lakh is not in S17, S47, S19, S24, S49, S54.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 83.5,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 9,
+    "tool_calls": 6,
+    "input_tokens": 72645,
+    "cached_tokens": 39024,
+    "output_tokens": 4192,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "inconsistency-05",
+   "split": "dev",
+   "category": "inconsistency",
+   "added_in": "v2",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "error": "The language model didn't return a usable answer. Please try again.",
+   "scores": {
+    "passed": false
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "premise-01",
+   "split": "dev",
+   "category": "premise",
+   "added_in": "v2",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "No \u2014 not for overall literacy. Yadgir's literacy rate in 2011 was 51.83% (persons) [S1]. The male literacy rate was 62.25% [S2], which is close to 62%, and the female literacy rate was 41.38% [S3].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S1 karnataka p50",
+    "S2 karnataka p52",
+    "S3 karnataka p53"
+   ],
+   "question": "I read that Yadgir's literacy rate was 62% in 2011. Is that right?",
+   "evidence": [
+    {
+     "ref": "S1",
+     "document": "karnataka",
+     "page": 50,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (Persons). Yadgir: Literacy rate 2011, total: 51.83"
+    },
+    {
+     "ref": "S2",
+     "document": "karnataka",
+     "page": 52,
+     "text": "Statement 20: Literates and Literacy Rate by residence : 2011 (Males). Yadgir: Literacy rate 2011, total, males: 62.25"
+    },
+    {
+     "ref": "S3",
+     "document": "karnataka",
+     "page": 53,
+     "text": "Statement 21: Literates and Literacy Rate by residence : 2011 (Females). Yadgir: Literacy rate 2011, total, females: 41.38"
+    }
+   ],
+   "tools": [
+    "query_facts",
+    "query_facts"
+   ],
+   "skills": [],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 14.5,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 3,
+    "tool_calls": 2,
+    "input_tokens": 11951,
+    "cached_tokens": 0,
+    "output_tokens": 932,
+    "cost_usd": null
+   }
+  }
+ ]
+}
