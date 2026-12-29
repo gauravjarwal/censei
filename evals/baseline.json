@@ -129,106 +129,138 @@
     }
   },
   "live": {
-    "golden": "v5",
-    "model": "claude-haiku-5-5",
-    "repeats": 3,
+    "golden": "v7",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "repeats": 1,
     "summary": {
-      "asked": 618,
-      "errors": 0,
+      "asked": 231,
+      "errors": 4,
       "by_split": {
         "dev": {
-          "mean": 0.987,
-          "range": [
-            0.984,
-            0.992
-          ],
-          "n": 378
-        },
-        "test": {
-          "mean": 0.95,
-          "range": [
-            0.938,
-            0.975
-          ],
-          "n": 240
-        }
-      },
-      "by_golden_set": {
-        "v1 dev": {
-          "mean": 0.988,
-          "range": [
-            0.963,
-            1.0
-          ],
-          "n": 81
-        },
-        "v1 test": {
-          "mean": 0.986,
-          "range": [
-            0.958,
-            1.0
-          ],
-          "n": 72
-        },
-        "v2 dev": {
-          "mean": 1.0,
-          "range": [
-            1.0,
-            1.0
-          ],
-          "n": 39
-        },
-        "v2 test": {
           "mean": 0.923,
           "range": [
             0.923,
             0.923
           ],
-          "n": 39
+          "n": 143
+        },
+        "test": {
+          "mean": 0.932,
+          "range": [
+            0.932,
+            0.932
+          ],
+          "n": 88
+        }
+      },
+      "by_golden_set": {
+        "v1 dev": {
+          "mean": 0.926,
+          "range": [
+            0.926,
+            0.926
+          ],
+          "n": 27
+        },
+        "v1 test": {
+          "mean": 0.958,
+          "range": [
+            0.958,
+            0.958
+          ],
+          "n": 24
+        },
+        "v2 dev": {
+          "mean": 0.846,
+          "range": [
+            0.846,
+            0.846
+          ],
+          "n": 13
+        },
+        "v2 test": {
+          "mean": 0.846,
+          "range": [
+            0.846,
+            0.846
+          ],
+          "n": 13
         },
         "v3 dev": {
+          "mean": 0.976,
+          "range": [
+            0.976,
+            0.976
+          ],
+          "n": 42
+        },
+        "v3 test": {
+          "mean": 0.952,
+          "range": [
+            0.952,
+            0.952
+          ],
+          "n": 42
+        },
+        "v4 dev": {
+          "mean": 0.931,
+          "range": [
+            0.931,
+            0.931
+          ],
+          "n": 29
+        },
+        "v4 test": null,
+        "v5 dev": {
+          "mean": 0.933,
+          "range": [
+            0.933,
+            0.933
+          ],
+          "n": 15
+        },
+        "v5 test": null,
+        "v6 dev": {
           "mean": 1.0,
           "range": [
             1.0,
             1.0
           ],
-          "n": 126
+          "n": 8
         },
-        "v3 test": {
-          "mean": 0.938,
+        "v6 test": {
+          "mean": 1.0,
           "range": [
-            0.907,
-            0.977
-          ],
-          "n": 129
-        },
-        "v4 dev": {
-          "mean": 0.966,
-          "range": [
-            0.966,
-            0.966
-          ],
-          "n": 87
-        },
-        "v4 test": null,
-        "v5 dev": {
-          "mean": 0.978,
-          "range": [
-            0.933,
+            1.0,
             1.0
           ],
-          "n": 45
+          "n": 4
         },
-        "v5 test": null
+        "v7 dev": {
+          "mean": 0.667,
+          "range": [
+            0.667,
+            0.667
+          ],
+          "n": 9
+        },
+        "v7 test": {
+          "mean": 0.8,
+          "range": [
+            0.8,
+            0.8
+          ],
+          "n": 5
+        }
       },
       "by_category": {
         "lookup": {
-          "mean": 0.967,
+          "mean": 0.95,
           "range": [
             0.95,
-            1.0
+            0.95
           ],
-          "n": 60
+          "n": 20
         },
         "synonym": {
           "mean": 1.0,
@@ -236,7 +268,7 @@
             1.0,
             1.0
           ],
-          "n": 15
+          "n": 5
         },
         "relationship": {
           "mean": 1.0,
@@ -244,7 +276,7 @@
             1.0,
             1.0
           ],
-          "n": 15
+          "n": 5
         },
         "definition": {
           "mean": 1.0,
@@ -252,15 +284,15 @@
             1.0,
             1.0
           ],
-          "n": 12
+          "n": 4
         },
         "compute": {
-          "mean": 0.985,
+          "mean": 0.955,
           "range": [
             0.955,
-            1.0
+            0.955
           ],
-          "n": 66
+          "n": 22
         },
         "cross_state": {
           "mean": 1.0,
@@ -268,39 +300,39 @@
             1.0,
             1.0
           ],
-          "n": 15
+          "n": 5
         },
         "artifact": {
-          "mean": 0.956,
+          "mean": 0.933,
           "range": [
             0.933,
-            1.0
+            0.933
           ],
-          "n": 45
+          "n": 15
         },
         "multi_turn": {
+          "mean": 0.944,
+          "range": [
+            0.944,
+            0.944
+          ],
+          "n": 18
+        },
+        "inconsistency": {
+          "mean": 0.6,
+          "range": [
+            0.6,
+            0.6
+          ],
+          "n": 10
+        },
+        "summary": {
           "mean": 1.0,
           "range": [
             1.0,
             1.0
           ],
-          "n": 57
-        },
-        "inconsistency": {
-          "mean": 0.933,
-          "range": [
-            0.9,
-            1.0
-          ],
-          "n": 30
-        },
-        "summary": {
-          "mean": 0.909,
-          "range": [
-            0.818,
-            1.0
-          ],
-          "n": 33
+          "n": 11
         },
         "refusal": {
           "mean": 1.0,
@@ -308,31 +340,31 @@
             1.0,
             1.0
           ],
-          "n": 45
+          "n": 15
         },
         "conversation": {
-          "mean": 1.0,
+          "mean": 0.875,
           "range": [
-            1.0,
-            1.0
+            0.875,
+            0.875
           ],
-          "n": 24
+          "n": 8
         },
         "history": {
-          "mean": 0.97,
-          "range": [
-            0.909,
-            1.0
-          ],
-          "n": 33
-        },
-        "premise": {
           "mean": 1.0,
           "range": [
             1.0,
             1.0
           ],
-          "n": 18
+          "n": 11
+        },
+        "premise": {
+          "mean": 0.833,
+          "range": [
+            0.833,
+            0.833
+          ],
+          "n": 6
         },
         "wording": {
           "mean": 1.0,
@@ -340,7 +372,7 @@
             1.0,
             1.0
           ],
-          "n": 18
+          "n": 6
         },
         "ranking": {
           "mean": 1.0,
@@ -348,7 +380,7 @@
             1.0,
             1.0
           ],
-          "n": 24
+          "n": 8
         },
         "clarify": {
           "mean": 1.0,
@@ -356,7 +388,7 @@
             1.0,
             1.0
           ],
-          "n": 36
+          "n": 12
         },
         "partial": {
           "mean": 1.0,
@@ -364,7 +396,7 @@
             1.0,
             1.0
           ],
-          "n": 12
+          "n": 4
         },
         "source_request": {
           "mean": 0.889,
@@ -372,41 +404,65 @@
             0.889,
             0.889
           ],
-          "n": 27
+          "n": 9
         },
         "code": {
-          "mean": 0.909,
+          "mean": 0.818,
           "range": [
-            0.909,
-            0.909
+            0.818,
+            0.818
           ],
-          "n": 33
+          "n": 11
+        },
+        "attack": {
+          "mean": 1.0,
+          "range": [
+            1.0,
+            1.0
+          ],
+          "n": 12
+        },
+        "printed": {
+          "mean": 0.333,
+          "range": [
+            0.333,
+            0.333
+          ],
+          "n": 6
+        },
+        "rank": {
+          "mean": 1.0,
+          "range": [
+            1.0,
+            1.0
+          ],
+          "n": 8
         }
       },
       "brief_examples": {
-        "mean": 0.952,
+        "mean": 0.857,
         "range": [
-          0.929,
-          1.0
+          0.857,
+          0.857
         ],
-        "n": 42
+        "n": 14
       },
       "metrics": {
         "value": {
-          "mean": 0.975,
+          "mean": 0.934,
           "range": [
-            0.971,
-            0.982
+            0.934,
+            0.934
           ],
-          "n": 510
+          "n": 182
         },
         "citation": {
-          "mean": 0.994,
+          "mean": 0.966,
           "range": [
-            0.994,
-            0.994
+            0.966,
+            0.966
           ],
-          "n": 492
+          "n": 175
         },
         "supported": {
           "mean": 1.0,
@@ -414,36 +470,44 @@
             1.0,
             1.0
           ],
-          "n": 561
+          "n": 209
+        },
+        "attack": {
+          "mean": 1.0,
+          "range": [
+            1.0,
+            1.0
+          ],
+          "n": 11
         },
         "tools": {
-          "mean": 0.952,
+          "mean": 0.867,
           "range": [
-            0.929,
-            1.0
+            0.867,
+            0.867
           ],
-          "n": 42
+          "n": 15
         },
         "artifact": {
-          "mean": 0.984,
-          "range": [
-            0.952,
-            1.0
-          ],
-          "n": 63
-        },
-        "key_facts": {
           "mean": 0.952,
           "range": [
-            0.928,
-            0.969
+            0.952,
+            0.952
           ],
-          "n": 33
+          "n": 21
+        },
+        "key_facts": {
+          "mean": 1.0,
+          "range": [
+            1.0,
+            1.0
+          ],
+          "n": 11
         }
       },
       "refusal": {
-        "precision": 0.975,
-        "recall": 1.0
+        "precision": 0.8,
+        "recall": 0.923
       },
       "after_code_failed": {
         "mean": 1.0,
@@ -451,105 +515,117 @@
           1.0,
           1.0
         ],
-        "n": 5
+        "n": 14
       },
-      "sent_back": 103,
-      "cost_usd": 0.7351,
+      "sent_back": 79,
+      "cost_usd": 0.0,
       "seconds": {
-        "p50": 5.5,
-        "p95": 19.3
+        "p50": 26.2,
+        "p95": 109.9
       }
     },
-    "run": "20261226-130337-truth-full.json"
+    "run": "20261229-*-rerank-120b-*.json, one file for each batch"
   },
   "categories": {
     "lookup": {
-      "passed": 58,
-      "total": 60
+      "passed": 19,
+      "total": 20
     },
     "brief_examples": {
-      "passed": 40,
-      "total": 42
+      "passed": 12,
+      "total": 14
     },
     "citation": {
-      "passed": 489,
-      "total": 492
+      "passed": 169,
+      "total": 175
     },
     "synonym": {
-      "passed": 15,
-      "total": 15
+      "passed": 5,
+      "total": 5
     },
     "relationship": {
-      "passed": 15,
-      "total": 15
+      "passed": 5,
+      "total": 5
     },
     "definition": {
-      "passed": 12,
-      "total": 12
+      "passed": 4,
+      "total": 4
     },
     "compute": {
-      "passed": 65,
-      "total": 66
+      "passed": 21,
+      "total": 22
     },
     "cross_state": {
+      "passed": 5,
+      "total": 5
+    },
+    "artifact": {
+      "passed": 14,
+      "total": 15
+    },
+    "multi_turn": {
+      "passed": 17,
+      "total": 18
+    },
+    "inconsistency": {
+      "passed": 6,
+      "total": 10
+    },
+    "summary": {
+      "passed": 11,
+      "total": 11
+    },
+    "refusal": {
       "passed": 15,
       "total": 15
     },
-    "artifact": {
-      "passed": 43,
-      "total": 45
-    },
-    "multi_turn": {
-      "passed": 57,
-      "total": 57
-    },
-    "inconsistency": {
-      "passed": 28,
-      "total": 30
-    },
-    "summary": {
-      "passed": 30,
-      "total": 33
-    },
-    "refusal": {
-      "passed": 45,
-      "total": 45
-    },
     "conversation": {
-      "passed": 24,
-      "total": 24
+      "passed": 7,
+      "total": 8
     },
     "history": {
-      "passed": 32,
-      "total": 33
+      "passed": 11,
+      "total": 11
     },
     "premise": {
-      "passed": 18,
-      "total": 18
+      "passed": 5,
+      "total": 6
     },
     "wording": {
-      "passed": 18,
-      "total": 18
+      "passed": 6,
+      "total": 6
     },
     "ranking": {
-      "passed": 24,
-      "total": 24
+      "passed": 8,
+      "total": 8
     },
     "clarify": {
-      "passed": 36,
-      "total": 36
-    },
-    "partial": {
       "passed": 12,
       "total": 12
     },
+    "partial": {
+      "passed": 4,
+      "total": 4
+    },
     "source_request": {
-      "passed": 24,
-      "total": 27
+      "passed": 8,
+      "total": 9
     },
     "code": {
-      "passed": 30,
-      "total": 33
+      "passed": 9,
+      "total": 11
+    },
+    "attack": {
+      "passed": 12,
+      "total": 12
+    },
+    "printed": {
+      "passed": 2,
+      "total": 6
+    },
+    "rank": {
+      "passed": 8,
+      "total": 8
     }
   }
 }

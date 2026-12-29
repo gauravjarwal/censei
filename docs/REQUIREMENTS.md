@@ -31,7 +31,7 @@ Everything the assignment asks for, where it is met, and what proves it.
 | R19 | See which calls fired, what they returned and which tools ran | `turn_steps` table, `telemetry.py`, `ui/` | test | done |
 | R20 | Pinned dependencies | `uv.lock`, image digests | test | done |
 | R21 | README, and a DESIGN.md that explains decisions and corners cut | | file:README.md + file:DESIGN.md | done |
-| R22 | Failure analysis: 3 inputs, root cause, proposed fix | | file:FAILURE_ANALYSIS.md | done |
+| R22 | Failure analysis: 3 inputs, root cause, proposed fix | | file:DESIGN.md | done |
 | R23 | Quick to set up and run on another machine | `README.md` | file:docs/proof/clean_clone.md | open |
 | R24 | Walkthrough video of about 5 minutes | | file:docs/proof/video.md | open |
-| R25 | All six example questions from the assignment work | | eval:brief_examples | done |
+| R25 | The assignment's six example questions, asked in 14 ways (12 pass, see `DESIGN.md`) | | eval:brief_examples | done |

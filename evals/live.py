@@ -427,7 +427,9 @@ async def run(args: argparse.Namespace) -> dict[str, Any]:
     structlog.configure(wrapper_class=structlog.make_filtering_bound_logger(logging.WARNING))
     settings = get_settings()
     # One provider only, so that a backup can't quietly answer for the model being measured.
-    model = args.model or settings.claude_model
+    # The model the app itself would use.
+    own = settings.claude_model if settings.anthropic_api_key else settings.nvidia_model
+    model = args.model or own
     only = (
         {
             "nvidia_model": model,

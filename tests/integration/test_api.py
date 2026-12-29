@@ -338,7 +338,7 @@ async def test_without_a_model_key_only_asking_is_unavailable(server):
         f"/sessions/{session}/turns", json={"question": "Hi"}, headers=user
     )
     assert reply.status_code == 503
-    assert "ANTHROPIC_API_KEY" in reply.json()["detail"]
+    assert "NVIDIA_API_KEY" in reply.json()["detail"]
     assert (await server.http.get("/sessions", headers=user)).status_code == 200
 
 

@@ -8,8 +8,8 @@ What can go wrong, what the user sees, and what to do. Every row was tried on th
 |---|---|---|
 | No model key | The start page names the key and the command that fixes it | Add the key, then `docker compose up -d api`. `restart` is not enough: it keeps the old settings |
 | Wrong key | "The model provider rejected the key" (unit test) | The same |
-| No credit left | "This account has no credit left" (unit test) | Add credit, or set the other provider's key |
-| Provider is rate limited | The backup provider answers. Without one: "busy, try again in a minute" (unit test) | Nothing, or add a second key |
+| No credit left | "This account has no credit left" (unit test) | Add credit, or remove that key and use the free model |
+| Provider is rate limited | The backup model answers. If that is refused too: "busy, try again in a minute" (unit test) | Nothing, or wait |
 | Code sandbox is down | Lookups still work. A calculation gives a partial answer and says why | `docker compose up -d sandbox` |
 | API is killed during a question | The page reconnects. About 16 seconds later the question is marked as failed, with "Ask again" | `docker compose up -d api` |
 | Everything is restarted | Chats, files and memory are still there | Nothing |

@@ -62,7 +62,9 @@ def test_the_judge_is_not_told_that_a_claim_was_altered():
 
 
 def test_the_judge_is_trusted_only_if_it_catches_enough_and_flags_little():
-    labels = {f"w{i}": "unsupported" for i in range(10)} | {f"r{i}": "supported" for i in range(20)}
+    labels = {f"w{i}": "contradicted" for i in range(10)} | {
+        f"r{i}": "supported" for i in range(20)
+    }
     labels["odd"] = "unsure"
     perfect = labels | {"odd": "supported"}
     assert compare(labels, perfect)["can_be_trusted"]
@@ -70,7 +72,14 @@ def test_the_judge_is_trusted_only_if_it_catches_enough_and_flags_little():
     says_yes_to_everything = dict.fromkeys(labels, "supported")
     result = compare(labels, says_yes_to_everything)
     assert (result["caught"], result["can_be_trusted"]) == ("0 of 10 wrong claims", False)
-    assert not compare(labels, dict.fromkeys(labels, "unsupported"))["can_be_trusted"]
+    assert not compare(labels, dict.fromkeys(labels, "not_shown"))["can_be_trusted"]
+
+
+def test_a_wrong_claim_counts_as_caught_under_either_name():
+    labels = {"a": "contradicted", "b": "not_shown", "c": "supported"}
+    result = compare(labels, {"a": "not_shown", "b": "not_shown", "c": "supported"})
+    assert (result["caught"], result["kind_right"]) == ("2 of 2 wrong claims", "1 of 2 caught")
+    assert result["can_be_trusted"]
 
 
 def test_the_relevancy_judge_never_sees_the_label_and_knows_what_came_before():

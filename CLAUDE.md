@@ -3,7 +3,7 @@
 A chat agent that answers questions about Indian census reports, with a page citation for every claim.
 Python 3.12, FastAPI, Pydantic AI, Postgres with pgvector, Streamlit.
 
-**Current phase: 0 to 5 (setup, framework trial, data, sandbox and tools, agent and API, UI) done, 6 (harden) in progress.** What is built and proven: `docs/REQUIREMENTS.md`.
+**Everything in the plan is built.** What is proven: `docs/REQUIREMENTS.md`. The free Nemotron 120B is the default model; Claude is optional.
 
 ## Commands
 
@@ -14,8 +14,8 @@ Python 3.12, FastAPI, Pydantic AI, Postgres with pgvector, Streamlit.
 | `make migrate` | Start the database and apply migrations |
 | `make ingest` | Load the reports and refresh saved vectors. Run after changing `data/` or how text is split |
 | `make eval-fast` | Check ingestion and search against the golden set. Free, no LLM |
-| `make eval-smoke` | Ask 8 golden questions for real. About a cent on Haiku |
-| `make eval` | Ask every golden question 3 times. Stops at `MAX_USD` |
+| `make eval-smoke` | Ask 8 golden questions for real |
+| `make eval` | Ask every golden question 3 times. Many hours on the free model. Stops at `MAX_USD` |
 | `make label`, `make judge-check` | Label the claims that have none yet, then compare the LLM judge with the labels |
 | `make up` | Start the full system. The app is on port 8501, the API on 8000 |
 | `make format` | Format and auto-fix |
@@ -46,14 +46,12 @@ Python 3.12, FastAPI, Pydantic AI, Postgres with pgvector, Streamlit.
 | `evals/COVERAGE.md` | Each point of the assignment, the questions that test it, and what is still missing |
 | `evals/golden/`, `evals/fast.py`, `evals/live.py` | Expected answers read by eye from the PDFs, the checks that need no LLM, and the ones that do |
 | `evals/golden/corrections.yaml` | Fixes to frozen questions, each with its reason. The frozen files never change |
-| `evals/judge/` | The LLM judge, and the labels (Opus and Codex, 7 checked by a person) that decide whether it can be trusted |
-| `evals/judge/relevancy.py` | A second judge: did the answer deal with everything that was asked? `--check` compares it with `relevancy.yaml` |
+| `evals/judge/` | The LLM judges and the labels that decide whether they can be trusted. `judge.py`: is each line backed by its source? `relevancy.py`: did the answer cover everything asked? |
 | `evals/chats.py` | Checks real chats after they happened: `uv run python -m evals.chats --since <UTC time>`, with `--judge` for the LLM judge. Results go to `evals/private/`, never into git |
 | `evals/trials/` | One-off experiments behind a decision, with their results |
 | `migrations/` | Database changes |
 | `scripts/audit.py` | Checks requirements against their proof |
-| `DESIGN.md`, `FAILURE_ANALYSIS.md` | For the reader of the repo: the design, corners cut, and three failures. Keep their numbers in step with `evals/baseline.json` |
-| `docs/TECH_SPEC.md`, `docs/DECISIONS.md` | The design, and why |
+| `DESIGN.md` | For the reader of the repo: the design, the main decisions, corners cut and the failure analysis. Keep it short, and its numbers in step with `evals/baseline.json` |
 
 ## Rules that must hold
 
@@ -64,7 +62,7 @@ Python 3.12, FastAPI, Pydantic AI, Postgres with pgvector, Streamlit.
 5. **Every query for a session, evidence or artifact filters by user.**
 6. **No claim of improvement without an eval run** compared with the baseline.
 7. **Nothing is done without proof**: a passing test, a saved eval, or a file named in `docs/REQUIREMENTS.md`.
-8. **A new choice, or a changed mind, goes in `docs/DECISIONS.md`** in the same change.
+8. **An important choice, or a changed mind, goes in `DESIGN.md`** in the same change. Leave out routine ones.
 
 ## Known traps
 

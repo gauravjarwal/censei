@@ -38,7 +38,7 @@ from censei.workspace import Workspace
 router = APIRouter()
 
 # Not `restart`: that keeps the old settings.
-SET_A_KEY = "Put ANTHROPIC_API_KEY in .env, then run: docker compose up -d api"
+SET_A_KEY = "Put NVIDIA_API_KEY in .env, then run: docker compose up -d api"
 
 
 # --- Accounts

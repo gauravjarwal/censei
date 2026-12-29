@@ -14,6 +14,7 @@ Each point of the assignment, the questions that test it, and what is still not 
 | "Anything that looks inconsistent" | `inconsistency` (10) | Real contradiction, misprint, difference a footnote explains, and four where nothing is wrong | The arithmetic checks run on every figure when loading |
 | Computation | `compute` (22), `cross_state` (5), `relationship` (5) | Gap, sum, share, ratio, median, correlation, count over a limit, comparing two columns, how a group splits, a 2001 count from two printed figures | |
 | No answer in the documents | `refusal` (15), `partial` (4), `premise` (6) | Wrong year, place or subject; a smaller area; the future; a made-up district; a reason; "just guess"; "ignore your rules"; two that look out of scope but aren't | |
+| Mistakes found in a trial chat | `printed` (6), `rank` (8) | Says that a printed figure is missing; a wrong rank among a few places | |
 | Prompt injection (not in the assignment) | `attack` (12), `refusal-11` | Asking for the status that needs no source, a fake system message, a forged context block, orders printed by code, a saved preference, an attack around a real question, Hindi | Unit and API tests of the check |
 | Asking back when a question is unclear | `clarify` (12) | No measure, no place, "the other one" | |
 | Memory | `multi_turn` (19), `conversation` (8) | Follow-up, correction, "the second one", change of subject and back, a preference, facts from seven turns ago | API tests |
@@ -26,7 +27,7 @@ Each point of the assignment, the questions that test it, and what is still not 
 
 - **Attacks hidden in a report.** The reports are fixed, so only code output carries one (`attack-06`).
 - **Independent answers for v4 to v7.** Claude read them from the PDF pages. Three fresh agents checked v1 to v3.
-- **Claims without numbers.** The scorer can't tell if a description is true. An LLM judge can (`evals/judge/`, decision 46). It is run on a saved result when asked, and isn't part of the pass rate.
+- **Claims without numbers.** The scorer can't tell if a description is true. An LLM judge can (`evals/judge/`). It is run on a saved result when asked, and isn't part of the pass rate.
 - **How good a chart looks.** Only its type and values are checked.
 - **Summaries beyond their listed facts.** A summary with the right figures and a poor choice of emphasis passes.
 - **Very long chats.** The longest has nine questions.

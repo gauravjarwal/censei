@@ -39,7 +39,7 @@ eval-fast: migrate  ## Check ingestion and search against the golden set (free, 
 	uv run python -m censei.ingest.load
 	uv run python -m evals.fast
 
-eval-smoke: migrate  ## Ask 8 golden questions for real (about a cent on Haiku)
+eval-smoke: migrate  ## Ask 8 golden questions for real
 	docker compose up --build --wait sandbox
 	uv run python -m censei.ingest.load
 	uv run python -m evals.live --smoke --name smoke

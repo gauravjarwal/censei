@@ -28,7 +28,7 @@ class NoProviderKeyError(RuntimeError):
 
 # By default the framework rewrites the start of a Haiku conversation when an answer is sent back
 # for repair. Claude then sometimes rejects the request, because its earlier reasoning no longer
-# matches the conversation. This setting appends instead. See docs/DECISIONS.md, entry 16.
+# matches the conversation. This setting appends instead.
 APPEND_ONLY = ModelProfile(supports_inline_system_prompts=True, needs_sealed_system_blocks=False)
 
 

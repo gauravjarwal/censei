@@ -1,4 +1,4 @@
-"""Phase 1 trial: can Pydantic AI do the four things we chose it for?
+"""A trial made before building: can Pydantic AI do the four things we chose it for?
 
     uv run python -m evals.trials.framework
 

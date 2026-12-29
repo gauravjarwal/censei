@@ -5,7 +5,7 @@ description: Add a census report to the system and check that it loaded correctl
 
 # Add a document
 
-Markdown reports work now. Reading a PDF without markdown needs the OCR extra, which isn't built yet.
+Markdown reports work now. A PDF without markdown can't be loaded.
 
 1. Put the markdown in `data/markdown/<slug>.md` and describe the report in `data/documents.yaml`: title, pages, how its page markers map to PDF pages. Then run `make ingest`.
 2. Run `uv run python -m scripts.render_pages` once, so the page viewer has its pages. It needs the PDF, and reads the list from `data/documents.yaml`.

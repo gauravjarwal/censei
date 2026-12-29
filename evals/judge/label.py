@@ -11,8 +11,8 @@ LABELS = Path(__file__).with_name("labels.json")
 PAGES = Path("data/pages")
 # The judge has the same rules in its instructions.
 RULES = """Judge only by the text on the right, not by what you know. Rounding is fine. If the claim
-says "highest" or "third" and the text shows only one place, that is a no. Skip over sentences like
-"I can't find ...": they aren't about what a source says."""
+says "highest" or "third" and the text shows only one place, not all is shown. Skip over sentences
+like "I can't find ...": they aren't about what a source says."""
 
 
 def load() -> dict[str, str]:
@@ -45,9 +45,10 @@ def main() -> None:
         st.markdown("#### Does the source say this?")
         with st.container(border=True):
             st.markdown(claim.text)
-        yes, no, unsure = st.columns(3)
+        yes, no, partly, unsure = st.columns(4)
         yes.button("Yes, all of it", shortcut="Y", on_click=save, args=(claim.id, "supported"))
-        no.button("No, or not all", shortcut="N", on_click=save, args=(claim.id, "unsupported"))
+        no.button("It says otherwise", shortcut="N", on_click=save, args=(claim.id, "contradicted"))
+        partly.button("Not all shown", shortcut="P", on_click=save, args=(claim.id, "not_shown"))
         unsure.button("Can't tell", shortcut="U", on_click=save, args=(claim.id, "unsure"))
         if labels:
             st.button("Undo", shortcut="Z", type="tertiary", on_click=save, args=("", None))

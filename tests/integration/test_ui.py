@@ -258,7 +258,7 @@ async def test_the_setup_check_names_what_is_missing_and_the_fix(server, app):
     fresh = App(server)
     await fresh.run()
     assert "**Model key** needs attention" in fresh.text
-    assert "ANTHROPIC_API_KEY" in fresh.text
+    assert "NVIDIA_API_KEY" in fresh.text
 
 
 async def test_it_says_how_to_start_the_api_when_it_is_down(monkeypatch, server):

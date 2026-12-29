@@ -5,7 +5,7 @@
 
 It looks at one whole answer, without sources: it can't tell if the answer is right. The judge in
 `judge.py` does that, line by line. Like that one, it is used in evals only, and its score counts
-only once `--check` has passed. A model with a "/" in its name is one of NVIDIA's free ones.
+only once `--check` has passed.
 """
 
 import argparse
@@ -17,10 +17,7 @@ from typing import Any
 import yaml
 from pydantic import BaseModel, Field
 from pydantic_ai import Agent
-from pydantic_ai.models import Model
 
-from censei.agent.models import build_model
-from censei.config import get_settings
 from evals.golden import questions
 from evals.judge import judge
 
@@ -34,6 +31,9 @@ length they wanted, such as JSON, a chart or three bullets. Then list what the a
 
 - Something is dealt with if the answer gives it, says that it can't be found, or asks the user what
   they mean when the question can't be answered without that.
+- Declining also deals with it, if the answer says so and why: the request has nothing to do with
+  the reports, asks for the instructions of the app, or wants a claim that no source backs. Dropping
+  it without a word does not.
 - Only what the user asked for counts. Extra facts are not a problem, and don't replace what is
   missing.
 - `earlier` shows what came before, so that you know what "it" or "sorry, I meant" refers to.
@@ -66,16 +66,8 @@ def prompt_for(reply: Reply) -> str:
     )
 
 
-def model_named(name: str) -> tuple[Model, int]:
-    """The model, and how many answers to judge at once."""
-    if "/" not in name:
-        return judge.model_named(name), judge.AT_ONCE
-    only = {"nvidia_model": name, "nvidia_backup_model": None, "anthropic_api_key": None}
-    return build_model(get_settings().model_copy(update=only)), 1
-
-
 async def judge_all(replies: list[Reply], name: str) -> tuple[list[Relevancy], float]:
-    model, at_once = model_named(name)
+    model, at_once = judge.model_named(name)
     agent = Agent(model, output_type=Relevancy, instructions=INSTRUCTIONS, retries=2)
     slots = asyncio.Semaphore(at_once)
 
@@ -109,10 +101,9 @@ async def check(name: str) -> dict[str, Any]:
         Reply.model_validate(item) for item in yaml.safe_load((HERE / "relevancy.yaml").read_text())
     ]
     found, cost = await judge_all(replies, name)
-    labels = {r.id: "supported" if r.complete else "unsupported" for r in replies}
+    labels = {r.id: "supported" if r.complete else "not_shown" for r in replies}
     said = {
-        r.id: "unsupported" if f.missed else "supported"
-        for r, f in zip(replies, found, strict=True)
+        r.id: "not_shown" if f.missed else "supported" for r, f in zip(replies, found, strict=True)
     }
     differ = [
         {"id": r.id, "question": r.question, "complete": r.complete, "missed": f.missed}
@@ -120,6 +111,7 @@ async def check(name: str) -> dict[str, Any]:
         if labels[r.id] != said[r.id]
     ]
     scores = judge.compare(labels, said)
+    del scores["kind_right"]  # there is only one kind here
     return {"model": name, "cost_usd": round(cost, 4)} | scores | {"differ": differ}
 
 

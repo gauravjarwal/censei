@@ -1,39 +1,44 @@
 # Censei
 
-Ask questions about three Indian census reports (Karnataka, Madhya Pradesh and Odisha, 2011) and get
-answers, summaries, charts and tables. Each claim shows the page it came from, and code checks that
-its numbers are in that source.
+A chatbot for three Indian census reports from 2011: Karnataka, Madhya Pradesh and Odisha. It answers questions,
+summarises, and makes charts and tables. Answers show the page and snippet they come from, and code checks the
+figures against them.
 
 ## Run it
 
-You need [Docker](https://docs.docker.com/get-started/get-docker/) with Compose, and one model key:
-[Anthropic](https://platform.claude.com/) (recommended) or [NVIDIA](https://build.nvidia.com/)
-(free, but clearly weaker). On our 191 test questions:
-
-| | Claude Haiku 5.5 | NVIDIA Nemotron 30B |
-|---|---|---|
-| Passed | 97% | 70% |
-| Typical time per answer | 5 s | 35 s |
-| Cost per question | about $0.001 | free |
-
-"Passed" means that the expected figure and its page were right. It doesn't mean that every sentence is true: code checks
-the numbers, not the words around them. [What we found when we checked the words](docs/DECISIONS.md#47-we-check-numbers-not-sentences)
-
-The free model is now Nemotron 3.5 Super 120B. On 29 December it passed 82 of the 88 test questions it could be asked (93%) and 132 of 143 dev questions (92%), each asked once. On the 79 test questions that Claude was asked too, it passed 94% and Claude 95%, but Claude's run was before the last search change. [Details](docs/DECISIONS.md#55-the-chatbot-measured-again-with-the-new-search)
-If NVIDIA refuses it because its limit is used up, Qwen4 35B answers instead.
-
-With both keys, NVIDIA only answers when Claude can't be reached. [Why Claude](docs/DECISIONS.md#29-haiku-55-answers-the-questions)
+You need [Docker](https://docs.docker.com/get-started/get-docker/) with Compose, and a free API key from
+[NVIDIA](https://build.nvidia.com/).
 
 ```sh
 cp .env.example .env        # then put your key in it
 docker compose up --build
 ```
 
-Open **http://localhost:8501** and click **Try it now**. The first start builds the images and
-downloads the embedding model. If something is missing, the page says what it is and how to fix it.
+Open **http://localhost:8501** and click **Try it now**. The first build takes the longest, because it downloads the search
+models. If something is missing, the page says what it is and how to fix it.
 
-To stop it, press Ctrl+C or run `docker compose down`. Chats are kept. `docker compose down -v`
-deletes them.
+Stop it with Ctrl+C or `docker compose down`. Chats are kept until you run `docker compose down -v`.
+
+**The model** is Nemotron 3.5 Super 120B. If NVIDIA refuses it because of its limits, Qwen4 35B answers. The free tier
+can refuse both for a while. Half of the answers take less than half a minute, and hard ones up to a few minutes. If
+you also set an Anthropic key, Claude Haiku 5.5 answers instead. It is several times faster and costs about $0.001 a
+question.
+
+## Try these
+
+- What was the literacy rate in Yadgir in 2011?
+- Which Karnataka district had the highest gender ratio?
+- Show me a chart comparing population growth across Odisha's districts. *Then:* now only the top five.
+- Summarize the key findings in the Madhya Pradesh report.
+- What was the literacy rate in Yadgir in 2021? *(not in the reports)*
+
+**To see what happened,** click the time under an answer. It shows every model call, every tool with its input and result,
+the code that ran and what it printed.
+
+## How good is it?
+
+It passed 93% of the 88 test questions we could score, which we didn't use for tuning. What that means, and where it still
+fails, is in [DESIGN.md](DESIGN.md).
 
 ## Work on it
 
@@ -42,18 +47,18 @@ You also need [uv](https://docs.astral.sh/uv/) and `make`.
 | Command | Does |
 |---|---|
 | `make setup` | Install the locked dependencies |
-| `make check` | Lint, types, all tests, and the check that every requirement has proof |
-| `make eval-fast` | Check ingestion and search. Free |
-| `make eval-smoke` | Ask 8 questions for real. About a cent |
-| `make eval` | Ask every question three times. Stops at `MAX_USD` |
+| `make check` | Lint, types, tests, and a check that each requirement has proof |
+| `make eval-fast` | Test loading and search, without an LLM |
+| `make eval-smoke` | Ask 8 questions for real |
+| `make eval` | Ask all 232 questions three times. Takes many hours on the free model |
 
-## Read more
-
-| File | Holds |
+| Folder | Holds |
 |---|---|
-| [DESIGN.md](DESIGN.md) | Why it is built this way, how well it works, and the corners we cut |
-| [FAILURE_ANALYSIS.md](FAILURE_ANALYSIS.md) | Three questions where it breaks, why, and how to fix it |
-| [docs/TECH_SPEC.md](docs/TECH_SPEC.md) | How it is built |
-| [docs/DECISIONS.md](docs/DECISIONS.md) | What was chosen, why, and what was rejected |
-| [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) | Each requirement and its proof |
-| [evals/COVERAGE.md](evals/COVERAGE.md) | What the test questions cover, and what they don't |
+| `src/censei/agent/`, `src/censei/tools/` | The agent and its tools |
+| `skills/` | The instructions it reads at runtime |
+| `src/censei/verify/` | The citation check |
+| `src/censei/ingest/`, `src/censei/retrieval/` | Loading the reports, and search |
+| `src/censei/sandbox/` | Where generated code runs |
+| `src/censei/api/`, `ui/` | FastAPI and Streamlit |
+| `evals/`, `tests/` | Questions with known answers and saved results, and the tests |
+| `docs/` | Requirements with their proof, and a runbook |
