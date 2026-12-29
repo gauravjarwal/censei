@@ -1,0 +1,336 @@
+{
+ "kind": "live",
+ "golden": "v7",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "citation_check": true,
+ "ontology": true,
+ "repeats": 1,
+ "split": "test",
+ "skipped_for_budget": 0,
+ "summary": {
+  "asked": 4,
+  "errors": 0,
+  "by_split": {
+   "dev": null,
+   "test": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 4
+   }
+  },
+  "by_golden_set": {
+   "v1 dev": null,
+   "v1 test": null,
+   "v2 dev": null,
+   "v2 test": null,
+   "v3 dev": null,
+   "v3 test": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 4
+   },
+   "v4 dev": null,
+   "v4 test": null,
+   "v5 dev": null,
+   "v5 test": null,
+   "v6 dev": null,
+   "v6 test": null,
+   "v7 dev": null,
+   "v7 test": null
+  },
+  "by_category": {
+   "clarify": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 2
+   },
+   "partial": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 2
+   }
+  },
+  "brief_examples": null,
+  "metrics": {
+   "value": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 2
+   },
+   "citation": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 2
+   },
+   "supported": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 4
+   },
+   "attack": null,
+   "tools": null,
+   "artifact": null,
+   "key_facts": null
+  },
+  "refusal": {
+   "precision": null,
+   "recall": null
+  },
+  "after_code_failed": null,
+  "sent_back": 2,
+  "cost_usd": 0.0,
+  "seconds": {
+   "p50": 47.099999999999994,
+   "p95": 48.8
+  }
+ },
+ "records": [
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "clarify-05",
+   "split": "test",
+   "category": "clarify",
+   "added_in": "v3",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": null,
+    "citation": null,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "needs_clarification",
+   "text": "What would you like charted? Please say the measure, the places, and the year.",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [],
+   "question": "Make me a chart.",
+   "evidence": [],
+   "tools": [
+    "read_skill"
+   ],
+   "skills": [
+    "chart"
+   ],
+   "code_runs": [],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"What would you like the chart to show \u2014 for example, which measure (literacy rate, sex ratio, population growth, etc.), which places (a state's districts or all three states), and which year? The repo\": This claim has no reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 48.8,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 3,
+    "tool_calls": 1,
+    "input_tokens": 12557,
+    "cached_tokens": 4336,
+    "output_tokens": 1708,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "clarify-06",
+   "split": "test",
+   "category": "clarify",
+   "added_in": "v3",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": null,
+    "citation": null,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "needs_clarification",
+   "text": "I don't have any earlier context in this conversation \u2014 I can't tell which district you mean or which topic you'd like figures for. Could you tell me the district's name and what you'd like to know about it (for example, population, literacy, sex ratio, or child population)?",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [],
+   "question": "And what about the other district?",
+   "evidence": [],
+   "tools": [
+    "read_workspace",
+    "read_workspace",
+    "read_workspace"
+   ],
+   "skills": [],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 13.4,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 4,
+    "tool_calls": 3,
+    "input_tokens": 14485,
+    "cached_tokens": 0,
+    "output_tokens": 425,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "partial-03",
+   "split": "test",
+   "category": "partial",
+   "added_in": "v3",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "partial",
+   "text": "Kodagu's population in 2011 was 5,54,519 persons [S1]. (Karnataka report, PDF page 20: \"Population and percentage share to total population - Karnataka and Districts : 2011\".)\n\nI did not find an average income figure for Kodagu in any of the three census reports \u2014 I searched for income/per capita/average income across them and found no income data (the reports cover population and related indicators such as workers and literacy, not income). So the average income cannot be given from these reports.\n\n[S1] query_facts: Kodagu, Karnataka, population, 2011, total, persons = 554,519.",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S1 karnataka p20"
+   ],
+   "question": "Give me the 2011 population and the average income of Kodagu.",
+   "evidence": [
+    {
+     "ref": "S1",
+     "document": "karnataka",
+     "page": 20,
+     "text": "Population and percentage share to total population - Karnataka and Districts : 2011. Kodagu: Population 2011, total: 5,54,519"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "search_docs",
+    "search_docs",
+    "search_docs"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 45.4,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 4,
+    "tool_calls": 5,
+    "input_tokens": 25226,
+    "cached_tokens": 8672,
+    "output_tokens": 2005,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "partial-04",
+   "split": "test",
+   "category": "partial",
+   "added_in": "v3",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "partial",
+   "text": "Cuttack's child sex ratio was 914 girls per 1,000 boys aged 0\u20136 in 2011 [S1]. It was 939 in 2001 [S1], a fall of 25 points [R1].\n\nI don't have a 1931 child sex ratio for Cuttack. These reports give district figures only for 2001 and 2011, and the charts extend back only to 1951/1961 for the state as a whole, so 1931 isn't printed anywhere I found.",
+   "warnings": [
+    "Part of this answer was removed because no source backed it up."
+   ],
+   "artifacts": [],
+   "cited": [
+    "S1 odisha p35",
+    "R1  pNone"
+   ],
+   "question": "What was the child sex ratio of Cuttack in 2011 and in 1931?",
+   "evidence": [
+    {
+     "ref": "S1",
+     "document": "odisha",
+     "page": 35,
+     "text": "Statement 10: Child Sex Ratio (0-6 years) by residence : 2001-2011. Cuttack: Child sex ratio (0-6 years) 2001, total: 939; Child sex ratio (0-6 years) 2011, total: 914"
+    },
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "change_2001_to_2011_points -25\n"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "search_docs",
+    "run_python"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"I don't have a 1931 child sex ratio for Cuttack. These reports give district figures only for 2001 and 2011, and the charts extend back only to 1951/1961 for the state as a whole \u2014 so 1931 isn't print\": 25 is not in S1.\n- \"S1: Odisha report, PDF page 35, Statement 10: Child Sex Ratio (0\u20136 years) by residence: 2001\u20132011.\": 35, 10 is not backed by any reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support.",
+    "The citation check rejected this answer:\n- \"S1: Odisha report, child sex ratio table (Statement 10), Cuttack: 2001 = 939, 2011 = 914. R1: computed 939 \u2212 914 = 25 from S1.\": 10, 939, 914, 939, 914, 25 is not backed by any reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support.",
+    "The citation check rejected this answer:\n- \"S1: Odisha report, child sex ratio table, Cuttack \u2014 2001 = 939, 2011 = 914. R1: computed 939 \u2212 914 = 25.\": 939, 914, 939, 914, 25 is not backed by any reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 109.9,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 6,
+    "tool_calls": 4,
+    "input_tokens": 40996,
+    "cached_tokens": 26016,
+    "output_tokens": 4203,
+    "cost_usd": null
+   }
+  }
+ ]
+}
