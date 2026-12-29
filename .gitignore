@@ -6,8 +6,10 @@
 
 # Private working notes
 PROGRESS.md
+CLAUDE.md
 CLAUDE.local.md
-.claude/settings.local.json
+.claude/
+.idea/
 
 # Runtime data
 workspace/

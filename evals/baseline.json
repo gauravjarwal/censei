@@ -524,7 +524,7 @@
         "p95": 109.9
       }
     },
-    "run": "20261229-*-rerank-120b-*.json, one file for each batch"
+    "run": "20261229-final-120b.json"
   },
   "categories": {
     "lookup": {

@@ -43,7 +43,6 @@ ignore = ["PLR2004", "PLR0913"]
 "tests/**" = ["S", "PLC0415"]
 "evals/**" = ["S101", "S603", "S607"]
 "scripts/**" = ["S603", "S607"]
-".claude/hooks/**" = ["S603", "S607"]
 
 [tool.mypy]
 strict = true
