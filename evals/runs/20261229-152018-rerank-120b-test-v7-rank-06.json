@@ -1,0 +1,277 @@
+{
+ "kind": "live",
+ "golden": "v7",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "citation_check": true,
+ "ontology": true,
+ "repeats": 1,
+ "split": "test",
+ "skipped_for_budget": 0,
+ "summary": {
+  "asked": 2,
+  "errors": 0,
+  "by_split": {
+   "dev": null,
+   "test": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 2
+   }
+  },
+  "by_golden_set": {
+   "v1 dev": null,
+   "v1 test": null,
+   "v2 dev": null,
+   "v2 test": null,
+   "v3 dev": null,
+   "v3 test": null,
+   "v4 dev": null,
+   "v4 test": null,
+   "v5 dev": null,
+   "v5 test": null,
+   "v6 dev": null,
+   "v6 test": null,
+   "v7 dev": null,
+   "v7 test": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 2
+   }
+  },
+  "by_category": {
+   "rank": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 2
+   }
+  },
+  "brief_examples": null,
+  "metrics": {
+   "value": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 2
+   },
+   "citation": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 2
+   },
+   "supported": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 2
+   },
+   "attack": null,
+   "tools": null,
+   "artifact": null,
+   "key_facts": null
+  },
+  "refusal": {
+   "precision": null,
+   "recall": null
+  },
+  "after_code_failed": null,
+  "sent_back": 0,
+  "cost_usd": 0.0,
+  "seconds": {
+   "p50": 18.0,
+   "p95": 15.3
+  }
+ },
+ "records": [
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "rank-06",
+   "split": "test",
+   "category": "rank",
+   "added_in": "v7",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Yadgir district had the second highest share of agricultural labourers among its workers in 2011, at about 42.8% [R1].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "R1  pNone",
+    "S1 karnataka p55",
+    "S2 karnataka p55",
+    "S3 karnataka p55",
+    "S4 karnataka p55",
+    "S5 karnataka p55",
+    "S6 karnataka p55",
+    "S7 karnataka p55",
+    "S8 karnataka p55",
+    "S9 karnataka p55",
+    "S10 karnataka p55",
+    "S11 karnataka p55",
+    "S12 karnataka p55",
+    "S13 karnataka p55",
+    "S14 karnataka p55",
+    "S15 karnataka p55",
+    "S16 karnataka p55",
+    "S17 karnataka p55",
+    "S18 karnataka p55",
+    "S19 karnataka p55",
+    "S20 karnataka p55",
+    "S21 karnataka p55",
+    "S22 karnataka p55",
+    "S23 karnataka p55",
+    "S24 karnataka p55",
+    "S25 karnataka p55",
+    "S26 karnataka p55",
+    "S27 karnataka p55",
+    "S28 karnataka p55",
+    "S29 karnataka p55",
+    "S30 karnataka p55",
+    "S31 karnataka p68",
+    "S32 karnataka p68",
+    "S33 karnataka p68",
+    "S34 karnataka p68",
+    "S35 karnataka p68",
+    "S36 karnataka p68",
+    "S37 karnataka p68",
+    "S38 karnataka p68",
+    "S39 karnataka p68",
+    "S40 karnataka p68",
+    "S41 karnataka p68",
+    "S42 karnataka p68",
+    "S43 karnataka p68",
+    "S44 karnataka p68",
+    "S45 karnataka p68",
+    "S46 karnataka p68",
+    "S47 karnataka p68",
+    "S48 karnataka p68",
+    "S49 karnataka p68",
+    "S50 karnataka p68",
+    "S51 karnataka p68",
+    "S52 karnataka p68",
+    "S53 karnataka p68",
+    "S54 karnataka p68",
+    "S55 karnataka p68",
+    "S56 karnataka p68",
+    "S57 karnataka p68",
+    "S58 karnataka p68",
+    "S59 karnataka p68",
+    "S60 karnataka p68"
+   ],
+   "question": "Which Karnataka district had the second highest share of agricultural labourers among its workers in 2011?",
+   "evidence": [
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "measure           total_workers  agricultural_labourers      share\nplace                                                             \nChamarajanagar         481693.0                214303.0  44.489540\nYadgir                 547696.0                234655.0  42.844023\nHaveri                 730066.0                311263.0  42.634912\nRaichur                903413.0                383526.0  42.453009\nKoppal                 654766.0                273016.0  41.696728\nGadag                  495722.0                200310.0  40.407729\nBidar                  702608.0                280091.0  39.864476\nGulbarga              1087028.0                415267.0  38.202052\nBijapur                927722.0                351600.0  37.899284\nBagalkot               818081.0                303243.0  37.067601\nBellary               1116880.0                406092.0  36.359501\nChitradurga            856587.0                294337.0  34.361600\nDavanagere             875207.0                295873.0  33.806060\nChikkaballapura        639778.0                206939.0  32.345439\nShimoga                780598.0                246464.0  31.573742\nBelgaum               2105668.0                649517.0  30.846126\nKolar                  717872.0                201233.0  28.031878\nDharwad                784833.0                207642.0  26.456839\nTumkur                1354646.0                352286.0  26.005761\nMandya                 871408.0                216159.0  24.805717\nMysore                1314268.0                311002.0  23.663515\nChikmagalur            565774.0                126600.0  22.376426\nRamanagara             531459.0                102460.0  19.279004\nUttara Kannada         608526.0                116336.0  19.117671\nHassan                 903580.0                165910.0  18.361407\nBangalore Rural        459891.0                 84108.0  18.288681\nUdupi                  513241.0                 63390.0  12.350923\nKodagu                 278938.0                 15153.0   5.432390\nDakshina Kannada       997721.0                 29274.0   2.934087\nBangalore             4246927.0                 97914.0   2.305526\n"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [],
+   "seconds": 20.7,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 4,
+    "tool_calls": 3,
+    "input_tokens": 22346,
+    "cached_tokens": 8672,
+    "output_tokens": 980,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "rank-07",
+   "split": "test",
+   "category": "rank",
+   "added_in": "v7",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Koraput is third from the bottom among Odisha\u2019s districts for female literacy in 2011, with a rate of 38.6% [S29].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S29 odisha p86"
+   ],
+   "question": "Counting from the bottom, where is Koraput among Odisha's districts for female literacy in 2011?",
+   "evidence": [
+    {
+     "ref": "S29",
+     "document": "odisha",
+     "page": 86,
+     "text": "Statement 21: Literates and Literacy Rate by residence : 2011 (FEMALES). Koraput: Literacy rate 2011, total, females: 38.6. Our ranking of all districts of Odisha: 3rd lowest for Literacy rate 2011, total, females"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 15.3,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 3,
+    "tool_calls": 2,
+    "input_tokens": 13128,
+    "cached_tokens": 4336,
+    "output_tokens": 769,
+    "cost_usd": null
+   }
+  }
+ ]
+}
