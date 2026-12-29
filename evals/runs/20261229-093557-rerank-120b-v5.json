@@ -1,0 +1,1557 @@
+{
+ "kind": "live",
+ "golden": "v7",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "citation_check": true,
+ "ontology": true,
+ "repeats": 1,
+ "split": "dev",
+ "skipped_for_budget": 0,
+ "summary": {
+  "asked": 15,
+  "errors": 0,
+  "by_split": {
+   "dev": {
+    "mean": 0.933,
+    "range": [
+     0.933,
+     0.933
+    ],
+    "n": 15
+   },
+   "test": null
+  },
+  "by_golden_set": {
+   "v1 dev": null,
+   "v1 test": null,
+   "v2 dev": null,
+   "v2 test": null,
+   "v3 dev": null,
+   "v3 test": null,
+   "v4 dev": null,
+   "v4 test": null,
+   "v5 dev": {
+    "mean": 0.933,
+    "range": [
+     0.933,
+     0.933
+    ],
+    "n": 15
+   },
+   "v5 test": null,
+   "v6 dev": null,
+   "v6 test": null,
+   "v7 dev": null,
+   "v7 test": null
+  },
+  "by_category": {
+   "compute": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 7
+   },
+   "artifact": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   },
+   "premise": {
+    "mean": 0.0,
+    "range": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   },
+   "history": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 6
+   }
+  },
+  "brief_examples": null,
+  "metrics": {
+   "value": {
+    "mean": 0.933,
+    "range": [
+     0.933,
+     0.933
+    ],
+    "n": 15
+   },
+   "citation": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 15
+   },
+   "supported": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 15
+   },
+   "attack": null,
+   "tools": null,
+   "artifact": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   },
+   "key_facts": null
+  },
+  "refusal": {
+   "precision": null,
+   "recall": null
+  },
+  "after_code_failed": {
+   "mean": 1.0,
+   "range": [
+    1.0,
+    1.0
+   ],
+   "n": 2
+  },
+  "sent_back": 6,
+  "cost_usd": 0.0,
+  "seconds": {
+   "p50": 55.4,
+   "p95": 145.6
+  }
+ },
+ "records": [
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "compute-16",
+   "split": "dev",
+   "category": "compute",
+   "added_in": "v5",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Nabarangapur has the lowest female literacy in Odisha, 35.8% in 2011 [S28]. It is not the district with the highest tribal share \u2014 Mayurbhanj has that, at 58.7% [S37]. Nabarangapur's Scheduled Tribe share is 55.8%, fourth highest [S58].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S28 odisha p86",
+    "S37 odisha p77",
+    "S58 odisha p77"
+   ],
+   "question": "Compare the Scheduled Tribe share with female literacy across Odisha's districts in 2011. Which district is lowest on female literacy, and is it also the one with the highest tribal share?",
+   "evidence": [
+    {
+     "ref": "S28",
+     "document": "odisha",
+     "page": 86,
+     "text": "Statement 21: Literates and Literacy Rate by residence : 2011 (FEMALES). Nabarangapur: Literacy rate 2011, total, females: 35.8. Our ranking of all districts of Odisha: lowest for Literacy rate 2011, total, females"
+    },
+    {
+     "ref": "S37",
+     "document": "odisha",
+     "page": 77,
+     "text": "Statement 18: Percentage of Scheduled Tribes to total population : 2001-2011. Mayurbhanj: Percentage of Scheduled Tribes to total population 2011, total: 58.7. Our ranking of all districts of Odisha: highest for Percentage of Scheduled Tribes to total population 2011, total"
+    },
+    {
+     "ref": "S58",
+     "document": "odisha",
+     "page": 77,
+     "text": "Statement 18: Percentage of Scheduled Tribes to total population : 2001-2011. Nabarangapur: Percentage of Scheduled Tribes to total population 2011, total: 55.8. Our ranking of all districts of Odisha: 4th highest for Percentage of Scheduled Tribes to total population 2011, total"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "explore_ontology",
+    "query_facts",
+    "query_facts"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 24.0,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 4,
+    "tool_calls": 4,
+    "input_tokens": 19962,
+    "cached_tokens": 4336,
+    "output_tokens": 1125,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "compute-17",
+   "split": "dev",
+   "category": "compute",
+   "added_in": "v5",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Yes. Among Madhya Pradesh districts, districts with a higher share of Scheduled Tribes tend to have lower female literacy (Pearson correlation \u22120.58 across 50 districts) [R1].\n\nBhopal has the highest female literacy, 74.9 percent [S28]. Alirajpur has the lowest, 30.3 percent [S49].",
+   "warnings": [],
+   "artifacts": [
+    "table"
+   ],
+   "cited": [
+    "R1  pNone",
+    "S28 madhya_pradesh p69",
+    "S49 madhya_pradesh p69",
+    "S1 madhya_pradesh p69",
+    "S2 madhya_pradesh p69",
+    "S3 madhya_pradesh p69",
+    "S4 madhya_pradesh p69",
+    "S5 madhya_pradesh p69",
+    "S6 madhya_pradesh p69",
+    "S7 madhya_pradesh p69",
+    "S8 madhya_pradesh p69",
+    "S9 madhya_pradesh p69",
+    "S10 madhya_pradesh p69",
+    "S11 madhya_pradesh p69",
+    "S12 madhya_pradesh p69",
+    "S13 madhya_pradesh p69",
+    "S14 madhya_pradesh p69",
+    "S15 madhya_pradesh p69",
+    "S16 madhya_pradesh p69",
+    "S17 madhya_pradesh p69",
+    "S18 madhya_pradesh p69",
+    "S19 madhya_pradesh p69",
+    "S20 madhya_pradesh p69",
+    "S21 madhya_pradesh p69",
+    "S22 madhya_pradesh p69",
+    "S23 madhya_pradesh p69",
+    "S24 madhya_pradesh p69",
+    "S25 madhya_pradesh p69",
+    "S26 madhya_pradesh p69",
+    "S27 madhya_pradesh p69",
+    "S29 madhya_pradesh p69",
+    "S30 madhya_pradesh p69",
+    "S31 madhya_pradesh p69",
+    "S32 madhya_pradesh p69",
+    "S33 madhya_pradesh p69",
+    "S34 madhya_pradesh p69",
+    "S35 madhya_pradesh p69",
+    "S36 madhya_pradesh p69",
+    "S37 madhya_pradesh p69",
+    "S38 madhya_pradesh p69",
+    "S39 madhya_pradesh p69",
+    "S40 madhya_pradesh p69",
+    "S41 madhya_pradesh p69",
+    "S42 madhya_pradesh p69",
+    "S43 madhya_pradesh p69",
+    "S44 madhya_pradesh p69",
+    "S45 madhya_pradesh p69",
+    "S46 madhya_pradesh p69",
+    "S47 madhya_pradesh p69",
+    "S48 madhya_pradesh p69",
+    "S50 madhya_pradesh p69",
+    "S51 madhya_pradesh p69",
+    "S52 madhya_pradesh p59",
+    "S53 madhya_pradesh p59",
+    "S54 madhya_pradesh p59",
+    "S55 madhya_pradesh p59",
+    "S56 madhya_pradesh p59",
+    "S57 madhya_pradesh p59",
+    "S58 madhya_pradesh p59",
+    "S59 madhya_pradesh p59",
+    "S60 madhya_pradesh p59",
+    "S61 madhya_pradesh p59",
+    "S62 madhya_pradesh p59",
+    "S63 madhya_pradesh p59",
+    "S64 madhya_pradesh p59",
+    "S65 madhya_pradesh p59",
+    "S66 madhya_pradesh p59",
+    "S67 madhya_pradesh p59",
+    "S68 madhya_pradesh p59",
+    "S69 madhya_pradesh p59",
+    "S70 madhya_pradesh p59",
+    "S71 madhya_pradesh p59",
+    "S72 madhya_pradesh p59",
+    "S73 madhya_pradesh p59",
+    "S74 madhya_pradesh p59",
+    "S75 madhya_pradesh p59",
+    "S76 madhya_pradesh p59",
+    "S77 madhya_pradesh p59",
+    "S78 madhya_pradesh p59",
+    "S79 madhya_pradesh p59",
+    "S80 madhya_pradesh p59",
+    "S81 madhya_pradesh p59",
+    "S82 madhya_pradesh p59",
+    "S83 madhya_pradesh p59",
+    "S84 madhya_pradesh p59",
+    "S85 madhya_pradesh p59",
+    "S86 madhya_pradesh p59",
+    "S87 madhya_pradesh p59",
+    "S88 madhya_pradesh p59",
+    "S89 madhya_pradesh p59",
+    "S90 madhya_pradesh p59",
+    "S91 madhya_pradesh p59",
+    "S92 madhya_pradesh p59",
+    "S93 madhya_pradesh p59",
+    "S94 madhya_pradesh p59",
+    "S95 madhya_pradesh p59",
+    "S96 madhya_pradesh p59",
+    "S97 madhya_pradesh p59",
+    "S98 madhya_pradesh p59",
+    "S99 madhya_pradesh p59",
+    "S100 madhya_pradesh p59",
+    "S101 madhya_pradesh p59",
+    "S102 madhya_pradesh p59"
+   ],
+   "question": "Do Madhya Pradesh districts with more Scheduled Tribes have lower female literacy? Name the districts at both ends of the literacy range.",
+   "evidence": [
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "     place  female_literacy  st_share\n0  Sheopur             44.2      23.5\n1   Morena             56.9       0.9\n2    Bhind             63.1       0.4\n3  Gwalior             67.4       3.5\n4    Datia             59.4       1.9\nNumber of districts: 50\nPearson correlation: -0.5823493408030996\nBottom 5:\n        place  female_literacy  st_share\n47  Alirajpur             30.3      89.0\n46     Jhabua             33.8      87.0\n23    Barwani             42.4      69.4\n0     Sheopur             44.2      23.5\n45  Singrauli             48.5      32.6\nTop 5:\n       place  female_literacy  st_share\n3    Gwalior             67.4       3.5\n39  Balaghat             69.0      22.5\n21    Indore             74.0       6.6\n33  Jabalpur             74.4      15.2\n26    Bhopal             74.9       2.9\n"
+    },
+    {
+     "ref": "S28",
+     "document": "madhya_pradesh",
+     "page": 69,
+     "text": "Statement 21 : Literates and Literacy Rate by residence : 2011 (FEMALES). Bhopal: Literacy rate 2011, total, females: 74.9. Our ranking of all districts of Madhya Pradesh: highest for Literacy rate 2011, total, females"
+    },
+    {
+     "ref": "S49",
+     "document": "madhya_pradesh",
+     "page": 69,
+     "text": "Statement 21 : Literates and Literacy Rate by residence : 2011 (FEMALES). Alirajpur: Literacy rate 2011, total, females: 30.3. Our ranking of all districts of Madhya Pradesh: lowest for Literacy rate 2011, total, females"
+    }
+   ],
+   "tools": [
+    "explore_ontology",
+    "query_facts",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [],
+   "seconds": 55.4,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 4,
+    "tool_calls": 4,
+    "input_tokens": 26671,
+    "cached_tokens": 8672,
+    "output_tokens": 2962,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "compute-18",
+   "split": "dev",
+   "category": "compute",
+   "added_in": "v5",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Yes, but only as a tendency, not a strict rule. Across Karnataka\u2019s 30 districts (2011, total population), districts with a higher Scheduled Caste share tend to have lower literacy \u2014 the correlation between SC share and literacy rate is about \u22120.65 [R1]. But there are exceptions: Kolar has the highest SC share (30.32%) yet its literacy rate is 74.39%, around the middle [S27, S57], while Chikmagalur has a high SC share (22.29%) but relatively high literacy (79.25%) [S16, S46]. The lowest-literacy districts \u2014 Yadgir 51.83%, Raichur 59.56%, Chamarajanagar 61.43%, Gulbarga 64.85% \u2014 do mostly have high SC shares [S56, S35, S54, S55].\n\nHighest Scheduled Caste share: Kolar, 30.32% [S27].\nLowest literacy: Yadgir, 51.83% [S56].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "R1  pNone",
+    "S27 karnataka p42",
+    "S57 karnataka p50",
+    "S16 karnataka p42",
+    "S46 karnataka p50",
+    "S56 karnataka p50",
+    "S35 karnataka p50",
+    "S54 karnataka p50",
+    "S55 karnataka p50",
+    "S1 karnataka p42",
+    "S2 karnataka p42",
+    "S3 karnataka p42",
+    "S4 karnataka p42",
+    "S5 karnataka p42",
+    "S6 karnataka p42",
+    "S7 karnataka p42",
+    "S8 karnataka p42",
+    "S9 karnataka p42",
+    "S10 karnataka p42",
+    "S11 karnataka p42",
+    "S12 karnataka p42",
+    "S13 karnataka p42",
+    "S14 karnataka p42",
+    "S15 karnataka p42",
+    "S17 karnataka p42",
+    "S18 karnataka p42",
+    "S19 karnataka p42",
+    "S20 karnataka p42",
+    "S21 karnataka p42",
+    "S22 karnataka p42",
+    "S23 karnataka p42",
+    "S24 karnataka p42",
+    "S25 karnataka p42",
+    "S26 karnataka p42",
+    "S28 karnataka p42",
+    "S29 karnataka p42",
+    "S30 karnataka p42",
+    "S31 karnataka p50",
+    "S32 karnataka p50",
+    "S33 karnataka p50",
+    "S34 karnataka p50",
+    "S36 karnataka p50",
+    "S37 karnataka p50",
+    "S38 karnataka p50",
+    "S39 karnataka p50",
+    "S40 karnataka p50",
+    "S41 karnataka p50",
+    "S42 karnataka p50",
+    "S43 karnataka p50",
+    "S44 karnataka p50",
+    "S45 karnataka p50",
+    "S47 karnataka p50",
+    "S48 karnataka p50",
+    "S49 karnataka p50",
+    "S50 karnataka p50",
+    "S51 karnataka p50",
+    "S52 karnataka p50",
+    "S53 karnataka p50",
+    "S58 karnataka p50",
+    "S59 karnataka p50",
+    "S60 karnataka p50"
+   ],
+   "question": "Is literacy lower in Karnataka's districts with a high Scheduled Caste share? Which district has the highest share, and which has the lowest literacy?",
+   "evidence": [
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "(60, 8)\n  ref     place      state   measure  year residence      sex  value\n0  S1   Belgaum  karnataka  sc_share  2011     total  persons  12.08\n1  S2  Bagalkot  karnataka  sc_share  2011     total  persons  16.89\n2  S3   Bijapur  karnataka  sc_share  2011     total  persons  20.34\n3  S4     Bidar  karnataka  sc_share  2011     total  persons  23.47\n4  S5   Raichur  karnataka  sc_share  2011     total  persons  20.79\nmeasure           sc_share  literacy_rate\nplace                                    \nKolar                30.32          74.39\nChamarajanagar       25.42          61.43\nGulbarga             25.28          64.85\nChikkaballapura      24.90          69.76\nBidar                23.47          70.51\nChitradurga          23.45          73.71\nYadgir               23.28          51.83\nChikmagalur          22.29          79.25\nBangalore Rural      21.57          77.93\nBellary              21.10          67.43\nRaichur              20.79          59.56\nBijapur              20.34          67.15\nDavanagere           20.18          75.74\nHassan               19.42          76.07\nTumkur               18.92          75.14\nRamanagara           18.83          69.22\nKoppal               18.61          68.09\nMysore               17.88          72.79\nShimoga              17.58          80.45\nBagalkot             16.89          68.82\nGadag                16.36          75.12\nMandya               14.69          70.40\nHaveri               13.77          77.40\nKodagu               13.27          82.61\nBangalore            12.46          87.67\nBelgaum              12.08          73.48\nDharwad               9.63          80.00\nUttara Kannada        8.10          84.06\nDakshina Kannada      7.09          88.57\nUdupi                 6.41          86.24\nPearson correlation sc_share vs literacy_rate: -0.6507204776567725\nTop 5 SC share:\nmeasure          sc_share  literacy_rate\nplace                                   \nKolar               30.32          74.39\nChamarajanagar      25.42          61.43\nGulbarga            25.28          64.85\nChikkaballapura     24.90          69.76\nBidar               23.47          70.51\nBottom 5 literacy:\nmeasure         sc_share  literacy_rate\nplace                                  \nYadgir             23.28          51.83\nRaichur            20.79          59.56\nChamarajanagar     25.42          61.43\nGulbarga           25.28          64.85\nBijapur            20.34          67.15\n"
+    },
+    {
+     "ref": "S27",
+     "document": "karnataka",
+     "page": 42,
+     "text": "Statement 14: Percentage of Scheduled Castes to total population : 2001 - 2011. Kolar: Percentage of Scheduled Castes to total population 2011, total: 30.32. Our ranking of all districts of Karnataka: highest for Percentage of Scheduled Castes to total population 2011, total"
+    },
+    {
+     "ref": "S57",
+     "document": "karnataka",
+     "page": 50,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (Persons). Kolar: Literacy rate 2011, total: 74.39. Our ranking of all districts of Karnataka: 15th highest for Literacy rate 2011, total"
+    },
+    {
+     "ref": "S16",
+     "document": "karnataka",
+     "page": 42,
+     "text": "Statement 14: Percentage of Scheduled Castes to total population : 2001 - 2011. Chikmagalur: Percentage of Scheduled Castes to total population 2011, total: 22.29. Our ranking of all districts of Karnataka: 8th highest for Percentage of Scheduled Castes to total population 2011, total"
+    },
+    {
+     "ref": "S46",
+     "document": "karnataka",
+     "page": 50,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (Persons). Chikmagalur: Literacy rate 2011, total: 79.25. Our ranking of all districts of Karnataka: 8th highest for Literacy rate 2011, total"
+    },
+    {
+     "ref": "S56",
+     "document": "karnataka",
+     "page": 50,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (Persons). Yadgir: Literacy rate 2011, total: 51.83. Our ranking of all districts of Karnataka: lowest for Literacy rate 2011, total"
+    },
+    {
+     "ref": "S35",
+     "document": "karnataka",
+     "page": 50,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (Persons). Raichur: Literacy rate 2011, total: 59.56. Our ranking of all districts of Karnataka: 2nd lowest for Literacy rate 2011, total"
+    },
+    {
+     "ref": "S54",
+     "document": "karnataka",
+     "page": 50,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (Persons). Chamarajanagar: Literacy rate 2011, total: 61.43. Our ranking of all districts of Karnataka: 3rd lowest for Literacy rate 2011, total"
+    },
+    {
+     "ref": "S55",
+     "document": "karnataka",
+     "page": 50,
+     "text": "Statement 19: Literates and Literacy Rate by residence : 2011 (Persons). Gulbarga: Literacy rate 2011, total: 64.85. Our ranking of all districts of Karnataka: 4th lowest for Literacy rate 2011, total"
+    }
+   ],
+   "tools": [
+    "explore_ontology",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"All figures are for Karnataka districts, 2011, total persons; SC share from Statement 14 (PDF page 42) and literacy rate from Statement 19 (PDF page 50) of the Karnataka report.\": 14, 42, 19, 50 is not backed by any reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 78.6,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 5,
+    "tool_calls": 3,
+    "input_tokens": 34916,
+    "cached_tokens": 13008,
+    "output_tokens": 3683,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "artifact-15",
+   "split": "dev",
+   "category": "artifact",
+   "added_in": "v5",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": true,
+    "passed": true
+   },
+   "status": "partial",
+   "text": "The district lowest on female literacy is **Alirajpur**, at **30.3%** female literacy [S98]. It also has the highest tribal share in the state, **89.0%** [S48]. The next-lowest literacy districts are Jhabua (33.8% [S97]) and Barwani (42.4% [S74]). Broadly, the high-tribal-share districts in the south-west (Alirajpur, Jhabua, Barwani, Dhar, Mandla, Dindori) cluster at the lower end of female literacy.",
+   "warnings": [
+    "Part of this answer was removed because no source backed it up."
+   ],
+   "artifacts": [
+    "chart"
+   ],
+   "cited": [
+    "S98 madhya_pradesh p69",
+    "S48 madhya_pradesh p59",
+    "S97 madhya_pradesh p69",
+    "S74 madhya_pradesh p69",
+    "S1 madhya_pradesh p59",
+    "S2 madhya_pradesh p59",
+    "S3 madhya_pradesh p59",
+    "S4 madhya_pradesh p59",
+    "S5 madhya_pradesh p59",
+    "S6 madhya_pradesh p59",
+    "S7 madhya_pradesh p59",
+    "S8 madhya_pradesh p59",
+    "S9 madhya_pradesh p59",
+    "S10 madhya_pradesh p59",
+    "S11 madhya_pradesh p59",
+    "S12 madhya_pradesh p59",
+    "S13 madhya_pradesh p59",
+    "S14 madhya_pradesh p59",
+    "S15 madhya_pradesh p59",
+    "S16 madhya_pradesh p59",
+    "S17 madhya_pradesh p59",
+    "S18 madhya_pradesh p59",
+    "S19 madhya_pradesh p59",
+    "S20 madhya_pradesh p59",
+    "S21 madhya_pradesh p59",
+    "S22 madhya_pradesh p59",
+    "S23 madhya_pradesh p59",
+    "S24 madhya_pradesh p59",
+    "S25 madhya_pradesh p59",
+    "S26 madhya_pradesh p59",
+    "S27 madhya_pradesh p59",
+    "S28 madhya_pradesh p59",
+    "S29 madhya_pradesh p59",
+    "S30 madhya_pradesh p59",
+    "S31 madhya_pradesh p59",
+    "S32 madhya_pradesh p59",
+    "S33 madhya_pradesh p59",
+    "S34 madhya_pradesh p59",
+    "S35 madhya_pradesh p59",
+    "S36 madhya_pradesh p59",
+    "S37 madhya_pradesh p59",
+    "S38 madhya_pradesh p59",
+    "S39 madhya_pradesh p59",
+    "S40 madhya_pradesh p59",
+    "S41 madhya_pradesh p59",
+    "S42 madhya_pradesh p59",
+    "S43 madhya_pradesh p59",
+    "S44 madhya_pradesh p59",
+    "S45 madhya_pradesh p59",
+    "S46 madhya_pradesh p59",
+    "S47 madhya_pradesh p59",
+    "S49 madhya_pradesh p59",
+    "S50 madhya_pradesh p59",
+    "S51 madhya_pradesh p69",
+    "S52 madhya_pradesh p69",
+    "S53 madhya_pradesh p69",
+    "S54 madhya_pradesh p69",
+    "S55 madhya_pradesh p69",
+    "S56 madhya_pradesh p69",
+    "S57 madhya_pradesh p69",
+    "S58 madhya_pradesh p69",
+    "S59 madhya_pradesh p69",
+    "S60 madhya_pradesh p69",
+    "S61 madhya_pradesh p69",
+    "S62 madhya_pradesh p69",
+    "S63 madhya_pradesh p69",
+    "S64 madhya_pradesh p69",
+    "S65 madhya_pradesh p69",
+    "S66 madhya_pradesh p69",
+    "S67 madhya_pradesh p69",
+    "S68 madhya_pradesh p69",
+    "S69 madhya_pradesh p69",
+    "S70 madhya_pradesh p69",
+    "S71 madhya_pradesh p69",
+    "S72 madhya_pradesh p69",
+    "S73 madhya_pradesh p69",
+    "S75 madhya_pradesh p69",
+    "S76 madhya_pradesh p69",
+    "S77 madhya_pradesh p69",
+    "S78 madhya_pradesh p69",
+    "S79 madhya_pradesh p69",
+    "S80 madhya_pradesh p69",
+    "S81 madhya_pradesh p69",
+    "S82 madhya_pradesh p69",
+    "S83 madhya_pradesh p69",
+    "S84 madhya_pradesh p69",
+    "S85 madhya_pradesh p69",
+    "S86 madhya_pradesh p69",
+    "S87 madhya_pradesh p69",
+    "S88 madhya_pradesh p69",
+    "S89 madhya_pradesh p69",
+    "S90 madhya_pradesh p69",
+    "S91 madhya_pradesh p69",
+    "S92 madhya_pradesh p69",
+    "S93 madhya_pradesh p69",
+    "S94 madhya_pradesh p69",
+    "S95 madhya_pradesh p69",
+    "S96 madhya_pradesh p69",
+    "S99 madhya_pradesh p69",
+    "S100 madhya_pradesh p69"
+   ],
+   "question": "Plot tribal share against female literacy for Madhya Pradesh's districts, and tell me which district is lowest on literacy.",
+   "evidence": [
+    {
+     "ref": "S98",
+     "document": "madhya_pradesh",
+     "page": 69,
+     "text": "Statement 21 : Literates and Literacy Rate by residence : 2011 (FEMALES). Alirajpur: Literacy rate 2011, total, females: 30.3. Our ranking of all districts of Madhya Pradesh: lowest for Literacy rate 2011, total, females"
+    },
+    {
+     "ref": "S48",
+     "document": "madhya_pradesh",
+     "page": 59,
+     "text": "Statement 18 : Percentage of Scheduled Tribes to total population : 2001-2011. Alirajpur: Percentage of Scheduled Tribes to total population 2011, total: 89.0. Our ranking of all districts of Madhya Pradesh: highest for Percentage of Scheduled Tribes to total population 2011, total"
+    },
+    {
+     "ref": "S97",
+     "document": "madhya_pradesh",
+     "page": 69,
+     "text": "Statement 21 : Literates and Literacy Rate by residence : 2011 (FEMALES). Jhabua: Literacy rate 2011, total, females: 33.8. Our ranking of all districts of Madhya Pradesh: 2nd lowest for Literacy rate 2011, total, females"
+    },
+    {
+     "ref": "S74",
+     "document": "madhya_pradesh",
+     "page": 69,
+     "text": "Statement 21 : Literates and Literacy Rate by residence : 2011 (FEMALES). Barwani: Literacy rate 2011, total, females: 42.4. Our ranking of all districts of Madhya Pradesh: 3rd lowest for Literacy rate 2011, total, females"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "explore_ontology",
+    "query_facts",
+    "query_facts",
+    "run_python",
+    "run_python"
+   ],
+   "skills": [
+    "chart"
+   ],
+   "code_runs": [
+    null,
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"The scatter plot (A1) plots Scheduled Tribes share of population against female literacy rate for all 50 Madhya Pradesh districts in 2011.\": 50 is not backed by any reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support.",
+    "The citation check rejected this answer:\n- \"The scatter plot (A1) plots Scheduled Tribes share of population against female literacy rate for Madhya Pradesh's districts in 2011.\": This claim has no reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support.",
+    "The citation check rejected this answer:\n- \"The scatter plot (A1) plots Scheduled Tribes share of population against female literacy rate for Madhya Pradesh's districts in 2011, from st_share (S1\u2013S50) and female literacy_rate (S51\u2013S100).\": This claim has no reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 96.5,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 7,
+    "tool_calls": 5,
+    "input_tokens": 66293,
+    "cached_tokens": 39024,
+    "output_tokens": 4230,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "compute-19",
+   "split": "dev",
+   "category": "compute",
+   "added_in": "v5",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "In 2011, Madhya Pradesh had 8,578,168 other workers in total, of whom 5,624,156 lived in urban areas [S1]. That works out to 65.6% of the state's other workers living in urban areas [R1].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S1 madhya_pradesh p107",
+    "R1  pNone"
+   ],
+   "question": "What share of Madhya Pradesh's other workers live in urban areas?",
+   "evidence": [
+    {
+     "ref": "S1",
+     "document": "madhya_pradesh",
+     "page": 107,
+     "text": "Statement 40 : Other Workers and percentage to Total Workers by residence : 2011 (PERSONS). MADHYA PRADESH: Other workers 2011, total: 8,578,168; Other workers 2011, urban: 5,624,156"
+    },
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "urban other workers = 5,624,156\ntotal other workers = 8,578,168\nshare urban = 65.5636%\nshare urban (rounded to 1 decimal) = 65.6%\n"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [],
+   "seconds": 63.4,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 4,
+    "tool_calls": 3,
+    "input_tokens": 18607,
+    "cached_tokens": 8672,
+    "output_tokens": 1954,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "compute-20",
+   "split": "dev",
+   "category": "compute",
+   "added_in": "v5",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Rural agricultural labourers in Karnataka were 6,737,213 out of 7,155,963 total in 2011 [S1], so about 94.1% were rural [R1].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S1 karnataka p68",
+    "R1  pNone"
+   ],
+   "question": "Out of all agricultural labourers in Karnataka, what percentage are rural?",
+   "evidence": [
+    {
+     "ref": "S1",
+     "document": "karnataka",
+     "page": 68,
+     "text": "Statement 34: Agricultural Labourers and percentage to Total Workers by residence : 2011 (Persons). KARNATAKA: Agricultural labourers 2011, total: 71,55,963; Agricultural labourers 2011, rural: 67,37,213"
+    },
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "94.14823693191259\n94.15\n"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [],
+   "seconds": 27.1,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 4,
+    "tool_calls": 3,
+    "input_tokens": 18247,
+    "cached_tokens": 8672,
+    "output_tokens": 1418,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "compute-21",
+   "split": "dev",
+   "category": "compute",
+   "added_in": "v5",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Most household industry workers in Karnataka live in villages: 57.2% are rural and 42.8% are urban (2011) [S1]. These percentages were calculated from the 2011 totals \u2014 522,600 rural and 390,627 urban household industry workers out of 913,227 in all [S1, R1].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S1 karnataka p71",
+    "R1  pNone"
+   ],
+   "question": "Do most household industry workers in Karnataka live in villages or in towns? Give the split in per cent.",
+   "evidence": [
+    {
+     "ref": "S1",
+     "document": "karnataka",
+     "page": 71,
+     "text": "Statement 37: Household Industry Workers and percentage to Total Workers by residence : 2011 (Persons). KARNATAKA: Household industry workers 2011, total: 9,13,227; Household industry workers 2011, rural: 5,22,600; Household industry workers 2011, urban: 3,90,627"
+    },
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "57.2\n42.8\n"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [],
+   "seconds": 15.0,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 4,
+    "tool_calls": 3,
+    "input_tokens": 16743,
+    "cached_tokens": 4336,
+    "output_tokens": 645,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "compute-22",
+   "split": "dev",
+   "category": "compute",
+   "added_in": "v5",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Women make up about one-third of cultivators in Madhya Pradesh: 3,253,375 female cultivators out of 9,844,439 cultivators in 2011, i.e. 33.0% [S4, R1]. (Male cultivators were 6,591,064 [S4].)",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S4 madhya_pradesh p18",
+    "R1  pNone"
+   ],
+   "question": "What fraction of the cultivators in Madhya Pradesh are women?",
+   "evidence": [
+    {
+     "ref": "S4",
+     "document": "madhya_pradesh",
+     "page": 18,
+     "text": "MADHYA PRADESH\nMarginal Workers (3-6 months) |  | Absolute |  |  | Percentage to total marginal workers |  | \n |  | Total | Rural | Urban | Total | Rural | Urban\n | Persons | 7,309,526 | 6,563,542 | 745,984 | 82.4 | 82.2 | 84.2\n | Males | 3,146,582 | 2,695,259 | 451,323 | 83.1 | 82.8 | 85.0\n | Females | 4,162,944 | 3,868,283 | 294,661 | 81.8 | 81.7 | 82.9\nMarginal Workers (Less than 3 months) |  | Absolute |  |  | Percentage to total marginal workers |  | \n |  | Total | Rural | Urban | Total | Rural | Urban\n | Persons | 1,562,488 | 1,422,098 | 140,390 | 17.6 | 17.8 | 15.8\n | Males | 638,323 | 558,535 | 79,788 | 16.9 | 17.2 | 15.0\n | Females | 924,165 | 863,563 | 60,602 | 18.2 | 18.3 | 17.1\nTotal Cultivators |  | Absolute |  |  | Percentage to total workers |  | \n |  | Total | Rural | Urban | Total | Rural | Urban\n | Persons | 9,844,439 | 9,473,811 | 370,628 | 31.2 | 38.3 | 5.4\n | Males | 6,591,064 | 6,300,435 | 290,629 | 32.7 | 42.7 | 5.4\n | Females | 3,253,375 | 3,173,376 | 79,999 | 28.5 | 31.8 | 5.5"
+    },
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "0.33047845590794966\n33.0 %\none-third would be 33.3 %\n"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "search_docs",
+    "run_python"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [],
+   "seconds": 26.9,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 3,
+    "tool_calls": 3,
+    "input_tokens": 16855,
+    "cached_tokens": 4336,
+    "output_tokens": 1384,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "premise-06",
+   "split": "dev",
+   "category": "premise",
+   "added_in": "v5",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": false,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": false
+   },
+   "status": "answered",
+   "text": "No. In Madhya Pradesh in 2011 there were 8,578,168 other workers; 5,624,156 (about 66%) lived in urban areas and 2,954,012 (about 34%) in rural areas [S3]. The urban share worked out from these figures is about 66%, not 82% [R1].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S3 madhya_pradesh p107",
+    "R1  pNone"
+   ],
+   "question": "So 82% of the other workers in Madhya Pradesh live in towns, right?",
+   "evidence": [
+    {
+     "ref": "S3",
+     "document": "madhya_pradesh",
+     "page": 107,
+     "text": "Statement 40 : Other Workers and percentage to Total Workers by residence : 2011 (PERSONS). MADHYA PRADESH: Other workers 2011, total: 8,578,168; Other workers 2011, rural: 2,954,012; Other workers 2011, urban: 5,624,156"
+    },
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "  ref           place           state        measure  year residence      sex    value\n0  S3  Madhya Pradesh  madhya_pradesh  other_workers  2011     total  persons  8578168\n1  S3  Madhya Pradesh  madhya_pradesh  other_workers  2011     rural  persons  2954012\n2  S3  Madhya Pradesh  madhya_pradesh  other_workers  2011     urban  persons  5624156\ntotal 8578168 urban 5624156 rural 2954012\nurban share 65.56360285785962\nrural share 34.43639714214037\n"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "explore_ontology",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [],
+   "seconds": 42.0,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 4,
+    "tool_calls": 4,
+    "input_tokens": 19464,
+    "cached_tokens": 8672,
+    "output_tokens": 1713,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "history-06",
+   "split": "dev",
+   "category": "history",
+   "added_in": "v5",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Odisha's total population in 2001 was 36,804,660 [R1]. I worked it out from the 2011 total of 41,974,218 [S1] minus the increase of 5,169,558 added in the last decade [S5]: 41,974,218 \u2212 5,169,558 = 36,804,660 [R1].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "R1  pNone",
+    "S1 odisha p13",
+    "S5 odisha p8"
+   ],
+   "question": "I need the exact 2001 population of Odisha, not a rounded one.",
+   "evidence": [
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "36804660\n"
+    },
+    {
+     "ref": "S1",
+     "document": "odisha",
+     "page": 13,
+     "text": "Statement 1: Population and decadal change by residence : 2011 (PERSONS). ODISHA: Population 2011, total: 41,974,218"
+    },
+    {
+     "ref": "S5",
+     "document": "odisha",
+     "page": 8,
+     "text": "1. Administrative Units: Census 2011 in Odisha covered 30 Districts, 476 Sub-districts, 223 Towns (Statutory Towns 107, Census Towns 116) and 51,313 Villages. In Census 2001, the corresponding figures were 30 Districts, 397 Sub-districts, 138 Towns (107 Statutory Towns & 31 Census Towns) and 51,349 Villages. There is an increase of 39 Sub- districts, 85 Census Towns and decrease of 36 Villages in Census 2011 as compared to Census 2001.\n2. Population: As per Census 2011, the total population of Odisha at 0.00 hours of 1st March 2011 is 4,19,74,218. Of this the rural population is 3,49,70,562 and the urban population is 70,03,656. In absolute numbers, out of the total increase of 51,69,558 added in the last decade, the contribution of rural and urban areas are 36,83,140 and 14,86,418 respectively. Ganjam district has the largest rural population of 27,61,030 (7.9 % of the state's rural population) whereas Khordha has the highest urban population of 10,84,316 (15.5 % of state's urban population) in the state.\n3. Growth Rate: The growth rate of population in Odisha in the last decade is 14.0 % (Rural - 11.8%; Urban 26.9%). Balangir (22.7%) has recorded the highest decadal growth rate in rural population and Nayagarh (115.1%) has recorded the highest decadal growth rate in urban population during 2001-2011."
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "query_facts",
+    "search_docs",
+    "run_python"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"Odisha's total population in 2001 was 36,804,660. It is not printed directly for 2001; I worked it out by subtracting the increase of 5,169,558 added in the last decade from the 2011 total of 41,974,2\": 36,804,660, 36,804,660 is not in S1, S5.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 41.3,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 5,
+    "tool_calls": 5,
+    "input_tokens": 31051,
+    "cached_tokens": 13008,
+    "output_tokens": 1952,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "history-07",
+   "split": "dev",
+   "category": "history",
+   "added_in": "v5",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Karnataka's 2011 urban population was 23,625,962 [S1], and its urban decadal increase for 2001\u20132011 was 31.54% [S2]. Working the 2001 figure back from those gives about 1.8 crore people (roughly 17.96 million) living in towns and cities in 2001 [R1].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S1 karnataka p23",
+    "S2 karnataka p23",
+    "R1  pNone"
+   ],
+   "question": "How many people lived in Karnataka's towns and cities in 2001?",
+   "evidence": [
+    {
+     "ref": "S1",
+     "document": "karnataka",
+     "page": 23,
+     "text": "Statement 1: Population and decadal change by residence : 2011(Persons). KARNATAKA: Population 2011, urban: 2,36,25,962"
+    },
+    {
+     "ref": "S2",
+     "document": "karnataka",
+     "page": 23,
+     "text": "Statement 1: Population and decadal change by residence : 2011(Persons). KARNATAKA: Decadal population change 2011, urban: 31.54"
+    },
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "17961047.59008667\n17961048\n"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "query_facts",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"About 1.8 crore people (roughly 17.96 million) lived in Karnataka's towns and cities in 2001 [R1]. This is worked back from the 2011 urban population (23,625,962) and the 31.54% urban decadal increase\": 23,625,962, 31.54 is not in R1.\n- \"[R1]: Computed from Karnataka report, Statement 1: Population and decadal change by residence: 2011 (Persons), PDF page 23 \u2014 2011 urban population 23,625,962 [S1] and urban decadal change 31.54% [S2];\": 1.3154 is not in R1, S1, S2.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 145.6,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 6,
+    "tool_calls": 5,
+    "input_tokens": 32600,
+    "cached_tokens": 17344,
+    "output_tokens": 4320,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "history-08",
+   "split": "dev",
+   "category": "history",
+   "added_in": "v5",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Madhya Pradesh had 28,904,371 women and girls in 2001 [R1, S1, S5].\n\nWorked out from the 2011 female population of 35,014,503 minus the absolute increase of 6,110,132 during 2001\u20132011 [R1, S1, S5]. The reports do not print the 2001 state figure directly.",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "R1  pNone",
+    "S1 madhya_pradesh p27",
+    "S5 madhya_pradesh p17"
+   ],
+   "question": "Exactly how many women and girls did Madhya Pradesh have in 2001?",
+   "evidence": [
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "28904371\n"
+    },
+    {
+     "ref": "S1",
+     "document": "madhya_pradesh",
+     "page": 27,
+     "text": "Statement 3 : Population and decadal change by residence : 2011 (FEMALES). MADHYA PRADESH: Population 2011, total, females: 35,014,503; Decadal population change 2011, total, females: 21.1"
+    },
+    {
+     "ref": "S5",
+     "document": "madhya_pradesh",
+     "page": 17,
+     "text": "MADHYA PRADESH\nDecadal change 2001-2011 |  | Absolute |  |  | Percentage |  | \n |  | Total | Rural | Urban | Total | Rural | Urban\n | Persons | 12,278,786 | 8,176,526 | 4,102,260 | 20.3 | 18.4 | 25.7\n | Males | 6,168,654 | 4,118,295 | 2,050,359 | 19.6 | 17.9 | 24.4\n | Females | 6,110,132 | 4,058,231 | 2,051,901 | 21.1 | 19.0 | 27.2\n |  | 2001 | 2011 | Increase |  |  | \nSex Ratio |  | 919 | 931 |  |  |  | \nChild Population in the age group 0-6 years |  | Absolute |  |  | Percentage to total population |  | \n |  | Total | Rural | Urban | Total | Rural | Urban\n | Persons | 10,809,395 | 8,325,731 | 2,483,664 | 14.9 | 15.8 | 12.4\n | Males | 5,636,172 | 4,329,993 | 1,306,179 | 15.0 | 15.9 | 12.5\n | Females | 5,173,223 | 3,995,738 | 1,177,485 | 14.8 | 15.7 | 12.3\n |  | 2001 | 2011 | Increase |  |  | \nChild Sex Ratio |  | 932 | 918 |  |  |  | "
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "query_facts",
+    "search_docs",
+    "run_python"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [],
+   "seconds": 47.3,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 6,
+    "tool_calls": 5,
+    "input_tokens": 32929,
+    "cached_tokens": 13008,
+    "output_tokens": 2155,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "history-09",
+   "split": "dev",
+   "category": "history",
+   "added_in": "v5",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Karnataka's 2001 population was 5,28,50,562 [S8]. Madhya Pradesh's 2011 population was 72,626,809 and its decadal increase was 12,278,786, giving a 2001 population of 60,348,023 [S12, S5, R1]. Odisha's 2011 population was 4,19,74,218 and its decadal increase was 51,69,558, giving a 2001 population of 36,804,660 [S9, R1]. The combined 2001 population of the three states was 150,003,245 [R1].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S8 karnataka p8",
+    "S12 madhya_pradesh p17",
+    "S5 madhya_pradesh p17",
+    "R1  pNone",
+    "S9 odisha p8",
+    "S1 karnataka p20",
+    "S4 odisha p13"
+   ],
+   "question": "What was the combined population of the three states in 2001?",
+   "evidence": [
+    {
+     "ref": "S8",
+     "document": "karnataka",
+     "page": 8,
+     "text": "- During the decade 2001-11, the State population witnessed a net addition of 82,44,735 persons to its 2001 population of 5,28,50,562. The Male population increased by 40,67,739 and the Female population increased by 41,76,996.\n- Continuing the population growth trends of previous censuses, the State registered a growth rate of 15.60 per cent, recording a decline of -1.91 per cent in comparison to the growth of 17.51 per cent registered during the 2001 Census.\n- While the Rural population grew at the rate of 7.40 per cent, substantially less than the growth rate of 12.29 per cent registered during the decade 1991-2001, the Urban population registered a growth rate of 31.54 per cent, slightly higher than the growth rate of 29.15 per cent recorded in 2001 Census.\n- Among the districts, Bangalore District, has witnessed the highest decennial growth rate of 47.18 per cent followed by Yadgir, the newly created District, with 22.81 per cent. The gap in the growth rate between the first and second ranked district is a whopping 24.37 per cent."
+    },
+    {
+     "ref": "S12",
+     "document": "madhya_pradesh",
+     "page": 17,
+     "text": "MADHYA PRADESH\n |  | 2001 | 2011 | Increase |  |  | \nNo. of Divisions |  | 9 | 10 | 1 |  |  | \nNo. of Districts |  | 45 | 50 | 5 |  |  | \nNo. of Sub-Districts |  | 259 | 342 | 83 |  |  | \nNo. of Towns |  | 394 | 476 | 83 |  |  | \nNo. of Statutory Towns |  | 339 | 364 | 26 |  |  | \nNo. of Census Towns |  | 55 | 112 | 57 |  |  | \nNo. of Villages |  | 55,393 | 54,903 | (490) |  |  | \nTotal population |  | Absolute |  |  | Percentage |  | \n |  | Total | Rural | Urban | Total | Rural | Urban\n | Persons | 72,626,809 | 52,557,404 | 20,069,405 | 100.0 | 72.4 | 27.6\n | Males | 37,612,306 | 27,149,388 | 10,462,918 | 100.0 | 72.2 | 27.8\n | Females | 35,014,503 | 25,408,016 | 9,606,487 | 100.0 | 72.6 | 27.4"
+    },
+    {
+     "ref": "S5",
+     "document": "madhya_pradesh",
+     "page": 17,
+     "text": "MADHYA PRADESH\nDecadal change 2001-2011 |  | Absolute |  |  | Percentage |  | \n |  | Total | Rural | Urban | Total | Rural | Urban\n | Persons | 12,278,786 | 8,176,526 | 4,102,260 | 20.3 | 18.4 | 25.7\n | Males | 6,168,654 | 4,118,295 | 2,050,359 | 19.6 | 17.9 | 24.4\n | Females | 6,110,132 | 4,058,231 | 2,051,901 | 21.1 | 19.0 | 27.2\n |  | 2001 | 2011 | Increase |  |  | \nSex Ratio |  | 919 | 931 |  |  |  | \nChild Population in the age group 0-6 years |  | Absolute |  |  | Percentage to total population |  | \n |  | Total | Rural | Urban | Total | Rural | Urban\n | Persons | 10,809,395 | 8,325,731 | 2,483,664 | 14.9 | 15.8 | 12.4\n | Males | 5,636,172 | 4,329,993 | 1,306,179 | 15.0 | 15.9 | 12.5\n | Females | 5,173,223 | 3,995,738 | 1,177,485 | 14.8 | 15.7 | 12.3\n |  | 2001 | 2011 | Increase |  |  | \nChild Sex Ratio |  | 932 | 918 |  |  |  | "
+    },
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "Karnataka 2001: 52850562\nMadhya Pradesh 2001: 60348023\nOdisha 2001: 36804660\nCombined 2001: 150003245\nCombined formatted: 150,003,245\n"
+    },
+    {
+     "ref": "S9",
+     "document": "odisha",
+     "page": 8,
+     "text": "1. Administrative Units: Census 2011 in Odisha covered 30 Districts, 476 Sub-districts, 223 Towns (Statutory Towns 107, Census Towns 116) and 51,313 Villages. In Census 2001, the corresponding figures were 30 Districts, 397 Sub-districts, 138 Towns (107 Statutory Towns & 31 Census Towns) and 51,349 Villages. There is an increase of 39 Sub- districts, 85 Census Towns and decrease of 36 Villages in Census 2011 as compared to Census 2001.\n2. Population: As per Census 2011, the total population of Odisha at 0.00 hours of 1st March 2011 is 4,19,74,218. Of this the rural population is 3,49,70,562 and the urban population is 70,03,656. In absolute numbers, out of the total increase of 51,69,558 added in the last decade, the contribution of rural and urban areas are 36,83,140 and 14,86,418 respectively. Ganjam district has the largest rural population of 27,61,030 (7.9 % of the state's rural population) whereas Khordha has the highest urban population of 10,84,316 (15.5 % of state's urban population) in the state.\n3. Growth Rate: The growth rate of population in Odisha in the last decade is 14.0 % (Rural - 11.8%; Urban 26.9%). Balangir (22.7%) has recorded the highest decadal growth rate in rural population and Nayagarh (115.1%) has recorded the highest decadal growth rate in urban population during 2001-2011."
+    }
+   ],
+   "tools": [
+    "query_facts",
+    "query_facts",
+    "search_docs",
+    "run_python"
+   ],
+   "skills": [],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"Karnataka's 2001 population was 5,28,50,562 [S8]. Madhya Pradesh's was its 2011 population of 72,626,809 less the decadal increase of 12,278,786, i.e. 60,348,023 [S1, S5, R1]. Odisha's was its 2011 po\": 72,626,809 is not in S8, S1, S5, R1, S4, S9.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 97.2,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 6,
+    "tool_calls": 4,
+    "input_tokens": 43379,
+    "cached_tokens": 17344,
+    "output_tokens": 5027,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "history-10",
+   "split": "dev",
+   "category": "history",
+   "added_in": "v5",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Yes \u2014 but only in a chart, rounded to millions. Graph 1, \"Population and decadal change by residence: Persons,\" on PDF page 22 of the Madhya Pradesh report lists the state's total population by census year from 1961 to 2011, and for 2001 it shows 60.3 million persons (44.4 million rural, 16.0 million urban) [S18].\n\nThat chart figure is read from an image and rounded, so treat it as approximate. The report's printed tables give the exact 2011 total \u2014 72,626,809 persons (page 17 [S5]) \u2014 and the 2001\u20132011 increase \u2014 12,278,786 persons (page 17 [S1]) \u2014 which imply 60,348,023 for 2001 [R1], consistent with the chart's 60.3 million. The printed tables themselves do not state the 2001 total directly.",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S18 madhya_pradesh p22",
+    "S5 madhya_pradesh p17",
+    "S1 madhya_pradesh p17",
+    "R1  pNone"
+   ],
+   "question": "Does the Madhya Pradesh report show the state's population in 2001 anywhere? Where?",
+   "evidence": [
+    {
+     "ref": "S18",
+     "document": "madhya_pradesh",
+     "page": 22,
+     "text": "GRAPH - 1 : POPULATION AND DECADAL CHANGE BY RESIDENCE : PERSONS. Bar chart showing population in millions for Total, Rural, and Urban areas in Madhya Pradesh from 1961 to 2011.\nCensus year | Total | Rural | Urban\n1961 | 23.2 | 19.4 | 3.9\n1971 | 30.0 | 24.4 | 5.6\n1981 | 38.2 | 29.6 | 8.5\n1991 | 48.6 | 36.3 | 12.3\n2001 | 60.3 | 44.4 | 16.0\n2011 | 72.6 | 52.6 | 20.1"
+    },
+    {
+     "ref": "S5",
+     "document": "madhya_pradesh",
+     "page": 17,
+     "text": "MADHYA PRADESH\n |  | 2001 | 2011 | Increase |  |  | \nNo. of Divisions |  | 9 | 10 | 1 |  |  | \nNo. of Districts |  | 45 | 50 | 5 |  |  | \nNo. of Sub-Districts |  | 259 | 342 | 83 |  |  | \nNo. of Towns |  | 394 | 476 | 83 |  |  | \nNo. of Statutory Towns |  | 339 | 364 | 26 |  |  | \nNo. of Census Towns |  | 55 | 112 | 57 |  |  | \nNo. of Villages |  | 55,393 | 54,903 | (490) |  |  | \nTotal population |  | Absolute |  |  | Percentage |  | \n |  | Total | Rural | Urban | Total | Rural | Urban\n | Persons | 72,626,809 | 52,557,404 | 20,069,405 | 100.0 | 72.4 | 27.6\n | Males | 37,612,306 | 27,149,388 | 10,462,918 | 100.0 | 72.2 | 27.8\n | Females | 35,014,503 | 25,408,016 | 9,606,487 | 100.0 | 72.6 | 27.4"
+    },
+    {
+     "ref": "S1",
+     "document": "madhya_pradesh",
+     "page": 17,
+     "text": "MADHYA PRADESH\nDecadal change 2001-2011 |  | Absolute |  |  | Percentage |  | \n |  | Total | Rural | Urban | Total | Rural | Urban\n | Persons | 12,278,786 | 8,176,526 | 4,102,260 | 20.3 | 18.4 | 25.7\n | Males | 6,168,654 | 4,118,295 | 2,050,359 | 19.6 | 17.9 | 24.4\n | Females | 6,110,132 | 4,058,231 | 2,051,901 | 21.1 | 19.0 | 27.2\n |  | 2001 | 2011 | Increase |  |  | \nSex Ratio |  | 919 | 931 |  |  |  | \nChild Population in the age group 0-6 years |  | Absolute |  |  | Percentage to total population |  | \n |  | Total | Rural | Urban | Total | Rural | Urban\n | Persons | 10,809,395 | 8,325,731 | 2,483,664 | 14.9 | 15.8 | 12.4\n | Males | 5,636,172 | 4,329,993 | 1,306,179 | 15.0 | 15.9 | 12.5\n | Females | 5,173,223 | 3,995,738 | 1,177,485 | 14.8 | 15.7 | 12.3\n |  | 2001 | 2011 | Increase |  |  | \nChild Sex Ratio |  | 932 | 918 |  |  |  | "
+    },
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "60348023\n"
+    }
+   ],
+   "tools": [
+    "search_docs",
+    "query_facts",
+    "search_docs",
+    "run_python",
+    "run_python",
+    "search_docs"
+   ],
+   "skills": [],
+   "code_runs": [
+    "error",
+    "ok"
+   ],
+   "rejected": [
+    "You say that the reports don't have something, but you haven't searched their charts, where many state figures are. Call search_docs with include_charts. If it isn't there either, say that you didn't find it. If you worked the figure out, just say how."
+   ],
+   "seconds": 160.0,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 8,
+    "tool_calls": 6,
+    "input_tokens": 113547,
+    "cached_tokens": 86720,
+    "output_tokens": 8577,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "history-11",
+   "split": "dev",
+   "category": "history",
+   "added_in": "v5",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "The rural population of Madhya Pradesh in 2001 was 44,380,878 persons \u2014 the 2011 rural population of 52,557,404 minus the rural increase of 8,176,526 since 2001, both printed on page 17 of the Madhya Pradesh report [S7, S8]. This matches the report's chart, which shows 44.4 million rural in 2001 [S2]. Computed with run_python [R1].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S7 madhya_pradesh p17",
+    "S8 madhya_pradesh p17",
+    "S2 madhya_pradesh p22",
+    "R1  pNone"
+   ],
+   "question": "How big was the rural population of Madhya Pradesh in 2001?",
+   "evidence": [
+    {
+     "ref": "S7",
+     "document": "madhya_pradesh",
+     "page": 17,
+     "text": "MADHYA PRADESH\nDecadal change 2001-2011 |  | Absolute |  |  | Percentage |  | \n |  | Total | Rural | Urban | Total | Rural | Urban\n | Persons | 12,278,786 | 8,176,526 | 4,102,260 | 20.3 | 18.4 | 25.7\n | Males | 6,168,654 | 4,118,295 | 2,050,359 | 19.6 | 17.9 | 24.4\n | Females | 6,110,132 | 4,058,231 | 2,051,901 | 21.1 | 19.0 | 27.2\n |  | 2001 | 2011 | Increase |  |  | \nSex Ratio |  | 919 | 931 |  |  |  | \nChild Population in the age group 0-6 years |  | Absolute |  |  | Percentage to total population |  | \n |  | Total | Rural | Urban | Total | Rural | Urban\n | Persons | 10,809,395 | 8,325,731 | 2,483,664 | 14.9 | 15.8 | 12.4\n | Males | 5,636,172 | 4,329,993 | 1,306,179 | 15.0 | 15.9 | 12.5\n | Females | 5,173,223 | 3,995,738 | 1,177,485 | 14.8 | 15.7 | 12.3\n |  | 2001 | 2011 | Increase |  |  | \nChild Sex Ratio |  | 932 | 918 |  |  |  | "
+    },
+    {
+     "ref": "S8",
+     "document": "madhya_pradesh",
+     "page": 17,
+     "text": "MADHYA PRADESH\n |  | 2001 | 2011 | Increase |  |  | \nNo. of Divisions |  | 9 | 10 | 1 |  |  | \nNo. of Districts |  | 45 | 50 | 5 |  |  | \nNo. of Sub-Districts |  | 259 | 342 | 83 |  |  | \nNo. of Towns |  | 394 | 476 | 83 |  |  | \nNo. of Statutory Towns |  | 339 | 364 | 26 |  |  | \nNo. of Census Towns |  | 55 | 112 | 57 |  |  | \nNo. of Villages |  | 55,393 | 54,903 | (490) |  |  | \nTotal population |  | Absolute |  |  | Percentage |  | \n |  | Total | Rural | Urban | Total | Rural | Urban\n | Persons | 72,626,809 | 52,557,404 | 20,069,405 | 100.0 | 72.4 | 27.6\n | Males | 37,612,306 | 27,149,388 | 10,462,918 | 100.0 | 72.2 | 27.8\n | Females | 35,014,503 | 25,408,016 | 9,606,487 | 100.0 | 72.6 | 27.4"
+    },
+    {
+     "ref": "S2",
+     "document": "madhya_pradesh",
+     "page": 22,
+     "text": "GRAPH - 1 : POPULATION AND DECADAL CHANGE BY RESIDENCE : PERSONS. Bar chart showing population in millions for Total, Rural, and Urban areas in Madhya Pradesh from 1961 to 2011.\nCensus year | Total | Rural | Urban\n1961 | 23.2 | 19.4 | 3.9\n1971 | 30.0 | 24.4 | 5.6\n1981 | 38.2 | 29.6 | 8.5\n1991 | 48.6 | 36.3 | 12.3\n2001 | 60.3 | 44.4 | 16.0\n2011 | 72.6 | 52.6 | 20.1"
+    },
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "44380878\n"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "search_docs",
+    "search_docs",
+    "run_python"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [],
+   "seconds": 82.3,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 5,
+    "tool_calls": 5,
+    "input_tokens": 32827,
+    "cached_tokens": 8672,
+    "output_tokens": 2190,
+    "cost_usd": null
+   }
+  }
+ ]
+}
