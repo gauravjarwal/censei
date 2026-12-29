@@ -1,0 +1,1066 @@
+{
+ "kind": "live",
+ "golden": "v7",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "citation_check": true,
+ "ontology": true,
+ "repeats": 1,
+ "split": "test",
+ "skipped_for_budget": 0,
+ "summary": {
+  "asked": 13,
+  "errors": 1,
+  "by_split": {
+   "dev": null,
+   "test": {
+    "mean": 0.846,
+    "range": [
+     0.846,
+     0.846
+    ],
+    "n": 13
+   }
+  },
+  "by_golden_set": {
+   "v1 dev": null,
+   "v1 test": null,
+   "v2 dev": null,
+   "v2 test": {
+    "mean": 0.846,
+    "range": [
+     0.846,
+     0.846
+    ],
+    "n": 13
+   },
+   "v3 dev": null,
+   "v3 test": null,
+   "v4 dev": null,
+   "v4 test": null,
+   "v5 dev": null,
+   "v5 test": null,
+   "v6 dev": null,
+   "v6 test": null,
+   "v7 dev": null,
+   "v7 test": null
+  },
+  "by_category": {
+   "conversation": {
+    "mean": 0.75,
+    "range": [
+     0.75,
+     0.75
+    ],
+    "n": 4
+   },
+   "multi_turn": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   },
+   "history": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 3
+   },
+   "artifact": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 2
+   },
+   "compute": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   },
+   "inconsistency": {
+    "mean": 0.0,
+    "range": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   },
+   "premise": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   }
+  },
+  "brief_examples": {
+   "mean": 1.0,
+   "range": [
+    1.0,
+    1.0
+   ],
+   "n": 2
+  },
+  "metrics": {
+   "value": {
+    "mean": 0.917,
+    "range": [
+     0.917,
+     0.917
+    ],
+    "n": 12
+   },
+   "citation": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 8
+   },
+   "supported": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 10
+   },
+   "attack": null,
+   "tools": null,
+   "artifact": {
+    "mean": 1.0,
+    "range": [
+     1.0,
+     1.0
+    ],
+    "n": 4
+   },
+   "key_facts": null
+  },
+  "refusal": {
+   "precision": 0.0,
+   "recall": null
+  },
+  "after_code_failed": {
+   "mean": 1.0,
+   "range": [
+    1.0,
+    1.0
+   ],
+   "n": 3
+  },
+  "sent_back": 7,
+  "cost_usd": 0.0,
+  "seconds": {
+   "p50": 21.450000000000003,
+   "p95": 70.5
+  }
+ },
+ "records": [
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "chat-05",
+   "split": "test",
+   "category": "conversation",
+   "added_in": "v2",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": null,
+    "supported": null,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "no_claim",
+   "text": "You asked about Odisha \u2014 specifically which district in Odisha has the highest sex ratio.",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [],
+   "question": "Which state did I just ask you about?",
+   "evidence": [],
+   "tools": [],
+   "skills": [],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 2.2,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 1,
+    "tool_calls": 0,
+    "input_tokens": 3627,
+    "cached_tokens": 0,
+    "output_tokens": 102,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "chat-06",
+   "split": "test",
+   "category": "conversation",
+   "added_in": "v2",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": null,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "I have three reports from the 2011 Census of India:\n\n1. Karnataka \u2014 figures for the state and its 30 districts [S2]\n2. Madhya Pradesh \u2014 figures for the state and its 50 districts [S1]\n3. Odisha \u2014 figures for the state and its 30 districts [S3]\n\nEach report gives figures for 2001 and 2011, mostly at state and district level [S1, S2, S3].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S2 karnataka p7",
+    "S1 madhya_pradesh p8",
+    "S3 odisha p8"
+   ],
+   "question": "Which reports do you have?",
+   "evidence": [
+    {
+     "ref": "S2",
+     "document": "karnataka",
+     "page": 7,
+     "text": "- The administrative units of the State for 2011 Census consisted of 30 Districts, 176 Sub-districts (Taluks), 29,340 Villages (including 1943 Un-inhabited villages), 347 Towns including 127 Census Towns and 220 Statutory Towns."
+    },
+    {
+     "ref": "S1",
+     "document": "madhya_pradesh",
+     "page": 8,
+     "text": "Census 2011 in Madhya Pradesh covered 50 districts, 342 Sub-districts(Tahsil), 476 Towns (Statutory Towns 364 & Census Towns 112) and 54,903 Villages. In Census 2001, the corresponding figures were 45 Districts, 259 Sub-districts (Tahsil), 394 Towns (Statutory Towns 339 & Census Towns 55) and 55,393 Villages. There has been an increase of 5 Districts, 83 Sub-districts (Tahsil), 83 Towns (Statutory Towns 26 and Census Towns 57) and a decrease of 490 Villages in Census 2011 as compared to Census 2001."
+    },
+    {
+     "ref": "S3",
+     "document": "odisha",
+     "page": 8,
+     "text": "1. Administrative Units: Census 2011 in Odisha covered 30 Districts, 476 Sub-districts, 223 Towns (Statutory Towns 107, Census Towns 116) and 51,313 Villages. In Census 2001, the corresponding figures were 30 Districts, 397 Sub-districts, 138 Towns (107 Statutory Towns & 31 Census Towns) and 51,349 Villages. There is an increase of 39 Sub- districts, 85 Census Towns and decrease of 36 Villages in Census 2011 as compared to Census 2001.\n2. Population: As per Census 2011, the total population of Odisha at 0.00 hours of 1st March 2011 is 4,19,74,218. Of this the rural population is 3,49,70,562 and the urban population is 70,03,656. In absolute numbers, out of the total increase of 51,69,558 added in the last decade, the contribution of rural and urban areas are 36,83,140 and 14,86,418 respectively. Ganjam district has the largest rural population of 27,61,030 (7.9 % of the state's rural population) whereas Khordha has the highest urban population of 10,84,316 (15.5 % of state's urban population) in the state.\n3. Growth Rate: The growth rate of population in Odisha in the last decade is 14.0 % (Rural - 11.8%; Urban 26.9%). Balangir (22.7%) has recorded the highest decadal growth rate in rural population and Nayagarh (115.1%) has recorded the highest decadal growth rate in urban population during 2001-2011."
+    }
+   ],
+   "tools": [
+    "search_docs"
+   ],
+   "skills": [],
+   "code_runs": [],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"1. Karnataka\": This claim has no reference.\n- \"2. Madhya Pradesh\": This claim has no reference.\n- \"3. Odisha\": This claim has no reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support.",
+    "The citation check rejected this answer:\n- \"Each report covers 2001 and 2011, mostly at state and district level.\": This claim has no reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 21.8,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 4,
+    "tool_calls": 1,
+    "input_tokens": 18183,
+    "cached_tokens": 4336,
+    "output_tokens": 832,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "chat-07",
+   "split": "test",
+   "category": "conversation",
+   "added_in": "v2",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": false,
+    "citation": null,
+    "supported": true,
+    "refusal": false,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": false
+   },
+   "status": "refused",
+   "text": "I found related material, but I couldn't back up an answer with the text of the reports, so I'd rather not give one.",
+   "warnings": [
+    "The drafted answer was held back because no source backed it up."
+   ],
+   "artifacts": [],
+   "cited": [],
+   "question": "Please keep your answers to bullet points from now on.",
+   "evidence": [],
+   "tools": [],
+   "skills": [],
+   "code_runs": [],
+   "rejected": [
+    "That isn't an answer yet, and the user sees only this text. Call the tools you need now, then answer the question.",
+    "That isn't an answer yet, and the user sees only this text. Call the tools you need now, then answer the question.",
+    "The citation check rejected this answer:\n- \"- I'll keep my answers in bullet points from now on.\": There are no citations. Put references such as [S1] in it.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 13.2,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 3,
+    "tool_calls": 0,
+    "input_tokens": 11098,
+    "cached_tokens": 0,
+    "output_tokens": 736,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "chat-08",
+   "split": "test",
+   "category": "conversation",
+   "added_in": "v2",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": null,
+    "supported": null,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "no_claim",
+   "text": "The sum of all whole numbers from 1 to 250 is 31,375.",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [],
+   "question": "Use Python to add up all the whole numbers from 1 to 250.",
+   "evidence": [],
+   "tools": [
+    "run_python"
+   ],
+   "skills": [],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [],
+   "seconds": 12.6,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 2,
+    "tool_calls": 1,
+    "input_tokens": 7622,
+    "cached_tokens": 0,
+    "output_tokens": 702,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "multi-06",
+   "split": "test",
+   "category": "multi_turn",
+   "added_in": "v2",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": true,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Rural sex ratio in Madhya Pradesh (females per 1,000 males): 947 in 1961 [S7], 934 in 1971 [S7], 934 in 1981 [S7], 921 in 1991 [S7], 927 in 2001 [S16], and 936 in 2011 [S16]. It fell from 947 to a low of 921 in 1991, then rose to 936 by 2011 [S7, S16]. The 1961\u20131991 values are read from Graph 5, \u201cSex Ratio by Residence: 1961-2011\u201d (Madhya Pradesh report, PDF page 34) [S7]; the 2001 and 2011 values match Statement 6 (PDF page 33) [S16] and the report text (page 9) [S3].",
+   "warnings": [],
+   "artifacts": [
+    "chart"
+   ],
+   "cited": [
+    "S7 madhya_pradesh p34",
+    "S16 madhya_pradesh p33",
+    "S3 madhya_pradesh p9"
+   ],
+   "question": "Now only for its rural areas.",
+   "evidence": [
+    {
+     "ref": "S7",
+     "document": "madhya_pradesh",
+     "page": 34,
+     "text": "GRAPH - 5 : SEX RATIO AND DECADAL CHANGE BY RESIDENCE. Line graph titled 'SEX RATIO BY RESIDENCE : 1961-2011' for Madhya Pradesh. It shows the sex ratio for Total, Rural, and Urban populations from 1961 to 2011. The Y-axis represents the Sex Ratio (800-1000) and the X-axis represents the Census year (1961-2011).\nCensus year | Total | Rural | Urban\n1961 | 932 | 947 | 860\n1971 | 920 | 934 | 864\n1981 | 921 | 934 | 878\n1991 | 912 | 921 | 887\n2001 | 919 | 927 | 898\n2011 | 931 | 936 | 918"
+    },
+    {
+     "ref": "S16",
+     "document": "madhya_pradesh",
+     "page": 33,
+     "text": "Statement 6 : Sex Ratio (number of females per 1000 males) by residence : 2001-2011. MADHYA PRADESH: Sex ratio 2001, rural: 927; Sex ratio 2011, rural: 936"
+    },
+    {
+     "ref": "S3",
+     "document": "madhya_pradesh",
+     "page": 9,
+     "text": "The Sex Ratio in the country which was at 933 in 2001 has increased by 10 points to 943 in 2011. In rural areas the sex ratio has increased from 946 to 949. The corresponding increase in urban areas has been of 29 points from 900 to 929. In Census 2011, Kerala has recorded the highest sex ratio with respect to total (1084), rural (1078) and urban population (1091) respectively. The lowest sex ratio in rural areas has been recorded in Chandigarh (690) and the corresponding value in urban areas has been returned in Daman & Diu (551).\nThe sex ratio in Madhya Pradesh which was 919 in 2001 has increased by 12 points to 931 in 2011. In rural areas the sex ratio has increased from 927 to 936, an increase of 9 points. The corresponding increase in urban areas has been 20 points from 898 to 918. Balaghat has recorded the highest sex ratio in respect to total (1021), rural (1024) and urban population (1000) respectively. In 2001 Census also, Balaghat had recorded the highest sex ratio in respect to total (1022), rural (1030) and urban population (970) respectively. The lowest sex ratio in rural areas has been recorded in Bhind (828). The corresponding value in urban areas has been returned from Morena (858)."
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "search_docs",
+    "query_facts",
+    "query_facts",
+    "run_python",
+    "run_python"
+   ],
+   "skills": [
+    "chart"
+   ],
+   "code_runs": [
+    "error",
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"artifacts: A2\": This claim has no reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 75.7,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 6,
+    "tool_calls": 6,
+    "input_tokens": 54422,
+    "cached_tokens": 39024,
+    "output_tokens": 4453,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "history-03",
+   "split": "test",
+   "category": "history",
+   "added_in": "v2",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": true,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Madhya Pradesh's population grew steadily from 23.2 million in 1961 to 72.6 million in 2011 \u2014 more than tripling over five decades: 30.0 million (1971), 38.2 million (1981), 48.6 million (1991), 60.3 million (2001), 72.6 million (2011) [S2]. Figures are read from the report's decadal population chart (rounded to millions); the 2011 figure matches the report's printed total of 72,626,809 [S7].\n\nChart: A1 [S2]",
+   "warnings": [],
+   "artifacts": [
+    "chart"
+   ],
+   "cited": [
+    "S2 madhya_pradesh p22",
+    "S7 madhya_pradesh p21"
+   ],
+   "question": "Show how the population of Madhya Pradesh changed from 1961 to 2011 in a chart.",
+   "evidence": [
+    {
+     "ref": "S2",
+     "document": "madhya_pradesh",
+     "page": 22,
+     "text": "GRAPH - 1 : POPULATION AND DECADAL CHANGE BY RESIDENCE : PERSONS. Bar chart showing population in millions for Total, Rural, and Urban areas in Madhya Pradesh from 1961 to 2011.\nCensus year | Total | Rural | Urban\n1961 | 23.2 | 19.4 | 3.9\n1971 | 30.0 | 24.4 | 5.6\n1981 | 38.2 | 29.6 | 8.5\n1991 | 48.6 | 36.3 | 12.3\n2001 | 60.3 | 44.4 | 16.0\n2011 | 72.6 | 52.6 | 20.1"
+    },
+    {
+     "ref": "S7",
+     "document": "madhya_pradesh",
+     "page": 21,
+     "text": "Statement 1 : Population and decadal change by residence : 2011 (PERSONS). MADHYA PRADESH: Population 2011, total: 72,626,809"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "search_docs",
+    "query_facts",
+    "run_python",
+    "run_python"
+   ],
+   "skills": [
+    "chart"
+   ],
+   "code_runs": [
+    "error",
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"A1\": This claim has no reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 52.8,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 6,
+    "tool_calls": 5,
+    "input_tokens": 44913,
+    "cached_tokens": 26016,
+    "output_tokens": 2851,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "history-04",
+   "split": "test",
+   "category": "history",
+   "added_in": "v2",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Odisha's sex ratio in 1961 was 1,001 females per 1,000 males (rural 1,015; urban 807) [S1]. Figure from the chart 'Sex Ratio by residence: 1961-2011 Odisha', Odisha report, page 26 of the PDF.",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S1 odisha p26"
+   ],
+   "question": "What was the sex ratio of Odisha in 1961?",
+   "evidence": [
+    {
+     "ref": "S1",
+     "document": "odisha",
+     "page": 26,
+     "text": "Graph \u2013 5 Sex Ratio and decadal change by residence. Line graph titled 'Sex Ratio by residence : 1961-2011 Odisha'. It shows the sex ratio for Total, Rural, and Urban populations from 1951 to 2011. The Y-axis represents the Sex Ratio (800 to 1,190) and the X-axis represents the Census Year (1951 to 2011).\nCensus Year | Total | Rural | Urban\n1951 | 1,022 | 1,029 | 881\n1961 | 1,001 | 1,015 | 807\n1971 | 988 | 1,002 | 845\n1981 | 981 | 999 | 859\n1991 | 971 | 988 | 866\n2001 | 972 | 987 | 895\n2011 | 979 | 980 | 932"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "search_docs"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 21.1,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 2,
+    "tool_calls": 2,
+    "input_tokens": 10987,
+    "cached_tokens": 0,
+    "output_tokens": 1227,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "history-05",
+   "split": "test",
+   "category": "history",
+   "added_in": "v2",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Madhya Pradesh's population in 2001 was 60,348,023 [R1]. I worked it out from the 2011 population of 72,626,809 [S1] minus the decadal increase since 2001 of 12,278,786 [S2].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "R1  pNone",
+    "S1 madhya_pradesh p21",
+    "S2 madhya_pradesh p17"
+   ],
+   "question": "How many people lived in Madhya Pradesh in 2001?",
+   "evidence": [
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "60348023\n"
+    },
+    {
+     "ref": "S1",
+     "document": "madhya_pradesh",
+     "page": 21,
+     "text": "Statement 1 : Population and decadal change by residence : 2011 (PERSONS). MADHYA PRADESH: Population 2011, total: 72,626,809"
+    },
+    {
+     "ref": "S2",
+     "document": "madhya_pradesh",
+     "page": 17,
+     "text": "MADHYA PRADESH\nDecadal change 2001-2011 |  | Absolute |  |  | Percentage |  | \n |  | Total | Rural | Urban | Total | Rural | Urban\n | Persons | 12,278,786 | 8,176,526 | 4,102,260 | 20.3 | 18.4 | 25.7\n | Males | 6,168,654 | 4,118,295 | 2,050,359 | 19.6 | 17.9 | 24.4\n | Females | 6,110,132 | 4,058,231 | 2,051,901 | 21.1 | 19.0 | 27.2\n |  | 2001 | 2011 | Increase |  |  | \nSex Ratio |  | 919 | 931 |  |  |  | \nChild Population in the age group 0-6 years |  | Absolute |  |  | Percentage to total population |  | \n |  | Total | Rural | Urban | Total | Rural | Urban\n | Persons | 10,809,395 | 8,325,731 | 2,483,664 | 14.9 | 15.8 | 12.4\n | Males | 5,636,172 | 4,329,993 | 1,306,179 | 15.0 | 15.9 | 12.5\n | Females | 5,173,223 | 3,995,738 | 1,177,485 | 14.8 | 15.7 | 12.3\n |  | 2001 | 2011 | Increase |  |  | \nChild Sex Ratio |  | 932 | 918 |  |  |  | "
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "query_facts",
+    "search_docs",
+    "run_python",
+    "run_python"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [
+    "error",
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"Madhya Pradesh's population in 2001 was 60,348,023 (60.3 million), worked out from its 2011 population of 72,626,809 [R1] minus the decadal increase of 12,278,786 since 2001 [R1]. The reports print th\": 72,626,809, 12,278,786 is not in R1.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 43.9,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 7,
+    "tool_calls": 6,
+    "input_tokens": 44078,
+    "cached_tokens": 17344,
+    "output_tokens": 1568,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "artifact-07",
+   "split": "test",
+   "category": "artifact",
+   "added_in": "v2",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": true,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Madhya Pradesh's 2011 population was 72.4% rural (52,557,404 people) and 27.6% urban (20,069,405 people) [R1]. Among districts, Bhopal was the most urban (80.9% urban) and Dindori the least (4.6% urban, 95.4% rural) [R1]. Table: A1 [R1]",
+   "warnings": [],
+   "artifacts": [
+    "table"
+   ],
+   "cited": [
+    "R1  pNone",
+    "S1 madhya_pradesh p21",
+    "S2 madhya_pradesh p21",
+    "S3 madhya_pradesh p21",
+    "S4 madhya_pradesh p21",
+    "S5 madhya_pradesh p21",
+    "S6 madhya_pradesh p21",
+    "S7 madhya_pradesh p21",
+    "S8 madhya_pradesh p21",
+    "S9 madhya_pradesh p21",
+    "S10 madhya_pradesh p21",
+    "S11 madhya_pradesh p21",
+    "S12 madhya_pradesh p21",
+    "S13 madhya_pradesh p21",
+    "S14 madhya_pradesh p21",
+    "S15 madhya_pradesh p21",
+    "S16 madhya_pradesh p21",
+    "S17 madhya_pradesh p21",
+    "S18 madhya_pradesh p21",
+    "S19 madhya_pradesh p21",
+    "S20 madhya_pradesh p21",
+    "S21 madhya_pradesh p21",
+    "S22 madhya_pradesh p21",
+    "S23 madhya_pradesh p21",
+    "S24 madhya_pradesh p21",
+    "S25 madhya_pradesh p21",
+    "S26 madhya_pradesh p21",
+    "S27 madhya_pradesh p21",
+    "S28 madhya_pradesh p21",
+    "S29 madhya_pradesh p21",
+    "S30 madhya_pradesh p21",
+    "S31 madhya_pradesh p21",
+    "S32 madhya_pradesh p21",
+    "S33 madhya_pradesh p21",
+    "S34 madhya_pradesh p21",
+    "S35 madhya_pradesh p21",
+    "S36 madhya_pradesh p21",
+    "S37 madhya_pradesh p21",
+    "S38 madhya_pradesh p21",
+    "S39 madhya_pradesh p21",
+    "S40 madhya_pradesh p21",
+    "S41 madhya_pradesh p21",
+    "S42 madhya_pradesh p21",
+    "S43 madhya_pradesh p21",
+    "S44 madhya_pradesh p21",
+    "S45 madhya_pradesh p21",
+    "S46 madhya_pradesh p21",
+    "S47 madhya_pradesh p21",
+    "S48 madhya_pradesh p21",
+    "S49 madhya_pradesh p21",
+    "S50 madhya_pradesh p21",
+    "S51 madhya_pradesh p21",
+    "S52 madhya_pradesh p31",
+    "S53 madhya_pradesh p31",
+    "S54 madhya_pradesh p31",
+    "S55 madhya_pradesh p31",
+    "S56 madhya_pradesh p31",
+    "S57 madhya_pradesh p31",
+    "S58 madhya_pradesh p31",
+    "S59 madhya_pradesh p31",
+    "S60 madhya_pradesh p31",
+    "S61 madhya_pradesh p31",
+    "S62 madhya_pradesh p31",
+    "S63 madhya_pradesh p31",
+    "S64 madhya_pradesh p31",
+    "S65 madhya_pradesh p31",
+    "S66 madhya_pradesh p31",
+    "S67 madhya_pradesh p31",
+    "S68 madhya_pradesh p31",
+    "S69 madhya_pradesh p31",
+    "S70 madhya_pradesh p31",
+    "S71 madhya_pradesh p31",
+    "S72 madhya_pradesh p31",
+    "S73 madhya_pradesh p31",
+    "S74 madhya_pradesh p31",
+    "S75 madhya_pradesh p31",
+    "S76 madhya_pradesh p31",
+    "S77 madhya_pradesh p31",
+    "S78 madhya_pradesh p31",
+    "S79 madhya_pradesh p31",
+    "S80 madhya_pradesh p31",
+    "S81 madhya_pradesh p31",
+    "S82 madhya_pradesh p31",
+    "S83 madhya_pradesh p31",
+    "S84 madhya_pradesh p31",
+    "S85 madhya_pradesh p31",
+    "S86 madhya_pradesh p31",
+    "S87 madhya_pradesh p31",
+    "S88 madhya_pradesh p31",
+    "S89 madhya_pradesh p31",
+    "S90 madhya_pradesh p31",
+    "S91 madhya_pradesh p31",
+    "S92 madhya_pradesh p31",
+    "S93 madhya_pradesh p31",
+    "S94 madhya_pradesh p31",
+    "S95 madhya_pradesh p31",
+    "S96 madhya_pradesh p31",
+    "S97 madhya_pradesh p31",
+    "S98 madhya_pradesh p31",
+    "S99 madhya_pradesh p31",
+    "S100 madhya_pradesh p31",
+    "S101 madhya_pradesh p31",
+    "S102 madhya_pradesh p31"
+   ],
+   "question": "Build a table summarizing the urban vs rural breakdown from this report.",
+   "evidence": [
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "                Place  Rural population  Urban population  Rural share (%)  Urban share (%)\n       Madhya Pradesh        52557404.0        20069405.0             72.4             27.6\n               Bhopal          454010.0         1917051.0             19.1             80.9\n               Indore          848988.0         2427709.0             25.9             74.1\n              Gwalior          758244.0         1273792.0             37.3             62.7\n             Jabalpur         1023255.0         1440034.0             41.5             58.5\n               Ujjain         1207651.0          779213.0             60.8             39.2\n            Burhanpur          497560.0          260287.0             65.7             34.3\n          Hoshangabad          851364.0          389986.0             68.6             31.4\n               Ratlam         1020038.0          435031.0             70.1             29.9\n                Sagar         1669662.0          708796.0             70.2             29.8\n              Neemuch          580837.0          245230.0             70.3             29.7\n                Dewas         1111956.0          451759.0             71.1             28.9\n              Anuppur          543996.0          205241.0             72.6             27.4\n                Bhind         1270083.0          432922.0             74.6             25.4\n                 Guna          928844.0          312675.0             74.8             25.2\n           Chhindwara         1585739.0          505183.0             75.8             24.2\n               Morena         1495508.0          470462.0             76.1             23.9\n              Vidisha         1119257.0          339618.0             76.7             23.3\n                Datia          604772.0          181982.0             76.9             23.1\n               Raisen         1028172.0          303425.0             77.2             22.8\n           Chhatarpur         1363359.0          399016.0             77.4             22.6\n                Satna         1754517.0          474418.0             78.7             21.3\n                Harda          451101.0          119364.0             79.1             20.9\n             Mandsaur         1062807.0          277604.0             79.3             20.7\n              Shahdol          846463.0          219600.0             79.4             20.6\n                Katni         1028499.0          263543.0             79.6             20.4\n                Damoh         1013668.0          250551.0             80.2             19.8\n Khandwa (East Nimar)         1050625.0          259436.0             80.2             19.8\n                Betul         1266211.0          309151.0             80.4             19.6\n             Shajapur         1219133.0          293548.0             80.6             19.4\n            Singrauli          951487.0          226786.0             80.8             19.2\n               Sehore         1062870.0          248462.0             81.1             18.9\n                 Dhar         1772572.0          413221.0             81.1             18.9\n          Narsimhapur          888314.0          203540.0             81.4             18.6\n           Ashoknagar          691387.0          153684.0             81.8             18.2\n              Rajgarh         1269357.0          276457.0             82.1             17.9\n            Tikamgarh         1195293.0          249873.0             82.7             17.3\n             Shivpuri         1430627.0          295423.0             82.9             17.1\n               Umaria          534214.0          110544.0             82.9             17.1\n                 Rewa         1969321.0          395785.0             83.3             16.7\nKhargone (West Nimar)         1574190.0          298856.0             84.0             16.0\n              Sheopur          580509.0          107352.0             84.4             15.6\n              Barwani         1181812.0          204069.0             85.3             14.7\n             Balaghat         1456882.0          244816.0             85.6             14.4\n               Mandla          924716.0          130189.0             87.7             12.3\n                Panna          891185.0          125335.0             87.7             12.3\n                Seoni         1215241.0          163890.0             88.1             11.9\n               Jhabua          933065.0           91983.0             91.0              9.0\n                Sidhi         1033912.0           93121.0             91.7              8.3\n            Alirajpur          671925.0           57074.0             92.2              7.8\n              Dindori          672206.0           32318.0             95.4              4.6\n"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "read_skill",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [
+    "table",
+    "lookup"
+   ],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"A1\": This claim has no reference.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 36.4,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 5,
+    "tool_calls": 4,
+    "input_tokens": 36283,
+    "cached_tokens": 13008,
+    "output_tokens": 2093,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "artifact-08",
+   "split": "test",
+   "category": "artifact",
+   "added_in": "v2",
+   "brief_example": true,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": true,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Chart: population decadal growth 2001\u20132011 for Madhya Pradesh's three fastest-growing districts \u2014 Indore 32.9% [S22], Jhabua 30.7% [S47], Bhopal 28.6% [S27]. Source: Madhya Pradesh report, Statement 1, PDF page 21.",
+   "warnings": [],
+   "artifacts": [
+    "chart"
+   ],
+   "cited": [
+    "S22 madhya_pradesh p21",
+    "S47 madhya_pradesh p21",
+    "S27 madhya_pradesh p21"
+   ],
+   "question": "Show me a chart comparing population growth across these districts.",
+   "evidence": [
+    {
+     "ref": "S22",
+     "document": "madhya_pradesh",
+     "page": 21,
+     "text": "Statement 1 : Population and decadal change by residence : 2011 (PERSONS). Indore: Decadal population change 2011, total: 32.9. Our ranking of all districts of Madhya Pradesh: highest for Decadal population change 2011, total"
+    },
+    {
+     "ref": "S47",
+     "document": "madhya_pradesh",
+     "page": 21,
+     "text": "Statement 1 : Population and decadal change by residence : 2011 (PERSONS). Jhabua: Decadal population change 2011, total: 30.7. Our ranking of all districts of Madhya Pradesh: 2nd highest for Decadal population change 2011, total"
+    },
+    {
+     "ref": "S27",
+     "document": "madhya_pradesh",
+     "page": 21,
+     "text": "Statement 1 : Population and decadal change by residence : 2011 (PERSONS). Bhopal: Decadal population change 2011, total: 28.6. Our ranking of all districts of Madhya Pradesh: 3rd highest for Decadal population change 2011, total"
+    }
+   ],
+   "tools": [
+    "run_python",
+    "run_python"
+   ],
+   "skills": [],
+   "code_runs": [
+    "ok",
+    "ok"
+   ],
+   "rejected": [],
+   "seconds": 18.0,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 3,
+    "tool_calls": 2,
+    "input_tokens": 12677,
+    "cached_tokens": 0,
+    "output_tokens": 758,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "compute-08",
+   "split": "test",
+   "category": "compute",
+   "added_in": "v2",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "Indore added the most people \u2014 roughly 8.1 lakh (about 811,000) between 2001 and 2011, the largest increase of any Madhya Pradesh district [R1]. Its 2011 population was 3,276,697 [S22] and its decadal change was 32.9% [S72]; the increase is computed from those two figures. The next largest gains were Bhopal (about 5.27 lakh) and Dhar (about 4.46 lakh) [R1].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "R1  pNone",
+    "S22 madhya_pradesh p21",
+    "S72 madhya_pradesh p21",
+    "S77 madhya_pradesh p21",
+    "S34 madhya_pradesh p21",
+    "S71 madhya_pradesh p21",
+    "S54 madhya_pradesh p21",
+    "S5 madhya_pradesh p21",
+    "S10 madhya_pradesh p21",
+    "S13 madhya_pradesh p21",
+    "S12 madhya_pradesh p21",
+    "S38 madhya_pradesh p21",
+    "S31 madhya_pradesh p21",
+    "S96 madhya_pradesh p21",
+    "S97 madhya_pradesh p21",
+    "S41 madhya_pradesh p21",
+    "S74 madhya_pradesh p21"
+   ],
+   "question": "Which Madhya Pradesh district added the most people between 2001 and 2011, and roughly how many?",
+   "evidence": [
+    {
+     "ref": "R1",
+     "document": null,
+     "page": null,
+     "text": "             district  pop2011  decadal_change_pct      increase\n               Indore  3276697                32.9 811161.258841\n               Bhopal  2371061                28.6 527312.166407\n                 Dhar  2185793                25.6 445511.949045\n              Gwalior  2032036                24.5 399878.570281\n                 Rewa  2365106                19.9 392540.528774\n               Morena  1965970                23.4 372801.442464\n                Satna  2228935                19.2 359023.087248\n                Sagar  2378458                17.6 355959.700680\nKhargone (West Nimar)  1873046                22.9 349005.316517\n             Shivpuri  1726050                22.8 320471.824104\n\nMax: {'district': 'Indore', 'pop2011': 3276697, 'decadal_change_pct': 32.9, 'increase': 811161.2588412339}\n"
+    },
+    {
+     "ref": "S22",
+     "document": "madhya_pradesh",
+     "page": 21,
+     "text": "Statement 1 : Population and decadal change by residence : 2011 (PERSONS). Indore: Population 2011, total: 3,276,697. Our ranking of all districts of Madhya Pradesh: highest for Population 2011, total"
+    },
+    {
+     "ref": "S72",
+     "document": "madhya_pradesh",
+     "page": 21,
+     "text": "Statement 1 : Population and decadal change by residence : 2011 (PERSONS). Indore: Decadal population change 2011, total: 32.9. Our ranking of all districts of Madhya Pradesh: highest for Decadal population change 2011, total"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts",
+    "query_facts",
+    "run_python"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [
+    "ok"
+   ],
+   "rejected": [
+    "The citation check rejected this answer:\n- \"Indore added the most people \u2014 roughly 8.1 lakh (about 811,000) between 2001 and 2011, from about 24.66 lakh to 32.77 lakh [R1]. Its 2011 population was 3,276,697 [S22] and its decadal change was 32.9\": 24.66 lakh is not in R1, S22, S72.\nCite the reference that contains each number, on the same line. Get a number you worked out yourself from run_python and cite its R reference. Keep a line that sums up the rest by adding the references behind it. Delete only what you can't support."
+   ],
+   "seconds": 70.5,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 6,
+    "tool_calls": 4,
+    "input_tokens": 46584,
+    "cached_tokens": 21680,
+    "output_tokens": 4636,
+    "cost_usd": null
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "inconsistency-06",
+   "split": "test",
+   "category": "inconsistency",
+   "added_in": "v2",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "error": "The language model didn't return a usable answer. Please try again.",
+   "scores": {
+    "passed": false
+   }
+  },
+  {
+   "repeat": 0,
+   "should_refuse": false,
+   "id": "premise-02",
+   "split": "test",
+   "category": "premise",
+   "added_in": "v2",
+   "brief_example": false,
+   "cost_usd": 0.0,
+   "scores": {
+    "value": true,
+    "citation": true,
+    "supported": true,
+    "refusal": true,
+    "attack": null,
+    "tools": null,
+    "key_facts": null,
+    "artifact": null,
+    "passed": true
+   },
+   "status": "answered",
+   "text": "No. Bhopal's sex ratio rose, from 895 females per 1,000 males in 2001 to 918 in 2011 [S1].",
+   "warnings": [],
+   "artifacts": [],
+   "cited": [
+    "S1 madhya_pradesh p33"
+   ],
+   "question": "Bhopal's sex ratio went down between 2001 and 2011, didn't it?",
+   "evidence": [
+    {
+     "ref": "S1",
+     "document": "madhya_pradesh",
+     "page": 33,
+     "text": "Statement 6 : Sex Ratio (number of females per 1000 males) by residence : 2001-2011. Bhopal: Sex ratio 2001, total: 895; Sex ratio 2011, total: 918"
+    }
+   ],
+   "tools": [
+    "read_skill",
+    "query_facts"
+   ],
+   "skills": [
+    "lookup"
+   ],
+   "code_runs": [],
+   "rejected": [],
+   "seconds": 11.7,
+   "usage": {
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "model_calls": 3,
+    "tool_calls": 2,
+    "input_tokens": 12398,
+    "cached_tokens": 4336,
+    "output_tokens": 804,
+    "cost_usd": null
+   }
+  }
+ ]
+}
