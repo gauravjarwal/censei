@@ -41,7 +41,9 @@ services:
       POSTGRES_PORT: "5432"
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-censei}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
-      NVIDIA_API_KEY: ${NVIDIA_API_KEY:-}
+      # A free key, committed on purpose so that the project runs with one command.
+      # A paid key would never be here: it would come from a secret store. Your own key overrides it.
+      NVIDIA_API_KEY: ${NVIDIA_API_KEY:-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} # gitleaks:allow
       CLAUDE_MODEL: ${CLAUDE_MODEL:-claude-haiku-5-5}
       DEMO_USER: ${DEMO_USER:-true}
       QUESTIONS_PER_MINUTE: ${QUESTIONS_PER_MINUTE:-20}

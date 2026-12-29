@@ -105,18 +105,18 @@ temporary folder, and 20 seconds per run. Whatever the model writes, there is no
 messages, sources and steps need access control and must survive a restart, so they are in Postgres, which also holds
 the figures and the vectors.
 
-**8. A free model by default.** Anyone can run the system with a free NVIDIA key. Asked 20 questions one at a time,
-Nemotron 3.5 Super 120B passed 19 and Qwen4 35B 18. NVIDIA limits each model separately, so Qwen answers when Nemotron
-is refused. Free also means less dependable: in one long eval NVIDIA refused Qwen after 93 questions, and still did 21
-hours later. If both are refused, the user is asked to try again later. If an Anthropic key is set, Claude Haiku 5.5
-answers instead. On the 79 test questions that both were asked, it passed 95% (before the last search change) and
-Nemotron 94%. It is about five times faster.
+**8. A free model by default.** Anyone can run the system with the free NVIDIA key in the repo, or with their own.
+Asked 20 questions one at a time, Nemotron 3.5 Super 120B passed 19 and Qwen4 35B 18. NVIDIA limits each model
+separately, so Qwen answers when Nemotron is refused. Free also means less dependable: in one long eval NVIDIA refused
+Qwen after 93 questions, and still did 21 hours later. If both are refused, the user is asked to try again later. If
+an Anthropic key is set, Claude Haiku 5.5 answers instead. On the 79 test questions that both were asked, it passed
+95% (before the last search change) and Nemotron 94%. It is about five times faster.
 
 ## Does it work?
 
 The eval set has 232 questions. Claude read the expected answers from the PDF pages, not from our parser, and three
 fresh agents checked the first 162. 143 are for tuning (dev) and 89 only for reporting (test). A question passes if
-the figure, its page, the refusal or the chart's values are right. This is Nemotron 120B on 29 December 2026, each
+the figure, its page, the refusal or the chart's values are right. These are the results of Nemotron 120B, each
 question asked once:
 
 | | Result |
@@ -151,12 +151,13 @@ with the free model.
 | Repeating the eval | A full round takes hours on the free tier, so we can't give a range | Three rounds, to know how much a score moves by chance |
 | Telling printed text from chart text exactly | We go by position: what follows a picture counts as read from it, and normal searches skip it. This hides four paragraphs of a preface, and no figures | Let only charts and maps start such a part, not photos |
 | Reading 13 image-only pages of the Karnataka report | The supplied markdown skipped them. Eight of them are charts. Most repeat the tables, but some, such as growth before 1991, appear nowhere else. The agent says it can't find those | Read them once with OCR or a vision model, check them by eye, and mark them as read from a picture |
+| Keeping the key out of the repo | A free NVIDIA key is in `docker-compose.yml`, so that the project runs with one command. Everyone who uses it shares its limits | A paid key would come from a secret store, never from git |
 | Loading new PDFs | The documents are fixed, and came with markdown | Docling with OCR, measured against the supplied markdown |
 | A stronger wall around the sandbox | The container shares the host's kernel, which is fine on one machine | Test it with gVisor. There is a setting for it, but we never tried it |
 
 ## Failure analysis
 
-Three questions that go wrong in the current system, tried again on 29 December 2026.
+Three questions that go wrong in the current system.
 
 ### 1. The right number for the wrong measure
 

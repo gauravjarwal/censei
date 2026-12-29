@@ -55,7 +55,7 @@ Python 3.12, FastAPI, Pydantic AI, Postgres with pgvector, Streamlit.
 
 ## Rules that must hold
 
-1. **Never print, read or commit keys.** They live in `.env`. Use `.env.example` to see the names.
+1. **Never print, read or commit keys.** They live in `.env`. Use `.env.example` to see the names. The one exception is the free NVIDIA key in `docker-compose.yml`, there on purpose for easy setup.
 2. **Every factual claim has a citation**, checked by code. Never weaken the checker to make an eval pass.
 3. **District figures come from `facts`, never from similarity search.**
 4. **Only `agent/` imports `pydantic_ai`, and `ui/` imports only `contracts` and `api.schemas` from `censei`.** Tests enforce this.

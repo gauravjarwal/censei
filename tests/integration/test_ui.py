@@ -3,6 +3,7 @@
 import asyncio
 import json
 import re
+import uuid
 from types import SimpleNamespace
 
 import httpx2
@@ -82,7 +83,7 @@ async def in_a_chat(app):
     """A user of its own: the demo account is shared, and so are its chats."""
     app.page.segmented_control[0].set_value("Sign up")
     await app.run()
-    email = f"{id(app)}@example.com"
+    email = f"{uuid.uuid4()}@example.com"
     app.page.text_input[0].set_value(email)
     app.page.text_input[1].set_value("correct horse")
     await app.click("Sign up")

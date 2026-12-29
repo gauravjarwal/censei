@@ -6,11 +6,9 @@ figures against them.
 
 ## Run it
 
-You need [Docker](https://docs.docker.com/get-started/get-docker/) with Compose, and a free API key from
-[NVIDIA](https://build.nvidia.com/).
+You need [Docker](https://docs.docker.com/get-started/get-docker/) with Compose. Nothing else: a free NVIDIA key is included.
 
 ```sh
-cp .env.example .env        # then put your key in it
 docker compose up --build
 ```
 
@@ -23,6 +21,10 @@ Stop it with Ctrl+C or `docker compose down`. Chats are kept until you run `dock
 can refuse both for a while. Half of the answers take less than half a minute, and hard ones up to a few minutes. If
 you also set an Anthropic key, Claude Haiku 5.5 answers instead. It is several times faster and costs about $0.001 a
 question.
+
+**To use your own key,** copy `.env.example` to `.env`, put the key in it, and start again. Do this if answers say that
+the model provider is busy: everyone who uses the included key shares its limits. An
+[NVIDIA key](https://build.nvidia.com/) is free.
 
 ## Try these
 
@@ -42,7 +44,7 @@ fails, is in [DESIGN.md](DESIGN.md).
 
 ## Work on it
 
-You also need [uv](https://docs.astral.sh/uv/) and `make`.
+You also need [uv](https://docs.astral.sh/uv/) and `make`. The commands that ask questions need a key in `.env`.
 
 | Command | Does |
 |---|---|
@@ -61,4 +63,4 @@ You also need [uv](https://docs.astral.sh/uv/) and `make`.
 | `src/censei/sandbox/` | Where generated code runs |
 | `src/censei/api/`, `ui/` | FastAPI and Streamlit |
 | `evals/`, `tests/` | Questions with known answers and saved results, and the tests |
-| `docs/` | Requirements with their proof, and a runbook |
+| `docs/` | Each point of the assignment, with its proof |

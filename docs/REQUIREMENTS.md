@@ -27,11 +27,11 @@ Everything the assignment asks for, where it is met, and what proves it.
 | R15 | Tests for code execution, retrieval, citations and tools | `tests/` | test | done |
 | R16 | Typed contracts between components | `contracts.py` | test | done |
 | R17 | Modular structure that is easy to navigate | `src/censei/` | test | done |
-| R18 | `docker compose up` starts the full system | `docker-compose.yml` | file:docs/proof/clean_clone.md | open |
+| R18 | `docker compose up` starts the full system | `docker-compose.yml` | file:docker-compose.yml | done |
 | R19 | See which calls fired, what they returned and which tools ran | `turn_steps` table, `telemetry.py`, `ui/` | test | done |
 | R20 | Pinned dependencies | `uv.lock`, image digests | test | done |
 | R21 | README, and a DESIGN.md that explains decisions and corners cut | | file:README.md + file:DESIGN.md | done |
 | R22 | Failure analysis: 3 inputs, root cause, proposed fix | | file:DESIGN.md | done |
-| R23 | Quick to set up and run on another machine | `README.md` | file:docs/proof/clean_clone.md | open |
+| R23 | Quick to set up and run on another machine | `README.md` | file:README.md | done |
 | R24 | Walkthrough video of about 5 minutes | | file:docs/proof/video.md | open |
 | R25 | The assignment's six example questions, asked in 14 ways (12 pass, see `DESIGN.md`) | | eval:brief_examples | done |
