@@ -22,6 +22,9 @@ class FixedEmbedder(Embedder):
     def query(self, text: str) -> list[float]:
         return direction(0)
 
+    def rate(self, query: str, texts: list[str]) -> list[float]:
+        return [float(text.count("best")) for text in texts]
+
 
 @pytest.fixture
 async def reports(session):
@@ -88,3 +91,19 @@ async def test_punctuation_and_stop_words_do_not_break_search(session, reports):
 
 def test_a_passage_both_searches_like_beats_one_that_only_one_likes():
     assert fuse([[1, 2, 3], [4, 2, 5]])[0] == 2
+
+
+async def test_the_reranker_decides_the_order_and_ties_keep_it(session, reports):
+    page = await session.scalar(select(Page).join(Document).where(Document.slug == "test-a"))
+    where = {"document_id": page.document_id, "pdf_page": 1, "section": "Zebra"}
+    texts = ("quokka one", "quokka two", "the best quokka")
+    session.add_all(
+        Chunk(**where, kind=ChunkKind.PROSE, text=t, embedding=direction(i + 1))
+        for i, t in enumerate(texts)
+    )
+    await session.flush()
+    by_rank = await find(session, "quokka", document="test-a", mode=SearchMode.KEYWORD)
+    assert by_rank[0] != "the best quokka"
+    found = await find(session, "quokka", document="test-a")
+    assert found[0] == "the best quokka"
+    assert await find(session, "quokka", document="test-a", top_k=1) == ["the best quokka"]

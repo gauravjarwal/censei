@@ -32,7 +32,7 @@ Python 3.12, FastAPI, Pydantic AI, Postgres with pgvector, Streamlit.
 | `src/censei/db/` | Tables and connections |
 | `src/censei/ontology/`, `data/ontology.yaml` | Measures, places and relationships |
 | `src/censei/ingest/` | Markdown to pages, facts, checks and passages |
-| `src/censei/retrieval/` | Keyword and meaning search |
+| `src/censei/retrieval/` | Keyword and meaning search, then a reranker |
 | `src/censei/sandbox/` | Runs generated code. `client.py` is the API's side, the rest runs in the container |
 | `src/censei/tools/` | The agent's seven tools, and `evidence.py`, which numbers sources |
 | `src/censei/workspace.py` | Files the agent keeps for one conversation |

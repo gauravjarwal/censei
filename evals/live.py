@@ -454,7 +454,7 @@ async def run(args: argparse.Namespace) -> dict[str, Any]:
     # Six at once goes over the rate limit of the free models.
     slots = asyncio.Semaphore(1 if "/" in model else AT_ONCE)
     embedder = Embedder(settings.model_dir)
-    embedder.query("warm up")
+    embedder.load()
     user = User(email=f"eval-{uuid.uuid4()}@example.com", password_hash="none")  # noqa: S106
     async with sessions.begin() as db:
         db.add(user)

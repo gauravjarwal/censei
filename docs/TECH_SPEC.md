@@ -35,7 +35,7 @@ Streamlit ──HTTP/SSE──> FastAPI ── Pydantic AI agent ──> Claude 
 | Vectors | pgvector, exact search | Qdrant, Chroma | Same database and transaction as everything else. A few thousand chunks at most, so exact search is fast and misses nothing; HNSW later |
 | Keyword search | Postgres full-text | Elasticsearch | No extra service. Not true BM25 |
 | Relationships | Small ontology file, loaded into tables | GraphRAG, Neo4j | A short, fixed list that a person can check |
-| Embeddings | `fastembed`, `bge-small-en-v1.5`, 384 dims, local | Hosted embeddings | No key or rate limit, same results with any LLM. Weaker than top hosted models; evals decide if that matters |
+| Embeddings and reranking | `fastembed`, `bge-small-en-v1.5`, 384 dims, and `ms-marco-MiniLM-L-6-v2`, local | Hosted embeddings | No key or rate limit, same results with any LLM. Weaker than top hosted models; evals decide if that matters |
 | DB access, migrations | SQLAlchemy 2 async + psycopg 3, Alembic | Raw SQL | Typed queries, safe schema changes |
 | Charts | Plotly JSON | PNG images | Interactive, and evals can check plotted values |
 | Login | `pwdlib` (Argon2) + random tokens stored hashed | JWT | Tokens can be revoked at once; no signing keys to manage |
@@ -83,8 +83,8 @@ Other states' versions of this report should load into `facts`. Unfamiliar table
 ## 5. RAG and lookups
 
 - **District numbers: typed lookups, not RAG.** Rows for different districts look nearly identical to an embedding, so similarity search can return the wrong one with no warning.
-- **Prose, definitions, summary tables: RAG.** Filter by document → top 20 by vector + top 20 by keyword → merge (Reciprocal Rank Fusion) → top 6.
-- `chart_derived` chunks are excluded by default. A reranker is added only if recall@5 is below 0.90 on the dev set.
+- **Prose, definitions, summary tables: RAG.** Filter by document → top 20 by vector + top 20 by keyword → merge (Reciprocal Rank Fusion) → rerank the best 20 with a small local cross-encoder → top 6.
+- `chart_derived` chunks are excluded by default. They are not reranked.
 - Vector-only, keyword-only and combined are compared in evals. If vectors don't help on this small corpus, we report that.
 
 ## 6. Agent

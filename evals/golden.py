@@ -13,6 +13,7 @@ from censei.contracts import AnswerStatus, Residence, Sex
 VERSIONS = ("v1", "v2", "v3", "v4", "v5", "v6", "v7")
 """Each one adds questions. Earlier ones are frozen and still asked."""
 VERSION = VERSIONS[-1]
+SEARCH_VERSIONS = ("v1", "search_v2", "search_v3")
 FOLDER = Path(__file__).parent / "golden"
 
 Split = Literal["dev", "test"]
@@ -127,7 +128,11 @@ def questions() -> list[Question]:
 
 
 def search_questions() -> list[SearchQuestion]:
-    items = yaml.safe_load((FOLDER / "v1" / "retrieval.yaml").read_text())
+    items = [
+        item
+        for version in SEARCH_VERSIONS
+        for item in yaml.safe_load((FOLDER / version / "retrieval.yaml").read_text())
+    ]
     fixed = corrections()
     return [
         SearchQuestion.model_validate(

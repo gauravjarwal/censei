@@ -1,0 +1,77 @@
+# Search questions v3, written on 29 December 2026, all test. Same rule as v1 and v2.
+# Claude wrote them from the original PDF pages, on facts that v1 and v2 don't ask about, after every search setup was fixed.
+# Nothing was tuned on them. One author wrote v2, v3 and the change they measure, so they are not an independent check.
+- {"id": "t01", "split": "test", "query": "number of towns in Karnataka in 2011", "evidence": [{"document": "karnataka", "page": 7, "phrase": "347 Towns including"}, {"document": "karnataka", "page": 16, "phrase": "270 | 347 | 77"}]}
+- {"id": "t02", "split": "test", "query": "new taluk made out of Bangalore South", "evidence": [{"document": "karnataka", "page": 7, "phrase": "Bangalore East was created"}]}
+- {"id": "t03", "split": "test", "query": "villages reclassified as towns in Karnataka", "evidence": [{"document": "karnataka", "page": 7, "phrase": "Eighty two erstwhile Villages"}]}
+- {"id": "t04", "split": "test", "query": "slowest rise in households in Karnataka", "evidence": [{"document": "karnataka", "page": 7, "phrase": "9.69 per cent occupies the bottom rank"}]}
+- {"id": "t05", "split": "test", "query": "what share of Karnataka's people live in Bangalore", "evidence": [{"document": "karnataka", "page": 7, "phrase": "15.75 per cent of the State's total"}]}
+- {"id": "t06", "split": "test", "query": "how much of India's population is in Karnataka", "evidence": [{"document": "karnataka", "page": 7, "phrase": "5.05 per cent of Country's"}, {"document": "karnataka", "page": 18, "phrase": "Karnataka | 6,10,95,297"}]}
+- {"id": "t07", "split": "test", "query": "is Karnataka becoming more urban", "evidence": [{"document": "karnataka", "page": 8, "phrase": "increase of 4.68 per cent in the proportion"}]}
+- {"id": "t08", "split": "test", "query": "second most urban district in Karnataka", "evidence": [{"document": "karnataka", "page": 8, "phrase": "Dharwad District (56.82"}]}
+- {"id": "t09", "split": "test", "query": "how fast did Karnataka's cities grow compared with its villages", "evidence": [{"document": "karnataka", "page": 8, "phrase": "Rural population grew at the rate of 7.40"}, {"document": "karnataka", "page": 16, "phrase": "82,44,735 | 25,80,302 | 56,64,433"}]}
+- {"id": "t10", "split": "test", "query": "Kodagu population growth", "evidence": [{"document": "karnataka", "page": 8, "phrase": "growth rate of 1.09 per cent"}]}
+- {"id": "t11", "split": "test", "query": "women per thousand men in Bangalore", "evidence": [{"document": "karnataka", "page": 9, "phrase": "lowest of 916 is recorded"}]}
+- {"id": "t12", "split": "test", "query": "which part of Karnataka has the most girls for every thousand boys", "evidence": [{"document": "karnataka", "page": 9, "phrase": "recorded in Kodagu District (978)"}]}
+- {"id": "t13", "split": "test", "query": "district with the smallest proportion of young children in Karnataka", "evidence": [{"document": "karnataka", "page": 9, "phrase": "Udupi District with 8.76"}]}
+- {"id": "t14", "split": "test", "query": "growth in Karnataka's Dalit population since 2001", "evidence": [{"document": "karnataka", "page": 9, "phrase": "growth rate of 22.32"}]}
+- {"id": "t15", "split": "test", "query": "tribal share of Karnataka's population", "evidence": [{"document": "karnataka", "page": 10, "phrase": "State is 6.95 per cent"}, {"document": "karnataka", "page": 16, "phrase": "42,48,987 | 34,29,791"}]}
+- {"id": "t16", "split": "test", "query": "Karnataka literacy rate in 2001 versus 2011", "evidence": [{"document": "karnataka", "page": 10, "phrase": "from 66.64 per cent in 2001"}]}
+- {"id": "t17", "split": "test", "query": "districts in Karnataka where fewer than 60 percent can read", "evidence": [{"document": "karnataka", "page": 10, "phrase": "lowest overall Literacy rate of 51.83"}]}
+- {"id": "t18", "split": "test", "query": "share of women who work in Karnataka", "evidence": [{"document": "karnataka", "page": 10, "phrase": "31.87 per cent of the total Female"}, {"document": "karnataka", "page": 17, "phrase": "96,02,481 | 71,90,804"}]}
+- {"id": "t19", "split": "test", "query": "where do the most men have jobs in Karnataka", "evidence": [{"document": "karnataka", "page": 11, "phrase": "Mandya District (63.55"}]}
+- {"id": "t20", "split": "test", "query": "has short-term work among women fallen in Karnataka", "evidence": [{"document": "karnataka", "page": 11, "phrase": "sharp decrease from 34.12"}]}
+- {"id": "t21", "split": "test", "query": "Karnataka district where the largest share of workers run their own farms", "evidence": [{"document": "karnataka", "page": 11, "phrase": "Hassan District (48.37"}]}
+- {"id": "t22", "split": "test", "query": "number of farm labourers in Karnataka", "evidence": [{"document": "karnataka", "page": 17, "phrase": "71,55,963 | 67,37,213"}]}
+- {"id": "t23", "split": "test", "query": "share of workers outside farming and home industry in Bangalore", "evidence": [{"document": "karnataka", "page": 12, "phrase": "92.88 per cent in Bangalore"}]}
+- {"id": "t24", "split": "test", "query": "how many men and women live in Gujarat", "evidence": [{"document": "karnataka", "page": 18, "phrase": "Gujarat | 6,04,39,692"}]}
+- {"id": "t25", "split": "test", "query": "population of Lakshadweep", "evidence": [{"document": "karnataka", "page": 18, "phrase": "Lakshadweep | 64,473"}]}
+- {"id": "t26", "split": "test", "query": "how many villages are there in India", "evidence": [{"document": "karnataka", "page": 14, "phrase": "638,588 | 640,930"}]}
+- {"id": "t27", "split": "test", "query": "number of farmers in India", "evidence": [{"document": "karnataka", "page": 15, "phrase": "11,86,92,640 | 11,49,68,498"}, {"document": "madhya_pradesh", "page": 14, "phrase": "118.7 million are cultivators"}]}
+- {"id": "t28", "split": "test", "query": "how many districts did Madhya Pradesh add", "evidence": [{"document": "madhya_pradesh", "page": 8, "phrase": "increase of 5 Districts"}, {"document": "madhya_pradesh", "page": 17, "phrase": "45 | 50 | 5"}]}
+- {"id": "t29", "split": "test", "query": "population of Madhya Pradesh in 2011", "evidence": [{"document": "madhya_pradesh", "page": 8, "phrase": "1st March, 2011 is 72.6 million"}, {"document": "madhya_pradesh", "page": 17, "phrase": "72,626,809 | 52,557,404"}, {"document": "karnataka", "page": 18, "phrase": "Madhya Pradesh | 7,26,26,809"}]}
+- {"id": "t30", "split": "test", "query": "state with the biggest urban population in India", "evidence": [{"document": "madhya_pradesh", "page": 8, "phrase": "Maharashtra has the highest share in urban"}]}
+- {"id": "t31", "split": "test", "query": "Madhya Pradesh population growth over the decade", "evidence": [{"document": "madhya_pradesh", "page": 8, "phrase": "2001 and 2011 is 20.3%"}, {"document": "madhya_pradesh", "page": 17, "phrase": "12,278,786 | 8,176,526"}, {"document": "madhya_pradesh", "page": 12, "phrase": "overall population growth rate of 20.3%"}]}
+- {"id": "t32", "split": "test", "query": "how crowded is Madhya Pradesh", "evidence": [{"document": "madhya_pradesh", "page": 8, "phrase": "density of population in Census 2011 is 236"}]}
+- {"id": "t33", "split": "test", "query": "Indian state where the highest proportion of people live in villages", "evidence": [{"document": "madhya_pradesh", "page": 8, "phrase": "Himachal Pradesh (90.0%)"}]}
+- {"id": "t34", "split": "test", "query": "has the sex ratio in Madhya Pradesh improved", "evidence": [{"document": "madhya_pradesh", "page": 9, "phrase": "increased by 12 points to 931"}, {"document": "madhya_pradesh", "page": 17, "phrase": "919 | 931"}]}
+- {"id": "t35", "split": "test", "query": "fewest women per thousand men in rural Madhya Pradesh", "evidence": [{"document": "madhya_pradesh", "page": 9, "phrase": "recorded in Bhind (828)"}]}
+- {"id": "t36", "split": "test", "query": "did the number of little girls fall in Madhya Pradesh", "evidence": [{"document": "madhya_pradesh", "page": 9, "phrase": "Female child population has decreased by 29,144"}]}
+- {"id": "t37", "split": "test", "query": "change in child sex ratio across India since 2001", "evidence": [{"document": "madhya_pradesh", "page": 9, "phrase": "from 927 to 919 (-8 points)"}]}
+- {"id": "t38", "split": "test", "query": "district in Madhya Pradesh with the most Dalits by share", "evidence": [{"document": "madhya_pradesh", "page": 10, "phrase": "recorded in Ujjain (26.4%)"}]}
+- {"id": "t39", "split": "test", "query": "tribal people living in Madhya Pradesh's cities", "evidence": [{"document": "madhya_pradesh", "page": 10, "phrase": "1.0 million in urban areas"}, {"document": "madhya_pradesh", "page": 17, "phrase": "15,316,784 | 14,276,874"}]}
+- {"id": "t40", "split": "test", "query": "India's literacy rate", "evidence": [{"document": "madhya_pradesh", "page": 11, "phrase": "Literacy Rate in India is 73.0%"}, {"document": "karnataka", "page": 14, "phrase": "76,34,98,517 | 48,26,53,540"}]}
+- {"id": "t41", "split": "test", "query": "gender gap in literacy nationwide", "evidence": [{"document": "madhya_pradesh", "page": 11, "phrase": "reduced from 21.6 in 2001"}]}
+- {"id": "t42", "split": "test", "query": "best urban female literacy in Madhya Pradesh", "evidence": [{"document": "madhya_pradesh", "page": 11, "phrase": "highest in Seoni (84.3%)"}]}
+- {"id": "t43", "split": "test", "query": "how many women work in Madhya Pradesh's villages", "evidence": [{"document": "madhya_pradesh", "page": 12, "phrase": "10.0 million and 1.5 million"}, {"document": "madhya_pradesh", "page": 18, "phrase": "11,427,163 | 9,973,221"}]}
+- {"id": "t44", "split": "test", "query": "top district for employment in Madhya Pradesh", "evidence": [{"document": "madhya_pradesh", "page": 12, "phrase": "Dindori (55.3%) ranks first"}]}
+- {"id": "t45", "split": "test", "query": "Indian state with the smallest share of main workers", "evidence": [{"document": "madhya_pradesh", "page": 13, "phrase": "52.1% in Jharkhand"}]}
+- {"id": "t46", "split": "test", "query": "how many marginal workers in Madhya Pradesh worked under three months", "evidence": [{"document": "madhya_pradesh", "page": 13, "phrase": "only 1.6 million worked"}, {"document": "madhya_pradesh", "page": 18, "phrase": "1,562,488 | 1,422,098"}]}
+- {"id": "t47", "split": "test", "query": "change in the number of farm labourers across India", "evidence": [{"document": "madhya_pradesh", "page": 14, "phrase": "about 38 million in agricultural labourers"}]}
+- {"id": "t48", "split": "test", "query": "state with the most workers of every type", "evidence": [{"document": "madhya_pradesh", "page": 14, "phrase": "Pradesh has reported the highest numbers in all"}]}
+- {"id": "t49", "split": "test", "query": "meaning of population density", "evidence": [{"document": "madhya_pradesh", "page": 15, "phrase": "density of population is defined as"}]}
+- {"id": "t50", "split": "test", "query": "do you need schooling to be counted as literate", "evidence": [{"document": "madhya_pradesh", "page": 15, "phrase": "received any formal education"}]}
+- {"id": "t51", "split": "test", "query": "is supervising other people counted as work", "evidence": [{"document": "madhya_pradesh", "page": 16, "phrase": "effective supervision and direction"}]}
+- {"id": "t52", "split": "test", "query": "how many censuses has India held", "evidence": [{"document": "madhya_pradesh", "page": 6, "phrase": "fifteenth census in this continuous"}, {"document": "odisha", "page": 6, "phrase": "fifteenth in the unbroken series"}]}
+- {"id": "t53", "split": "test", "query": "are homeless people counted in the census", "evidence": [{"document": "madhya_pradesh", "page": 6, "phrase": "homeless persons and nomadic"}]}
+- {"id": "t54", "split": "test", "query": "number of villages in Odisha", "evidence": [{"document": "odisha", "page": 8, "phrase": "51,313 Villages"}]}
+- {"id": "t55", "split": "test", "query": "largest rural population among Odisha's districts", "evidence": [{"document": "odisha", "page": 8, "phrase": "Ganjam district has the largest rural"}]}
+- {"id": "t56", "split": "test", "query": "fastest rural growth in Odisha", "evidence": [{"document": "odisha", "page": 8, "phrase": "Balangir (22.7%)"}]}
+- {"id": "t57", "split": "test", "query": "people per square kilometre in Odisha", "evidence": [{"document": "odisha", "page": 8, "phrase": "works out to be 270"}]}
+- {"id": "t58", "split": "test", "query": "what percentage of Odisha lives in towns", "evidence": [{"document": "odisha", "page": 8, "phrase": "urban population 16.7%"}]}
+- {"id": "t59", "split": "test", "query": "Odisha district with the most women per thousand men", "evidence": [{"document": "odisha", "page": 8, "phrase": "Rayagada has recorded the highest"}]}
+- {"id": "t60", "split": "test", "query": "how far did the child sex ratio fall in Odisha's cities", "evidence": [{"document": "odisha", "page": 9, "phrase": "20 points (933 to 913)"}]}
+- {"id": "t61", "split": "test", "query": "tribal population of Odisha", "evidence": [{"document": "odisha", "page": 9, "phrase": "Census 2011 is 9,590,756"}]}
+- {"id": "t62", "split": "test", "query": "district with the most Scheduled Caste people in Odisha", "evidence": [{"document": "odisha", "page": 9, "phrase": "recorded in Ganjam (688,235)"}]}
+- {"id": "t63", "split": "test", "query": "how many literate people are there in Odisha", "evidence": [{"document": "odisha", "page": 9, "phrase": "Odisha is 26,742,595"}]}
+- {"id": "t64", "split": "test", "query": "Koraput female literacy in villages", "evidence": [{"document": "odisha", "page": 10, "phrase": "Koraput (31.3 percent)"}]}
+- {"id": "t65", "split": "test", "query": "Odisha literacy rate", "evidence": [{"document": "odisha", "page": 10, "phrase": "works out to 72.9 percent"}]}
+- {"id": "t66", "split": "test", "query": "number of workers in Odisha", "evidence": [{"document": "odisha", "page": 10, "phrase": "Odisha, is 17,541,589"}, {"document": "odisha", "page": 11, "phrase": "out of 17,541,589 total workers"}]}
+- {"id": "t67", "split": "test", "query": "did women's participation in work rise in Odisha", "evidence": [{"document": "odisha", "page": 10, "phrase": "increased to 27.2 per cent"}]}
+- {"id": "t68", "split": "test", "query": "is the share of main workers falling in Odisha", "evidence": [{"document": "odisha", "page": 11, "phrase": "61.0 per cent against 67.2"}]}
+- {"id": "t69", "split": "test", "query": "Odisha district where the most men work", "evidence": [{"document": "odisha", "page": 11, "phrase": "Bargarh (63.2"}]}
+- {"id": "t70", "split": "test", "query": "how many farmers are there in Odisha", "evidence": [{"document": "odisha", "page": 11, "phrase": "4,103,989 are cultivators"}]}
+- {"id": "t71", "split": "test", "query": "Odisha district with the most farm labourers", "evidence": [{"document": "odisha", "page": 11, "phrase": "agricultural labourers (568,755)"}]}
+- {"id": "t72", "split": "test", "query": "how was the census data captured from paper forms", "evidence": [{"document": "odisha", "page": 6, "phrase": "automatic capture of data through scanning"}]}
+- {"id": "t73", "split": "test", "query": "types of disability recorded in the census", "evidence": [{"document": "madhya_pradesh", "page": 119, "phrase": "In Seeing...1"}, {"document": "odisha", "page": 137, "phrase": "In Seeing-1"}]}
+- {"id": "t74", "split": "test", "query": "when did the counting of people happen in Odisha's final revision round", "evidence": [{"document": "odisha", "page": 6, "phrase": "revisional round from"}]}

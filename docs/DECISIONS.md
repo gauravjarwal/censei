@@ -201,6 +201,7 @@ Python packages were all the newest release on 26 December 2026, pinned exactly.
 - **Not a clean test:** the first run printed the test misses too. They weren't used for tuning, and the runner now hides them.
 - **Change it when:** wrong passages show up as a cause of wrong answers in the full evals. Then try a reranker.
 - **Where:** `src/censei/retrieval/search.py`, `evals/fast.py`.
+- **Replaced in part by 54:** a reranker was added, and a bug in reading the reports was fixed.
 
 ## 20. Every code run gets its own throwaway user
 
@@ -601,3 +602,29 @@ On 26 December 2026 an agent compared the approved plan with the code, line by l
 - **Why it failed:** mostly by picking the wrong measure, such as comparing "83.9% are main workers" with the number of main workers.
 - **What it taught us:** the same mistake hurts the answers. The agent turns the user's words into one of our 37 measures, and nothing checks that step. "Girls per boys" became the sex ratio of all ages. That comes first.
 - **Where:** `evals/trials/claims_check.py`.
+
+## 54. Search reranks, and no longer loses paragraphs
+
+- **The problem:** the right passage was in the top five for 10 of 12 test questions, below our target of 90%.
+- **The cause was in reading the reports.** Any paragraph that mentioned "sex ratio" or "age group 0-6 years" was taken for the title of a table and left out. About 20 paragraphs on children and the sex ratio could not be found by any search. Both missed test questions asked about one.
+- **What changed:**
+  1. A title is now short and doesn't end in a full stop. Paragraphs stay.
+  2. Each passage of printed text names its state, because the reports say "the State". Not charts: there it lowered recall from 0.80 to 0.73.
+  3. Passages under eight words, mostly chapter covers and copyright lines, are left out.
+  4. `ms-marco-MiniLM-L-6-v2`, a local model of about 80 MB, puts the best 20 passages in order.
+- **More questions first.** With 12 in each split, one question was worth 8 points. Search questions v2 (84) are split by a hash of their id. v3 (74, all test) was written from the PDF pages after every setup was fixed.
+- **Measured** (recall@5, `evals/trials/search_strategies_results.json`):
+
+| | Dev, 49 | Test v1 and v2, 59 | Test v3, 74 |
+|---|---|---|---|
+| Before | 37 | 41 | 49 |
+| Paragraphs kept | 39 | 43 | 50 |
+| And state names, no covers | 42 | 47 | 62 |
+| **And MiniLM** | **48** | **56** | **68** |
+| Nomic embeddings with BM25, no reranker | 49 | 56 | 68 |
+
+- **Why MiniLM and not Nomic:** the same score on test, the right passage higher up, the same vectors as before, and a much smaller download.
+- **Tried and not used:** six other embedding models, two larger rerankers, BM25 with our own vectors, and passages of 120 words or one paragraph.
+- **What it costs:** about 0.7 s for each search on four CPU cores.
+- **How sure are we:** the change is far larger than chance, but the likely range for the 93% is 88% to 96%. Claude wrote v2 and v3 as well as the change, so this is not an independent check. The full answers were **not** measured again.
+- **Where:** `src/censei/ingest/report.py`, `src/censei/retrieval/`, `evals/trials/search_strategies.py`.

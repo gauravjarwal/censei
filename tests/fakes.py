@@ -10,13 +10,19 @@ DATA = Path(__file__).resolve().parents[1] / "data"
 
 
 class NoModel(Embedder):
-    """Meaning search returns the same direction for every query. Keywords do the work here."""
+    """Meaning search returns the same direction for every query, and the reranker changes nothing.
+
+    Keywords do the work here.
+    """
 
     def query(self, text: str) -> list[float]:
         return [1.0] + [0.0] * 383
 
     def passages(self, texts: list[str]) -> list[list[float]]:
         raise AssertionError(f"{len(texts)} vectors are missing. Run `make ingest`.")
+
+    def rate(self, query: str, texts: list[str]) -> list[float]:
+        return [0.0] * len(texts)
 
 
 class FakeSandbox:

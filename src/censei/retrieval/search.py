@@ -1,5 +1,6 @@
-"""Hybrid search: by keyword and by meaning, merged by rank."""
+"""Hybrid search: by keyword and by meaning, merged by rank, then reranked by a second model."""
 
+import asyncio
 from dataclasses import dataclass
 from enum import StrEnum
 
@@ -78,7 +79,12 @@ async def search(
         statements.append(by_meaning(embedder.query(query)))
     from_charts = max(top_k // 2, 1) if include_charts else 0
     charts = await _best(db, statements, IS_CHART, document, from_charts)
-    texts = await _best(db, statements, IS_TEXT, document, top_k - len(charts))
+    wanted = top_k - len(charts)
+    if mode == SearchMode.HYBRID:
+        candidates = await _best(db, statements, IS_TEXT, document, max(CANDIDATES, wanted))
+        texts = (await rerank(db, embedder, query, candidates))[:wanted]
+    else:
+        texts = await _best(db, statements, IS_TEXT, document, wanted)
     best = charts + texts
     rows = await db.execute(
         select(Chunk, Document.slug)
@@ -92,6 +98,22 @@ async def search(
         for chunk, slug in rows
     }
     return [found[chunk_id] for chunk_id in best]
+
+
+async def rerank(
+    db: AsyncSession, embedder: Embedder, query: str, chunk_ids: list[int]
+) -> list[int]:
+    """The same passages, best first. Equally good ones keep their order."""
+    if not chunk_ids:
+        return []
+    rows = await db.execute(
+        select(Chunk.id, Chunk.section, Chunk.text).where(Chunk.id.in_(chunk_ids))
+    )
+    texts = {chunk_id: f"{section}\n{text}" for chunk_id, section, text in rows}
+    # In a thread: it takes a few tenths of a second, and other users' answers must not wait.
+    rates = await asyncio.to_thread(embedder.rate, query, [texts[i] for i in chunk_ids])
+    rated = dict(zip(chunk_ids, rates, strict=True))
+    return sorted(chunk_ids, key=lambda chunk_id: -rated[chunk_id])
 
 
 async def _best(

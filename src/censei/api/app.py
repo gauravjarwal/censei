@@ -85,7 +85,7 @@ def build_chat(
         log.error("no_model_key", problem=str(error))
         return None
     embedder = Embedder(settings.model_dir)
-    embedder.query("load the model now, not on the first question")
+    embedder.load()
     return Chat(
         sessions=sessions,
         agent=CensusAgent(model, settings.skills_dir, limits_for(settings)),

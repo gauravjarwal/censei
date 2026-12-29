@@ -197,3 +197,27 @@ def test_numbers_read_from_charts_are_marked_even_after_a_long_description(repor
     )
     assert "ODISHA | 13.2" in rural
     assert "ODISHA | 10.8" in urban
+
+
+def test_a_paragraph_that_mentions_a_statement_stays_searchable(reports):
+    """Taken for titles, 20 paragraphs on children and the sex ratio were missing from search."""
+    for state, page, phrase in (
+        ("karnataka", 8, "Sex Ratio is defined as the number of females"),
+        ("karnataka", 9, "nominal increase of 2 points from 946"),
+        ("madhya_pradesh", 9, "increased marginally by 27,181"),
+        ("odisha", 8, "fall in child sex ratio"),
+    ):
+        texts = [c.text for c in reports[state].chunks if c.page == page and c.kind == "prose"]
+        assert any(phrase in text for text in texts), (state, page, phrase)
+
+
+def test_statement_titles_and_chapter_covers_are_not_passages(reports):
+    prose = [c.text for r in reports.values() for c in r.chunks if c.kind == "prose"]
+    assert not any("by residence : 2011 (PERSONS)" in text for text in prose)
+    assert not any("(Population, Size and Decadal Change)" in text for text in prose)
+
+
+def test_every_passage_of_printed_text_names_its_state(reports):
+    for report in reports.values():
+        printed = [c for c in report.chunks if c.kind != "chart_derived"]
+        assert all(c.section.startswith(f"{report.source.state}. ") for c in printed)

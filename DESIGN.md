@@ -103,7 +103,7 @@ The supplied markdown is good, but not safe to use as it is. Loading it fixes or
 - **Arithmetic.** Rural plus urban, men plus women, and districts against the state are checked wherever the tables allow it. None of the 41,143 figures fails (18).
 
 **Why lookups and not RAG for figures (3):** the rows of two districts look almost the same to an embedding. Similarity search can return the wrong one with no warning. A lookup finds the exact cell or nothing.
-Text is searched by keyword and by meaning, and the two lists are merged (19).
+Text is searched by keyword and by meaning, the two lists are merged (19), and a small local model puts the best 20 in order (54).
 
 **Why not GraphRAG (5):** we searched the reports for references between sections and found none in the text. The few relationships that matter, such as which district was split from which, fit in a small file that a person can check. We measured that file too: it made no difference to the answers (43). It stays because loading needs it.
 
@@ -130,7 +130,7 @@ Apart from 26 questions added later (12 attacks, below, and 14 on rankings and o
 | Dev questions passed | 98.7% |
 | Questions without an answer that were refused | 39 of 39 |
 | Cited lines that their source fully backs, by an LLM judge, one round | 89.6% dev, 85.5% test |
-| Right passage in the first five search results | 91.7% dev, **83.3% test. Our target was 90%** |
+| Right passage in the first five search results (29 December, 49 dev and 133 test questions) | 98.0% dev, **93.2% test**. It was 83.3% on 12 test questions. [Why](docs/DECISIONS.md#54-search-reranks-and-no-longer-loses-paragraphs) |
 | Half of the answers within | 5.5 seconds |
 | Cost of an answer | about $0.0012 |
 
@@ -158,4 +158,4 @@ Apart from 26 questions added later (12 attacks, below, and 14 on rankings and o
 **Not tried:** Windows, the full app on Linux, and many users at once. CI runs the tests, the free evals and the scans on Linux.
 
 **Left out on purpose:** Kubernetes, object storage and a vector index. Nothing at this size would test them.
-With 738 passages, comparing against all of them is fast and never misses one.
+With 741 passages, comparing against all of them is fast and never misses one.

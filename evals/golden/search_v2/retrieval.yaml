@@ -1,0 +1,88 @@
+# Search questions v2, written on 29 December 2026 because v1 has only 12 in each split, so one question was worth 8 points.
+# Same rule as v1: a result counts only if it is from the right page AND contains the phrase. Any one listed passage is enough.
+# The author (Claude) read the pages by eye and wrote these before trying any change to search. The split is not a choice:
+# it is the parity of the SHA-256 of the id. The author did know that v1's r21 and r22 failed, and why.
+- {id: s01, split: test, query: "number of taluks in Karnataka", evidence: [{document: karnataka, page: 7, phrase: "176 Sub-districts"}, {document: karnataka, page: 16, phrase: "175 | 176 | 1"}]}
+- {id: s02, split: dev, query: "villages with nobody living in them", evidence: [{document: karnataka, page: 7, phrase: "1943 Un-inhabited villages"}, {document: karnataka, page: 16, phrase: "1,925 | 1,943 | 18"}]}
+- {id: s03, split: test, query: "which districts was Yadgir carved out of", evidence: [{document: karnataka, page: 7, phrase: "bifurcating the erstwhile Bangalore Rural"}]}
+- {id: s04, split: test, query: "places newly given statutory town status in Karnataka", evidence: [{document: karnataka, page: 7, phrase: "were notified as Statutory Towns"}]}
+- {id: s05, split: test, query: "where did the number of homes rise fastest in Karnataka", evidence: [{document: karnataka, page: 7, phrase: "63.88 per cent in the number of Households"}]}
+- {id: s06, split: test, query: "Karnataka's rank among Indian states by number of people", evidence: [{document: karnataka, page: 7, phrase: "retains the ninth rank"}]}
+- {id: s07, split: test, query: "smallest district of Karnataka by population", evidence: [{document: karnataka, page: 7, phrase: "0.91 per cent is the least populated"}]}
+- {id: s08, split: test, query: "how many people live in villages in Karnataka", evidence: [{document: karnataka, page: 8, phrase: "3,74,69,335 persons reside in the Rural"}, {document: karnataka, page: 16, phrase: "6,10,95,297 | 3,74,69,335"}]}
+- {id: s09, split: dev, query: "least urban district in Karnataka", evidence: [{document: karnataka, page: 8, phrase: "least urbanized District in the State is Kodagu"}]}
+- {id: s10, split: dev, query: "did Karnataka grow more slowly than in the decade before", evidence: [{document: karnataka, page: 8, phrase: "recording a decline of -1.91 per cent"}]}
+- {id: s11, split: test, query: "fastest growing district in Karnataka between 2001 and 2011", evidence: [{document: karnataka, page: 8, phrase: "highest decennial growth rate of 47.18"}]}
+- {id: s12, split: dev, query: "how many Karnataka districts grew faster than the state average", evidence: [{document: karnataka, page: 8, phrase: "Only 7 districts have registered decennial growth"}]}
+- {id: s13, split: dev, query: "women per thousand men in Karnataka towns, then and now", evidence: [{document: karnataka, page: 8, phrase: "spectacular increase of 21 points"}]}
+- {id: s14, split: dev, query: "which Karnataka district has more women than men", evidence: [{document: karnataka, page: 9, phrase: "highest overall Sex Ratio of 1094"}]}
+- {id: s15, split: test, query: "sex ratio among Dalits and Adivasis in Karnataka", evidence: [{document: karnataka, page: 9, phrase: "is identical at 990"}]}
+- {id: s16, split: test, query: "what does sex ratio mean", evidence: [{document: karnataka, page: 8, phrase: "Sex Ratio is defined as the number of females"}, {document: madhya_pradesh, page: 15, phrase: "Sex ratio is defined as number of females"}, {document: madhya_pradesh, page: 15, phrase: "Number of females} \\times 1000"}]}
+- {id: s17, split: dev, query: "share of Karnataka's population that is small children", evidence: [{document: karnataka, page: 9, phrase: "decreased from 13.59 per cent to 11.72"}, {document: karnataka, page: 16, phrase: "71,61,033 | 45,17,645 | 2,643,388"}]}
+- {id: s18, split: dev, query: "district in Karnataka with the largest share of kids under seven", evidence: [{document: karnataka, page: 9, phrase: "Yadgir District with 16.20 per cent"}]}
+- {id: s19, split: test, query: "has the balance of girls to boys improved in Karnataka", evidence: [{document: karnataka, page: 9, phrase: "nominal increase of 2 points from 946"}]}
+- {id: s20, split: dev, query: "where in Karnataka did the child sex ratio drop the most", evidence: [{document: karnataka, page: 9, phrase: "highest decline of 14 points from 964"}]}
+- {id: s21, split: test, query: "Karnataka district with the highest Dalit share", evidence: [{document: karnataka, page: 9, phrase: "returned from Kolar District with 30.32"}]}
+- {id: s22, split: test, query: "how much did the Scheduled Tribe population grow in Karnataka", evidence: [{document: karnataka, page: 10, phrase: "decennial growth rate of 22.66"}]}
+- {id: s23, split: test, query: "district with the smallest tribal share in Karnataka", evidence: [{document: karnataka, page: 10, phrase: "returned from Mandya District (1.24"}]}
+- {id: s24, split: test, query: "did women's literacy rise faster than men's in Karnataka", evidence: [{document: karnataka, page: 10, phrase: "Female Literacy rate by 11.21"}]}
+- {id: s25, split: test, query: "most literate district in Karnataka", evidence: [{document: karnataka, page: 10, phrase: "overall Literacy rate of 88.57"}]}
+- {id: s26, split: test, query: "which Karnataka district has the fewest people in work", evidence: [{document: karnataka, page: 11, phrase: "lowest Work Participation Rate of 41.25"}]}
+- {id: s27, split: dev, query: "where do women work the least in Karnataka", evidence: [{document: karnataka, page: 11, phrase: "registered in Bangalore District (24.61"}]}
+- {id: s28, split: dev, query: "share of Karnataka's workers with work for most of the year", evidence: [{document: karnataka, page: 11, phrase: "constituting 83.94 per cent of the total workers"}, {document: karnataka, page: 17, phrase: "2,33,97,181 | 1,50,60,905"}]}
+- {id: s29, split: dev, query: "are fewer people farming their own land in Karnataka", evidence: [{document: karnataka, page: 11, phrase: "Cultivators has decreased from 68,83,856"}]}
+- {id: s30, split: dev, query: "district with the most farm labourers by share in Karnataka", evidence: [{document: karnataka, page: 12, phrase: "44.49 per cent in Chamarajanagar"}]}
+- {id: s31, split: dev, query: "where is home-based industry concentrated in Karnataka", evidence: [{document: karnataka, page: 12, phrase: "proportion of 18.86 per cent of Household"}, {document: karnataka, page: 12, phrase: "nearly 3 lakh workers are accounted"}]}
+- {id: s32, split: dev, query: "who counts as an other worker", evidence: [{document: karnataka, page: 12, phrase: "are treated as 'Other Workers'"}, {document: madhya_pradesh, page: 13, phrase: "considered as a part of 'other workers'"}, {document: odisha, page: 11, phrase: "considered as a part of 'other workers'"}]}
+- {id: s33, split: test, query: "number of districts in India in 2001 and 2011", evidence: [{document: karnataka, page: 14, phrase: "593 | 640 | 47"}]}
+- {id: s34, split: dev, query: "population of Bihar", evidence: [{document: karnataka, page: 18, phrase: "Bihar | 10,40,99,452"}]}
+- {id: s35, split: test, query: "state with the largest population in India", evidence: [{document: karnataka, page: 18, phrase: "Uttar Pradesh | 19,98,12,341"}]}
+- {id: s36, split: test, query: "literacy rate of women in Indian cities", evidence: [{document: karnataka, page: 14, phrase: "32,88,14,738 | 20,13,72,009 | 12,74,42,729 | 64.6 | 57.9 | 79.1"}, {document: madhya_pradesh, page: 11, phrase: "female Literacy rate in India is 64.6%"}]}
+- {id: s37, split: dev, query: "purpose of taking a census", evidence: [{document: karnataka, page: 5, phrase: "much more than a mere head count"}, {document: madhya_pradesh, page: 6, phrase: "Census is not merely a head count"}, {document: madhya_pradesh, page: 6, phrase: "Population census is a primary source"}, {document: odisha, page: 6, phrase: "not merely a head count but a snap shot"}]}
+- {id: s38, split: test, query: "who was in charge of the census in Karnataka", evidence: [{document: karnataka, page: 6, phrase: "T.K. ANIL KUMAR"}]}
+- {id: s39, split: test, query: "how many villages did Madhya Pradesh lose", evidence: [{document: madhya_pradesh, page: 8, phrase: "decrease of 490 Villages"}, {document: madhya_pradesh, page: 17, phrase: "55,393 | 54,903 | (490)"}]}
+- {id: s40, split: test, query: "which city district has the most town dwellers in Madhya Pradesh", evidence: [{document: madhya_pradesh, page: 8, phrase: "Indore has the highest share of urban population"}]}
+- {id: s41, split: dev, query: "how fast did India's population grow", evidence: [{document: madhya_pradesh, page: 8, phrase: "growth rate of population in India during the last decade is 17.7%"}, {document: karnataka, page: 14, phrase: "18,19,59,458 | 9,09,73,022 | 9,09,86,436 | 17.7"}]}
+- {id: s42, split: test, query: "most crowded district in Madhya Pradesh", evidence: [{document: madhya_pradesh, page: 8, phrase: "Bhopal (855) turns out to be the most densely"}]}
+- {id: s43, split: test, query: "Indian state with the fewest people per square kilometre", evidence: [{document: madhya_pradesh, page: 8, phrase: "minimum density of population is in Arunachal Pradesh"}]}
+- {id: s44, split: test, query: "most rural district in Madhya Pradesh", evidence: [{document: madhya_pradesh, page: 9, phrase: "Dindori (95.4%) has the largest proportion of rural"}]}
+- {id: s45, split: dev, query: "lowest ratio of women to men in urban India", evidence: [{document: madhya_pradesh, page: 9, phrase: "Daman & Diu (551)"}]}
+- {id: s46, split: dev, query: "Balaghat women per thousand men", evidence: [{document: madhya_pradesh, page: 9, phrase: "Balaghat has recorded the highest sex ratio in respect to total (1021)"}]}
+- {id: s47, split: test, query: "how many young children are there in India", evidence: [{document: madhya_pradesh, page: 9, phrase: "stands at 164.5 million"}, {document: karnataka, page: 14, phrase: "16,44,78,150 | 12,12,85,762"}]}
+- {id: s48, split: dev, query: "which Madhya Pradesh districts lost the most children", evidence: [{document: madhya_pradesh, page: 9, phrase: "maximum decline is in Chhindwara"}]}
+- {id: s49, split: test, query: "worst child sex ratio in Madhya Pradesh", evidence: [{document: madhya_pradesh, page: 10, phrase: "Morena (829) has recorded the lowest and Alirajpur"}]}
+- {id: s50, split: dev, query: "Indian state with the fewest girls compared with boys", evidence: [{document: madhya_pradesh, page: 10, phrase: "Delhi (814) has recorded the lowest and Chhattisgarh"}]}
+- {id: s51, split: test, query: "Dalit population of Madhya Pradesh", evidence: [{document: madhya_pradesh, page: 10, phrase: "total Scheduled Caste population returned in Census 2011 is 11.3"}, {document: madhya_pradesh, page: 17, phrase: "Persons | 11,342,320"}]}
+- {id: s52, split: test, query: "state with the most tribal people in the country", evidence: [{document: madhya_pradesh, page: 10, phrase: "15.3 million, highest in the country"}]}
+- {id: s53, split: test, query: "almost entirely tribal district in Madhya Pradesh", evidence: [{document: madhya_pradesh, page: 10, phrase: "recorded in Alirajpur (89.0%)"}]}
+- {id: s54, split: test, query: "how many people in Madhya Pradesh can read and write", evidence: [{document: madhya_pradesh, page: 11, phrase: "number of literates is 42.9 million"}, {document: madhya_pradesh, page: 17, phrase: "Persons | 42,851,169"}]}
+- {id: s55, split: test, query: "where are village women least literate in Madhya Pradesh", evidence: [{document: madhya_pradesh, page: 11, phrase: "lowest is in Alirajpur (26.4%)"}]}
+- {id: s56, split: test, query: "state with the best male literacy in rural India", evidence: [{document: madhya_pradesh, page: 11, phrase: "rural areas is returned from Kerala (95.4%)"}]}
+- {id: s57, split: dev, query: "rise in the number of workers in Madhya Pradesh over ten years", evidence: [{document: madhya_pradesh, page: 12, phrase: "increase of 5.8 million workers"}, {document: madhya_pradesh, page: 12, phrase: "registered a growth of 22.4%"}]}
+- {id: s58, split: test, query: "Bhind female employment rate", evidence: [{document: madhya_pradesh, page: 12, phrase: "Bhind (30.6%) reported the lowest WPR"}]}
+- {id: s59, split: test, query: "part of India where the smallest share of people work", evidence: [{document: madhya_pradesh, page: 12, phrase: "lowest WPR has been reported from Lakshadweep"}]}
+- {id: s60, split: dev, query: "Umaria share of main workers", evidence: [{document: madhya_pradesh, page: 13, phrase: "Umaria with minimum at 47.8%"}]}
+- {id: s61, split: dev, query: "new way of splitting marginal workers in 2011", evidence: [{document: madhya_pradesh, page: 13, phrase: "marginal workers have been sub-divided in two"}, {document: odisha, page: 11, phrase: "have been sub-divided in two categories"}, {document: madhya_pradesh, page: 16, phrase: "marginal workers have been classified into two categories"}]}
+- {id: s62, split: test, query: "how dependent is Madhya Pradesh on agriculture for jobs", evidence: [{document: madhya_pradesh, page: 14, phrase: "nearly 69.8% of the workers are engaged"}]}
+- {id: s63, split: dev, query: "district with the most farmers in Madhya Pradesh", evidence: [{document: madhya_pradesh, page: 14, phrase: "cultivators is reported in Dhar"}]}
+- {id: s64, split: dev, query: "does a blind person who reads Braille count as literate", evidence: [{document: madhya_pradesh, page: 15, phrase: "read in Braille will be treated as literates"}]}
+- {id: s65, split: dev, query: "how is child sex ratio calculated", evidence: [{document: madhya_pradesh, page: 15, phrase: "defined as number of females in age-group 0-6"}, {document: madhya_pradesh, page: 15, phrase: "Number of female children (0-6 age group)} \\times 1000"}]}
+- {id: s66, split: dev, query: "time window used to decide if someone is a worker", evidence: [{document: madhya_pradesh, page: 16, phrase: "Reference period for determining"}]}
+- {id: s67, split: test, query: "formula for work participation rate", evidence: [{document: madhya_pradesh, page: 16, phrase: "Total workers (Main + Marginal)} \\times 100"}, {document: madhya_pradesh, page: 16, phrase: "Work participation rate is defined as the percentage"}, {document: karnataka, page: 10, phrase: "Work Participation Rate is defined as the proportion"}]}
+- {id: s68, split: test, query: "town that lost its status in Madhya Pradesh", evidence: [{document: madhya_pradesh, page: 17, phrase: "HARSUD (NP) DECLASSIFIED"}]}
+- {id: s69, split: test, query: "when was the census count carried out in Odisha", evidence: [{document: odisha, page: 6, phrase: "with a revisional round from"}]}
+- {id: s70, split: test, query: "Odisha district with the most city residents", evidence: [{document: odisha, page: 8, phrase: "Khordha has the highest urban population"}]}
+- {id: s71, split: dev, query: "where did towns grow fastest in Odisha", evidence: [{document: odisha, page: 8, phrase: "Nayagarh (115.1%)"}]}
+- {id: s72, split: test, query: "most thinly populated district in Odisha", evidence: [{document: odisha, page: 8, phrase: "lowest density of population is recorded in Kandhamal"}]}
+- {id: s73, split: dev, query: "in which Odisha districts did the rural sex ratio get worse", evidence: [{document: odisha, page: 8, phrase: "show fall in the sex ratio in rural areas"}]}
+- {id: s74, split: dev, query: "did the number of small children in Odisha go up or down", evidence: [{document: odisha, page: 8, phrase: "Child population has decreased by 85,616"}]}
+- {id: s75, split: test, query: "Nayagarh girls to boys", evidence: [{document: odisha, page: 9, phrase: "lowest child sex ratio has been recorded in Nayagarh"}]}
+- {id: s76, split: dev, query: "lowest Scheduled Caste share in Odisha", evidence: [{document: odisha, page: 9, phrase: "lowest in Gajapati (6.8%)"}]}
+- {id: s77, split: dev, query: "sex ratio among tribal people in Odisha", evidence: [{document: odisha, page: 9, phrase: "increased from 1003 in 2001"}]}
+- {id: s78, split: test, query: "is Odisha's male literacy better than the national figure", evidence: [{document: odisha, page: 10, phrase: "is more than that of the male literacy rate of India"}]}
+- {id: s79, split: dev, query: "gap between men's and women's literacy in Odisha", evidence: [{document: odisha, page: 10, phrase: "reduced from 24.8 in 2001"}]}
+- {id: s80, split: dev, query: "Odisha district with the lowest share of women in work", evidence: [{document: odisha, page: 11, phrase: "lowest female WPR has been reported from Jajapur"}]}
+- {id: s81, split: test, query: "how many people work in home industries in Odisha", evidence: [{document: odisha, page: 11, phrase: "783,080 are in household industries"}]}
+- {id: s82, split: dev, query: "modes of transport listed for travelling to work", evidence: [{document: madhya_pradesh, page: 120, phrase: "On foot .....1 2 Bicycle"}, {document: odisha, page: 138, phrase: "On foot - 1 Bicycle - 2"}]}
+- {id: s83, split: test, query: "religions with a code on the census form", evidence: [{document: madhya_pradesh, page: 119, phrase: "Hindu...1 Muslim...2"}, {document: odisha, page: 137, phrase: "Hindu-1 Muslim-2"}]}
+- {id: s84, split: test, query: "what cooking fuels does the census ask about", evidence: [{document: madhya_pradesh, page: 117, phrase: "Fuel used for cooking 1 Firewood"}, {document: madhya_pradesh, page: 118, phrase: "Coal/lignite/charcoal 4"}, {document: odisha, page: 135, phrase: "Fuel used for cooking Firewood 1"}, {document: odisha, page: 136, phrase: "Fuel used for cooking Firewood 1"}]}

@@ -1,4 +1,4 @@
-"""Turns text into vectors with a small local model. Needs no API key."""
+"""Two small local models: one turns text into vectors, one rates passages. No API key needed."""
 
 import hashlib
 from functools import cached_property
@@ -6,8 +6,10 @@ from pathlib import Path
 
 import numpy as np
 from fastembed import TextEmbedding
+from fastembed.rerank.cross_encoder import TextCrossEncoder
 
 MODEL = "BAAI/bge-small-en-v1.5"
+RERANKER = "Xenova/ms-marco-MiniLM-L-6-v2"
 
 Vector = list[float]
 
@@ -20,11 +22,24 @@ class Embedder:
     def _model(self) -> TextEmbedding:
         return TextEmbedding(MODEL, cache_dir=str(self.model_dir) if self.model_dir else None)
 
+    @cached_property
+    def _reranker(self) -> TextCrossEncoder:
+        return TextCrossEncoder(RERANKER, cache_dir=str(self.model_dir) if self.model_dir else None)
+
+    def load(self) -> None:
+        """Load both models now, not on the first question. Downloads them if they are missing."""
+        self.query("x")
+        self.rate("x", ["x"])
+
     def query(self, text: str) -> Vector:
         return [float(x) for x in next(iter(self._model.query_embed(text)))]
 
     def passages(self, texts: list[str]) -> list[Vector]:
         return [[float(x) for x in v] for v in self._model.passage_embed(texts)]
+
+    def rate(self, query: str, texts: list[str]) -> list[float]:
+        """How well each text answers the query. Reads both together, so slow but accurate."""
+        return [float(x) for x in self._reranker.rerank(query, texts)]
 
 
 def fingerprint(text: str) -> str:

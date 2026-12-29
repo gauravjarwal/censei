@@ -11,7 +11,9 @@ from censei.ontology.model import Ontology
 
 MAX_CHUNK_WORDS = 220
 MAX_CHUNK_ROWS = 15
-MIN_CHUNK_WORDS = 5
+MIN_CHUNK_WORDS = 8
+"""Leaves out chapter covers and copyright lines, which match any question about their state."""
+MIN_CHART_WORDS = 5
 TITLE_LOOKBACK = 4
 MAX_CAPTION_CHARS = 150
 MAX_CHART_CAPTION_CHARS = 300
@@ -88,6 +90,12 @@ def find_title(blocks: list[Block], position: int) -> str | None:
         if block.kind != "image" and columns_for(block.text):
             return block.text
     return None
+
+
+def is_statement_title(text: str) -> bool:
+    """A title, and not a paragraph about the same thing, which has to stay searchable."""
+    is_sentence = len(text) >= MAX_CAPTION_CHARS or text.endswith(".")
+    return not is_sentence and columns_for(text) is not None
 
 
 def read_values(
@@ -221,7 +229,7 @@ class ReportReader:
                 self.add_chunks(page, ChunkKind.CHART_DERIVED, [block.text])
             else:
                 caption = block.text if len(block.text) < MAX_CAPTION_CHARS else caption
-                if not columns_for(block.text) and not CHART_TITLE.match(block.text):
+                if not is_statement_title(block.text) and not CHART_TITLE.match(block.text):
                     paragraphs.append(block.text)
         self.add_chunks(page, ChunkKind.PROSE, prose_chunks(paragraphs))
 
@@ -262,11 +270,16 @@ class ReportReader:
         self.add_chunks(page, kind, table_chunks(table.rows, caption))
 
     def add_chunks(self, page: int, kind: ChunkKind, texts: list[str]) -> None:
+        # The reports say "the State", so the passage needs its name to be found by it.
+        # Not for charts: most of their titles have it already, and there it made search worse.
+        section, least = f"{self.report.source.state}. {self.section}", MIN_CHUNK_WORDS
+        if kind == ChunkKind.CHART_DERIVED:
+            section, least = self.section, MIN_CHART_WORDS
         for text in texts:
             fingerprint = re.sub(r"\W+", "", text).lower()
-            if len(text.split()) >= MIN_CHUNK_WORDS and fingerprint not in self.seen_text:
+            if len(text.split()) >= least and fingerprint not in self.seen_text:
                 self.seen_text.add(fingerprint)
-                self.report.chunks.append(ParsedChunk(page, self.section, kind, text))
+                self.report.chunks.append(ParsedChunk(page, section, kind, text))
 
 
 def read_report(markdown: str, source: DocumentSource, ontology: Ontology) -> Report:
